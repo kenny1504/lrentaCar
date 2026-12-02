@@ -1,0 +1,29 @@
+        <form action="/vehiculos" method="get" data-enhance="false" data-navigation-loader class="catalog-filters">
+            <div class="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[1.3fr_1fr_0.8fr_0.85fr_0.7fr_0.7fr_auto]">
+                <div><label for="@Id("search")" class="field-label">Buscar vehículo</label><input id="@Id("search")" name="search" type="search" autocomplete="off" value="@Search" maxlength="140" placeholder="Marca o modelo…" class="field" /></div>
+                <div><label for="@Id("category")" class="field-label">Categoría</label><select id="@Id("category")" name="category" class="field"><option value="">Todas</option>@foreach(var category in Categories){<option value="@category.Slug" selected="@(Category == category.Slug)">@category.Name</option>}</select></div>
+                <div><label for="@Id("currency")" class="field-label">Moneda</label><select id="@Id("currency")" name="currency" class="field">@if(Settings.UsdEnabled){<option value="USD" selected="@(Currency == "USD")">USD</option>}@if(Settings.NioEnabled){<option value="NIO" selected="@(Currency == "NIO")">NIO</option>}</select></div>
+                <div><label for="@Id("period")" class="field-label">Tarifa</label><select id="@Id("period")" name="period" class="field">@if(Settings.DailyRentalEnabled){<option value="day" selected="@(Period == "day")">Por día</option>}@if(Settings.HourlyRentalEnabled){<option value="hour" selected="@(Period == "hour")">Por hora</option>}</select></div>
+                <div><label for="@Id("min")" class="field-label">Precio desde</label><input id="@Id("min")" name="min" value="@Minimum" type="number" min="0" max="999999999.99" step="0.01" inputmode="decimal" placeholder="0" class="field" /></div>
+                <div><label for="@Id("max")" class="field-label">Precio hasta</label><input id="@Id("max")" name="max" value="@Maximum" type="number" min="0" max="999999999.99" step="0.01" inputmode="decimal" placeholder="Sin límite" class="field" /></div>
+                <button type="submit" class="btn-primary">Buscar</button>
+            </div>
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+                <p class="text-sm text-gray-500">El rango se aplica en @Currency, @CatalogDisplay.Period(Period).</p>
+                <div class="flex flex-wrap items-center gap-3"><label for="@Id("sort")" class="text-sm text-muted">Ordenar</label><select id="@Id("sort")" name="sort" class="min-h-11 max-w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink"><option value="recommended" selected="@(Sort != "price-asc" && Sort != "price-desc" && Sort != "name")">Destacados</option><option value="price-asc" selected="@(Sort == "price-asc")">Menor precio</option><option value="price-desc" selected="@(Sort == "price-desc")">Mayor precio</option><option value="name" selected="@(Sort == "name")">Nombre</option></select><a href="/vehiculos" class="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">Limpiar</a></div>
+            </div>
+        </form>
+
+@code {
+    [Parameter,EditorRequired] public BusinessSettings Settings {get;set;}=default!;
+    [Parameter,EditorRequired] public IReadOnlyList<Category> Categories {get;set;}=[];
+    [Parameter] public string IdPrefix {get;set;}="filters";
+    [Parameter] public string? Search {get;set;}
+    [Parameter] public string? Category {get;set;}
+    [Parameter] public string Currency {get;set;}="USD";
+    [Parameter] public string Period {get;set;}="day";
+    [Parameter] public string? Minimum {get;set;}
+    [Parameter] public string? Maximum {get;set;}
+    [Parameter] public string? Sort {get;set;}
+    private string Id(string name)=>$"{IdPrefix}-{name}";
+}

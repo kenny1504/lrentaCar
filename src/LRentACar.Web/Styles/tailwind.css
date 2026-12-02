@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@source "../Components";
+@source "../Presentation";
+
+@font-face { font-family: Barlow; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/Barlow-Regular.ttf") format("truetype"); }
+@font-face { font-family: Barlow; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/Barlow-Medium.ttf") format("truetype"); }
+@font-face { font-family: Barlow; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/Barlow-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: Barlow; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/Barlow-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 600; font-display: swap; src: url("/fonts/BarlowCondensed-SemiBold.ttf") format("truetype"); }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/BarlowCondensed-Bold.ttf") format("truetype"); }
+
+@theme {
+  --color-brand: #f4e500;
+  --color-ink: #151515;
+  --color-line: #dde2e5;
+  --color-soft: #f3f5f6;
+  --color-muted: #4f5963;
+  --font-sans: "Barlow", "Segoe UI", Arial, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+  body { @apply m-0 bg-white font-sans text-base text-ink antialiased; }
+  button, input, select, textarea { font: inherit; }
+  button, a, input, select, textarea, summary { @apply focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  button, summary { @apply cursor-pointer; }
+  button:disabled { @apply cursor-not-allowed; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  h1:focus { outline: none; }
+  input[type=checkbox] { accent-color: #151515; width: 1.15rem; height: 1.15rem; }
+  select { appearance: auto; }
+  summary::-webkit-details-marker { display: none; }
+  ::selection { background: #f4e500; color: #151515; }
+}
+
+@layer components {
+  .content-shell { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .page-heading { @apply break-words font-display text-4xl leading-[1.05] font-bold tracking-[-0.015em] sm:text-5xl; }
+  .page-intro { @apply mt-3 max-w-2xl text-base leading-relaxed text-muted; }
+  .page-actions { @apply mb-8 flex flex-wrap items-start justify-between gap-5; }
+  .on-dark :focus-visible { outline-color: var(--color-brand); }
+  .site-nav-link { @apply relative inline-flex min-h-11 items-center border-b-2 border-transparent px-1 text-base font-semibold text-white/80 hover:border-brand hover:text-white; }
+  .site-nav-link.active { @apply border-brand text-white; }
+  .menu-toggle { @apply flex min-h-11 list-none items-center justify-between gap-3 rounded-lg border border-white/30 px-4 py-3 text-sm font-semibold text-white hover:bg-white/10; }
+  .public-hero { @apply overflow-hidden bg-ink text-white; }
+  .hero-media { background: radial-gradient(ellipse at 60% 49%, rgb(244 229 0 / .53), rgb(244 229 0 / .1) 43%, transparent 72%); }
+  .public-heading { @apply relative isolate overflow-hidden bg-ink py-12 text-white sm:py-16; background-image: linear-gradient(120deg, #151515 20%, #303437 100%); }
+  .public-heading::after { content: ""; position: absolute; inset: 0 -3rem 0 auto; width: clamp(3rem, 10vw, 9rem); background: linear-gradient(140deg, #f4e500, #c9ba00); transform: skewX(-18deg); z-index: -1; }
+  .public-heading .page-intro { @apply text-white/75; }
+  .public-heading .page-heading { @apply max-w-4xl pr-8; }
+  .field { @apply min-h-12 w-full min-w-0 rounded-lg border border-gray-300 bg-white px-3.5 py-3 text-base text-ink placeholder:text-gray-500 hover:border-gray-500 focus:border-ink disabled:bg-gray-100 disabled:text-gray-500; }
+  .field-label { @apply mb-2 block text-sm font-semibold text-ink; }
+  .btn-primary, .btn-dark, .btn-secondary { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 text-base leading-6 font-semibold disabled:opacity-50; transition: transform 160ms ease-out, opacity 160ms ease-out; }
+  .btn-primary { @apply border border-transparent bg-brand text-ink hover:bg-yellow-300; }
+  .btn-dark { @apply border border-transparent bg-ink text-white hover:bg-black; }
+  .btn-secondary { @apply border border-gray-300 bg-white text-ink hover:border-ink hover:bg-soft; }
+  .btn-primary:active:not(:disabled), .btn-dark:active:not(:disabled), .btn-secondary:active:not(:disabled) { transform: scale(.98); }
+  .category-chip { @apply inline-flex min-h-11 max-w-full items-center justify-center rounded-lg border border-line bg-soft px-5 py-2 text-sm font-medium break-words hover:border-ink; transition: transform 150ms ease-out; }
+  .category-chip[aria-current=page] { @apply border-brand bg-brand font-semibold text-ink; }
+  .category-chip:active { transform: scale(.96); }
+  .catalog-filters { @apply rounded-xl border border-line bg-soft/60 p-4 sm:p-5; }
+  .filter-disclosure { @apply rounded-xl border border-line bg-soft/60; }
+  .filter-disclosure[open] { @apply border-gray-500; }
+  .filter-disclosure[open] > summary { @apply border-b border-line; }
+  .filter-disclosure > form { @apply border-0 bg-transparent; }
+  .filter-disclosure[open] > form { animation: enter-content 180ms ease-out; }
+  .vehicle-card { @apply overflow-hidden rounded-xl border border-line bg-white; }
+  .vehicle-card:focus-within, .vehicle-card:hover { border-color: #8c959e; }
+  .vehicle-card img { transition: transform 240ms ease-out; }
+  .vehicle-card:focus-within img { transform: scale(1.025); }
+  .admin-panel { @apply min-w-0 rounded-xl border border-line bg-white p-5 sm:p-6; }
+  .panel-heading { @apply mb-5 font-display text-2xl leading-tight font-semibold sm:text-[28px]; }
+  .quote-panel { @apply min-w-0 rounded-xl border border-line border-t-4 border-t-brand bg-white p-5 sm:p-6; }
+  .empty-state { @apply flex min-h-56 flex-col items-center justify-center rounded-xl bg-soft px-6 py-12 text-center; }
+  .empty-state h2, .empty-state h3 { @apply font-display text-3xl font-semibold; }
+  .record-row { @apply min-w-0; }
+  .record-row:hover, .record-row:focus-within { @apply bg-soft; }
+  .option-tile { @apply flex min-h-14 cursor-pointer items-center gap-3 rounded-lg border border-line bg-white p-4; }
+  .option-tile:has(input:checked) { @apply border-ink bg-soft; }
+  .option-tile:focus-within { @apply outline-2 outline-offset-2 outline-ink; }
+  .validation-message { @apply mt-1 text-sm text-red-700; }
+  .validation-errors { @apply mb-4 list-inside list-disc rounded-lg bg-red-50 p-4 text-sm text-red-800; }
+  .invalid, .field.invalid, .field.invalid:hover, .field.invalid:focus { @apply border-red-600; }
+  .admin-nav { @apply font-medium; transition: transform 150ms ease-out; }
+  .admin-nav.active { @apply bg-brand font-semibold text-ink; }
+  .admin-nav:active { transform: translateX(2px); }
+  .motion-enter { animation: enter-content 240ms ease-out both; }
+  .motion-pop { animation: enter-dialog 160ms ease-out both; }
+  .spinner { @apply inline-block size-4 shrink-0 rounded-full border-2 border-current border-r-transparent; animation: turn 750ms linear infinite; }
+  .navigation-loader { @apply pointer-events-none fixed inset-0 z-50; }
+  .navigation-loader-track { @apply absolute inset-x-0 top-0 h-1 overflow-hidden bg-ink/15; }
+  .navigation-loader-track > span { @apply block h-full w-1/3 bg-brand; animation: navigation-progress 1100ms ease-in-out infinite; }
+  .navigation-loader-status { @apply absolute left-1/2 flex max-w-[calc(100%-2.5rem)] -translate-x-1/2 items-center gap-3 rounded-xl border border-white/15 bg-ink px-5 py-4 text-sm font-semibold whitespace-nowrap text-white shadow-xl; bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+  .navigation-loader-status .spinner { @apply size-5; }
+  .skeleton { @apply rounded-lg bg-gray-200; animation: skeleton-breathe 1400ms ease-in-out infinite; }
+  .gallery-dialog { @apply fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden border-0 bg-ink p-0 text-white; padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); color-scheme: dark; }
+  .gallery-dialog[open] { @apply flex flex-col; }
+  .gallery-dialog::backdrop { @apply bg-black/90; }
+  .gallery-control { @apply inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-white/25 bg-white/5 text-white hover:border-white/60 hover:bg-white/15; touch-action: manipulation; }
+  .gallery-control[aria-disabled=true] { @apply cursor-default opacity-40; }
+  .gallery-viewport { @apply relative flex min-h-0 flex-1 items-center justify-center overflow-hidden overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-4; touch-action: none; user-select: none; }
+  .gallery-viewport.is-zoomed { cursor: grab; }
+  .gallery-viewport.is-zoomed:active { cursor: grabbing; }
+  .gallery-image { @apply h-full w-full object-contain; transform-origin: center; }
+  .gallery-footer { @apply shrink-0 border-t border-white/15 px-3 pt-3; padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+}
+
+@media (hover: hover) and (pointer: fine) { .vehicle-card:hover img { transform: scale(1.025); } }
+@keyframes enter-content { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes enter-dialog { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+@keyframes turn { to { transform: rotate(360deg); } }
+@keyframes navigation-progress { from { transform: translateX(-100%); } to { transform: translateX(400%); } }
+@keyframes skeleton-breathe { 50% { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .navigation-loader-track > span { @apply w-full; } }

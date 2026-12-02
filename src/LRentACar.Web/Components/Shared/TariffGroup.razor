@@ -1,0 +1,36 @@
+<div class="mt-5 overflow-hidden border-t border-line pt-4">
+    <h3 class="mb-3 font-display text-2xl font-semibold">@Title</h3>
+    @if (MinimumDays is {} minimumDays)
+    { <p class="mb-3 text-sm text-muted">Mínimo @minimumDays @(minimumDays == 1 ? "día" : "días")@if(Period == "hour"){<span> (@(minimumDays * 24) horas)</span>}</p> }
+    <dl class="space-y-3 rounded-lg bg-soft p-4 tabular-nums">
+        @if(Settings.UsdEnabled)
+        {
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <dt class="text-sm text-muted">USD</dt>
+                <dd class="min-w-0 text-right font-semibold">
+                    @CatalogDisplay.Price(VehiclePricing.GetPrice(Vehicle,"USD",Period),"USD")
+                    @if (VehiclePricing.GetMinimumTotal(Vehicle,"USD",Period) is {} totalUsd)
+                    { <p class="mt-1 text-xs font-normal text-muted">Total mínimo: @CatalogDisplay.Price(totalUsd,"USD")</p> }
+                </dd>
+            </div>
+        }
+        @if(Settings.NioEnabled)
+        {
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <dt class="text-sm text-muted">NIO</dt>
+                <dd class="min-w-0 text-right font-semibold">
+                    @CatalogDisplay.Price(VehiclePricing.GetPrice(Vehicle,"NIO",Period),"NIO")
+                    @if (VehiclePricing.GetMinimumTotal(Vehicle,"NIO",Period) is {} totalNio)
+                    { <p class="mt-1 text-xs font-normal text-muted">Total mínimo: @CatalogDisplay.Price(totalNio,"NIO")</p> }
+                </dd>
+            </div>
+        }
+    </dl>
+</div>
+@code {
+    [Parameter,EditorRequired] public string Title {get;set;}="";
+    [Parameter,EditorRequired] public Vehicle Vehicle {get;set;}=default!;
+    [Parameter,EditorRequired] public BusinessSettings Settings {get;set;}=default!;
+    [Parameter,EditorRequired] public string Period {get;set;}="day";
+    private int? MinimumDays => Vehicle.MinimumRentalDays;
+}

@@ -1,0 +1,69 @@
+@page "/admin/redes"
+@attribute [Authorize]
+@attribute [StreamRendering]
+@layout AdminLayout
+@rendermode InteractiveServer
+@inject ICatalogService Catalog
+@inject IAdminCatalogService AdminCatalog
+
+<PageTitle>Redes sociales · Administración</PageTitle>
+<div class="page-actions"><div><h1 class="page-heading">Redes sociales</h1><p class="page-intro">Conecta tu catálogo con los perfiles de la rentadora.</p></div><button type="button" class="btn-primary w-full sm:w-auto" @onclick="NewLink">Agregar red social</button></div>
+<AdminFeedback Message="@_message" IsError="@_isError" Revision="_feedbackRevision" />
+<div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(320px,1fr)]">
+    <section class="admin-panel overflow-hidden p-0" aria-label="Redes sociales registradas">
+        @if(_links is null){<div class="p-5"><LoadingSkeleton Kind="list" Count="3" Label="Cargando redes sociales…" /></div>}
+        else if(_links.Count == 0){<div class="empty-state rounded-none bg-white p-7"><span class="mb-4 text-gray-300 [&>svg]:size-12" aria-hidden="true"><AdminIcon Name="social" /></span><h2>Agrega tus perfiles</h2><p class="mt-3 text-sm leading-relaxed text-muted">Los enlaces se mostrarán en el sitio público con el nombre de cada red social.</p></div>}
+        else
+        {
+            <ul class="divide-y divide-line">
+                @foreach(var link in _links)
+                {
+                    <li class="record-row p-5 sm:p-6" @key="link.Id"><h2 class="break-words text-lg font-semibold">@link.Platform</h2><p class="mt-2 break-all text-sm text-muted">@link.Url</p><div class="-mx-3 mt-4 flex flex-wrap gap-1"><button type="button" class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold hover:bg-soft" @onclick="() => EditLink(link)">Editar</button><button @ref="_deleteButtons[link.Id]" type="button" class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-red-700 hover:bg-red-50" @onclick="() => OpenDelete(link.Id)">Eliminar</button></div>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+    <section class="admin-panel p-5 sm:p-6"><h2 class="panel-heading border-b border-line pb-4">@(_editing ? "Editar red social" : "Nueva red social")</h2><EditForm Model="_model" OnValidSubmit="SaveAsync" FormName="social-editor"><UnsavedChangesGuard /><DataAnnotationsValidator /><ValidationSummary class="mb-4 text-sm text-red-700" /><div class="space-y-4">
+        <div><label class="field-label" for="social-name">Red social</label><InputText id="social-name" class="field" @bind-Value="_model.Platform" maxlength="60" placeholder="Instagram…" /><ValidationMessage For="() => _model.Platform" /></div>
+        <div><label class="field-label" for="social-url">Enlace del perfil</label><InputText id="social-url" class="field" @bind-Value="_model.Url" type="url" maxlength="2048" placeholder="https://www.instagram.com/…" /><ValidationMessage For="() => _model.Url" /></div>
+        <div><label class="field-label" for="social-order">Orden</label><InputNumber id="social-order" class="field" @bind-Value="_model.SortOrder" min="0" max="100000" /><ValidationMessage For="() => _model.SortOrder" /></div>
+        <div class="flex flex-wrap gap-3 pt-2"><button type="submit" class="btn-primary" disabled="@_busy" aria-busy="@_busy"><LoadingSpinner Visible="_busy" />@(_busy ? "Guardando…" : "Guardar red social")</button>@if(_editing){<button type="button" class="btn-secondary" @onclick="NewLink">Cancelar edición</button>}</div>
+    </div></EditForm></section>
+</div>
+
+<ConfirmationDialog IsOpen="_pendingDelete.HasValue" Title="¿Eliminar esta red social?" Message="El enlace dejará de mostrarse en el sitio. Puedes cancelar para conservarlo." ConfirmText="Eliminar enlace" IsBusy="_busy" OnConfirm="DeleteAsync" OnCancel="() => _pendingDelete = null" ReturnFocus="_deleteReturnFocus" />
+
+@code {
+    private IReadOnlyList<SocialLink>? _links;
+    private SocialLink _model = new();
+    private Guid? _pendingDelete;
+    private ElementReference? _deleteReturnFocus;
+    private readonly Dictionary<Guid, ElementReference> _deleteButtons = [];
+    private long _feedbackRevision;
+    private string? _message;
+    private bool _editing, _busy, _isError;
+    protected override async Task OnInitializedAsync() => await ReloadAsync();
+    private async Task ReloadAsync() => _links = (await Catalog.GetBusinessContentAsync()).SocialLinks;
+    private void NewLink() { _model = new SocialLink(); _editing = false; _pendingDelete = null; }
+    private void EditLink(SocialLink source) { _model = new SocialLink { Id = source.Id, Platform = source.Platform, Url = source.Url, SortOrder = source.SortOrder }; _editing = true; _pendingDelete = null; }
+    private async Task SaveAsync()
+    {
+        if(_busy) return;
+        _busy = true;
+        try { await AdminCatalog.SaveSocialLinkAsync(_model); await ReloadAsync(); NewLink(); Feedback("Red social guardada."); }
+        catch(CatalogValidationException ex) { Feedback(ex.Message, true); }
+        finally { _busy = false; }
+    }
+    private async Task DeleteAsync()
+    {
+        if(!_pendingDelete.HasValue || _busy) return;
+        _busy = true;
+        try { var id = _pendingDelete.Value; await AdminCatalog.DeleteSocialLinkAsync(id); await ReloadAsync(); if(_model.Id == id) NewLink(); _pendingDelete = null; Feedback("Enlace eliminado."); }
+        catch(CatalogValidationException ex) { _pendingDelete = null; Feedback(ex.Message, true); }
+        finally { _busy = false; }
+    }
+    private void OpenDelete(Guid id) { _pendingDelete = id; _deleteReturnFocus = _deleteButtons.GetValueOrDefault(id); }
+    private void Feedback(string message, bool error = false) { _message = message; _isError = error; _feedbackRevision++; }
+}
+

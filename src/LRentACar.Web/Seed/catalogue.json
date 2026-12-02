@@ -1,0 +1,267 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://lrentacarni2023.web.app/",
+  "vehicles": [
+    {
+      "id": "7209f6d1-88bf-4cfb-9b4b-000000000001",
+      "name": "Suzuki Alto",
+      "slug": "suzuki-alto",
+      "brand": "Suzuki",
+      "model": "Alto",
+      "year": null,
+      "mileageKm": null,
+      "categorySlug": "sedan",
+      "transmission": "Mecánica",
+      "drivetrain": null,
+      "fuel": null,
+      "seats": 5,
+      "luggage": 5,
+      "airConditioning": true,
+      "description": "",
+      "dailyUsd": 35.0,
+      "dailyNio": 1281.85,
+      "hourlyUsd": 1.46,
+      "hourlyNio": 53.47,
+      "photos": [
+        {
+          "id": "e04b24f7-a5f9-48b5-a456-000000000001",
+          "sourceUrl": "https://lrentacarni2023.web.app/carro-1.png",
+          "altText": "Suzuki Alto en la fotografía del catálogo de L Rent A Car"
+        }
+      ],
+      "minimumRentalDays": 3
+    },
+    {
+      "id": "7209f6d1-88bf-4cfb-9b4b-000000000002",
+      "name": "Suzuki Swift",
+      "slug": "suzuki-swift",
+      "brand": "Suzuki",
+      "model": "Swift",
+      "year": null,
+      "mileageKm": null,
+      "categorySlug": "compacto",
+      "transmission": "Mecánica",
+      "drivetrain": null,
+      "fuel": null,
+      "seats": 5,
+      "luggage": 5,
+      "airConditioning": true,
+      "description": "",
+      "dailyUsd": 40.0,
+      "dailyNio": 1464.97,
+      "hourlyUsd": 1.67,
+      "hourlyNio": 61.16,
+      "photos": [
+        {
+          "id": "e04b24f7-a5f9-48b5-a456-000000000002",
+          "sourceUrl": "https://lrentacarni2023.web.app/carro-2.png",
+          "altText": "Suzuki Swift en la fotografía del catálogo de L Rent A Car"
+        }
+      ],
+      "minimumRentalDays": 3
+    },
+    {
+      "id": "7209f6d1-88bf-4cfb-9b4b-000000000003",
+      "name": "Suzuki Baleno",
+      "slug": "suzuki-baleno",
+      "brand": "Suzuki",
+      "model": "Baleno",
+      "year": null,
+      "mileageKm": null,
+      "categorySlug": "compacto",
+      "transmission": "Mecánica",
+      "drivetrain": null,
+      "fuel": null,
+      "seats": 5,
+      "luggage": 6,
+      "airConditioning": true,
+      "description": "",
+      "dailyUsd": 45.0,
+      "dailyNio": 1648.09,
+      "hourlyUsd": 1.88,
+      "hourlyNio": 68.85,
+      "photos": [
+        {
+          "id": "e04b24f7-a5f9-48b5-a456-000000000003",
+          "sourceUrl": "https://lrentacarni2023.web.app/carro-3.png",
+          "altText": "Suzuki Baleno en la fotografía del catálogo de L Rent A Car"
+        }
+      ],
+      "minimumRentalDays": 3
+    },
+    {
+      "id": "7209f6d1-88bf-4cfb-9b4b-000000000004",
+      "name": "Chevrolet Spark",
+      "slug": "chevrolet-spark",
+      "brand": "Chevrolet",
+      "model": "Spark",
+      "year": null,
+      "mileageKm": null,
+      "categorySlug": "compacto",
+      "transmission": "Automática",
+      "drivetrain": null,
+      "fuel": null,
+      "seats": 5,
+      "luggage": 5,
+      "airConditioning": true,
+      "description": "",
+      "dailyUsd": 35.0,
+      "dailyNio": 1281.85,
+      "hourlyUsd": 1.46,
+      "hourlyNio": 53.47,
+      "photos": [
+        {
+          "id": "e04b24f7-a5f9-48b5-a456-000000000004",
+          "sourceUrl": "https://lrentacarni2023.web.app/carro-4.png",
+          "altText": "Chevrolet Spark en la fotografía del catálogo de L Rent A Car"
+        }
+      ],
+      "minimumRentalDays": 3
+    },
+    {
+      "id": "7209f6d1-88bf-4cfb-9b4b-000000000005",
+      "name": "Chevrolet Tracker",
+      "slug": "chevrolet-tracker",
+      "brand": "Chevrolet",
+      "model": "Tracker",
+      "year": null,
+      "mileageKm": null,
+      "categorySlug": "suv",
+      "transmission": "Automática",
+      "drivetrain": null,
+      "fuel": null,
+      "seats": 6,
+      "luggage": 6,
+      "airConditioning": true,
+      "description": "",
+      "dailyUsd": 55.0,
+      "dailyNio": 2014.34,
+      "hourlyUsd": 2.29,
+      "hourlyNio": 83.87,
+      "photos": [
+        {
+          "id": "e04b24f7-a5f9-48b5-a456-000000000005",
+          "sourceUrl": "https://lrentacarni2023.web.app/carro-5.png",
+          "altText": "Chevrolet Tracker en la fotografía del catálogo de L Rent A Car"
+        }
+      ],
+      "minimumRentalDays": 3
+    },
+    {
+      "id": "7209f6d1-88bf-4cfb-9b4b-000000000006",
+      "name": "Toyota Hilux",
+      "slug": "toyota-hilux",
+      "brand": "Toyota",
+      "model": "Hilux",
+      "year": null,
+      "mileageKm": null,
+      "categorySlug": "4x4",
+      "transmission": "Mecánica",
+      "drivetrain": null,
+      "fuel": null,
+      "seats": 6,
+      "luggage": 8,
+      "airConditioning": true,
+      "description": "",
+      "dailyUsd": 75.0,
+      "dailyNio": 2746.82,
+      "hourlyUsd": 3.13,
+      "hourlyNio": 114.63,
+      "photos": [
+        {
+          "id": "e04b24f7-a5f9-48b5-a456-000000000006",
+          "sourceUrl": "https://lrentacarni2023.web.app/carro-6.png",
+          "altText": "Toyota Hilux en la fotografía del catálogo de L Rent A Car"
+        }
+      ],
+      "minimumRentalDays": 3
+    },
+    {
+      "id": "7209f6d1-88bf-4cfb-9b4b-000000000007",
+      "name": "Toyota Corolla",
+      "slug": "toyota-corolla",
+      "brand": "Toyota",
+      "model": "Corolla",
+      "year": null,
+      "mileageKm": null,
+      "categorySlug": "sedan",
+      "transmission": "Automática",
+      "drivetrain": null,
+      "fuel": null,
+      "seats": 5,
+      "luggage": 6,
+      "airConditioning": true,
+      "description": "",
+      "dailyUsd": 45.0,
+      "dailyNio": 1648.09,
+      "hourlyUsd": 1.88,
+      "hourlyNio": 68.85,
+      "photos": [
+        {
+          "id": "e04b24f7-a5f9-48b5-a456-000000000007",
+          "sourceUrl": "https://lrentacarni2023.web.app/carro-7.png",
+          "altText": "Toyota Corolla en la fotografía del catálogo de L Rent A Car"
+        }
+      ],
+      "minimumRentalDays": 3
+    },
+    {
+      "id": "7209f6d1-88bf-4cfb-9b4b-000000000008",
+      "name": "Hyundai Elantra",
+      "slug": "hyundai-elantra",
+      "brand": "Hyundai",
+      "model": "Elantra",
+      "year": null,
+      "mileageKm": null,
+      "categorySlug": "sedan",
+      "transmission": "Automática",
+      "drivetrain": null,
+      "fuel": null,
+      "seats": 5,
+      "luggage": 6,
+      "airConditioning": true,
+      "description": "",
+      "dailyUsd": 45.0,
+      "dailyNio": 1648.09,
+      "hourlyUsd": 1.88,
+      "hourlyNio": 68.85,
+      "photos": [
+        {
+          "id": "e04b24f7-a5f9-48b5-a456-000000000008",
+          "sourceUrl": "https://lrentacarni2023.web.app/carro-8.png",
+          "altText": "Hyundai Elantra en la fotografía del catálogo de L Rent A Car"
+        }
+      ],
+      "minimumRentalDays": 3
+    },
+    {
+      "id": "7209f6d1-88bf-4cfb-9b4b-000000000009",
+      "name": "Chevrolet N400",
+      "slug": "chevrolet-n400",
+      "brand": "Chevrolet",
+      "model": "N400",
+      "year": null,
+      "mileageKm": null,
+      "categorySlug": "microbus",
+      "transmission": "Mecánica",
+      "drivetrain": null,
+      "fuel": null,
+      "seats": 8,
+      "luggage": 10,
+      "airConditioning": true,
+      "description": "",
+      "dailyUsd": 60.0,
+      "dailyNio": 2197.46,
+      "hourlyUsd": 2.5,
+      "hourlyNio": 91.56,
+      "photos": [
+        {
+          "id": "e04b24f7-a5f9-48b5-a456-000000000009",
+          "sourceUrl": "https://lrentacarni2023.web.app/carro-9.png",
+          "altText": "Chevrolet N400 en la fotografía del catálogo de L Rent A Car"
+        }
+      ],
+      "minimumRentalDays": 3
+    }
+  ]
+}

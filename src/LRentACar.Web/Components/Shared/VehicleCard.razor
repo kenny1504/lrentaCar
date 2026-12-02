@@ -1,0 +1,47 @@
+<article class="vehicle-card group">
+    <a href="@($"/vehiculos/{Vehicle.Slug}")" class="block aspect-[16/10] overflow-hidden bg-soft" tabindex="-1" aria-hidden="true">
+        @if (Vehicle.Photos.OrderBy(p => p.SortOrder).FirstOrDefault() is { } photo)
+        { <img src="@photo.Path" alt="@photo.AltText" width="640" height="420" loading="lazy" class="h-full w-full object-contain" /> }
+    </a>
+    <div class="p-5">
+        <p class="mb-1 text-sm text-gray-600">@CategoryAndYear</p>
+        <h3 class="break-words font-display text-[28px] leading-tight font-semibold"><a href="@($"/vehiculos/{Vehicle.Slug}")" class="hover:underline hover:underline-offset-4">@Vehicle.Name</a></h3>
+        <p class="mt-3 min-h-6 text-sm text-gray-600">@Specs</p>
+        <div class="mt-5 space-y-3 border-t border-line pt-4 tabular-nums">
+            @if (MinimumDays is {} minimumDays)
+            { <p class="text-sm font-medium text-gray-600">Mínimo @minimumDays @(minimumDays == 1 ? "día" : "días")@if(Period == "hour"){<span class="font-normal"> (@(minimumDays * 24) horas)</span>}</p> }
+            @if (Settings.UsdEnabled)
+            {
+                <div class="flex items-baseline justify-between gap-3">
+                    <span class="text-sm text-gray-500">USD</span>
+                    <div class="min-w-0 text-right">
+                        <p class="font-semibold">@CatalogDisplay.Price(VehiclePricing.GetPrice(Vehicle,"USD",Period),"USD") <span class="text-xs font-normal text-gray-500">@CatalogDisplay.Period(Period)</span></p>
+                        @if (VehiclePricing.GetMinimumTotal(Vehicle,"USD",Period) is {} totalUsd)
+                        { <p class="mt-1 text-xs text-gray-500">Total mínimo: @CatalogDisplay.Price(totalUsd,"USD")</p> }
+                    </div>
+                </div>
+            }
+            @if (Settings.NioEnabled)
+            {
+                <div class="flex items-baseline justify-between gap-3">
+                    <span class="text-sm text-gray-500">NIO</span>
+                    <div class="min-w-0 text-right">
+                        <p class="font-semibold">@CatalogDisplay.Price(VehiclePricing.GetPrice(Vehicle,"NIO",Period),"NIO") <span class="text-xs font-normal text-gray-500">@CatalogDisplay.Period(Period)</span></p>
+                        @if (VehiclePricing.GetMinimumTotal(Vehicle,"NIO",Period) is {} totalNio)
+                        { <p class="mt-1 text-xs text-gray-500">Total mínimo: @CatalogDisplay.Price(totalNio,"NIO")</p> }
+                    </div>
+                </div>
+            }
+        </div>
+        <a href="@($"/vehiculos/{Vehicle.Slug}")" class="btn-secondary mt-5 w-full">Ver vehículo</a>
+    </div>
+</article>
+@code {
+    [Parameter, EditorRequired] public Vehicle Vehicle { get; set; } = default!;
+    [Parameter, EditorRequired] public BusinessSettings Settings { get; set; } = default!;
+    [Parameter] public string Category { get; set; } = "";
+    [Parameter] public string Period { get; set; } = "day";
+    private int? MinimumDays => Vehicle.MinimumRentalDays;
+    private string CategoryAndYear => string.Join(" · ", new[] { Category, Vehicle.Year?.ToString(CultureInfo.InvariantCulture) }.Where(value => !string.IsNullOrWhiteSpace(value)));
+    private string Specs => string.Join(" · ", new[] { Vehicle.Seats is {} seats ? $"{seats} pasajeros" : null, string.IsNullOrEmpty(Vehicle.Transmission) ? null : Vehicle.Transmission, string.IsNullOrEmpty(Vehicle.Drivetrain) ? null : Vehicle.Drivetrain, string.IsNullOrWhiteSpace(Vehicle.Fuel) ? null : Vehicle.Fuel }.Where(x => x is not null));
+}

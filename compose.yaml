@@ -1,0 +1,32 @@
+services:
+  web:
+    image: lrenta-car:${IMAGE_TAG:-local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${HTTP_BIND_ADDRESS:-127.0.0.1}:${HTTP_PORT:-8080}:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ASPNETCORE_HTTP_PORTS: "8080"
+      Data__Directory: /app/data
+      ConnectionStrings__DefaultConnection: "${SQLSERVER_CONNECTION_STRING:?Configurar SQLSERVER_CONNECTION_STRING para la base rentacar}"
+      Proxy__KnownProxies__0: "${TRUSTED_PROXY_IP:-}"
+      AmazonS3__UrlBucket: "${S3_BUCKET:-biossoft-mereb-crm}"
+      AmazonS3__Region: "${S3_REGION:-eu-north-1}"
+      AmazonS3__KeyPrefix: "${S3_KEY_PREFIX:-}"
+      AmazonS3__PublicBaseUrl: "${S3_PUBLIC_BASE_URL:-}"
+      AmazonS3__UsePublicReadAcl: "${S3_USE_PUBLIC_READ_ACL:-true}"
+      AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID:-}"
+      AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY:-}"
+      AWS_SESSION_TOKEN: "${AWS_SESSION_TOKEN:-}"
+      BootstrapAdmin__Email: "${BOOTSTRAP_ADMIN_EMAIL:-}"
+      BootstrapAdmin__Password: "${BOOTSTRAP_ADMIN_PASSWORD:-}"
+    volumes:
+      - lrentacar-data:/app/data
+    stop_grace_period: 30s
+
+volumes:
+  lrentacar-data:

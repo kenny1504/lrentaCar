@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/LRentACar.Core/LRentACar.Core.csproj" />
+    <Project Path="src/LRentACar.Infrastructure/LRentACar.Infrastructure.csproj" />
+    <Project Path="src/LRentACar.Web/LRentACar.Web.csproj" />
+  </Folder>
+</Solution>

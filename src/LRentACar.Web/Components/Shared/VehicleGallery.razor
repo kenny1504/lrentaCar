@@ -1,0 +1,195 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+@if (CurrentPhoto is { } photo)
+{
+    <div class="min-w-0">
+        <button type="button" class="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl bg-soft" aria-label="@($"Ampliar fotografía de {VehicleName}")" aria-haspopup="dialog" @onclick="Open">
+            <img src="@photo.Path" alt="@PhotoDescription" width="1000" height="680" fetchpriority="high" class="aspect-[3/2] w-full object-contain transition-transform duration-200 group-hover:scale-[1.015] group-focus-visible:scale-[1.015]" />
+            <span class="absolute right-3 bottom-3 inline-flex items-center gap-2 rounded-lg bg-ink px-3 py-2 text-sm font-semibold text-white shadow-sm" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6" /><path d="m15 15 5 5M10 7v6m-3-3h6" /></svg>Ampliar
+            </span>
+        </button>
+        @if (_photos.Length > 1)
+        {
+            <div role="group" aria-label="Fotografías del vehículo" class="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
+                @for (var i = 0; i < _photos.Length; i++)
+                {
+                    var index = i;
+                    var thumbnail = _photos[index];
+                    <button type="button" aria-label="@($"Ver fotografía {index + 1} de {_photos.Length}")" aria-pressed="@(index == _index)" @onclick="() => SelectPhoto(index)" class="@(index == _index ? "overflow-hidden rounded-lg border-2 border-brand bg-brand/10" : "overflow-hidden rounded-lg border-2 border-line transition-transform duration-150 hover:-translate-y-0.5 hover:border-ink")">
+                        <img src="@thumbnail.Path" alt="" width="240" height="160" loading="lazy" class="aspect-[3/2] w-full bg-soft object-cover" />
+                    </button>
+                }
+            </div>
+        }
+    </div>
+
+    <dialog @ref="_dialog" class="gallery-dialog on-dark" aria-labelledby="@(_id + "-title")" aria-describedby="@(_id + "-help")">
+        <header class="flex shrink-0 items-center gap-3 border-b border-white/15 px-4 py-3 sm:px-6">
+            <div class="min-w-0 flex-1">
+                <h2 id="@(_id + "-title")" class="truncate font-display text-xl font-semibold sm:text-2xl">@VehicleName</h2>
+                <p class="text-sm text-white/70" aria-live="polite" aria-atomic="true">Fotografía @(_index + 1) de @_photos.Length</p>
+            </div>
+            <button type="button" class="gallery-control" aria-label="Cerrar galería" @onclick="Close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+            </button>
+        </header>
+
+        <div @ref="_viewport" class="gallery-viewport" tabindex="0" role="group" aria-label="Fotografía ampliada. Usa las flechas para cambiar de foto o desplazarla al ampliar.">
+            <img @ref="_image" src="@photo.Path" alt="@PhotoDescription" width="1000" height="680" draggable="false" class="gallery-image" />
+            @if (_imageLoading)
+            {
+                <div class="pointer-events-none absolute inset-0 flex items-center justify-center bg-ink/80" role="status"><span class="spinner mr-3"></span>Cargando fotografía…</div>
+            }
+            @if (_imageError)
+            {
+                <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-ink p-5 text-center" role="status">
+                    <p>No se pudo cargar la fotografía. Intenta de nuevo.</p>
+                    <button type="button" class="gallery-control px-4" @onclick="RetryAsync">Reintentar</button>
+                </div>
+            }
+        </div>
+
+        <footer class="gallery-footer">
+            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                @if (_photos.Length > 1)
+                {
+                    <button type="button" class="gallery-control" aria-label="Fotografía anterior" @onclick="() => Move(-1)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
+                    </button>
+                }
+                <div role="group" aria-label="Zoom de la fotografía" class="flex items-center gap-1 rounded-lg border border-white/20 p-1">
+                    <button type="button" class="gallery-control border-transparent" aria-label="Reducir zoom" aria-disabled="@(_zoom <= 1)" @onclick="() => ChangeZoom(-0.5)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14" /></svg>
+                    </button>
+                    <button type="button" class="gallery-control min-w-16 border-transparent px-2 text-sm tabular-nums" aria-label="Restablecer zoom al 100 %" @onclick="ResetZoom">@ZoomLabel</button>
+                    <button type="button" class="gallery-control border-transparent" aria-label="Aumentar zoom" aria-disabled="@(_zoom >= 4)" @onclick="() => ChangeZoom(0.5)">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M12 5v14" /></svg>
+                    </button>
+                </div>
+                @if (_photos.Length > 1)
+                {
+                    <button type="button" class="gallery-control" aria-label="Fotografía siguiente" @onclick="() => Move(1)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg>
+                    </button>
+                }
+            </div>
+            <p id="@(_id + "-help")" class="mt-3 text-center text-xs leading-relaxed text-white/70 sm:text-sm">@(_photos.Length > 1 ? "Desliza para cambiar de foto. " : "")Amplía con dos dedos o con +. Arrastra para ver los detalles.</p>
+            <span class="sr-only" role="status">Zoom @ZoomLabel</span>
+        </footer>
+    </dialog>
+}
+
+@code {
+    [Parameter] public List<VehiclePhoto> Photos { get; set; } = [];
+    [Parameter] public Guid? InitialPhotoId { get; set; }
+    [Parameter] public string VehicleName { get; set; } = "";
+    private readonly string _id = "gallery-" + Guid.NewGuid().ToString("N");
+    private VehiclePhoto[] _photos = [];
+    private Guid? _initialPhotoId;
+    private int _index;
+    private double _zoom = 1;
+    private long _zoomRevision;
+    private bool _isOpen, _imageLoading = true, _imageError;
+    private ElementReference _dialog, _viewport, _image;
+    private IJSObjectReference? _module, _controller;
+    private DotNetObjectReference<VehicleGallery>? _reference;
+    private VehiclePhoto? CurrentPhoto => _photos.ElementAtOrDefault(_index);
+    private string PhotoDescription => string.IsNullOrWhiteSpace(CurrentPhoto?.AltText) ? $"Fotografía de {VehicleName}" : CurrentPhoto.AltText;
+    private string ZoomLabel => $"{(_zoom * 100).ToString("0", CultureInfo.CurrentCulture)} %";
+
+    protected override void OnParametersSet()
+    {
+        var ordered = Photos.OrderBy(photo => photo.SortOrder).ToArray();
+        if (_initialPhotoId == InitialPhotoId && _photos.Select(photo => photo.Id).SequenceEqual(ordered.Select(photo => photo.Id))) return;
+        _photos = ordered;
+        _initialPhotoId = InitialPhotoId;
+        var selectedIndex = Array.FindIndex(_photos, photo => photo.Id == InitialPhotoId);
+        _index = -1;
+        SelectPhoto(Math.Max(0, selectedIndex));
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (CurrentPhoto is null) return;
+        if (_controller is null)
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/vehicle-gallery.js");
+            _reference = DotNetObjectReference.Create(this);
+            _controller = await _module.InvokeAsync<IJSObjectReference>("create", _dialog, _viewport, _image, _reference);
+        }
+        await _controller.InvokeVoidAsync("sync", _isOpen, CurrentPhoto.Id.ToString(), _zoom, _zoomRevision);
+    }
+
+    private void Open() => _isOpen = true;
+    private void Close() => _isOpen = false;
+    private void ResetZoom() { _zoom = 1; _zoomRevision++; }
+    private void ChangeZoom(double delta) { _zoom = Math.Clamp(_zoom + delta, 1, 4); _zoomRevision++; }
+    private void Move(int direction)
+    {
+        if (_photos.Length > 1) SelectPhoto((_index + direction + _photos.Length) % _photos.Length);
+    }
+    private void SelectPhoto(int index)
+    {
+        if (_index == index) return;
+        _index = index;
+        ResetZoom();
+        _imageLoading = true;
+        _imageError = false;
+    }
+
+    private async Task RetryAsync()
+    {
+        _imageLoading = true;
+        _imageError = false;
+        if (_controller is not null) await _controller.InvokeVoidAsync("retry");
+    }
+
+    [JSInvokable]
+    public Task OnBrowserAction(string action) => InvokeAsync(() =>
+    {
+        switch (action)
+        {
+            case "close": Close(); break;
+            case "previous": Move(-1); break;
+            case "next": Move(1); break;
+            case "zoomIn": ChangeZoom(0.5); break;
+            case "zoomOut": ChangeZoom(-0.5); break;
+            case "reset": ResetZoom(); break;
+        }
+        StateHasChanged();
+    });
+
+    [JSInvokable]
+    public Task OnGestureZoom(string photoId, long revision, double zoom) => InvokeAsync(() =>
+    {
+        if (CurrentPhoto?.Id.ToString() != photoId || revision != _zoomRevision || !double.IsFinite(zoom)) return;
+        _zoom = Math.Clamp(zoom, 1, 4);
+        StateHasChanged();
+    });
+
+    [JSInvokable]
+    public Task OnImageState(string photoId, bool loaded) => InvokeAsync(() =>
+    {
+        if (CurrentPhoto?.Id.ToString() != photoId || (!_imageLoading && _imageError == !loaded)) return;
+        _imageLoading = false;
+        _imageError = !loaded;
+        StateHasChanged();
+    });
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_controller is not null)
+            {
+                await _controller.InvokeVoidAsync("dispose");
+                await _controller.DisposeAsync();
+            }
+            if (_module is not null) await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+        finally { _reference?.Dispose(); }
+    }
+}

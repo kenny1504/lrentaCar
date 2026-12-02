@@ -1,0 +1,298 @@
+@page "/admin/vehiculos/nuevo"
+@page "/admin/vehiculos/{Id:guid}"
+@attribute [Authorize]
+@attribute [StreamRendering]
+@layout AdminLayout
+@rendermode InteractiveServer
+@implements IDisposable
+@inject IAdminCatalogService AdminCatalog
+@inject ICatalogService Catalog
+@inject ImageStorageService ImageStorage
+@inject NavigationManager Navigation
+
+<PageTitle>@(Id.HasValue ? "Editar vehículo" : "Agregar vehículo") · Administración</PageTitle>
+<NavigationLock ConfirmExternalNavigation="@_hasChanges" OnBeforeInternalNavigation="BeforeNavigation" />
+<div class="page-actions">
+    <div><h1 class="page-heading">@(Id.HasValue ? "Editar vehículo" : "Agregar vehículo")</h1><p class="page-intro">Información, fotografías y tarifas de tu flota.</p></div>
+    <div class="flex w-full flex-col gap-3 sm:w-auto sm:flex-row"><a href="/admin" class="btn-secondary">Volver</a><button type="submit" form="vehicle-form" class="btn-primary" disabled="@(_busy || _vehicle is null)" aria-busy="@_busy"><LoadingSpinner Visible="_busy" />@(_busy ? "Guardando…" : "Guardar cambios")</button></div>
+</div>
+<AdminFeedback Message="@_message" IsError="@_isError" Revision="_feedbackRevision" />
+@if (_vehicle is null || _editContext is null || _settings is null)
+{
+    @if (_notFound)
+    { <p role="alert" class="rounded-xl border border-line bg-soft p-6 text-muted">Este vehículo no existe. Vuelve al listado para elegir otro.</p> }
+    else
+    { <LoadingSkeleton Kind="form" Count="2" Label="Cargando vehículo…" /> }
+}
+else
+{
+    <EditForm EditContext="_editContext" OnValidSubmit="SaveAsync" OnInvalidSubmit="InvalidSubmit" FormName="vehicle-editor" id="vehicle-form">
+        <DataAnnotationsValidator />
+        <ValidationSummary class="mb-5 text-sm text-red-700" />
+        <div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(320px,1fr)]">
+            <div class="min-w-0 space-y-6">
+                <section class="admin-panel p-5 sm:p-6" aria-labelledby="vehicle-information">
+                    <h2 id="vehicle-information" class="panel-heading border-b border-line pb-4">Información del vehículo</h2>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <div class="sm:col-span-2"><label class="field-label" for="vehicle-name">Nombre</label><InputText id="vehicle-name" class="field" @bind-Value="_vehicle.Name" maxlength="140" placeholder="Toyota Hilux…" autocomplete="off" /><ValidationMessage For="() => _vehicle.Name" /></div>
+                        <div><label class="field-label" for="vehicle-brand">Marca</label><InputText id="vehicle-brand" class="field" @bind-Value="_vehicle.Brand" maxlength="80" autocomplete="off" /><ValidationMessage For="() => _vehicle.Brand" /></div>
+                        <div><label class="field-label" for="vehicle-model">Modelo</label><InputText id="vehicle-model" class="field" @bind-Value="_vehicle.Model" maxlength="100" autocomplete="off" /><ValidationMessage For="() => _vehicle.Model" /></div>
+                        <div><label class="field-label" for="vehicle-year">Año (opcional)</label><InputNumber TValue="int?" id="vehicle-year" name="vehicle-year" class="field" @bind-Value="_vehicle.Year" min="1950" max="2100" inputmode="numeric" autocomplete="off" /><ValidationMessage For="() => _vehicle.Year" /></div>
+                        <div><label class="field-label" for="vehicle-mileage">Kilometraje (km)</label><InputNumber id="vehicle-mileage" class="field" @bind-Value="_vehicle.MileageKm" min="0" max="9999999" /><ValidationMessage For="() => _vehicle.MileageKm" /></div>
+                        <div><label class="field-label" for="vehicle-category">Categoría</label><InputSelect id="vehicle-category" class="field" @bind-Value="_vehicle.CategoryId"><option value="@Guid.Empty">Selecciona una categoría</option>@foreach(var category in _categories){<option value="@category.Id">@category.Name</option>}</InputSelect><ValidationMessage For="() => _vehicle.CategoryId" /></div>
+                        <div><label class="field-label" for="vehicle-transmission">Transmisión</label><InputSelect id="vehicle-transmission" class="field" @bind-Value="_vehicle.Transmission"><option value="">Sin especificar</option><option>Automática</option><option>Mecánica</option></InputSelect><ValidationMessage For="() => _vehicle.Transmission" /></div>
+                        <div><label class="field-label" for="vehicle-drivetrain">Tracción</label><InputSelect id="vehicle-drivetrain" class="field" @bind-Value="_vehicle.Drivetrain"><option value="">Sin especificar</option><option>4x2</option><option>4x4</option><option>AWD</option></InputSelect><ValidationMessage For="() => _vehicle.Drivetrain" /></div>
+                        <div><label class="field-label" for="vehicle-fuel">Combustible</label><InputSelect id="vehicle-fuel" name="vehicle-fuel" class="field" @bind-Value="_vehicle.Fuel" autocomplete="off"><option value="">Sin especificar</option><option>Gasolina</option><option>Diésel</option></InputSelect><ValidationMessage For="() => _vehicle.Fuel" /></div>
+                        <div><label class="field-label" for="vehicle-seats">Pasajeros</label><InputNumber id="vehicle-seats" class="field" @bind-Value="_vehicle.Seats" min="1" max="100" /><ValidationMessage For="() => _vehicle.Seats" /></div>
+                        <div><label class="field-label" for="vehicle-luggage">Equipaje (piezas)</label><InputNumber id="vehicle-luggage" class="field" @bind-Value="_vehicle.Luggage" min="0" max="100" /><ValidationMessage For="() => _vehicle.Luggage" /></div>
+                        <div class="sm:col-span-2"><label class="field-label" for="vehicle-description">Descripción</label><InputTextArea id="vehicle-description" class="field min-h-28" @bind-Value="_vehicle.Description" maxlength="6000" rows="4" /><ValidationMessage For="() => _vehicle.Description" /></div>
+                        <div><label class="field-label" for="vehicle-order">Orden en el catálogo</label><InputNumber id="vehicle-order" class="field" @bind-Value="_vehicle.SortOrder" min="0" max="100000" /><ValidationMessage For="() => _vehicle.SortOrder" /></div>
+                        <div><label class="field-label" for="vehicle-slug">Enlace del vehículo</label><InputText id="vehicle-slug" class="field" @bind-Value="_vehicle.Slug" maxlength="160" autocomplete="off" placeholder="Se genera con el nombre…" /><p class="mt-2 text-sm text-muted">Cambiarlo modifica el enlace compartido.</p><ValidationMessage For="() => _vehicle.Slug" /></div>
+                    </div>
+                </section>
+                <section class="admin-panel p-5 sm:p-6" aria-labelledby="vehicle-photos">
+                    <h2 id="vehicle-photos" class="panel-heading border-b border-line pb-4">Fotografías</h2>
+                    @if (!Id.HasValue)
+                    {
+                        <p class="rounded-lg bg-soft p-4 text-sm text-muted">Guarda el vehículo como borrador para agregar fotografías.</p>
+                    }
+                    else
+                    {
+                        <p class="mb-5 text-sm text-muted">La primera foto será la portada. JPG, PNG o WebP, hasta @(ImageStorage.MaximumFileSizeBytes / 1024 / 1024) MB por archivo y @ImageStorage.MaximumImagesPerVehicle fotografías.</p>
+                        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3">
+                            @foreach(var photo in OrderedPhotos)
+                            {
+                                <div class="min-w-0" @key="photo.Id">
+                                    <img src="@photo.Path" alt="@photo.AltText" width="300" height="220" loading="lazy" class="mb-2 aspect-[4/3] w-full rounded-lg bg-soft object-cover" />
+                                    @if(photo.Id == OrderedPhotos.First().Id){<span class="mb-2 inline-block rounded-md bg-brand px-2 py-1 text-xs font-semibold">Portada</span>}
+                                    <label class="sr-only" for="@($"photo-alt-{photo.Id}")">Descripción de la fotografía</label><input id="@($"photo-alt-{photo.Id}")" class="field text-sm" value="@photo.AltText" @onchange="e => SavePhotoDescriptionAsync(photo.Id, e.Value?.ToString() ?? string.Empty)" maxlength="200" disabled="@_busy" />
+                                    <div class="mt-2 flex flex-wrap gap-3 text-sm"><button type="button" class="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-semibold hover:bg-soft disabled:opacity-50" @onclick="() => MakeCoverAsync(photo.Id)" disabled="@(_busy || photo.Id == OrderedPhotos.First().Id)">Usar de portada</button><button @ref="_photoDeleteButtons[photo.Id]" type="button" class="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-red-700 hover:bg-red-50" @onclick="() => OpenPhotoDelete(photo.Id)" disabled="@_busy">Eliminar</button></div>
+                                </div>
+                            }
+                        </div>
+                        @if(_uploading){<div class="mt-5 rounded-xl border border-line bg-soft p-4 text-sm text-muted" role="status"><LoadingSpinner Label="Subiendo fotografías…" /><div class="skeleton mt-3 h-2 w-full"></div></div>}
+                        <label class="mt-5 flex cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-slate-400 bg-soft p-5 text-center text-sm @(_busy || _hasChanges ? "opacity-50" : "hover:bg-soft")" for="vehicle-upload"><AdminIcon Name="upload" /><span class="font-semibold">@(_uploading ? "Subiendo fotografías…" : "Agregar fotografías")</span><InputFile id="vehicle-upload" OnChange="UploadPhotosAsync" multiple accept="image/jpeg,image/png,image/webp" disabled="@(_busy || _hasChanges)" class="field max-w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-ink file:px-3 file:py-2 file:text-white" /></label>
+                        @if(_hasChanges){<p class="mt-3 text-sm text-muted">Guarda los cambios antes de subir fotografías.</p>}
+                    }
+                </section>
+            </div>
+            <div class="min-w-0 space-y-6">
+                <section class="admin-panel p-5 sm:p-6" aria-labelledby="vehicle-publication"><h2 id="vehicle-publication" class="panel-heading border-b border-line pb-4">Publicación</h2><label class="option-tile"><InputCheckbox @bind-Value="_vehicle.IsPublished" class="h-6 w-6 accent-brand" />Visible en el catálogo</label><p class="mt-3 text-sm text-muted">Publica cuando la información esté completa y tenga al menos una fotografía.</p>@if(_vehicle.IsPublished && !string.IsNullOrWhiteSpace(_vehicle.Slug)){<a href="@($"/vehiculos/{_vehicle.Slug}")" class="mt-4 inline-block text-sm font-semibold underline underline-offset-4">Ver ficha pública</a>}</section>
+                <section class="admin-panel p-5 sm:p-6" aria-labelledby="vehicle-rates">
+                    <h2 id="vehicle-rates" class="panel-heading border-b border-line pb-4">Tarifas</h2>
+                    <div class="mb-6 space-y-3">
+                        <label class="option-tile text-sm font-semibold" for="vehicle-restrict-minimum-days">
+                            <input id="vehicle-restrict-minimum-days" name="vehicle-restrict-minimum-days" type="checkbox" checked="@_restrictMinimumRentalDays" @onchange="ToggleMinimumRentalDays" disabled="@_busy" class="h-5 w-5 accent-brand" />
+                            <span>Restringir a un mínimo de días</span>
+                        </label>
+                        @if (_restrictMinimumRentalDays)
+                        {
+                            <div class="mt-3">
+                                <label class="field-label" for="vehicle-minimum-days">Días mínimos de renta</label>
+                                <InputNumber TValue="int?" id="vehicle-minimum-days" name="vehicle-minimum-days" class="field" @bind-Value="_vehicle.MinimumRentalDays" min="1" max="365" step="1" inputmode="numeric" autocomplete="off" required disabled="@_busy" aria-describedby="vehicle-minimum-days-help" />
+                                <ValidationMessage For="() => _vehicle.MinimumRentalDays" />
+                            </div>
+                        }
+                        <p id="vehicle-minimum-days-help" class="mt-3 text-sm text-muted">Aplica a todas las modalidades de renta de este vehículo. Al desactivarlo, no se exige un mínimo de días.</p>
+                    </div>
+                    <h3 class="mb-4 flex items-center justify-between rounded-lg bg-soft px-3 py-2.5 font-semibold">USD @(!_settings.UsdEnabled ? "· desactivado" : "")</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label class="field-label" for="daily-usd">Por día</label><InputNumber id="daily-usd" class="field" @bind-Value="_vehicle.DailyUsd" disabled="@(!_settings.UsdEnabled || !_settings.DailyRentalEnabled)" min="0.01" step="0.01" placeholder="Sin tarifa" /><ValidationMessage For="() => _vehicle.DailyUsd" /></div>
+                        <div><label class="field-label" for="hourly-usd">Por hora</label><InputNumber id="hourly-usd" class="field" @bind-Value="_vehicle.HourlyUsd" disabled="@(!_settings.UsdEnabled || !_settings.HourlyRentalEnabled)" min="0.01" step="0.01" placeholder="Sin tarifa" /><ValidationMessage For="() => _vehicle.HourlyUsd" /></div>
+                    </div>
+                    <h3 class="mb-4 mt-6 flex items-center justify-between rounded-lg bg-soft px-3 py-2.5 font-semibold">NIO @(!_settings.NioEnabled ? "· desactivado" : "")</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div><label class="field-label" for="daily-nio">Por día</label><InputNumber id="daily-nio" class="field" @bind-Value="_vehicle.DailyNio" disabled="@(!_settings.NioEnabled || !_settings.DailyRentalEnabled)" min="0.01" step="0.01" placeholder="Sin tarifa" /><ValidationMessage For="() => _vehicle.DailyNio" /></div>
+                        <div><label class="field-label" for="hourly-nio">Por hora</label><InputNumber id="hourly-nio" class="field" @bind-Value="_vehicle.HourlyNio" disabled="@(!_settings.NioEnabled || !_settings.HourlyRentalEnabled)" min="0.01" step="0.01" placeholder="Sin tarifa" /><ValidationMessage For="() => _vehicle.HourlyNio" /></div>
+                    </div>
+                    <p class="mt-5 text-sm text-muted">Las monedas y modalidades se habilitan en <a href="/admin/negocio" class="font-semibold underline">Negocio</a>. Al desactivarlas se conservan los importes. Una tarifa vacía se mostrará como consulta de precio.</p>
+                </section>
+                @if(_hasChanges){<button type="button" class="btn-secondary w-full" @onclick="DiscardChangesAsync">Descartar cambios sin guardar</button>}
+                @if(Id.HasValue)
+                {
+                    <section class="rounded-xl border border-red-200 bg-white p-5 sm:p-6"><h2 class="font-display text-2xl font-semibold">Eliminar vehículo</h2><p class="mt-2 text-sm text-muted">Se eliminarán su información y fotografías.</p><button @ref="_vehicleDeleteButton" type="button" class="mt-4 inline-flex min-h-11 items-center rounded-lg border border-red-200 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50" @onclick="() => _confirmDelete = true" disabled="@_busy">Eliminar vehículo</button></section>
+                }
+            </div>
+        </div>
+    </EditForm>
+}
+
+<ConfirmationDialog IsOpen="_confirmDelete" Title="¿Eliminar este vehículo?" Message="Se eliminarán su información y fotografías. Esta acción no se puede deshacer." ConfirmText="Eliminar vehículo" IsBusy="_busy" OnConfirm="DeleteVehicleAsync" OnCancel="() => _confirmDelete = false" ReturnFocus="_vehicleDeleteButton" />
+<ConfirmationDialog IsOpen="_pendingPhotoDelete.HasValue" Title="¿Eliminar esta fotografía?" Message="La fotografía se quitará también del catálogo. Puedes cancelar para conservarla." ConfirmText="Eliminar fotografía" IsBusy="_busy" OnConfirm="DeletePhotoAsync" OnCancel="() => _pendingPhotoDelete = null" ReturnFocus="_photoDeleteReturnFocus" />
+
+@code {
+    [Parameter] public Guid? Id { get; set; }
+    private Vehicle? _vehicle;
+    private BusinessSettings? _settings;
+    private IReadOnlyList<Category> _categories = [];
+    private EditContext? _editContext;
+    private ValidationMessageStore? _minimumRentalValidation;
+    private bool _restrictMinimumRentalDays;
+    private int _lastMinimumRentalDays = 3;
+    private string? _message;
+    private long _feedbackRevision;
+    private bool _isError, _busy, _uploading, _hasChanges, _notFound, _confirmDelete;
+    private Guid? _pendingPhotoDelete;
+    private ElementReference _vehicleDeleteButton;
+    private ElementReference? _photoDeleteReturnFocus;
+    private readonly Dictionary<Guid, ElementReference> _photoDeleteButtons = [];
+    private IEnumerable<VehiclePhoto> OrderedPhotos => _vehicle is null ? [] : _vehicle.Photos.OrderBy(p => p.SortOrder);
+
+    protected override async Task OnParametersSetAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        if(_editContext is not null)
+        {
+            _editContext.OnFieldChanged -= FieldChanged;
+            _editContext.OnValidationRequested -= ValidateMinimumRentalDays;
+        }
+        _categories = await Catalog.GetCategoriesAsync();
+        _settings = (await Catalog.GetBusinessContentAsync()).Settings;
+        _vehicle = Id.HasValue ? await AdminCatalog.GetVehicleAsync(Id.Value) : new Vehicle { CategoryId = _categories.FirstOrDefault()?.Id ?? Guid.Empty };
+        _notFound = _vehicle is null;
+        _restrictMinimumRentalDays = _vehicle?.MinimumRentalDays.HasValue == true;
+        _lastMinimumRentalDays = _vehicle?.MinimumRentalDays ?? 3;
+        if(_vehicle is not null)
+        {
+            _editContext = new EditContext(_vehicle);
+            _minimumRentalValidation = new ValidationMessageStore(_editContext);
+            _editContext.OnFieldChanged += FieldChanged;
+            _editContext.OnValidationRequested += ValidateMinimumRentalDays;
+        }
+        _hasChanges = false;
+    }
+
+    private void FieldChanged(object? sender, FieldChangedEventArgs e)
+    {
+        _hasChanges = true;
+        if (e.FieldIdentifier.FieldName == nameof(Vehicle.MinimumRentalDays))
+        {
+            ValidateMinimumRentalDays(sender, ValidationRequestedEventArgs.Empty);
+            _editContext?.NotifyValidationStateChanged();
+        }
+    }
+
+    private void ToggleMinimumRentalDays(ChangeEventArgs args)
+    {
+        if (_vehicle is null || _busy) return;
+        if (_vehicle.MinimumRentalDays is {} days) _lastMinimumRentalDays = days;
+        _restrictMinimumRentalDays = args.Value is true;
+        _vehicle.MinimumRentalDays = _restrictMinimumRentalDays ? _lastMinimumRentalDays : null;
+        _editContext?.NotifyFieldChanged(new FieldIdentifier(_vehicle, nameof(Vehicle.MinimumRentalDays)));
+    }
+
+    private void ValidateMinimumRentalDays(object? sender, ValidationRequestedEventArgs args)
+    {
+        if (_vehicle is null || _minimumRentalValidation is null) return;
+        var field = new FieldIdentifier(_vehicle, nameof(Vehicle.MinimumRentalDays));
+        _minimumRentalValidation.Clear(field);
+        if (_restrictMinimumRentalDays && !_vehicle.MinimumRentalDays.HasValue)
+            _minimumRentalValidation.Add(field, "Escribe los días mínimos o desactiva la restricción.");
+    }
+    private void InvalidSubmit(EditContext context) => Feedback("Revisa los campos señalados antes de guardar.", true);
+
+    private async Task SaveAsync()
+    {
+        if(_vehicle is null || _busy) return;
+        _busy = true;
+        try
+        {
+            var id = await AdminCatalog.SaveVehicleAsync(_vehicle);
+            _hasChanges = false;
+            Feedback("Cambios guardados. Puedes continuar con las fotografías.");
+            if(!Id.HasValue) Navigation.NavigateTo($"/admin/vehiculos/{id}");
+            else await RefreshPhotosAsync();
+        }
+        catch(CatalogValidationException ex) { Feedback(ex.Message, true); }
+        finally { _busy = false; }
+    }
+
+    private async Task UploadPhotosAsync(InputFileChangeEventArgs args)
+    {
+        if(_vehicle is null || !Id.HasValue || _busy || _hasChanges) return;
+        _busy = _uploading = true;
+        var uploaded = 0;
+        try
+        {
+            var available = ImageStorage.MaximumImagesPerVehicle - _vehicle.Photos.Count;
+            if(args.FileCount > available) throw new CatalogValidationException($"Puedes agregar {available} fotografías más. Selecciona menos archivos.");
+            foreach(var file in args.GetMultipleFiles(ImageStorage.MaximumImagesPerVehicle))
+            {
+                string? path = null;
+                try
+                {
+                    await using var stream = file.OpenReadStream(ImageStorage.MaximumFileSizeBytes);
+                    path = await ImageStorage.SaveAsync(stream, file.Name, file.ContentType);
+                    await AdminCatalog.AddPhotoAsync(_vehicle.Id, path, _vehicle.Name);
+                    uploaded++;
+                }
+                catch { if(path is not null) await ImageStorage.TryDeleteAsync(path); throw; }
+            }
+            Feedback($"Se agregaron {uploaded} fotografías.");
+        }
+        catch(CatalogValidationException ex) { Feedback(ex.Message, true); }
+        catch(IOException) { Feedback("No se pudo cargar una fotografía. Comprueba que sea una imagen válida dentro del tamaño permitido.", true); }
+        finally { await RefreshPhotosAsync(); _busy = _uploading = false; }
+    }
+
+    private async Task RefreshPhotosAsync()
+    {
+        if(_vehicle is null) return;
+        var current = await AdminCatalog.GetVehicleAsync(_vehicle.Id);
+        if(current is not null) _vehicle.Photos = current.Photos;
+    }
+
+    private async Task MakeCoverAsync(Guid photoId)
+    {
+        if(_vehicle is null || _busy) return;
+        _busy = true;
+        try { await AdminCatalog.ReorderPhotosAsync(_vehicle.Id, OrderedPhotos.OrderBy(p => p.Id == photoId ? 0 : 1).Select(p => p.Id).ToList()); await RefreshPhotosAsync(); Feedback("Portada actualizada."); }
+        catch(CatalogValidationException ex) { Feedback(ex.Message, true); }
+        finally { _busy = false; }
+    }
+
+    private async Task SavePhotoDescriptionAsync(Guid photoId, string altText)
+    {
+        if(_busy) return;
+        _busy = true;
+        try { await AdminCatalog.UpdatePhotoAltTextAsync(photoId, altText); await RefreshPhotosAsync(); Feedback("Descripción de fotografía guardada."); }
+        catch(CatalogValidationException ex) { Feedback(ex.Message, true); }
+        finally { _busy = false; }
+    }
+
+    private async Task DeletePhotoAsync()
+    {
+        if(!_pendingPhotoDelete.HasValue || _busy) return;
+        _busy = true;
+        try { await AdminCatalog.DeletePhotoAsync(_pendingPhotoDelete.Value); _pendingPhotoDelete = null; await RefreshPhotosAsync(); Feedback("Fotografía eliminada."); }
+        catch(CatalogValidationException ex) { _pendingPhotoDelete = null; Feedback(ex.Message, true); }
+        finally { _busy = false; }
+    }
+
+    private async Task DeleteVehicleAsync()
+    {
+        if(!Id.HasValue || _busy) return;
+        _busy = true;
+        try { await AdminCatalog.DeleteVehicleAsync(Id.Value); _hasChanges = false; Navigation.NavigateTo("/admin"); }
+        catch(CatalogValidationException ex) { _confirmDelete = false; Feedback(ex.Message, true); }
+        finally { _busy = false; }
+    }
+
+    private async Task DiscardChangesAsync() { await LoadAsync(); Feedback("Se descartaron los cambios sin guardar."); }
+    private Task BeforeNavigation(LocationChangingContext context)
+    {
+        if(_hasChanges) { context.PreventNavigation(); Feedback("Tienes cambios sin guardar. Guarda o descarta los cambios antes de salir.", true); }
+        return Task.CompletedTask;
+    }
+    private void OpenPhotoDelete(Guid id) { _pendingPhotoDelete = id; _photoDeleteReturnFocus = _photoDeleteButtons.GetValueOrDefault(id); }
+    private void Feedback(string message, bool error = false) { _message = message; _isError = error; _feedbackRevision++; }
+    public void Dispose()
+    {
+        if(_editContext is not null)
+        {
+            _editContext.OnFieldChanged -= FieldChanged;
+            _editContext.OnValidationRequested -= ValidateMinimumRentalDays;
+        }
+    }
+}

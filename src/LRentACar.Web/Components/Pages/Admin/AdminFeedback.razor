@@ -1,0 +1,53 @@
+@implements IDisposable
+
+@if (_visible && !string.IsNullOrWhiteSpace(Message))
+{
+    <div role="@(IsError ? "alert" : "status")" aria-live="@(IsError ? "assertive" : "polite")" aria-atomic="true" class="motion-pop fixed right-4 top-4 z-[80] flex w-[calc(100%-2rem)] max-w-md items-start gap-3 rounded-xl border border-line bg-white p-4 shadow-xl sm:right-6 sm:top-6">
+        <span class="@IconClass" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">@if(IsError){<path d="m7 7 10 10M17 7 7 17" />}else if(IsInfo){<path d="M12 10v7m0-10v.01" /><circle cx="12" cy="12" r="9" />}else{<path d="m5 12 4 4L19 6" />}</svg>
+        </span>
+        <div class="min-w-0 flex-1"><p class="font-display text-xl font-semibold text-ink">@(IsError ? "Revisa esta información" : IsInfo ? "Información" : "¡Listo!")</p><p class="mt-1 break-words text-sm leading-relaxed text-muted">@Message</p></div>
+        <button type="button" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-ink" aria-label="Cerrar notificación" @onclick="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+    </div>
+}
+
+@code {
+    [Parameter] public string? Message { get; set; }
+    [Parameter] public bool IsError { get; set; }
+    [Parameter] public bool IsInfo { get; set; }
+    [Parameter] public long Revision { get; set; }
+    [Parameter] public int AutoDismissSeconds { get; set; } = 5;
+    private string? _previousMessage;
+    private bool _previousError, _previousInfo, _visible, _disposed;
+    private long _previousRevision = -1;
+    private CancellationTokenSource? _dismissal;
+    private string IconClass => "mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full " +
+        (IsError ? "bg-red-50 text-red-600" : IsInfo ? "bg-sky-50 text-sky-600" : "bg-emerald-50 text-emerald-600");
+
+    protected override void OnParametersSet()
+    {
+        if (_previousMessage == Message && _previousError == IsError && _previousInfo == IsInfo && _previousRevision == Revision) return;
+        _previousMessage = Message; _previousError = IsError; _previousInfo = IsInfo; _previousRevision = Revision;
+        _dismissal?.Cancel(); _dismissal?.Dispose();
+        _visible = !string.IsNullOrWhiteSpace(Message);
+        if (_visible && !IsError && AutoDismissSeconds > 0)
+        {
+            _dismissal = new CancellationTokenSource();
+            _ = AutoDismissAsync(_dismissal.Token);
+        }
+    }
+
+    private async Task AutoDismissAsync(CancellationToken token)
+    {
+        try
+        {
+            await Task.Delay(TimeSpan.FromSeconds(Math.Clamp(AutoDismissSeconds, 1, 30)), token);
+            if (!_disposed) await InvokeAsync(() => { _visible = false; StateHasChanged(); });
+        }
+        catch (OperationCanceledException) { }
+        catch (ObjectDisposedException) { }
+    }
+
+    private void Close() { _dismissal?.Cancel(); _visible = false; }
+    public void Dispose() { _disposed = true; _dismissal?.Cancel(); _dismissal?.Dispose(); }
+}

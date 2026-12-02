@@ -1,0 +1,69 @@
+@page "/admin/categorias"
+@attribute [Authorize]
+@attribute [StreamRendering]
+@layout AdminLayout
+@rendermode InteractiveServer
+@inject ICatalogService Catalog
+@inject IAdminCatalogService AdminCatalog
+
+<PageTitle>Categorías · Administración</PageTitle>
+<div class="page-actions"><div><h1 class="page-heading">Categorías</h1><p class="page-intro">Organiza la flota para facilitar la búsqueda de tus clientes.</p></div><button type="button" class="btn-primary w-full sm:w-auto" @onclick="NewCategory">Agregar categoría</button></div>
+<AdminFeedback Message="@_message" IsError="@_isError" Revision="_feedbackRevision" />
+<div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(320px,1fr)]">
+    <section class="admin-panel overflow-hidden p-0" aria-label="Categorías registradas">
+        @if(_categories is null){<div class="p-5"><LoadingSkeleton Kind="list" Count="3" Label="Cargando categorías…" /></div>}
+        else if(_categories.Count == 0){<div class="empty-state rounded-none bg-white p-7"><span class="mb-4 text-gray-300 [&>svg]:size-12" aria-hidden="true"><AdminIcon Name="layers" /></span><h2>Agrega una categoría</h2><p class="mt-3 text-sm text-muted">Por ejemplo: SUV, 4x4, microbús o sedán.</p></div>}
+        else
+        {
+            <ul class="divide-y divide-line">
+                @foreach(var category in _categories)
+                {
+                    <li class="record-row p-5 sm:p-6" @key="category.Id"><div class="flex flex-wrap items-center justify-between gap-3"><div class="min-w-0"><h2 class="break-words text-lg font-semibold">@category.Name</h2><p class="mt-1 break-all text-sm text-muted">@category.Slug · Orden @category.SortOrder</p></div><div class="-mx-3 flex flex-wrap gap-1"><button type="button" class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold hover:bg-soft" @onclick="() => EditCategory(category)">Editar</button><button @ref="_deleteButtons[category.Id]" type="button" class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-red-700 hover:bg-red-50" @onclick="() => OpenDelete(category.Id)">Eliminar</button></div></div>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+    <section class="admin-panel p-5 sm:p-6"><h2 class="panel-heading border-b border-line pb-4">@(_editing ? "Editar categoría" : "Nueva categoría")</h2><EditForm Model="_model" OnValidSubmit="SaveAsync" FormName="category-editor"><UnsavedChangesGuard /><DataAnnotationsValidator /><ValidationSummary class="mb-4 text-sm text-red-700" /><div class="space-y-4">
+        <div><label class="field-label" for="category-name">Nombre</label><InputText id="category-name" class="field" @bind-Value="_model.Name" maxlength="80" placeholder="SUV…" /><ValidationMessage For="() => _model.Name" /></div>
+        <div><label class="field-label" for="category-slug">Identificador del filtro</label><InputText id="category-slug" class="field" @bind-Value="_model.Slug" maxlength="100" placeholder="Se genera con el nombre…" /><p class="mt-2 text-sm text-muted">Se utiliza en los enlaces compartidos del catálogo.</p><ValidationMessage For="() => _model.Slug" /></div>
+        <div><label class="field-label" for="category-order">Orden</label><InputNumber id="category-order" class="field" @bind-Value="_model.SortOrder" min="0" max="100000" /><ValidationMessage For="() => _model.SortOrder" /></div>
+        <div class="flex flex-wrap gap-3 pt-2"><button type="submit" class="btn-primary" disabled="@_busy" aria-busy="@_busy"><LoadingSpinner Visible="_busy" />@(_busy ? "Guardando…" : "Guardar categoría")</button>@if(_editing){<button type="button" class="btn-secondary" @onclick="NewCategory">Cancelar edición</button>}</div>
+    </div></EditForm></section>
+</div>
+
+<ConfirmationDialog IsOpen="_pendingDelete.HasValue" Title="¿Eliminar esta categoría?" Message="Solo se pueden eliminar categorías sin vehículos asociados. Esta acción no se puede deshacer." ConfirmText="Eliminar categoría" IsBusy="_busy" OnConfirm="DeleteAsync" OnCancel="() => _pendingDelete = null" ReturnFocus="_deleteReturnFocus" />
+
+@code {
+    private IReadOnlyList<Category>? _categories;
+    private Category _model = new();
+    private Guid? _pendingDelete;
+    private ElementReference? _deleteReturnFocus;
+    private readonly Dictionary<Guid, ElementReference> _deleteButtons = [];
+    private long _feedbackRevision;
+    private string? _message;
+    private bool _editing, _busy, _isError;
+    protected override async Task OnInitializedAsync() => await ReloadAsync();
+    private async Task ReloadAsync() => _categories = await Catalog.GetCategoriesAsync();
+    private void NewCategory() { _model = new Category(); _editing = false; _pendingDelete = null; }
+    private void EditCategory(Category source) { _model = new Category { Id = source.Id, Name = source.Name, Slug = source.Slug, SortOrder = source.SortOrder }; _editing = true; _pendingDelete = null; }
+    private async Task SaveAsync()
+    {
+        if(_busy) return;
+        _busy = true;
+        try { await AdminCatalog.SaveCategoryAsync(_model); await ReloadAsync(); NewCategory(); Feedback("Categoría guardada."); }
+        catch(CatalogValidationException ex) { Feedback(ex.Message, true); }
+        finally { _busy = false; }
+    }
+    private async Task DeleteAsync()
+    {
+        if(!_pendingDelete.HasValue || _busy) return;
+        _busy = true;
+        try { var id = _pendingDelete.Value; await AdminCatalog.DeleteCategoryAsync(id); await ReloadAsync(); if(_model.Id == id) NewCategory(); _pendingDelete = null; Feedback("Categoría eliminada."); }
+        catch(CatalogValidationException ex) { _pendingDelete = null; Feedback(ex.Message, true); }
+        finally { _busy = false; }
+    }
+    private void OpenDelete(Guid id) { _pendingDelete = id; _deleteReturnFocus = _deleteButtons.GetValueOrDefault(id); }
+    private void Feedback(string message, bool error = false) { _message = message; _isError = error; _feedbackRevision++; }
+}
+

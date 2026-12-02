@@ -1,0 +1,68 @@
+@implements IDisposable
+@inject NavigationManager Navigation
+
+<NavigationLock ConfirmExternalNavigation="@_dirty" OnBeforeInternalNavigation="BeforeNavigation" />
+@if (_blocked)
+{
+    <div role="alert" class="mb-5 rounded-lg border border-amber-200 bg-amber-50 p-4">
+        <p class="text-sm text-amber-950">Tienes cambios sin guardar. ¿Deseas salir y descartarlos?</p>
+        <div class="mt-3 flex flex-wrap gap-3">
+            <button type="button" class="btn-secondary" @onclick="KeepEditing">Seguir editando</button>
+            <button type="button" class="btn-dark" @onclick="LeaveWithoutSaving">Salir sin guardar</button>
+        </div>
+    </div>
+}
+
+@code {
+    [CascadingParameter] public EditContext? EditContext { get; set; }
+    private EditContext? _observed;
+    private bool _dirty, _blocked;
+    private string? _pendingTarget;
+
+    protected override void OnParametersSet()
+    {
+        if (ReferenceEquals(_observed, EditContext)) return;
+        if (_observed is not null) _observed.OnFieldChanged -= FieldChanged;
+        _observed = EditContext;
+        if (_observed is not null) _observed.OnFieldChanged += FieldChanged;
+        _dirty = _blocked = false;
+    }
+
+    private void FieldChanged(object? sender, FieldChangedEventArgs args)
+    {
+        _dirty = true;
+        StateHasChanged();
+    }
+
+    private Task BeforeNavigation(LocationChangingContext context)
+    {
+        if (_dirty)
+        {
+            context.PreventNavigation();
+            _pendingTarget = context.TargetLocation;
+            _blocked = true;
+            StateHasChanged();
+        }
+        return Task.CompletedTask;
+    }
+
+    public void Reset()
+    {
+        _dirty = _blocked = false;
+        _pendingTarget = null;
+        StateHasChanged();
+    }
+
+    private void KeepEditing() => _blocked = false;
+    private void LeaveWithoutSaving()
+    {
+        var target = _pendingTarget;
+        Reset();
+        if (target is not null) Navigation.NavigateTo(target);
+    }
+
+    public void Dispose()
+    {
+        if (_observed is not null) _observed.OnFieldChanged -= FieldChanged;
+    }
+}

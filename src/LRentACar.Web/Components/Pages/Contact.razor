@@ -1,0 +1,43 @@
+@page "/contacto"
+@page "/ubicaciones"
+@attribute [StreamRendering]
+@inject ICatalogService Catalog
+<PageTitle>Contacto y ubicaciones · @_content.Settings.Name</PageTitle>
+@if(_loading)
+{ <CatalogSkeleton /> }
+else
+{
+<section class="public-heading" aria-labelledby="contact-heading">
+    <div class="content-shell">
+        <h1 id="contact-heading" class="page-heading max-w-4xl text-white">Conversemos sobre tu próximo viaje.</h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">Consulta por el vehículo que necesitas, las tarifas y las condiciones de renta.</p>
+    </div>
+</section>
+<div class="content-shell py-10 sm:py-14">
+    <div class="grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
+        <section class="admin-panel min-h-64 sm:p-8" aria-labelledby="contact-channels"><h2 id="contact-channels" class="panel-heading">Contacto</h2>
+            @if(CatalogDisplay.WhatsApp(_content.Settings) is {} whatsapp){<a class="btn-primary" href="@whatsapp" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>}
+            <dl class="mt-6 space-y-6">
+                @if(!string.IsNullOrWhiteSpace(_content.Settings.Phone)){<div><dt class="text-sm text-gray-500">Teléfono</dt><dd class="mt-1"><a class="font-semibold underline underline-offset-4" href="@("tel:"+_content.Settings.Phone)">@_content.Settings.Phone</a></dd></div>}
+                @if(!string.IsNullOrWhiteSpace(_content.Settings.Email)){<div><dt class="text-sm text-gray-500">Correo electrónico</dt><dd class="mt-1 break-words"><a class="font-semibold underline underline-offset-4" href="@("mailto:"+_content.Settings.Email)">@_content.Settings.Email</a></dd></div>}
+                @if(!string.IsNullOrWhiteSpace(_content.Settings.OpeningHours)){<div><dt class="text-sm text-gray-500">Horario de atención</dt><dd class="mt-1 break-words whitespace-pre-line">@_content.Settings.OpeningHours</dd></div>}
+            </dl>
+            @if(!HasContact){<p class="max-w-md text-lg leading-relaxed text-gray-600">Pronto compartiremos nuestros canales de atención.</p>}
+            @if(_content.SocialLinks.Count>0){<h3 class="mt-8 font-semibold">Síguenos</h3><div class="mt-4 flex flex-wrap gap-3">@foreach(var social in _content.SocialLinks){<a href="@social.Url" target="_blank" rel="noopener noreferrer" class="btn-secondary">@social.Platform</a>}</div>}
+        </section>
+        <section class="admin-panel min-h-64 sm:p-8" aria-labelledby="locations-title"><h2 id="locations-title" class="panel-heading">Nuestras ubicaciones</h2>
+            <div class="divide-y divide-line">@foreach(var location in _content.Locations){<article class="py-6 first:pt-0 last:pb-0"><h3 class="break-words font-display text-2xl font-semibold">@location.Name</h3><p class="mt-3 max-w-md break-words whitespace-pre-line leading-relaxed text-gray-600">@location.Address</p>@if(!string.IsNullOrWhiteSpace(location.Phone)){<a class="mt-3 inline-block text-sm font-semibold underline underline-offset-4" href="@("tel:"+location.Phone)">@location.Phone</a>}@if(!string.IsNullOrWhiteSpace(location.MapUrl)){<div><a class="btn-secondary mt-5" href="@location.MapUrl" target="_blank" rel="noopener noreferrer">Ver en el mapa</a></div>}</article>}
+                @if(_content.Locations.Count==0){<p class="max-w-md text-lg leading-relaxed text-gray-600">Estamos actualizando nuestras ubicaciones.</p>}
+            </div>
+        </section>
+    </div>
+    @if(!string.IsNullOrWhiteSpace(_content.Settings.Description)){<section class="mt-12 max-w-3xl border-t border-line pt-8"><h2 class="panel-heading">Conoce @_content.Settings.Name</h2><p class="mt-4 break-words whitespace-pre-line leading-relaxed text-gray-600">@_content.Settings.Description</p></section>}
+</div>
+}
+@code {
+    private BusinessContent _content=new(new BusinessSettings(),[],[]);
+    private bool HasContact=>!string.IsNullOrWhiteSpace(_content.Settings.Phone)||!string.IsNullOrWhiteSpace(_content.Settings.Email)||CatalogDisplay.WhatsApp(_content.Settings)is not null;
+    private bool _loading=true;
+    protected override async Task OnInitializedAsync(){try{_content=await Catalog.GetBusinessContentAsync();}finally{_loading=false;}}
+}
+

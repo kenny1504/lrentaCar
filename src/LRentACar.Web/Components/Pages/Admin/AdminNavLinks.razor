@@ -1,0 +1,12 @@
+@inject NavigationManager Navigation
+
+<NavLink href="/admin" Match="NavLinkMatch.All" class="@VehicleLinkClass"><AdminIcon Name="car" />Vehículos</NavLink>
+<NavLink href="/admin/negocio" class="admin-nav flex min-h-12 items-center gap-3 rounded-lg px-3 py-3 text-base [&:not(.active)]:text-white/80 [&:not(.active):hover]:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"><AdminIcon Name="business" />Negocio</NavLink>
+<NavLink href="/admin/ubicaciones" class="admin-nav flex min-h-12 items-center gap-3 rounded-lg px-3 py-3 text-base [&:not(.active)]:text-white/80 [&:not(.active):hover]:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"><AdminIcon Name="location" />Ubicaciones</NavLink>
+<NavLink href="/admin/redes" class="admin-nav flex min-h-12 items-center gap-3 rounded-lg px-3 py-3 text-base [&:not(.active)]:text-white/80 [&:not(.active):hover]:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"><AdminIcon Name="social" />Redes sociales</NavLink>
+<NavLink href="/admin/categorias" class="admin-nav flex min-h-12 items-center gap-3 rounded-lg px-3 py-3 text-base [&:not(.active)]:text-white/80 [&:not(.active):hover]:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"><AdminIcon Name="layers" />Categorías</NavLink>
+
+@code {
+    private string VehicleLinkClass => "admin-nav flex min-h-12 items-center gap-3 rounded-lg px-3 py-3 text-base [&:not(.active)]:text-white/80 [&:not(.active):hover]:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" +
+        (Navigation.ToBaseRelativePath(Navigation.Uri).StartsWith("admin/vehiculos", StringComparison.OrdinalIgnoreCase) ? " active" : string.Empty);
+}

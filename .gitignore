@@ -1,0 +1,49 @@
+# IDE y estado local
+.idea/
+.vs/
+*.user
+*.suo
+.tools/
+.aws/
+.agents/
+.codex/
+skills-lock.json
+
+# .NET y Node
+**/bin/
+**/obj/
+**/node_modules/
+src/LRentACar.Web/wwwroot/css/*.css
+src/LRentACar.Web/wwwroot/css/*.css.map
+
+# Datos persistentes, secretos y certificados
+.env
+.env.*
+!.env.example
+**/App_Data/
+**/data/
+**/*.db
+**/*.db-shm
+**/*.db-wal
+**/*.sqlite
+**/*.sqlite-shm
+**/*.sqlite-wal
+**/secrets.json
+**/*.pfx
+**/*.p12
+**/*.key
+**/*.pem
+**/*.mdf
+**/*.ldf
+**/*.bak
+**/*.bacpac
+**/DataProtection-Keys/
+
+# Salidas de trabajo
+artifacts/
+output/
+tmp/
+*.log
+
+# Conceptos y capturas de trabajo; no son recursos de la aplicación
+/docs/design/

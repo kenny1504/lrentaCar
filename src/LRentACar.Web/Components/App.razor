@@ -1,0 +1,27 @@
+﻿<!DOCTYPE html>
+<html lang="es-NI">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <meta name="theme-color" content="#151515" />
+    <link rel="preload" href="/fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/BarlowCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="icon" href="/images/logo.png" />
+    <link rel="stylesheet" href="@Assets["css/site.css"]" />
+    <ImportMap />
+    <HeadOutlet />
+</head>
+
+<body>
+    <a class="sr-only z-50 bg-brand p-4 focus:not-sr-only focus:fixed focus:left-3 focus:top-3" href="#contenido">Saltar al contenido</a>
+    <Routes />
+    <NavigationLoader />
+    <div id="blazor-error-ui" class="fixed inset-x-0 bottom-0 z-50 hidden bg-red-50 p-4 text-center text-red-800" role="alert">
+        No pudimos completar la operación. <a href="" class="underline">Recargar página</a>
+    </div>
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+
+</html>

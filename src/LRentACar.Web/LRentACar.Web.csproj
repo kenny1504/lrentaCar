@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UserSecretsId>LRentACar.Web-development</UserSecretsId>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\LRentACar.Core\LRentACar.Core.csproj" />
+    <ProjectReference Include="..\LRentACar.Infrastructure\LRentACar.Infrastructure.csproj" />
+    <Content Update="Seed\catalogue.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="BuildTailwind" BeforeTargets="PrepareForBuild" Condition="'$(SkipTailwindBuild)' != 'true' and '$(DesignTimeBuild)' != 'true'">
+    <Exec Command="npm run build:css" WorkingDirectory="$(MSBuildProjectDirectory)" />
+  </Target>
+  <Target Name="IncludeTailwindForPublish" BeforeTargets="ComputeFilesToPublish">
+    <ItemGroup><ResolvedFileToPublish Include="wwwroot/css/site.css" RelativePath="wwwroot/css/site.css" CopyToPublishDirectory="PreserveNewest" /></ItemGroup>
+  </Target>
+</Project>

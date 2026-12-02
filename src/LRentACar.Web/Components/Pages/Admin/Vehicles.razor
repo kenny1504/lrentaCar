@@ -1,0 +1,72 @@
+@page "/admin"
+@attribute [Authorize]
+@attribute [StreamRendering]
+@layout AdminLayout
+@rendermode InteractiveServer
+@inject IAdminCatalogService AdminCatalog
+@inject ICatalogService Catalog
+
+<PageTitle>Vehículos · Administración</PageTitle>
+<div class="page-actions">
+    <div><h1 class="page-heading">Vehículos</h1><p class="page-intro">Administra la información, fotografías y tarifas de tu flota.</p></div>
+    <a href="/admin/vehiculos/nuevo" class="btn-primary w-full sm:w-auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Agregar vehículo</a>
+</div>
+<AdminFeedback Message="@_message" IsError="@_isError" />
+@if (_vehicles is null)
+{
+    <LoadingSkeleton Kind="list" Count="4" Label="Cargando vehículos…" />
+}
+else
+{
+    <div class="mb-6 grid grid-cols-3 divide-x divide-line rounded-xl border border-line bg-white py-4 text-center text-xs text-muted sm:text-base"><span class="min-w-0 px-2"><strong class="block font-display text-2xl font-semibold text-ink sm:inline">@_vehicles.Count</strong> vehículos</span><span class="min-w-0 px-2"><strong class="block font-display text-2xl font-semibold text-ink sm:inline">@_vehicles.Count(v => v.IsPublished)</strong> publicados</span><span class="min-w-0 px-2"><strong class="block font-display text-2xl font-semibold text-ink sm:inline">@_vehicles.Count(v => !v.IsPublished)</strong> borradores</span></div>
+    <section class="admin-panel overflow-hidden p-0" aria-label="Listado de vehículos">
+        <div class="flex flex-wrap items-end gap-4 border-b border-line bg-white p-5 sm:p-6">
+            <div class="min-w-0 flex-1"><label class="field-label" for="vehicle-search">Buscar vehículo</label><input id="vehicle-search" name="vehicle-search" type="search" autocomplete="off" class="field" placeholder="Nombre, marca o modelo…" @bind="_search" @bind:event="oninput" /></div>
+            <div class="w-full sm:w-48"><label class="field-label" for="vehicle-state">Publicación</label><select id="vehicle-state" class="field" @bind="_state"><option value="all">Todos</option><option value="published">Publicados</option><option value="draft">Borradores</option></select></div>
+        </div>
+        @if (_vehicles.Count == 0)
+        {
+            <div class="empty-state rounded-none bg-white px-6 py-16"><span class="mb-5 text-gray-300 [&>svg]:size-14" aria-hidden="true"><AdminIcon Name="car" /></span><h2>Tu catálogo comienza aquí</h2><p class="mx-auto mb-6 mt-3 max-w-md text-muted">Agrega el primer vehículo, sus fotografías y tarifas. Puedes guardarlo como borrador antes de publicarlo.</p><a href="/admin/vehiculos/nuevo" class="btn-dark">Agregar primer vehículo</a></div>
+        }
+        else if (!FilteredVehicles.Any())
+        {
+            <div class="empty-state rounded-none bg-white p-10"><p class="text-muted">No hay vehículos con estos filtros.</p><button type="button" class="btn-secondary mt-5" @onclick="ClearFilters">Limpiar filtros</button></div>
+        }
+        else
+        {
+            <ul class="divide-y divide-line">
+                @foreach (var vehicle in FilteredVehicles)
+                {
+                    <li class="record-row flex flex-wrap items-center gap-4 p-5 sm:p-6" @key="vehicle.Id">
+                        @if (vehicle.Photos.FirstOrDefault() is { } photo)
+                        {<img src="@photo.Path" alt="@photo.AltText" width="100" height="72" loading="lazy" class="h-20 w-28 shrink-0 rounded-lg bg-soft object-contain" />}
+                        else
+                        {<div class="flex h-20 w-28 shrink-0 items-center justify-center rounded-lg bg-soft text-muted/50"><AdminIcon Name="car" /></div>}
+                        <div class="min-w-0 flex-1"><a class="break-words text-base font-semibold hover:underline" href="@($"/admin/vehiculos/{vehicle.Id}")">@vehicle.Name</a><p class="mt-1 text-sm text-muted">@(vehicle.Year?.ToString(CultureInfo.InvariantCulture) ?? "Por confirmar") · @CategoryName(vehicle.CategoryId)</p><span class="mt-2 inline-flex items-center rounded-md px-2.5 py-1 text-xs font-semibold @(vehicle.IsPublished ? "bg-emerald-50 text-emerald-800" : "bg-soft text-muted")">@(vehicle.IsPublished ? "Publicado" : "Borrador")</span></div>
+                        <a href="@($"/admin/vehiculos/{vehicle.Id}")" class="btn-secondary">Editar</a>
+                    </li>
+                }
+            </ul>
+        }
+    </section>
+}
+
+@code {
+    private IReadOnlyList<Vehicle>? _vehicles;
+    private IReadOnlyList<Category> _categories = [];
+    private string _search = string.Empty;
+    private string _state = "all";
+    private string? _message;
+    private bool _isError;
+    private IEnumerable<Vehicle> FilteredVehicles => (_vehicles ?? []).Where(v =>
+        (_state == "all" || (_state == "published" ? v.IsPublished : !v.IsPublished)) &&
+        (string.IsNullOrWhiteSpace(_search) || $"{v.Name} {v.Brand} {v.Model}".Contains(_search, StringComparison.OrdinalIgnoreCase)));
+
+    protected override async Task OnInitializedAsync()
+    {
+        try { _vehicles = await AdminCatalog.GetVehiclesAsync(); _categories = await Catalog.GetCategoriesAsync(); }
+        catch (CatalogValidationException ex) { _message = ex.Message; _isError = true; }
+    }
+    private string CategoryName(Guid id) => _categories.FirstOrDefault(c => c.Id == id)?.Name ?? "Sin categoría";
+    private void ClearFilters() { _search = string.Empty; _state = "all"; }
+}
