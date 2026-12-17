@@ -11,6 +11,7 @@
 | Fotografías y logotipo | Bucket S3 configurado mediante User Secrets o variables. | El mismo proveedor S3, fuera del contenedor y su volumen. |
 | Cuenta inicial | User Secrets o variables de Rider. | `BOOTSTRAP_ADMIN_EMAIL` y `BOOTSTRAP_ADMIN_PASSWORD` en `.env`, transmitidas como opciones de bootstrap. |
 | Estilos | `npm ci`, `npm run build:css` y observación opcional con `npm run dev:css`. | Compilación dentro de la etapa Node del Dockerfile. |
+| SEO e indexación | Bloqueada por entorno; no publicar la ejecución de Rider a buscadores. | `PUBLIC_BASE_URL=https://lrentacar.com` y `SEO_INDEXING_ENABLED=true`; ver [activación SEO](seo.md). |
 
 No configurar secretos en `launchSettings.json` ni en archivos de configuración versionados. La cuenta inicial debe crearse únicamente con datos suministrados por el operador. Cuando ya exista una cuenta, retirar los valores de bootstrap; no son un mecanismo de recuperación o cambio de contraseña.
 
@@ -21,6 +22,10 @@ La cadena de conexión reutiliza, por instrucción del usuario, la de Smart TPV 
 El Dockerfile contiene etapas separadas para estilos, publicación .NET y runtime. El resultado final usa ASP.NET Core 10 y ejecuta con UID/GID 1654. No contiene el SDK ni Node/npm. La carpeta `/app/data` tiene permisos de escritura para ese usuario; los directorios montados manualmente deben conservar permisos compatibles.
 
 La construcción toma los proyectos y el lockfile de npm del repositorio. `.dockerignore` excluye archivos de IDE, secretos, certificados, bases locales, `bin`, `obj` y `node_modules` para evitar que el servidor dependa de artefactos de Rider.
+
+El proyecto Web declara `RequiresAspNetWebAssets=true`: la capa de restauración copia únicamente los proyectos, antes de disponer de los componentes `.razor`. En .NET 10, omitir esta declaración puede excluir el paquete implícito de recursos Blazor y producir una imagen que responde correctamente al HTML, pero devuelve 404 para `/_framework/blazor.web.js`. El Dockerfile exige que el script publicado exista y no esté vacío antes de crear la imagen final. [Caso documentado en ASP.NET Core](https://github.com/dotnet/aspnetcore/issues/69341).
+
+Después de reconstruir y desplegar, comprobar que `/_framework/blazor.web.js` responde **200 con contenido JavaScript** y que «Ver resumen» avanza al paso Resumen sin convertir los campos en una navegación GET. Comprobar también Continuar con mis datos, sin guardar solicitudes reales durante la verificación. Una recarga del navegador no añade recursos omitidos de la imagen; hace falta reconstruirla. [Diagnóstico y comprobaciones locales del 17 de diciembre](verification.md#ver-resumen-no-avanza-en-la-reserva-pública--17-de-diciembre-de-2026).
 
 Procedimiento desde la raíz:
 
@@ -39,9 +44,11 @@ Un cambio de imagen se aplica con construcción y recreación del servicio, cons
 
 Compose enlaza el puerto del host a `127.0.0.1` de forma predeterminada. El proxy del servidor termina HTTPS y reenvía el tráfico a `127.0.0.1:8080`. Cambiar `HTTP_BIND_ADDRESS` solo cuando la topología lo requiera y limitar la exposición mediante la red del servidor.
 
-Configurar dominio y certificado válidos, conservación del encabezado Host y reenvío del esquema original. Establecer `TRUSTED_PROXY_IP` en `.env` con la IP de origen que observa la aplicación; Compose la transmite como `Proxy__KnownProxies__0`. En una red Docker, la IP del proxy observada por la aplicación puede ser la puerta de enlace y no la dirección loopback del host. Para varias direcciones, extender la lista `Proxy:KnownProxies` con índices consecutivos.
+El dominio confirmado es `lrentacar.com`. Configurar su DNS y certificado válidos, conservación del encabezado Host y reenvío del esquema original. Establecer `TRUSTED_PROXY_IP` en `.env` con la IP de origen que observa la aplicación; Compose la transmite como `Proxy__KnownProxies__0`. En una red Docker, la IP del proxy observada por la aplicación puede ser la puerta de enlace y no la dirección loopback del host. Para varias direcciones, extender la lista `Proxy:KnownProxies` con índices consecutivos.
 
 La aplicación debe procesar encabezados reenviados solo desde proxies autorizados. No habilitar confianza global en encabezados provenientes de Internet. Si el proxy está en otro contenedor, su dirección de origen y conectividad deben configurarse según esa red; `localhost` dentro de un contenedor no identifica a otro servicio.
+
+`PUBLIC_BASE_URL` queda preparado como `https://lrentacar.com`, sin ruta, consulta ni fragmento; Compose lo transmite como `Seo__PublicBaseUrl`. Mantener `SEO_INDEXING_ENABLED=false` en staging. Sin dominio configurado, fuera de Production o con indexación deshabilitada, el sitio sirve `robots.txt` con `Disallow: /`, añade `X-Robots-Tag: noindex, nofollow` y no publica el sitemap. La [guía de SEO](seo.md) detalla los tokens opcionales, las verificaciones de Google/Bing y la comprobación de `/sitemap.xml` después del despliegue.
 
 Para los componentes `InteractiveServer` de Blazor, permitir WebSockets y tiempos de conexión adecuados. Comprobar conexión y reconexión después del despliegue. Las conexiones activas pueden interrumpirse durante una recreación; el cliente debe mostrar su estado y permitir recuperarse.
 
@@ -110,7 +117,7 @@ Verificar por separado la compilación .NET, los estilos, el arranque local con 
 
 La verificación de cambios administrativos debe usar información autorizada y no publicar datos de demostración como flota real. Las comprobaciones de carga local anteriores quedan obsoletas tras adoptar S3; no representan una validación de la nueva integración. No enviar mensajes o formularios a terceros durante la revisión sin autorización.
 
-Antes de la publicación real faltan los datos del servidor: dominio, proxy, certificados, direcciones confiables, recursos disponibles, destino de respaldos y política de retención. La configuración del repositorio es la base para ese despliegue; no implica que el servidor ya esté provisionado o publicado.
+El dominio confirmado para la publicación es `lrentacar.com`. Antes de acreditar la publicación real, completar o comprobar su DNS, proxy, certificados, direcciones confiables, recursos disponibles, destino de respaldos y política de retención. La configuración del repositorio es la base para ese despliegue; no implica que el servidor ya esté provisionado o publicado.
 
 ### Estado de la comprobación Docker del 2 de diciembre de 2026
 

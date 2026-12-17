@@ -1,9 +1,11 @@
 @page "/explorar"
-@attribute [StreamRendering]
+@attribute [StreamRendering(false)]
 @inject IExploreService ExploreService
+@inject ICatalogService Catalog
 
-<PageTitle>@ExploreText.Get("Explorar Nicaragua") · L Rent A Car</PageTitle>
-<HeadContent><meta name="description" content="@ExploreText.Get("Descubre Managua y otros destinos para tu próximo viaje.")" /></HeadContent>
+<SeoHead Title="@SeoText.Get("ExploreTitle", _settings.Name)"
+         Description="@SeoText.Description(SeoText.Get("ExploreDescription", _settings.Name))"
+         Path="/explorar" SiteName="@_settings.Name" />
 <div class="explore-page">
     <header class="explore-introduction on-dark">
         <div class="content-shell">
@@ -81,6 +83,7 @@
     [SupplyParameterFromQuery(Name = "search")] public string? Search { get; set; }
     [SupplyParameterFromQuery(Name = "region")] public string? Region { get; set; }
     private IReadOnlyList<ExplorePlace>? _places;
+    private BusinessSettings _settings = new();
     private IReadOnlyList<(string Value, string Label)> _regions = [];
     private bool IsRegion(string value) => string.Equals(Region, value, StringComparison.OrdinalIgnoreCase);
     private string RegionHref(string? region, bool clearSearch = false) => Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString("/explorar", new Dictionary<string, string?>
@@ -91,6 +94,7 @@
     }) + "#destinos";
     protected override async Task OnParametersSetAsync()
     {
+        _settings = (await Catalog.GetBusinessContentAsync()).Settings;
         var all = await ExploreService.GetPlacesAsync();
         _regions = all.GroupBy(place => place.Region).Select(group => (group.Key, ExploreText.Region(group.First()))).OrderBy(item => item.Item2).ToList();
         _places = string.IsNullOrWhiteSpace(Search) && string.IsNullOrWhiteSpace(Region) ? all : await ExploreService.GetPlacesAsync(Search, Region);

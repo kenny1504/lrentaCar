@@ -20,6 +20,7 @@ builder.Services.AddRentalInfrastructure(builder.Configuration, builder.Environm
 builder.Services.AddCustomerDocuments();
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 builder.Services.AddPublicLocalization();
+builder.Services.AddPublicSeo();
 builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<RentalDraftStore>();
 builder.Services.AddHttpClient<LocationMap>(client => client.Timeout = TimeSpan.FromSeconds(5))
@@ -83,6 +84,7 @@ if (migrateOnly || seedCatalogue || seedExplore)
 }
 app.UseForwardedHeaders();
 app.UsePublicLocalization();
+app.UsePublicSeo();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/error", createScopeForErrors: true);
@@ -98,7 +100,6 @@ app.Use(async (context, next) =>
     {
         context.Response.Headers.CacheControl = "no-cache, no-store";
         context.Response.Headers.Pragma = "no-cache";
-        context.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
     }
     await next();
 });
@@ -108,8 +109,7 @@ app.UseRateLimiter();
 app.UseAntiforgery();
 app.MapStaticAssets();
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
-app.MapGet("/robots.txt", () => Results.Text(
-    app.Environment.IsDevelopment() ? "User-agent: *\nDisallow: /\n" : "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /auth\n", "text/plain"));
+app.MapPublicSeo();
 app.MapPost("/auth/login", async (HttpContext context, IAntiforgery antiforgery, AdminAuthenticationService authentication) =>
 {
     try { await antiforgery.ValidateRequestAsync(context); }

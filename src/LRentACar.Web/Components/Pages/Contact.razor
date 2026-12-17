@@ -1,10 +1,15 @@
 @page "/contacto"
 @page "/ubicaciones"
-@attribute [StreamRendering]
+@attribute [StreamRendering(false)]
 @inject ICatalogService Catalog
-@inject LocationMap Maps
+@inject NavigationManager Navigation
+@inject SeoSettings Seo
 
-<PageTitle>@PublicText.Get("Contacto y ubicaciones") · @_content.Settings.Name</PageTitle>
+<SeoHead Title="@SeoText.Get("ContactTitle", _content.Settings.Name)"
+         Description="@SeoText.Description(SeoText.Get("ContactDescription", _content.Settings.Name))"
+         Path="/contacto" SiteName="@_content.Settings.Name"
+         Image="@(string.IsNullOrWhiteSpace(_content.Settings.LogoPath) ? "/images/logo.png" : _content.Settings.LogoPath)"
+         JsonLd="@SeoStructuredData.Business(_content, Seo.PublicBaseUri?.AbsoluteUri ?? Navigation.BaseUri, PublicText.Language)" />
 @if (_loading)
 {
     <PublicPageSkeleton Kind="contact" />
@@ -77,12 +82,7 @@ else
                             }
                             @if (!string.IsNullOrWhiteSpace(location.MapUrl))
                             {
-                                @if (_mapSources.GetValueOrDefault(location.Id) is { } mapSource)
-                                {
-                                    <iframe class="contact-map" src="@Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(mapSource, "hl", CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)"
-                                            title="@ContactText.Get("Mapa de {0}", location.Name)" width="600" height="338"
-                                            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-                                }
+                                <LocationMapEmbed Url="@location.MapUrl" Name="@location.Name" @key="location.Id" />
                                 <a class="btn-secondary contact-map-link" href="@location.MapUrl" target="_blank" rel="noopener noreferrer">@ContactText.Get("Ver en el mapa")<ArrowIcon /></a>
                             }
                         </article>
@@ -118,7 +118,6 @@ else
 @code {
     private BusinessContent _content = new(new BusinessSettings(), [], []);
     private IReadOnlyList<Category> _categories = [];
-    private Dictionary<Guid, string?> _mapSources = [];
     private bool _loading = true;
     private bool HasContactDetails => !string.IsNullOrWhiteSpace(_content.Settings.Phone)
         || !string.IsNullOrWhiteSpace(_content.Settings.Email) || !string.IsNullOrWhiteSpace(_content.Settings.OpeningHours);
@@ -134,9 +133,6 @@ else
             await Task.WhenAll(contentTask, categoriesTask);
             _content = await contentTask;
             _categories = await categoriesTask;
-            var sources = await Task.WhenAll(_content.Locations.Select(async location =>
-                (location.Id, Url: await Maps.GetEmbedUrlAsync(location.MapUrl))));
-            _mapSources = sources.ToDictionary(source => source.Id, source => source.Url);
         }
         finally { _loading = false; }
     }

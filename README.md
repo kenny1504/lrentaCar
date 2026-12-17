@@ -10,6 +10,8 @@ La administración incorpora [solicitudes, clientes y contrataciones](docs/custo
 
 Las decisiones y reglas del proyecto están en [app.md](app.md) y [Agent.md](Agent.md).
 
+El [SEO y la indexación pública](docs/seo.md) incluyen metadatos en el HTML inicial, versiones español/inglés y sitemap dinámico. El dominio confirmado es `https://lrentacar.com`, configurado en `PUBLIC_BASE_URL`; la publicación y la verificación de la propiedad en Google Search Console y Bing Webmaster Tools se comprueban por separado. La ejecución local mantiene bloqueada la indexación y no acredita publicación ni inclusión en buscadores.
+
 ## Ejecución local con Rider
 
 Requisitos: JetBrains Rider compatible con .NET 10, el SDK seleccionado en `global.json` y Node.js 24 con npm. Docker no es necesario para la ejecución local directa.
@@ -97,7 +99,7 @@ La imagen se construye desde el código fuente y compila también Tailwind. El s
 
 Compose conserva las claves de protección en el volumen `lrentacar-data`; SQL Server y sus respaldos son externos al volumen y las fotografías y el logotipo se almacenan en S3. No utilizar `docker compose down --volumes` sobre claves que se deban conservar. La configuración predeterminada escucha en `127.0.0.1:8080` para utilizar un proxy HTTPS en el servidor. No publicar la administración por HTTP sin protección TLS.
 
-Consultar [despliegue, persistencia y respaldos](docs/deployment.md) antes de exponer el sitio. Dominio, certificados y proxy concreto deben configurarse para el servidor real.
+Consultar [despliegue, persistencia y respaldos](docs/deployment.md) y [la activación SEO](docs/seo.md) antes de exponer el sitio. El dominio confirmado es `lrentacar.com`; comprobar su DNS, certificado y proxy en el servidor real.
 
 ## Verificación
 

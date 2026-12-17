@@ -1,5 +1,7 @@
 @page "/not-found"
+@attribute [StreamRendering(false)]
 <PageTitle>@PublicText.Get("Página no encontrada") · L Rent A Car</PageTitle>
+<HeadContent><meta name="robots" content="noindex, nofollow" /></HeadContent>
 <div class="status-page">
     <section class="status-surface" aria-labelledby="not-found-title">
         <svg class="status-route" viewBox="0 0 320 66" fill="none" aria-hidden="true"><path d="M2 51C65 51 65 10 131 10S217 76 318 15" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 5" /><path d="M2 59C65 59 65 18 131 18S217 84 318 23" stroke="currentColor" stroke-opacity=".5" /><circle cx="131" cy="10" r="7" fill="var(--color-brand)" stroke="var(--color-ink)" stroke-width="1.5" /></svg>
@@ -9,3 +11,16 @@
         <a href="/vehiculos" class="btn-primary mt-8">@PublicText.Get("Explorar el catálogo")</a>
     </section>
 </div>
+
+@code {
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+
+    protected override void OnInitialized()
+    {
+        if (HttpContext is { Response.HasStarted: false })
+        {
+            HttpContext.Response.StatusCode = StatusCodes.Status404NotFound;
+            HttpContext.Response.Headers["X-Robots-Tag"] = "noindex, nofollow";
+        }
+    }
+}

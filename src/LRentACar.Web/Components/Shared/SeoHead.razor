@@ -1,0 +1,58 @@
+@inject SeoSettings Seo
+@inject NavigationManager Navigation
+
+<PageTitle>@Title</PageTitle>
+<HeadContent>
+    <meta name="description" content="@Description" />
+    <meta name="robots" content="@(NoIndex || !Seo.CanIndex ? "noindex, nofollow" : "index, follow, max-image-preview:large")" />
+    <link rel="canonical" href="@CanonicalUrl" />
+    @if (!NoIndex)
+    {
+        <link rel="alternate" hreflang="es" href="@LocalizedUrl("es")" />
+        <link rel="alternate" hreflang="en" href="@LocalizedUrl("en")" />
+        <link rel="alternate" hreflang="x-default" href="@LocalizedUrl("es")" />
+    }
+    <meta property="og:type" content="@Type" />
+    <meta property="og:site_name" content="@SiteName" />
+    <meta property="og:title" content="@Title" />
+    <meta property="og:description" content="@Description" />
+    <meta property="og:url" content="@CanonicalUrl" />
+    <meta property="og:locale" content="@(PublicText.Language == "en" ? "en_US" : "es_NI")" />
+    <meta property="og:locale:alternate" content="@(PublicText.Language == "en" ? "es_NI" : "en_US")" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@Title" />
+    <meta name="twitter:description" content="@Description" />
+    @if (Seo.ImageUrl(Image, Navigation.BaseUri) is { } image)
+    {
+        <meta property="og:image" content="@image" />
+        <meta property="og:image:alt" content="@Title" />
+        <meta name="twitter:image" content="@image" />
+        <meta name="twitter:image:alt" content="@Title" />
+    }
+    @if (!string.IsNullOrWhiteSpace(Seo.GoogleSiteVerification))
+    {
+        <meta name="google-site-verification" content="@Seo.GoogleSiteVerification" />
+    }
+    @if (!string.IsNullOrWhiteSpace(Seo.BingSiteVerification))
+    {
+        <meta name="msvalidate.01" content="@Seo.BingSiteVerification" />
+    }
+    @if (!string.IsNullOrWhiteSpace(JsonLd))
+    {
+        <script type="application/ld+json">@((MarkupString)JsonLd)</script>
+    }
+</HeadContent>
+
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter, EditorRequired] public string Description { get; set; } = "";
+    [Parameter, EditorRequired] public string Path { get; set; } = "/";
+    [Parameter] public string Image { get; set; } = "/images/logo.png";
+    [Parameter] public string SiteName { get; set; } = "L Rent A Car";
+    [Parameter] public string Type { get; set; } = "website";
+    [Parameter] public string? JsonLd { get; set; }
+    [Parameter] public int PageNumber { get; set; } = 1;
+    [Parameter] public bool NoIndex { get; set; }
+    private string CanonicalUrl => LocalizedUrl(PublicText.Language);
+    private string LocalizedUrl(string language) => Seo.PageUrl(Path, language, PageNumber, Navigation.BaseUri);
+}

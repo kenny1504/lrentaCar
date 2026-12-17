@@ -1,0 +1,21 @@
+@attribute [StreamRendering]
+@inject LocationMap Maps
+
+@if (_source is not null)
+{
+    <iframe class="contact-map" src="@Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(_source, "hl", CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)"
+            title="@ContactText.Get("Mapa de {0}", Name)" width="600" height="338"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+}
+
+@code {
+    [Parameter, EditorRequired] public string Url { get; set; } = "";
+    [Parameter, EditorRequired] public string Name { get; set; } = "";
+    private string? _source;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _source = null;
+        _source = await Maps.GetEmbedUrlAsync(Url);
+    }
+}

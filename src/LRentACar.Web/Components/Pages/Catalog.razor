@@ -3,8 +3,9 @@
 @attribute [StreamRendering(false)]
 @inject ICatalogService CatalogService
 @inject NavigationManager Navigation
-<PageTitle>@_settings.Name · @PublicText.Get("Catálogo de vehículos")</PageTitle>
-<HeadContent><meta name="description" content="@PublicText.Get("Explora el catálogo de L Rent A Car. Consulta vehículos y tarifas por categoría, moneda y modalidad de renta.")" /><link rel="canonical" href="@(Navigation.BaseUri + "vehiculos")" /></HeadContent>
+<SeoHead Title="@(CurrentPage > 1 ? SeoText.Get("CatalogPageTitle", CurrentPage, _settings.Name) : SeoText.Get("CatalogTitle", _settings.Name))"
+         Description="@SeoText.Description(SeoText.Get("CatalogDescription", _settings.Name))"
+         Path="/vehiculos" PageNumber="@CanonicalPage" SiteName="@_settings.Name" />
 @if (_loading)
 { <CatalogSkeleton /> }
 else
@@ -87,9 +88,10 @@ else
     [SupplyParameterFromQuery(Name="max")] public string? Maximum { get; set; }
     [SupplyParameterFromQuery(Name="sort")] public string? Sort { get; set; }
     [SupplyParameterFromQuery(Name="page")] public string? Page { get; set; }
-    private const int PageSize = 6;
+    private const int PageSize = CatalogPagination.PageSize;
     private int TotalPages => Math.Max(1,(_vehicles.Count+PageSize-1)/PageSize);
     private int CurrentPage => Math.Clamp(int.TryParse(Page,NumberStyles.Integer,CultureInfo.InvariantCulture,out var page) ? page : 1,1,TotalPages);
+    private int CanonicalPage => !HasFilters && (string.IsNullOrWhiteSpace(Sort) || Sort == "recommended") ? CurrentPage : 1;
     private IEnumerable<Vehicle> PagedVehicles => _vehicles.Skip((CurrentPage-1)*PageSize).Take(PageSize);
     private Vehicle? FirstVisibleVehicle => _vehicles.ElementAtOrDefault((CurrentPage-1)*PageSize);
     private BusinessSettings _settings = new();

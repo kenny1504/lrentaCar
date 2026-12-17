@@ -3,12 +3,13 @@
 @inject ICatalogService Catalog
 @inject IExploreService Explore
 @inject NavigationManager Navigation
+@inject SeoSettings Seo
 
-<PageTitle>@_content.Settings.Name · @PublicText.Get("Alquiler de vehículos en Nicaragua")</PageTitle>
-<HeadContent>
-    <meta name="description" content="@PublicText.Get("Conoce L Rent A Car, alquiler de vehículos en Nicaragua. Explora nuestra flota y consulta las opciones para tu próximo viaje.")" />
-    <link rel="canonical" href="@Navigation.BaseUri" />
-</HeadContent>
+<SeoHead Title="@SeoText.Get("HomeTitle", _content.Settings.Name)"
+         Description="@SeoText.Description(SeoText.Get("HomeDescription", _content.Settings.Name))"
+         Path="/" SiteName="@_content.Settings.Name"
+         Image="@(string.IsNullOrWhiteSpace(_content.Settings.LogoPath) ? "/images/logo.png" : _content.Settings.LogoPath)"
+         JsonLd="@SeoStructuredData.Business(_content, Seo.PublicBaseUri?.AbsoluteUri ?? Navigation.BaseUri, PublicText.Language)" />
 
 <div class="public-catalog-surface is-home business-home campaign-home">
     <section class="campaign-hero on-dark" aria-labelledby="hero-title">

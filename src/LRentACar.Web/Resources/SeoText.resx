@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="HomeTitle" xml:space="preserve"><value>Alquiler de vehículos en Nicaragua | {0}</value></data>
+  <data name="HomeDescription" xml:space="preserve"><value>Alquila tu vehículo en Nicaragua con {0}. Explora la flota, consulta tarifas y condiciones de renta y organiza tu próximo viaje.</value></data>
+  <data name="CatalogTitle" xml:space="preserve"><value>Vehículos de alquiler en Nicaragua | {0}</value></data>
+  <data name="CatalogPageTitle" xml:space="preserve"><value>Vehículos de alquiler en Nicaragua · Página {0} | {1}</value></data>
+  <data name="CatalogDescription" xml:space="preserve"><value>Explora los vehículos de {0} en Nicaragua. Consulta características, fotografías y tarifas por categoría, moneda y modalidad de renta.</value></data>
+  <data name="VehicleTitle" xml:space="preserve"><value>{0} de alquiler en Nicaragua | {1}</value></data>
+  <data name="VehicleDescription" xml:space="preserve"><value>Consulta las características, fotografías, tarifas y condiciones para alquilar {0} en Nicaragua con {1}.</value></data>
+  <data name="ContactTitle" xml:space="preserve"><value>Contacto y ubicaciones en Nicaragua | {0}</value></data>
+  <data name="ContactDescription" xml:space="preserve"><value>Contacta con {0} para consultar alquiler de vehículos en Nicaragua. Encuentra nuestros canales de atención y ubicaciones para planear tu viaje.</value></data>
+  <data name="ExploreTitle" xml:space="preserve"><value>Destinos y lugares para visitar en Nicaragua | {0}</value></data>
+  <data name="ExploreDescription" xml:space="preserve"><value>Descubre Managua y otros destinos de Nicaragua con {0}. Consulta lugares, actividades y fotografías para preparar tu próximo recorrido.</value></data>
+  <data name="ExploreArticleTitle" xml:space="preserve"><value>{0} | Explora Nicaragua con {1}</value></data>
+</root>

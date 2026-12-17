@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="HomeTitle" xml:space="preserve"><value>Car rental in Nicaragua | {0}</value></data>
+  <data name="HomeDescription" xml:space="preserve"><value>Rent a vehicle in Nicaragua with {0}. Explore the fleet, check rental rates and conditions, and plan your next trip.</value></data>
+  <data name="CatalogTitle" xml:space="preserve"><value>Rental vehicles in Nicaragua | {0}</value></data>
+  <data name="CatalogPageTitle" xml:space="preserve"><value>Rental vehicles in Nicaragua · Page {0} | {1}</value></data>
+  <data name="CatalogDescription" xml:space="preserve"><value>Explore vehicles from {0} in Nicaragua. Check specifications, photos and rental rates by category, currency and rental period.</value></data>
+  <data name="VehicleTitle" xml:space="preserve"><value>{0} rental in Nicaragua | {1}</value></data>
+  <data name="VehicleDescription" xml:space="preserve"><value>Check specifications, photos, rates and rental conditions for {0} in Nicaragua with {1}.</value></data>
+  <data name="ContactTitle" xml:space="preserve"><value>Contact and locations in Nicaragua | {0}</value></data>
+  <data name="ContactDescription" xml:space="preserve"><value>Contact {0} about car rental in Nicaragua. Find our contact channels and locations to plan your trip.</value></data>
+  <data name="ExploreTitle" xml:space="preserve"><value>Destinations and places to visit in Nicaragua | {0}</value></data>
+  <data name="ExploreDescription" xml:space="preserve"><value>Discover Managua and other destinations in Nicaragua with {0}. Explore places, activities and photos to plan your next trip.</value></data>
+  <data name="ExploreArticleTitle" xml:space="preserve"><value>{0} | Explore Nicaragua with {1}</value></data>
+</root>

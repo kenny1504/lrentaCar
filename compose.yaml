@@ -14,6 +14,10 @@ services:
       Data__Directory: /app/data
       ConnectionStrings__DefaultConnection: "${SQLSERVER_CONNECTION_STRING:?Configurar SQLSERVER_CONNECTION_STRING para la base rentacar}"
       Proxy__KnownProxies__0: "${TRUSTED_PROXY_IP:-}"
+      Seo__PublicBaseUrl: "${PUBLIC_BASE_URL:-https://lrentacar.com}"
+      Seo__IndexingEnabled: "${SEO_INDEXING_ENABLED:-true}"
+      Seo__GoogleSiteVerification: "${GOOGLE_SITE_VERIFICATION:-}"
+      Seo__BingSiteVerification: "${BING_SITE_VERIFICATION:-}"
       AmazonS3__UrlBucket: "${S3_BUCKET:-biossoft-mereb-crm}"
       AmazonS3__Region: "${S3_REGION:-eu-north-1}"
       AmazonS3__KeyPrefix: "${S3_KEY_PREFIX:-}"

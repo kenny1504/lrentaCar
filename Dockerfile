@@ -17,6 +17,7 @@ RUN dotnet restore src/LRentACar.Web/LRentACar.Web.csproj
 COPY src/ ./src/
 COPY --from=styles /src/src/LRentACar.Web/wwwroot/css/ ./src/LRentACar.Web/wwwroot/css/
 RUN dotnet publish src/LRentACar.Web/LRentACar.Web.csproj --configuration Release --no-restore --output /app/publish -p:SkipTailwindBuild=true
+RUN test -s /app/publish/wwwroot/_framework/blazor.web.js
 
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 WORKDIR /app

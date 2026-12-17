@@ -1,17 +1,21 @@
 @page "/explorar/{Slug}"
-@attribute [StreamRendering]
+@attribute [StreamRendering(false)]
 @inject IExploreService ExploreService
 @inject ICatalogService Catalog
 @inject NavigationManager Navigation
+@inject SeoSettings Seo
 
-<PageTitle>@(_place is null ? ExploreText.Get("Explorar") : ExploreText.Title(_place)) · L Rent A Car</PageTitle>
 @if(_place is null)
 {
     <div class="content-shell py-12"><LoadingSkeleton Kind="detail" Count="1" Label="@ExploreText.Get("Cargando lugares…")" /></div>
 }
 else
 {
-    <HeadContent><meta name="description" content="@ExploreText.Summary(_place)" /><meta property="og:title" content="@ExploreText.Title(_place)" /><meta property="og:description" content="@ExploreText.Summary(_place)" />@if(_photos.FirstOrDefault() is {} cover){<meta property="og:image" content="@cover.Path" />}</HeadContent>
+    <SeoHead Title="@SeoText.Get("ExploreArticleTitle", ExploreText.Title(_place), _settings.Name)"
+             Description="@SeoText.Description(ExploreText.Summary(_place))"
+             Path="@($"/explorar/{_place.Slug}")" SiteName="@_settings.Name" Type="article"
+             Image="@(_photos.FirstOrDefault()?.Path ?? "/images/logo.png")"
+             JsonLd="@SeoStructuredData.Article(_place, _settings, Seo.PageUrl($"/explorar/{_place.Slug}", PublicText.Language, fallbackBaseUrl: Navigation.BaseUri), Seo.PublicBaseUri?.AbsoluteUri ?? Navigation.BaseUri, PublicText.Language)" />
     <div class="explore-page explore-editorial-page">
         <article class="explore-article">
             <a href="/explorar" class="explore-back"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5m6-6-6 6 6 6" /></svg>@ExploreText.Get("Volver a Explorar")</a>

@@ -42,6 +42,8 @@ public static class PublicLocalization
                     IsEssential = true
                 });
             context.Response.Headers.ContentLanguage = culture;
+            // Language may come from the persisted preference or the browser on URLs without lang.
+            context.Response.Headers.AppendCommaSeparatedValues("Vary", "Accept-Language", "Cookie");
             await next();
         });
     }

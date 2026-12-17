@@ -5,6 +5,8 @@
     <Nullable>enable</Nullable>
     <UserSecretsId>LRentACar.Web-development</UserSecretsId>
     <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Docker restores project files before copying Razor components. -->
+    <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
   </PropertyGroup>
   <ItemGroup>
