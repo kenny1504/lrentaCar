@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Unit license plates</value></data>
+  <data name="Help" xml:space="preserve"><value>Enter a different license plate for each unit. Plates are only shown in administration.</value></data>
+  <data name="Progress" xml:space="preserve"><value>{0} of {1} plates</value></data>
+  <data name="UnitLabel" xml:space="preserve"><value>License plate for unit {0}</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="RemoveLabel" xml:space="preserve"><value>Remove the license plate for unit {0}</value></data>
+  <data name="RemoveHelp" xml:space="preserve"><value>The quantity was reduced. Choose which plates to remove to keep {0} units.</value></data>
+  <data name="MoreNeeded" xml:space="preserve"><value>{0} more plate fields are needed to match the specified quantity.</value></data>
+  <data name="AddMore" xml:space="preserve"><value>Add license plate fields</value></data>
+  <data name="Plate" xml:space="preserve"><value>Unit license plate</value></data>
+  <data name="VehiclePlates" xml:space="preserve"><value>License plates</value></data>
+  <data name="PlateRequired" xml:space="preserve"><value>Select the license plate of the unit you are renting.</value></data>
+  <data name="ChoosePlate" xml:space="preserve"><value>Select a license plate</value></data>
+  <data name="PlateUnavailable" xml:space="preserve"><value>No license plates are available for these dates.</value></data>
+  <data name="PlateUnavailableHelp" xml:space="preserve"><value>Select another vehicle or change the dates to check available units.</value></data>
+  <data name="UnitsLoading" xml:space="preserve"><value>Checking available license plates…</value></data>
+  <data name="UnitsLoadError" xml:space="preserve"><value>Available license plates could not be loaded. Try again.</value></data>
+  <data name="UnitsRetry" xml:space="preserve"><value>Try again</value></data>
+  <data name="DatesFirst" xml:space="preserve"><value>Select a vehicle and valid dates to check its available license plates.</value></data>
+  <data name="PlatesMissing" xml:space="preserve"><value>Complete the license plates in the vehicle record before renting it.</value></data>
+  <data name="LegacyPlate" xml:space="preserve"><value>No license plate recorded</value></data>
+  <data name="SelectedPlate" xml:space="preserve"><value>Selected license plate: {0}</value></data>
+  <data name="UnitChoiceHelp" xml:space="preserve"><value>Select the license plate of the unit you are renting. Only units available for these dates are shown.</value></data>
+  <data name="PlateSearchPlaceholder" xml:space="preserve"><value>Search by license plate…</value></data>
+  <data name="VehicleSearchPlaceholder" xml:space="preserve"><value>Name, brand, model or license plate…</value></data>
+  <data name="LegacyHelp" xml:space="preserve"><value>Record the actual license plates of these units before confirming new rentals.</value></data>
+</root>

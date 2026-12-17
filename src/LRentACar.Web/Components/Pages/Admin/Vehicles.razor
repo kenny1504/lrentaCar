@@ -25,7 +25,7 @@ else
     <div class="admin-metrics" aria-label="Resumen de la flota"><div class="admin-metric"><span>Vehículos</span><strong>@_vehicles.Count</strong></div><div class="admin-metric"><span>Publicados</span><strong>@_vehicles.Count(v => v.IsPublished)</strong></div><div class="admin-metric"><span>Borradores</span><strong>@_vehicles.Count(v => !v.IsPublished)</strong></div></div>
     <section class="admin-panel overflow-hidden p-0" aria-label="Listado de vehículos">
         <div class="admin-filterbar">
-            <div class="min-w-0 flex-1"><label class="field-label" for="vehicle-search">Buscar vehículo</label><input id="vehicle-search" name="vehicle-search" type="search" autocomplete="off" class="field" placeholder="Nombre, marca o modelo…" @bind="_search" @bind:event="oninput" /></div>
+            <div class="min-w-0 flex-1"><label class="field-label" for="vehicle-search">Buscar vehículo</label><input id="vehicle-search" name="vehicle-search" type="search" autocomplete="off" class="field" placeholder="@VehiclePlateAdminText.Get("VehicleSearchPlaceholder")" @bind="_search" @bind:event="oninput" /></div>
             <div><label class="field-label" for="vehicle-state">Publicación</label><select id="vehicle-state" name="vehicle-state" class="field" @bind="_state"><option value="all">Todos los estados</option><option value="published">Publicados</option><option value="draft">Borradores</option></select></div>
         </div>
         @if (_vehicles.Count == 0)
@@ -47,9 +47,12 @@ else
                         {<div class="admin-fleet-image"><img src="@photo.Path" alt="" width="100" height="72" loading="lazy" /></div>}
                         else
                         {<div class="admin-fleet-image" aria-label="Sin fotografía"><AdminIcon Name="car" /></div>}
-                        <div class="min-w-0"><a class="admin-fleet-name" href="@($"/admin/vehiculos/{vehicle.Id}")">@vehicle.Name</a><p class="admin-fleet-meta">@CategoryName(vehicle.CategoryId) · @(vehicle.Year?.ToString(CultureInfo.InvariantCulture) ?? "Año por confirmar")</p></div>
+                        <div class="min-w-0"><a class="admin-fleet-name" href="@($"/admin/vehiculos/{vehicle.Id}")">@vehicle.Name</a><p class="admin-fleet-meta">@CategoryName(vehicle.CategoryId) · @(vehicle.Year?.ToString(CultureInfo.InvariantCulture) ?? "Año por confirmar")</p><p class="admin-fleet-meta break-words">@VehiclePlateAdminText.Get("VehiclePlates"): @PlateList(vehicle)</p></div>
                         <div class="admin-fleet-state"><span class="admin-badge @(vehicle.IsPublished ? "admin-badge-published" : "admin-badge-draft")">@(vehicle.IsPublished ? "Publicado" : "Borrador")</span></div>
-                        <a href="@($"/admin/vehiculos/{vehicle.Id}")" class="admin-text-action admin-row-action admin-fleet-action" aria-label="@($"Editar {vehicle.Name}")">Editar<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></a>
+                        <div class="admin-fleet-availability-actions">
+                            <button type="button" class="admin-row-action" aria-label="@VehicleAvailabilityText.Get("ForVehicle", vehicle.Name)" @onclick="() => _availabilityDialog!.OpenAsync(vehicle.Id, vehicle.Name)"><AdminIcon Name="calendar" />@VehicleAvailabilityText.Get("Availability")</button>
+                            <a href="@($"/admin/vehiculos/{vehicle.Id}")" class="admin-text-action admin-row-action" aria-label="@($"Editar {vehicle.Name}")">Editar<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></a>
+                        </div>
                     </li>
                 }
             </ul>
@@ -57,7 +60,10 @@ else
     </section>
 }
 
+<VehicleAvailabilityDialog @ref="_availabilityDialog" />
+
 @code {
+    private VehicleAvailabilityDialog? _availabilityDialog;
     private IReadOnlyList<Vehicle>? _vehicles;
     private IReadOnlyList<Category> _categories = [];
     private string _search = string.Empty;
@@ -65,7 +71,8 @@ else
     private string? _loadError;
     private IEnumerable<Vehicle> FilteredVehicles => (_vehicles ?? []).Where(v =>
         (_state == "all" || (_state == "published" ? v.IsPublished : !v.IsPublished)) &&
-        (string.IsNullOrWhiteSpace(_search) || $"{v.Name} {v.Brand} {v.Model}".Contains(_search, StringComparison.OrdinalIgnoreCase)));
+        (string.IsNullOrWhiteSpace(_search) || $"{v.Name} {v.Brand} {v.Model} {PlateList(v)}".Contains(_search, StringComparison.OrdinalIgnoreCase) ||
+            v.Units.Any(unit => unit.IsActive && VehiclePlatePolicy.Normalize(unit.Plate).Contains(VehiclePlatePolicy.Normalize(_search), StringComparison.Ordinal) && VehiclePlatePolicy.Normalize(_search).Length > 0)));
 
     protected override async Task OnInitializedAsync() => await LoadAsync();
     private async Task LoadAsync()
@@ -76,5 +83,10 @@ else
         catch (CatalogValidationException ex) { _loadError = ex.Message; }
     }
     private string CategoryName(Guid id) => _categories.FirstOrDefault(c => c.Id == id)?.Name ?? "Sin categoría";
+    private static string PlateList(Vehicle vehicle)
+    {
+        var plates = vehicle.Units.Where(unit => unit.IsActive && !string.IsNullOrWhiteSpace(unit.Plate)).Select(unit => unit.Plate).ToArray();
+        return plates.Length == 0 ? VehiclePlateAdminText.Get("LegacyPlate") : string.Join(" · ", plates);
+    }
     private void ClearFilters() { _search = string.Empty; _state = "all"; }
 }

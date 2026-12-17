@@ -13,6 +13,9 @@ public sealed class RentalServiceRecord
     public long? ReservationId { get; set; }
     public Guid CustomerId { get; set; }
     public Guid VehicleId { get; set; }
+    // Legacy rentals remain unassigned; new confirmations identify a physical unit.
+    public Guid? VehicleUnitId { get; set; }
+    public string? VehiclePlate { get; set; }
     public string VehicleName { get; set; } = string.Empty;
     public string CustomerName { get; set; } = string.Empty;
     public DateTime PickupAt { get; set; }

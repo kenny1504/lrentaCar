@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PlateCount" xml:space="preserve"><value>Enter exactly {0} license plates, one for each vehicle unit.</value></data>
+  <data name="PlateRequired" xml:space="preserve"><value>A license plate is required for every unit.</value></data>
+  <data name="PlateInvalid" xml:space="preserve"><value>Use up to {0} letters, numbers, spaces or hyphens for each license plate.</value></data>
+  <data name="PlateDuplicate" xml:space="preserve"><value>A license plate cannot be repeated. Also check the plates of other vehicles.</value></data>
+  <data name="UnitsChanged" xml:space="preserve"><value>The unit list has changed. Reload the vehicle and review its license plates.</value></data>
+  <data name="UnitCommitted" xml:space="preserve"><value>You cannot remove this unit or change its license plate because it has a current or future confirmed rental.</value></data>
+  <data name="DeleteVehicleWithRentals" xml:space="preserve"><value>This vehicle has recorded rentals. Keep it as a draft to preserve its history.</value></data>
+  <data name="UnitRequired" xml:space="preserve"><value>Select the license plate of the vehicle to rent.</value></data>
+  <data name="UnitUnavailable" xml:space="preserve"><value>The unit with this license plate is unavailable for the selected dates. Select another plate.</value></data>
+  <data name="UnitsIncomplete" xml:space="preserve"><value>Complete the plates for all units in the vehicle record before confirming a rental.</value></data>
+</root>

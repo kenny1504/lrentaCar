@@ -46,6 +46,7 @@ public static class InfrastructureRegistration
         services.AddScoped<IAdminCatalogService>(provider => provider.GetRequiredService<RentalCatalogService>());
         services.AddScoped<IReservationService, ReservationService>();
         services.AddScoped<IVehicleAvailabilityService, VehicleAvailabilityService>();
+        services.AddScoped<IAdminVehicleAvailabilityService, VehicleAvailabilityService>();
         services.AddScoped<IAdminReservationService, AdminReservationService>();
         services.AddScoped<ICustomerService, CustomerService>();
         services.AddScoped<IAdminRentalService, AdminRentalService>();

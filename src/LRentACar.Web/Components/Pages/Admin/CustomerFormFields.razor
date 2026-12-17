@@ -5,7 +5,7 @@
         <div><label class="field-label" for="customer-last-name">@CustomerAdminText.Get("LastName")</label><InputText id="customer-last-name" name="family-name" class="field" @bind-Value="Model.LastName" maxlength="100" autocomplete="family-name" aria-required="true" aria-describedby="customer-last-name-error" /><div id="customer-last-name-error"><ValidationMessage For="() => Model.LastName" /></div></div>
         <div><label class="field-label" for="customer-phone">@CustomerAdminText.Get("WhatsApp") *</label><PhoneInput id="customer-phone" name="customer-phone" @bind-Value="Model.MobilePhone" aria-required="true" aria-describedby="customer-phone-error" /><div id="customer-phone-error"><ValidationMessage For="() => Model.MobilePhone" /></div></div>
         <div><label class="field-label" for="customer-email">@CustomerAdminText.Get("Email")</label><InputText id="customer-email" name="email" class="field" @bind-Value="Model.Email" maxlength="254" type="email" autocomplete="email" spellcheck="false" aria-describedby="customer-email-error" /><div id="customer-email-error"><ValidationMessage For="() => Model.Email" /></div></div>
-        <div><label class="field-label" for="customer-identity-type">@CustomerAdminText.Get("IdentityType")</label><InputSelect id="customer-identity-type" name="customer-identity-type" class="field" @bind-Value="Model.IdentityDocumentType" aria-describedby="customer-identity-type-error"><option value="NationalId">@CustomerAdminText.Get("NationalId")</option><option value="Passport">@CustomerAdminText.Get("Passport")</option></InputSelect><div id="customer-identity-type-error"><ValidationMessage For="() => Model.IdentityDocumentType" /></div></div>
+        <div><label id="customer-identity-type-label" class="field-label" for="customer-identity-type">@CustomerAdminText.Get("IdentityType")</label><SearchableSelect Id="customer-identity-type" Name="customer-identity-type" Value="@Model.IdentityDocumentType" ValueChanged="IdentityTypeChanged" Options="IdentityTypeOptions" Placeholder="@CustomerAdminText.Get("IdentityType")" LabelledBy="customer-identity-type-label" DescribedBy="customer-identity-type-error" Invalid="IdentityTypeInvalid" /><div id="customer-identity-type-error"><ValidationMessage For="() => Model.IdentityDocumentType" /></div></div>
         <div><label class="field-label" for="customer-identity-number">@CustomerAdminText.Get("IdentityNumber")</label><InputText id="customer-identity-number" name="customer-identity-number" class="field" @bind-Value="Model.IdentityDocumentNumber" maxlength="80" autocomplete="off" spellcheck="false" aria-describedby="customer-identity-number-error" /><div id="customer-identity-number-error"><ValidationMessage For="() => Model.IdentityDocumentNumber" /></div></div>
         <div><label class="field-label" for="customer-birth-date">@CustomerAdminText.Get("BirthDate")</label><InputDate id="customer-birth-date" name="bday" class="field" @bind-Value="Model.BirthDate" autocomplete="bday" ParsingErrorMessage="@CustomerAdminText.Get("InvalidDate")" aria-describedby="customer-birth-date-error" /><div id="customer-birth-date-error"><ValidationMessage For="() => Model.BirthDate" /></div></div>
     </div>
@@ -36,4 +36,20 @@
 
 @code {
     [Parameter, EditorRequired] public LRentACar.Core.CustomerEditor Model { get; set; } = default!;
+    [CascadingParameter] private EditContext? FormContext { get; set; }
+
+    private IReadOnlyList<SearchableSelectOption> IdentityTypeOptions =>
+    [
+        new("NationalId", CustomerAdminText.Get("NationalId")),
+        new("Passport", CustomerAdminText.Get("Passport"))
+    ];
+    private bool IdentityTypeInvalid => FormContext?.GetValidationMessages(IdentityTypeField).Any() == true;
+    private FieldIdentifier IdentityTypeField => FieldIdentifier.Create(() => Model.IdentityDocumentType);
+
+    private void IdentityTypeChanged(string value)
+    {
+        if (value is not ("NationalId" or "Passport") || Model.IdentityDocumentType == value) return;
+        Model.IdentityDocumentType = value;
+        FormContext?.NotifyFieldChanged(IdentityTypeField);
+    }
 }

@@ -553,6 +553,13 @@ namespace LRentACar.Infrastructure.Persistence.Migrations
                         .HasMaxLength(140)
                         .HasColumnType("nvarchar(140)");
 
+                    b.Property<string>("VehiclePlate")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<Guid?>("VehicleUnitId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CustomerId");
@@ -568,6 +575,8 @@ namespace LRentACar.Infrastructure.Persistence.Migrations
                         .IsUnique();
 
                     b.HasIndex("VehicleId", "Status", "PickupAt", "ReturnAt");
+
+                    b.HasIndex("VehicleUnitId", "Status", "PickupAt", "ReturnAt");
 
                     b.ToTable("RentalServices", null, t =>
                         {
@@ -933,6 +942,41 @@ namespace LRentACar.Infrastructure.Persistence.Migrations
                     b.ToTable("VehiclePhotos");
                 });
 
+            modelBuilder.Entity("LRentACar.Core.VehicleUnit", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("NormalizedPlate")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Plate")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<Guid>("VehicleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedPlate")
+                        .IsUnique();
+
+                    b.HasIndex("VehicleId", "IsActive");
+
+                    b.ToTable("VehicleUnits", t =>
+                        {
+                            t.HasCheckConstraint("CK_VehicleUnits_Plate", "LEN(LTRIM(RTRIM([Plate]))) > 0 AND LEN([NormalizedPlate]) > 0");
+                        });
+                });
+
             modelBuilder.Entity("LRentACar.Infrastructure.CatalogSeedImport", b =>
                 {
                     b.Property<Guid>("VehicleId")
@@ -997,6 +1041,11 @@ namespace LRentACar.Infrastructure.Persistence.Migrations
                         .WithMany()
                         .HasForeignKey("ReservationId")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("LRentACar.Core.VehicleUnit", null)
+                        .WithMany()
+                        .HasForeignKey("VehicleUnitId")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("LRentACar.Core.Vehicle", b =>
@@ -1017,6 +1066,15 @@ namespace LRentACar.Infrastructure.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("LRentACar.Core.VehicleUnit", b =>
+                {
+                    b.HasOne("LRentACar.Core.Vehicle", null)
+                        .WithMany("Units")
+                        .HasForeignKey("VehicleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("LRentACar.Core.ExplorePlace", b =>
                 {
                     b.Navigation("Photos");
@@ -1025,6 +1083,8 @@ namespace LRentACar.Infrastructure.Persistence.Migrations
             modelBuilder.Entity("LRentACar.Core.Vehicle", b =>
                 {
                     b.Navigation("Photos");
+
+                    b.Navigation("Units");
                 });
 #pragma warning restore 612, 618
         }

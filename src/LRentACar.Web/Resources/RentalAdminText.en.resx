@@ -172,7 +172,7 @@
     <value>Search rentals</value>
   </data>
   <data name="SearchPlaceholder" xml:space="preserve">
-    <value>Number, customer or vehicle…</value>
+    <value>Number, customer, vehicle or plate…</value>
   </data>
   <data name="AllStatuses" xml:space="preserve">
     <value>All statuses</value>
@@ -420,4 +420,19 @@
   <data name="ChargeLimitHelp" xml:space="preserve"><value>You can add up to {0} additional charges.</value></data>
   <data name="QuoteNotReviewed" xml:space="preserve"><value>Review the rate to see the rental, additional charge and deposit breakdown.</value></data>
   <data name="ChargesNeedReview" xml:space="preserve"><value>Additional charges changed. Review the amounts before confirming the rental.</value></data>
+  <data name="NewRentalFormIntro" xml:space="preserve"><value>Select the customer, set up the trip and review the total.</value></data>
+  <data name="CustomerSelectLabel" xml:space="preserve"><value>Find and select a customer</value></data>
+  <data name="CustomerSearchPlaceholder" xml:space="preserve"><value>Name, phone or ID number…</value></data>
+  <data name="VehicleDates" xml:space="preserve"><value>Vehicle and dates</value></data>
+  <data name="DeliveryReturn" xml:space="preserve"><value>Pickup and return</value></data>
+  <data name="ChargesNotes" xml:space="preserve"><value>Extra charges and notes</value></data>
+  <data name="ContractSummary" xml:space="preserve"><value>Rental summary</value></data>
+  <data name="SummaryEmptyHelp" xml:space="preserve"><value>Select a vehicle and review availability to calculate the total.</value></data>
+  <data name="SummaryAmountsPending" xml:space="preserve"><value>Amounts awaiting review</value></data>
+  <data name="ReviewAvailabilityTotal" xml:space="preserve"><value>Review availability and total</value></data>
+  <data name="ReviewingQuote" xml:space="preserve"><value>Checking availability…</value></data>
+  <data name="ReviewDoesNotSave" xml:space="preserve"><value>Reviewing calculates the total and checks capacity. The rental is saved when you confirm.</value></data>
+  <data name="ReviewCompletedHelp" xml:space="preserve"><value>Total reviewed. Check the customer file and confirm the rental.</value></data>
+  <data name="VehicleRequired" xml:space="preserve"><value>Select a vehicle to review availability and the total.</value></data>
+  <data name="RentalUnitCount" xml:space="preserve"><value>{0} rental units</value></data>
 </root>

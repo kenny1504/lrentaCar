@@ -15,6 +15,14 @@ public static class CustomerAdminText
     }
     public static string Value(string? value) => string.IsNullOrWhiteSpace(value) ? Get("Unspecified") : value;
     public static string Date(DateOnly date) => date.ToString("d MMM yyyy", CultureInfo.CurrentCulture);
+    public static string HistoryUrl(Guid id, string? search = null, int customerPage = 1, int page = 1) =>
+        QueryHelpers.AddQueryString($"/admin/clientes/{id:D}/contrataciones", new Dictionary<string, string?>
+        {
+            ["lang"] = Language,
+            ["search"] = string.IsNullOrWhiteSpace(search) ? null : search.Trim(),
+            ["customerPage"] = customerPage > 1 ? customerPage.ToString(CultureInfo.InvariantCulture) : null,
+            ["page"] = page > 1 ? page.ToString(CultureInfo.InvariantCulture) : null
+        });
     public static string ListUrl(string? search = null, int page = 1) => QueryHelpers.AddQueryString("/admin/clientes", new Dictionary<string, string?>
     {
         ["lang"] = Language,

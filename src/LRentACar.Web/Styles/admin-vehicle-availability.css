@@ -1,0 +1,57 @@
+@layer components {
+  :root:has(.vehicle-availability-dialog[open]) { overflow: hidden; }
+  .vehicle-availability-dialog { @apply m-auto w-[calc(100%-1rem)] max-w-3xl overflow-clip rounded-xl border border-line bg-white p-0 text-ink shadow-dialog; max-height: calc(100dvh - 1rem); }
+  .vehicle-availability-dialog::backdrop { @apply bg-ink/60; }
+  .availability-layout { @apply flex min-h-0 flex-col; max-height: calc(100dvh - 1rem); }
+  .availability-header { @apply flex shrink-0 items-start justify-between gap-3 border-b border-line p-4 sm:px-6 sm:py-5; }
+  .availability-header h2 { @apply text-lg font-semibold sm:text-xl; }
+  .availability-icon-button { @apply inline-flex size-11 shrink-0 items-center justify-center rounded-control border border-line bg-white text-ink hover:bg-soft disabled:opacity-40; }
+  .availability-body { @apply min-h-0 overflow-y-auto overscroll-contain p-3 sm:p-6; }
+  .availability-toolbar { @apply grid min-w-0 grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center gap-2 sm:flex; }
+  .availability-current { @apply col-span-2 sm:col-auto; }
+  .availability-toolbar .field { @apply min-h-11 px-2 py-2 text-sm sm:px-3; }
+  .availability-toolbar .btn-secondary { @apply min-h-11 px-3 py-2 text-sm; }
+  .availability-loading { @apply flex min-h-64 items-center justify-center gap-3 text-sm text-muted; }
+  .availability-calendar { @apply mt-4 w-full table-fixed border-separate border-spacing-0 overflow-hidden rounded-control border border-line text-sm tabular-nums; }
+  .availability-calendar caption { @apply mb-3 text-left text-base font-semibold; }
+  .availability-calendar th { @apply border-b border-line bg-soft py-2 text-center text-xs font-medium text-muted; }
+  .availability-calendar abbr { @apply no-underline; }
+  .availability-calendar td { @apply min-w-0 border-b border-r border-line p-0 align-top; }
+  .availability-calendar td:last-child { @apply border-r-0; }
+  .availability-calendar tr:last-child td { @apply border-b-0; }
+  .availability-outside { @apply bg-soft/60; }
+  .availability-free { color: var(--color-success); background: color-mix(in srgb, var(--color-success) 5%, white); }
+  .availability-partial { color: var(--color-warning); background: color-mix(in srgb, var(--color-warning) 5%, white); }
+  .availability-full { color: var(--color-error); background: color-mix(in srgb, var(--color-error) 4%, white); }
+  .availability-day { @apply flex min-h-16 w-full min-w-0 flex-col justify-between gap-3 p-1 text-left hover:brightness-95 sm:min-h-20 sm:p-2.5; }
+  .availability-day[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--color-ink), inset 0 -5px 0 var(--color-brand); }
+  .availability-day[aria-current=date] .availability-day-top > span:first-child { @apply underline decoration-2 underline-offset-4; }
+  .availability-day:focus-visible { outline-offset: -3px; }
+  .availability-day-top { @apply flex w-full min-w-0 items-start justify-between gap-0.5 font-semibold text-ink; }
+  .availability-day-top > span:first-child { @apply shrink-0 whitespace-nowrap; }
+  .availability-symbol { @apply shrink-0 text-[10px] sm:text-xs; color: inherit; }
+  .availability-free .availability-symbol { color: var(--color-success); }
+  .availability-partial .availability-symbol { color: var(--color-warning); }
+  .availability-full .availability-symbol { color: var(--color-error); }
+  .availability-day-count { @apply block max-w-full truncate text-xs leading-4; }
+  .availability-count-full { @apply hidden sm:inline; }
+  .availability-count-compact { @apply sm:hidden; }
+  .availability-summary { @apply mt-4 rounded-control border border-line bg-soft/50 p-3 text-sm; }
+  .availability-summary > p { @apply font-medium; }
+  .availability-legend { @apply mt-3 flex flex-wrap gap-x-5 gap-y-2 text-xs; }
+  .availability-legend li { @apply inline-flex items-center gap-1.5; }
+  .availability-legend li > span { @apply inline-flex size-5 items-center justify-center rounded border border-current font-semibold; }
+  .availability-legend-free { color: var(--color-success); }
+  .availability-legend-partial { color: var(--color-warning); }
+  .availability-legend-full { color: var(--color-error); }
+  .availability-detail { @apply mt-4 rounded-control border border-line p-3 sm:p-4; }
+  .availability-detail-heading { @apply flex flex-wrap items-center justify-between gap-2; }
+  .availability-detail h3 { @apply text-sm font-semibold; }
+  .availability-rental { @apply flex flex-wrap items-center gap-x-3 gap-y-1 py-2 text-xs text-muted; }
+  .availability-rental a { @apply inline-flex items-center gap-2 rounded-control text-ink; }
+  .availability-rules { @apply mt-4 text-xs leading-relaxed text-muted; }
+  .availability-footer { @apply flex shrink-0 justify-end border-t border-line px-4 py-3 sm:px-6; padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+  .availability-footer button { @apply min-h-11 py-2 text-sm; }
+  .admin-fleet-availability-actions { @apply col-span-full flex min-w-0 flex-wrap items-center gap-2 sm:col-span-1; }
+  .admin-fleet-availability-actions > button { @apply inline-flex items-center gap-2 rounded-control text-sm font-semibold; }
+}

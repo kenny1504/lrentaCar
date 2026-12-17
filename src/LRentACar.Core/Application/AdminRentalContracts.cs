@@ -5,11 +5,13 @@ public sealed class RentalListFilter
     public const int ResultsPerPage = 25;
     public string? Search { get; set; }
     public string? Status { get; set; }
+    public Guid? CustomerId { get; set; }
     public int Page { get; set; } = 1;
 }
 
 public sealed record RentalListItem(Guid Id, string Number, string Status, DateTime CreatedAtUtc, string CustomerName,
-    string VehicleName, DateOnly PickupDate, DateOnly ReturnDate, string Currency, decimal Total, long? ReservationId);
+    string VehicleName, DateOnly PickupDate, DateOnly ReturnDate, string Currency, decimal Total, long? ReservationId,
+    string? VehiclePlate = null);
 public sealed record RentalListPage(IReadOnlyList<RentalListItem> Items, int TotalCount, int PageNumber, int PageSize)
 {
     public int TotalPages => TotalCount == 0 ? 1 : (TotalCount - 1) / PageSize + 1;
@@ -22,7 +24,7 @@ public sealed record RentalDocumentSnapshot(Guid Id, CustomerDocumentKind Kind, 
 public sealed record RentalDetail(Guid Id, string Number, string Status, DateTime CreatedAtUtc, DateTime UpdatedAtUtc,
     long? ReservationId, Guid CustomerId, ReservationQuote Quote, RentalCustomerSnapshot Customer,
     IReadOnlyList<RentalDocumentSnapshot> Documents, string Notes, byte[] RowVersion,
-    IReadOnlyList<RentalAdditionalCharge>? AdditionalCharges = null)
+    IReadOnlyList<RentalAdditionalCharge>? AdditionalCharges = null, Guid? VehicleUnitId = null, string? VehiclePlate = null)
 {
     public IReadOnlyList<RentalAdditionalCharge> AdditionalCharges { get; init; } = Array.AsReadOnly(AdditionalCharges?.ToArray() ?? []);
     public decimal AdditionalChargesTotal => RentalAdditionalCharges.Total(AdditionalCharges);
@@ -31,13 +33,17 @@ public sealed record RentalDetail(Guid Id, string Number, string Status, DateTim
 }
 public sealed record RentalSubmission(Guid SubmissionId, Guid CustomerId, long? ReservationId, ReservationSelection Selection,
     decimal ExpectedUnitPrice, decimal ExpectedTotal, decimal? ExpectedDepositUsd, bool? ExpectedInsuranceIncluded, string Notes,
-    IReadOnlyList<RentalAdditionalCharge>? AdditionalCharges = null);
+    IReadOnlyList<RentalAdditionalCharge>? AdditionalCharges = null, Guid? VehicleUnitId = null);
+
+public sealed record RentalVehicleUnitOption(Guid Id, string Plate);
 
 public interface IAdminRentalService
 {
     Task<RentalListPage> GetRentalsAsync(RentalListFilter? filter = null, CancellationToken ct = default);
     Task<RentalDetail?> GetRentalAsync(Guid id, CancellationToken ct = default);
     Task<ReservationQuote> GetQuoteAsync(ReservationSelection selection, long? reservationId = null, CancellationToken ct = default);
+    Task<IReadOnlyList<RentalVehicleUnitOption>> GetAvailableVehicleUnitsAsync(Guid vehicleId, DateOnly pickupDate,
+        DateOnly returnDate, CancellationToken ct = default);
     Task<Guid> CreateRentalAsync(RentalSubmission submission, CancellationToken ct = default);
     Task UpdateAdditionalChargesAsync(Guid id, IReadOnlyList<RentalAdditionalCharge> charges, byte[] rowVersion, CancellationToken ct = default);
     Task ChangeStatusAsync(Guid id, string status, byte[] rowVersion, CancellationToken ct = default);

@@ -72,13 +72,16 @@ public sealed class RentalCatalogService(
     {
         await using var db = await contextFactory.CreateDbContextAsync(ct);
         return await db.Vehicles.AsNoTracking().Include(v => v.Photos.OrderBy(p => p.SortOrder))
-            .OrderBy(v => v.SortOrder).ThenBy(v => v.Name).ToListAsync(ct);
+            .Include(v => v.Units.Where(unit => unit.IsActive).OrderBy(unit => unit.Plate))
+            .AsSplitQuery().OrderBy(v => v.SortOrder).ThenBy(v => v.Name).ToListAsync(ct);
     }
 
     public async Task<Vehicle?> GetVehicleAsync(Guid id, CancellationToken ct = default)
     {
         await using var db = await contextFactory.CreateDbContextAsync(ct);
-        return await db.Vehicles.AsNoTracking().Include(v => v.Photos.OrderBy(p => p.SortOrder)).SingleOrDefaultAsync(v => v.Id == id, ct);
+        return await db.Vehicles.AsNoTracking().Include(v => v.Photos.OrderBy(p => p.SortOrder))
+            .Include(v => v.Units.Where(unit => unit.IsActive).OrderBy(unit => unit.Plate))
+            .AsSplitQuery().SingleOrDefaultAsync(v => v.Id == id, ct);
     }
 
     public async Task<Guid> SaveVehicleAsync(Vehicle vehicle, CancellationToken ct = default)
@@ -90,6 +93,12 @@ public sealed class RentalCatalogService(
         vehicle.Transmission = Clean(vehicle.Transmission);
         vehicle.Drivetrain = Clean(vehicle.Drivetrain);
         vehicle.Fuel = Clean(vehicle.Fuel);
+        foreach (var unit in vehicle.Units.Where(unit => unit.IsActive))
+        {
+            unit.Plate = Clean(unit.Plate).ToUpperInvariant();
+            unit.NormalizedPlate = VehiclePlatePolicy.Normalize(unit.Plate);
+            unit.VehicleId = vehicle.Id;
+        }
         vehicle.Slug = CreateSlug(string.IsNullOrWhiteSpace(vehicle.Slug) ? vehicle.Name : vehicle.Slug);
         Validate(vehicle);
         if (string.IsNullOrWhiteSpace(vehicle.Slug))
@@ -105,11 +114,13 @@ public sealed class RentalCatalogService(
         if (vehicle.IsPublished && !await db.VehiclePhotos.AnyAsync(p => p.VehicleId == vehicle.Id, ct))
             throw new CatalogValidationException("Guarda el vehículo como borrador y agrega una fotografía antes de publicarlo.");
 
-        var existing = await db.Vehicles.SingleOrDefaultAsync(v => v.Id == vehicle.Id, ct);
+        var existing = await db.Vehicles.Include(v => v.Units).SingleOrDefaultAsync(v => v.Id == vehicle.Id, ct);
+        await ValidateUnitOwnershipAsync(db, vehicle, ct);
         if (existing is null)
         {
             // Images are attached only through AddPhotoAsync after storage validation.
             vehicle.Photos = [];
+            vehicle.Units = vehicle.Units.Where(unit => unit.IsActive).ToList();
             db.Vehicles.Add(vehicle);
         }
         else
@@ -117,10 +128,63 @@ public sealed class RentalCatalogService(
             if (vehicle.Quantity < existing.Quantity)
                 await ValidateQuantityReductionAsync(db, vehicle, ct);
             db.Entry(existing).CurrentValues.SetValues(vehicle);
+            await UpdateUnitsAsync(db, existing, vehicle.Units.Where(unit => unit.IsActive).ToArray(), ct);
         }
         await SaveChangesAsync(db, ct);
         await transaction.CommitAsync(ct);
         return vehicle.Id;
+    }
+
+    private static async Task ValidateUnitOwnershipAsync(RentalsDbContext db, Vehicle vehicle, CancellationToken ct)
+    {
+        var units = vehicle.Units.Where(unit => unit.IsActive).ToArray();
+        var ids = units.Select(unit => unit.Id).ToArray();
+        var plates = units.Select(unit => unit.NormalizedPlate).ToArray();
+        if (await db.VehicleUnits.AnyAsync(unit => unit.VehicleId != vehicle.Id && ids.Contains(unit.Id), ct))
+            throw new CatalogValidationException(VehiclePlateText.Get("UnitsChanged"));
+        if (await db.VehicleUnits.AnyAsync(unit => unit.VehicleId != vehicle.Id && plates.Contains(unit.NormalizedPlate), ct))
+            throw new CatalogValidationException(VehiclePlateText.Get("PlateDuplicate"));
+    }
+
+    private static async Task UpdateUnitsAsync(RentalsDbContext db, Vehicle vehicle,
+        IReadOnlyList<VehicleUnit> submittedUnits, CancellationToken ct)
+    {
+        var retainedIds = new HashSet<Guid>();
+        var changedUnits = new List<VehicleUnit>();
+        foreach (var submitted in submittedUnits)
+        {
+            var stored = vehicle.Units.SingleOrDefault(unit => unit.Id == submitted.Id)
+                ?? vehicle.Units.SingleOrDefault(unit => !unit.IsActive && unit.NormalizedPlate == submitted.NormalizedPlate);
+            if (stored is null)
+            {
+                stored = new VehicleUnit { Id = submitted.Id, VehicleId = vehicle.Id };
+                vehicle.Units.Add(stored);
+            }
+            // Reactivating a retired plate keeps its physical identity in the editor too.
+            submitted.Id = stored.Id;
+            if (!retainedIds.Add(stored.Id))
+                throw new CatalogValidationException(VehiclePlateText.Get("UnitsChanged"));
+            if (stored.IsActive && stored.Plate != submitted.Plate)
+                changedUnits.Add(stored);
+            stored.Plate = submitted.Plate;
+            stored.NormalizedPlate = submitted.NormalizedPlate;
+            stored.IsActive = true;
+        }
+
+        foreach (var removed in vehicle.Units.Where(unit => unit.IsActive && !retainedIds.Contains(unit.Id)))
+        {
+            changedUnits.Add(removed);
+            removed.IsActive = false;
+        }
+        var changedIds = changedUnits.Select(unit => unit.Id).ToArray();
+        var today = BusinessCalendar.Today.ToDateTime(TimeOnly.MinValue);
+        if (changedIds.Length > 0 && await db.RentalServices.AnyAsync(rental => rental.Status == RentalStatuses.Confirmed
+            && rental.ReturnAt > today && rental.VehicleUnitId.HasValue && changedIds.Contains(rental.VehicleUnitId.Value), ct))
+            throw new CatalogValidationException(VehiclePlateText.Get("UnitCommitted"));
+
+        var activePlates = vehicle.Units.Where(unit => unit.IsActive).Select(unit => unit.NormalizedPlate).ToHashSet(StringComparer.Ordinal);
+        if (vehicle.Units.Any(unit => !unit.IsActive && activePlates.Contains(unit.NormalizedPlate)))
+            throw new CatalogValidationException(VehiclePlateText.Get("PlateDuplicate"));
     }
 
     private static async Task ValidateQuantityReductionAsync(RentalsDbContext db, Vehicle vehicle, CancellationToken ct)
@@ -141,8 +205,11 @@ public sealed class RentalCatalogService(
         await using (var db = await contextFactory.CreateDbContextAsync(ct))
         {
             await using var transaction = await db.Database.BeginTransactionAsync(ct);
+            await RentalVehicleLock.AcquireAsync(db, id, ct);
             var vehicle = await db.Vehicles.Include(v => v.Photos).SingleOrDefaultAsync(v => v.Id == id, ct);
             if (vehicle is null) return;
+            if (await db.RentalServices.AnyAsync(rental => rental.VehicleId == id, ct))
+                throw new CatalogValidationException(VehiclePlateText.Get("DeleteVehicleWithRentals"));
             photoPaths = vehicle.Photos.Select(photo => photo.Path).ToList();
             db.Vehicles.Remove(vehicle);
             await SaveChangesAsync(db, ct);
@@ -359,6 +426,11 @@ public sealed class RentalCatalogService(
     private static async Task SaveChangesAsync(RentalsDbContext db, CancellationToken ct)
     {
         try { await db.SaveChangesAsync(ct); }
+        catch (DbUpdateException exception) when (exception.InnerException is Microsoft.Data.SqlClient.SqlException { Number: 2601 or 2627 } sqlException
+            && sqlException.Message.Contains("IX_VehicleUnits_NormalizedPlate", StringComparison.Ordinal))
+        {
+            throw new CatalogValidationException(VehiclePlateText.Get("PlateDuplicate"));
+        }
         catch (DbUpdateException exception) when (exception.InnerException is Microsoft.Data.SqlClient.SqlException { Number: 2601 or 2627 or 547 })
         {
             throw new CatalogValidationException("El registro cambió o entra en conflicto con otro. Recarga la página y revisa los datos.");

@@ -7,6 +7,7 @@ public sealed class RentalsDbContext(DbContextOptions<RentalsDbContext> options)
 {
     public DbSet<Vehicle> Vehicles => Set<Vehicle>();
     public DbSet<VehiclePhoto> VehiclePhotos => Set<VehiclePhoto>();
+    public DbSet<VehicleUnit> VehicleUnits => Set<VehicleUnit>();
     public DbSet<Category> Categories => Set<Category>();
     public DbSet<BusinessSettings> BusinessSettings => Set<BusinessSettings>();
     public DbSet<Location> Locations => Set<Location>();
@@ -29,6 +30,7 @@ public sealed class RentalsDbContext(DbContextOptions<RentalsDbContext> options)
             entity.HasIndex(v => new { v.IsPublished, v.CategoryId });
             entity.HasOne<Category>().WithMany().HasForeignKey(v => v.CategoryId).OnDelete(DeleteBehavior.Restrict);
             entity.HasMany(v => v.Photos).WithOne().HasForeignKey(p => p.VehicleId).OnDelete(DeleteBehavior.Cascade);
+            entity.HasMany(v => v.Units).WithOne().HasForeignKey(unit => unit.VehicleId).OnDelete(DeleteBehavior.Cascade);
             entity.Property(v => v.Quantity).HasDefaultValue(1);
             entity.ToTable(table => table.HasCheckConstraint("CK_Vehicles_Quantity", "[Quantity] >= 1"));
             // SQL Server stores explicit currency amounts as exact decimal values.
@@ -37,6 +39,15 @@ public sealed class RentalsDbContext(DbContextOptions<RentalsDbContext> options)
             // Nullable storage preserves legacy rows until their policies are configured.
             entity.Property(v => v.MinimumRentalDays).IsRequired(false);
             entity.Property(v => v.DepositUsd).HasPrecision(18, 2).IsRequired(false);
+        });
+
+        modelBuilder.Entity<VehicleUnit>(entity =>
+        {
+            entity.Property(unit => unit.Plate).HasMaxLength(VehiclePlatePolicy.MaxPlateLength).IsRequired();
+            entity.Property(unit => unit.NormalizedPlate).HasMaxLength(VehiclePlatePolicy.MaxPlateLength).IsRequired();
+            entity.HasIndex(unit => unit.NormalizedPlate).IsUnique();
+            entity.HasIndex(unit => new { unit.VehicleId, unit.IsActive });
+            entity.ToTable(table => table.HasCheckConstraint("CK_VehicleUnits_Plate", "LEN(LTRIM(RTRIM([Plate]))) > 0 AND LEN([NormalizedPlate]) > 0"));
         });
 
         modelBuilder.Entity<Category>().HasIndex(c => c.Slug).IsUnique();

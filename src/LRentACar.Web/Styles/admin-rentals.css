@@ -1,5 +1,5 @@
 @layer components {
-  .rental-editor-grid { @apply grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1.8fr)_minmax(340px,1fr)]; }
+  .rental-editor-grid { @apply grid min-w-0 items-start gap-6 xl:grid-cols-[minmax(0,1.8fr)_minmax(320px,1fr)]; }
   .rental-summary-sidebar { @apply xl:sticky xl:top-6; }
   .rental-review-actions { @apply grid gap-3; }
   .rental-summary-amounts dd { font-variant-numeric: tabular-nums; }
@@ -9,4 +9,30 @@
   .reservation-admin-search > .reservation-admin-status-filter { @apply w-full max-w-xs; }
   .rental-document-links { @apply mt-4 divide-y divide-line; }
   .rental-document-links > li { @apply flex min-w-0 flex-wrap items-center justify-between gap-3 py-3 text-sm; }
+  .rental-page-heading { @apply border-b border-line pb-6; }
+  .rental-form-surface { @apply min-w-0 rounded-xl border border-line bg-white; }
+  .rental-form-group { @apply min-w-0 border-b border-line p-5 last:border-b-0 sm:p-6; scroll-margin-top: 1.5rem; }
+  .rental-group-header { @apply mb-5 flex min-w-0 flex-wrap items-center justify-between gap-3; }
+  .rental-group-header .panel-heading { @apply mb-0 flex min-w-0 items-center gap-2.5; }
+  .rental-group-number { @apply inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-soft text-xs font-semibold; }
+  .rental-inline-action { @apply min-h-11 px-3 py-2 text-sm; }
+  .rental-group-help { @apply mt-3 text-sm leading-relaxed text-muted; }
+  .rental-fields-grid { @apply grid min-w-0 gap-4 sm:grid-cols-2; }
+  .rental-customer-summary { @apply mt-4 flex min-w-0 flex-wrap items-center justify-between gap-3 border-t border-line pt-4; overflow-wrap: anywhere; }
+  .rental-customer-file-actions { @apply flex min-w-0 flex-wrap items-center gap-2; }
+  .rental-summary-surface { @apply min-w-0 rounded-xl border border-line bg-white; }
+  .rental-summary-surface > .admin-panel { @apply rounded-none border-0 p-5; }
+  .rental-summary-empty { @apply p-5; }
+  .rental-summary-empty .panel-heading { @apply mb-3; }
+  .rental-summary-surface .rental-review-actions { @apply border-t border-line p-5; }
+  .rental-summary-surface .btn-primary, .rental-summary-surface .btn-secondary { @apply text-sm; }
+  .rental-empty-amounts { @apply mt-5 space-y-3 border-t border-line pt-4 text-sm; }
+  .rental-empty-amounts > div { @apply flex min-w-0 justify-between gap-3; }
+  .rental-empty-amounts dt { @apply text-muted; }
+  .rental-empty-amounts dd { @apply shrink-0 font-semibold tabular-nums; }
+  .rental-empty-amounts > .rental-empty-total { @apply border-t border-line pt-4 font-semibold; }
+  .rental-empty-total dt { @apply text-ink; }
+  .rental-search-error { @apply mt-2 text-sm text-error; }
+  .rental-new-editor .field-label { @apply leading-5; }
+  .rental-new-editor .rental-charges-toolbar .panel-heading { @apply flex items-center gap-2.5; }
 }

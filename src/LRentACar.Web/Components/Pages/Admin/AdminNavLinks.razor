@@ -3,7 +3,7 @@
 <NavLink href="/admin" Match="NavLinkMatch.All" class="@VehicleLinkClass"><AdminIcon Name="car" />@PublicText.Get("Vehículos")</NavLink>
 <NavLink href="/admin/reservas" class="admin-nav-link"><AdminIcon Name="calendar" />@ReservationAdminText.Get("Reservations")</NavLink>
 <NavLink href="@RentalAdminText.Url("/admin/contrataciones")" class="admin-nav-link"><AdminIcon Name="business" />@RentalAdminText.Get("Rentals")</NavLink>
-<NavLink href="@RentalAdminText.Url("/admin/clientes")" class="admin-nav-link"><AdminIcon Name="customers" />@RentalAdminText.Get("ClientDirectory")</NavLink>
+<NavLink href="@RentalAdminText.Url("/admin/clientes")" class="@CustomerLinkClass" aria-current="@(IsCustomerRoute ? "page" : null)"><AdminIcon Name="customers" />@RentalAdminText.Get("ClientDirectory")</NavLink>
 <NavLink href="/admin/explorar" class="admin-nav-link"><AdminIcon Name="location" />@ExploreText.Get("Explorar")</NavLink>
 <NavLink href="/admin/negocio" class="admin-nav-link"><AdminIcon Name="business" />@PublicText.Get("Negocio")</NavLink>
 <NavLink href="/admin/ubicaciones" class="admin-nav-link"><AdminIcon Name="location" />@PublicText.Get("Ubicaciones")</NavLink>
@@ -11,6 +11,9 @@
 <NavLink href="/admin/categorias" class="admin-nav-link"><AdminIcon Name="layers" />@PublicText.Get("Categorías")</NavLink>
 
 @code {
+    private bool IsCustomerRoute => Navigation.ToBaseRelativePath(Navigation.Uri).Split('?')[0] is var path
+        && (path.Equals("admin/clientes", StringComparison.OrdinalIgnoreCase) || path.StartsWith("admin/clientes/", StringComparison.OrdinalIgnoreCase));
+    private string CustomerLinkClass => "admin-nav-link" + (IsCustomerRoute ? " active" : string.Empty);
     private string VehicleLinkClass => "admin-nav-link" +
         (Navigation.ToBaseRelativePath(Navigation.Uri).StartsWith("admin/vehiculos", StringComparison.OrdinalIgnoreCase) ? " active" : string.Empty);
 }

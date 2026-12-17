@@ -1,12 +1,20 @@
 <section class="admin-panel admin-form-section" aria-labelledby="@HeadingId">
-    <h2 id="@HeadingId" class="panel-heading">@RentalAdminText.Get("Summary")</h2>
+    <h2 id="@HeadingId" class="panel-heading">@RentalAdminText.Get(Compact ? "ContractSummary" : "Summary")</h2>
     <p class="mt-4 font-semibold">@Quote.VehicleName</p>
+    @if (Compact)
+    {
+        <p class="mt-1 text-sm text-muted">@ReservationAdminText.Date(DateOnly.FromDateTime(Quote.PickupAt)) — @ReservationAdminText.Date(DateOnly.FromDateTime(Quote.ReturnAt))</p>
+        <p class="mt-2 text-sm text-muted">@CatalogDisplay.Price(Quote.UnitPrice, Quote.Currency) @CatalogDisplay.Period(Quote.Period) · @RentalAdminText.Get("RentalUnitCount", Quote.RentalUnits)</p>
+    }
     <dl class="reservation-admin-data rental-summary-amounts">
+        @if (!Compact)
+        {
         <div><dt>@RentalAdminText.Get("Rate") @CatalogDisplay.Period(Quote.Period)</dt><dd>@CatalogDisplay.Price(Quote.UnitPrice, Quote.Currency)</dd></div>
         <div><dt>@RentalAdminText.Get("Units")</dt><dd>@Quote.RentalUnits.ToString("N0", CultureInfo.CurrentCulture)</dd></div>
+        }
         <div><dt>@RentalAdminText.Get("Total")</dt><dd>@CatalogDisplay.Price(Quote.Total, Quote.Currency)</dd></div>
         <div><dt>@RentalAdminText.Get("AdditionalChargesTotal")</dt><dd>@CatalogDisplay.Price(RentalAdditionalCharges.Total(AdditionalCharges), Quote.Currency)</dd></div>
-        <div><dt>@RentalAdminText.Get("ServiceTotal")</dt><dd>@CatalogDisplay.Price(ServiceTotal, Quote.Currency)</dd></div>
+        @if (!Compact || AdditionalCharges.Count > 0) {<div><dt>@RentalAdminText.Get("ServiceTotal")</dt><dd>@CatalogDisplay.Price(ServiceTotal, Quote.Currency)</dd></div>}
         <div><dt>@RentalAdminText.Get("Deposit")</dt><dd>@(Quote.DepositUsd is { } deposit ? CatalogDisplay.Price(deposit, "USD") : RentalAdminText.Get("Unspecified"))</dd></div>
         <div><dt>@RentalAdminText.Get("Insurance")</dt><dd>@RentalAdminText.Get(Quote.InsuranceIncluded switch { true => "Included", false => "NotIncluded", _ => "Unspecified" })</dd></div>
         <div class="reservation-admin-total">
@@ -45,6 +53,7 @@
 @code {
     [Parameter, EditorRequired] public ReservationQuote Quote { get; set; } = default!;
     [Parameter] public string HeadingId { get; set; } = "rental-summary";
+    [Parameter] public bool Compact { get; set; }
     [Parameter] public IReadOnlyList<RentalAdditionalCharge> AdditionalCharges { get; set; } = [];
     private decimal ServiceTotal => RentalAdditionalCharges.ServiceTotal(Quote, AdditionalCharges);
     private ReservationPaymentTotals PaymentTotals => ReservationPaymentTotals.Calculate(Quote.Currency, ServiceTotal, Quote.DepositUsd);

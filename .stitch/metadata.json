@@ -6,6 +6,27 @@
   "title": "L Rent A Car · Modernización UI/UX · Propuesta",
   "screens": [
     {
+      "slug": "customer-rental-history",
+      "name": "projects/10043224681305327462/screens/a391c8c7f16b418fbc0500238e6f2f3b",
+      "sessionId": "13097891015431806787",
+      "title": "Historial de contrataciones — Clientes | L Rent A Car",
+      "deviceType": "DESKTOP",
+      "status": "implemented-existing-identity-local-browser-validated-no-deployment",
+      "html": "designs/customer-rental-history.html",
+      "screenshot": "designs/customer-rental-history.png",
+      "syncedWithStitch": false
+    },
+    {
+      "slug": "vehicle-availability-month",
+      "name": "projects/10043224681305327462/screens/18288e5beb434ea19bad290f909c7fcd",
+      "title": "Comprobar disponibilidad — Vehículos | L Rent A Car",
+      "deviceType": "DESKTOP",
+      "status": "implemented-existing-identity-local-browser-qa-complete-no-deployment",
+      "html": "designs/vehicle-availability-month.html",
+      "screenshot": "designs/vehicle-availability-month.png",
+      "syncedWithStitch": false
+    },
+    {
       "slug": "home-personality-yellow",
       "name": "projects/10043224681305327462/screens/d75727a0c200459d82be14998d4ecb30",
       "title": "L Rent A Car — Inicio y 13 años",
@@ -505,6 +526,16 @@
       "sessionId": "9834900212506659872",
       "syncedWithStitch": true,
       "verification": "../docs/contracting-ux-review.md"
+    },
+    {
+      "slug": "rental-form-redesign",
+      "name": "projects/10043224681305327462/screens/6e793d67a9f84026a7ce23d6490e4df5",
+      "title": "Nueva contratación — Rediseño operativo",
+      "deviceType": "DESKTOP",
+      "status": "implemented-locally-browser-reviewed-with-memory-no-deployment",
+      "html": "designs/rental-form-redesign.html",
+      "screenshot": "designs/rental-form-redesign.png",
+      "syncedWithStitch": false
     }
   ],
   "activeRevision": 2,

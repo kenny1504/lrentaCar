@@ -1,0 +1,115 @@
+@implements IDisposable
+
+@{ var units = ActiveUnits; }
+<section class="sm:col-span-2 min-w-0 border-t border-line pt-4" aria-labelledby="vehicle-plates-title" aria-describedby="vehicle-plates-help">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 id="vehicle-plates-title" class="text-base font-semibold">@VehiclePlateAdminText.Get("Title")</h3>
+        <span class="text-sm text-muted" role="status">@VehiclePlateAdminText.Get("Progress", units.Count(unit => !string.IsNullOrWhiteSpace(unit.Plate)), Vehicle.Quantity)</span>
+    </div>
+    <p id="vehicle-plates-help" class="mt-2 text-sm text-muted">@VehiclePlateAdminText.Get("Help")</p>
+    @if (units.Count > Vehicle.Quantity && Vehicle.Quantity > 0)
+    {
+        <p class="mt-3 text-sm font-semibold text-warning" role="status">@VehiclePlateAdminText.Get("RemoveHelp", Vehicle.Quantity)</p>
+    }
+    <div class="mt-4 space-y-3">
+        @for (var index = 0; index < units.Count; index++)
+        {
+            var unit = units[index];
+            var number = index + 1;
+            var fieldId = $"vehicle-plate-{unit.Id:N}";
+            var error = RowError(unit);
+            <div class="min-w-0" @key="unit.Id">
+                <label class="field-label" for="@fieldId">@VehiclePlateAdminText.Get("UnitLabel", number)</label>
+                <div class="flex items-start gap-2">
+                    <input id="@fieldId" name="@fieldId" type="text" class="field min-w-0 flex-1 uppercase @(error is not null ? "invalid" : "")" value="@unit.Plate" @oninput="args => PlateChanged(unit, args)" @onblur="() => TouchUnit(unit)" maxlength="@VehiclePlatePolicy.MaxPlateLength" autocomplete="off" spellcheck="false" autocapitalize="characters" translate="no" required aria-invalid="@(error is not null ? "true" : "false")" aria-describedby="@($"{fieldId}-error vehicle-plates-help")" />
+                    @if (units.Count > Vehicle.Quantity && Vehicle.Quantity > 0)
+                    {
+                        <button type="button" class="btn-secondary shrink-0" @onclick="() => RemoveUnit(unit)" aria-label="@VehiclePlateAdminText.Get("RemoveLabel", number)">@VehiclePlateAdminText.Get("Remove")</button>
+                    }
+                </div>
+                <div id="@($"{fieldId}-error")" aria-live="polite">
+                    @if (error is not null)
+                    { <p class="validation-message">@error</p> }
+                </div>
+            </div>
+        }
+    </div>
+    @if (units.Count < Vehicle.Quantity)
+    {
+        <p class="mt-3 text-sm text-muted">@VehiclePlateAdminText.Get("MoreNeeded", Vehicle.Quantity - units.Count)</p>
+        <button type="button" class="btn-secondary mt-3" @onclick="AddMoreRows">@VehiclePlateAdminText.Get("AddMore")</button>
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public Vehicle Vehicle { get; set; } = default!;
+    [CascadingParameter] private EditContext? FormContext { get; set; }
+    private EditContext? _subscribedContext;
+    private Vehicle? _previousVehicle;
+    private int _previousQuantity;
+    private bool _showValidation;
+    private readonly HashSet<Guid> _touchedUnits = [];
+    private List<VehicleUnit> ActiveUnits => Vehicle.Units.Where(unit => unit.IsActive).ToList();
+
+    protected override void OnParametersSet()
+    {
+        if (_subscribedContext != FormContext)
+        {
+            if (_subscribedContext is not null) _subscribedContext.OnValidationRequested -= ValidateRows;
+            _subscribedContext = FormContext;
+            if (_subscribedContext is not null) _subscribedContext.OnValidationRequested += ValidateRows;
+        }
+        if (_previousVehicle != Vehicle || _previousQuantity != Vehicle.Quantity)
+        {
+            if (_previousVehicle != Vehicle) { _showValidation = false; _touchedUnits.Clear(); }
+            _previousVehicle = Vehicle;
+            _previousQuantity = Vehicle.Quantity;
+            AddRows();
+        }
+    }
+
+    private void AddRows()
+    {
+        // Keep accidental huge quantities from allocating an unbounded form in a single render.
+        var missing = (long)Vehicle.Quantity - ActiveUnits.Count;
+        for (var index = 0; index < Math.Min(missing, 100); index++)
+            Vehicle.Units.Add(new VehicleUnit { VehicleId = Vehicle.Id });
+    }
+
+    private void AddMoreRows()
+    {
+        AddRows();
+        FormContext?.NotifyFieldChanged(new FieldIdentifier(Vehicle, nameof(Vehicle.Units)));
+    }
+
+    private void PlateChanged(VehicleUnit unit, ChangeEventArgs args)
+    {
+        unit.Plate = args.Value?.ToString() ?? string.Empty;
+        FormContext?.NotifyFieldChanged(new FieldIdentifier(Vehicle, nameof(Vehicle.Units)));
+    }
+
+    private void RemoveUnit(VehicleUnit unit)
+    {
+        if (Vehicle.Quantity < 1 || ActiveUnits.Count <= Vehicle.Quantity) return;
+        Vehicle.Units.Remove(unit);
+        FormContext?.NotifyFieldChanged(new FieldIdentifier(Vehicle, nameof(Vehicle.Units)));
+    }
+
+    private string? RowError(VehicleUnit unit)
+    {
+        if (!_showValidation && !_touchedUnits.Contains(unit.Id)) return null;
+        if (string.IsNullOrWhiteSpace(unit.Plate)) return VehiclePlateText.Get("PlateRequired");
+        if (!VehiclePlatePolicy.IsValid(unit.Plate)) return VehiclePlateText.Get("PlateInvalid", VehiclePlatePolicy.MaxPlateLength);
+        var normalized = VehiclePlatePolicy.Normalize(unit.Plate);
+        return ActiveUnits.Count(other => VehiclePlatePolicy.Normalize(other.Plate) == normalized) > 1
+            ? VehiclePlateText.Get("PlateDuplicate") : null;
+    }
+
+    private void ValidateRows(object? sender, ValidationRequestedEventArgs args) => _showValidation = true;
+    private void TouchUnit(VehicleUnit unit) => _touchedUnits.Add(unit.Id);
+
+    public void Dispose()
+    {
+        if (_subscribedContext is not null) _subscribedContext.OnValidationRequested -= ValidateRows;
+    }
+}

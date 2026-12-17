@@ -181,7 +181,7 @@
     <value>Buscar contrataciones</value>
   </data>
   <data name="SearchPlaceholder" xml:space="preserve">
-    <value>Número, cliente o vehículo…</value>
+    <value>Número, cliente, vehículo o placa…</value>
   </data>
   <data name="AllStatuses" xml:space="preserve">
     <value>Todos los estados</value>
@@ -420,4 +420,19 @@
   <data name="ChargeLimitHelp" xml:space="preserve"><value>Puedes registrar hasta {0} recargos.</value></data>
   <data name="QuoteNotReviewed" xml:space="preserve"><value>Revisa la tarifa para ver el desglose de renta, recargos y depósito.</value></data>
   <data name="ChargesNeedReview" xml:space="preserve"><value>Los recargos cambiaron. Revisa los importes antes de confirmar la contratación.</value></data>
+  <data name="NewRentalFormIntro" xml:space="preserve"><value>Selecciona el cliente, define el viaje y revisa el total.</value></data>
+  <data name="CustomerSelectLabel" xml:space="preserve"><value>Buscar y seleccionar cliente</value></data>
+  <data name="CustomerSearchPlaceholder" xml:space="preserve"><value>Nombre, teléfono o identificación…</value></data>
+  <data name="VehicleDates" xml:space="preserve"><value>Vehículo y fechas</value></data>
+  <data name="DeliveryReturn" xml:space="preserve"><value>Entrega y devolución</value></data>
+  <data name="ChargesNotes" xml:space="preserve"><value>Recargos y notas</value></data>
+  <data name="ContractSummary" xml:space="preserve"><value>Resumen de contratación</value></data>
+  <data name="SummaryEmptyHelp" xml:space="preserve"><value>Selecciona un vehículo y revisa la disponibilidad para calcular el total.</value></data>
+  <data name="SummaryAmountsPending" xml:space="preserve"><value>Importes pendientes de revisión</value></data>
+  <data name="ReviewAvailabilityTotal" xml:space="preserve"><value>Revisar disponibilidad y total</value></data>
+  <data name="ReviewingQuote" xml:space="preserve"><value>Revisando disponibilidad…</value></data>
+  <data name="ReviewDoesNotSave" xml:space="preserve"><value>La revisión calcula el total y comprueba el cupo. La contratación se guarda al confirmar.</value></data>
+  <data name="ReviewCompletedHelp" xml:space="preserve"><value>Total revisado. Comprueba el expediente del cliente y confirma la contratación.</value></data>
+  <data name="VehicleRequired" xml:space="preserve"><value>Selecciona un vehículo para revisar disponibilidad y total.</value></data>
+  <data name="RentalUnitCount" xml:space="preserve"><value>{0} unidades de renta</value></data>
 </root>

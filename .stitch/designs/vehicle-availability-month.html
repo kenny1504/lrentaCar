@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Vehículos — Administración de Flota | L Rent A Car</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+    }
+    dialog::backdrop {
+      background-color: rgba(21, 21, 21, 0.58);
+      backdrop-filter: blur(2px);
+    }
+    dialog[open] {
+      display: flex;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background-light text-neutral-900 antialiased min-h-screen flex">
+<!-- SideNavBar (Fixed Left) -->
+<aside aria-label="Navegación principal" class="hidden md:flex fixed left-0 top-0 h-full w-64 bg-white border-r border-neutral-200 flex-col justify-between p-4 z-30">
+<div>
+<div class="px-3 py-2 mb-6">
+<div class="font-display text-lg font-bold text-neutral-900 tracking-tight">L Rent A Car</div>
+<div class="text-xs text-neutral-500 mt-0.5">Panel de Administración</div>
+</div>
+<nav class="space-y-1 text-sm">
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-opacity duration-150" data-icon="event_note" href="#">
+<span class="material-symbols-outlined text-[20px]">event_note</span>
+<span>Reservas</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-opacity duration-150" data-icon="assignment" href="#">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+<span>Contrataciones</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-opacity duration-150" data-icon="group" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Clientes</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 pl-3 pr-3 bg-primary/15 text-neutral-900 font-bold border-l-2 border-primary transition-opacity duration-150" data-icon="directions_car" href="#">
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+<span>Vehículos</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-opacity duration-150" data-icon="storefront" href="#">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+<span>Negocio</span>
+</a>
+</nav>
+</div>
+<div class="pt-4 border-t border-neutral-200 space-y-1 text-sm">
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-opacity duration-150" data-icon="open_in_new" href="#">
+<span class="material-symbols-outlined text-[20px]">open_in_new</span>
+<span>Ver catálogo</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-opacity duration-150" data-icon="logout" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Cerrar sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-white border-b border-neutral-200 flex justify-between items-center w-full px-6 py-3 sticky top-0 z-20">
+<div class="flex items-center gap-3">
+<span class="font-display text-base font-semibold text-neutral-900 md:hidden">L Rent A Car</span>
+<span class="hidden md:inline text-sm text-neutral-500">Administración de Flota</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Notificaciones" class="p-2 rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-opacity duration-150" data-icon="notifications" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+</button>
+<button aria-label="Cuenta de administrador" class="p-2 rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-opacity duration-150" data-icon="account_circle" type="button">
+<span class="material-symbols-outlined text-[22px]">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Quiet Admin Body (Dimmed behind open dialog) -->
+<main class="flex-1 p-4 sm:p-6 max-w-6xl w-full mx-auto">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+<div>
+<h1 class="text-xl font-bold text-neutral-900">Vehículos</h1>
+<p class="text-sm text-neutral-600 mt-0.5">Gestión de unidades, tarifas y disponibilidad operativa.</p>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-primary text-neutral-900 font-semibold text-sm rounded-lg hover:opacity-90 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Nuevo vehículo</span>
+</button>
+</div>
+<!-- Search & Filter Bar -->
+<div class="bg-white border border-neutral-200 rounded-lg p-3 mb-4 flex flex-col sm:flex-row gap-3">
+<div class="relative flex-1">
+<span class="material-symbols-outlined text-neutral-400 text-[20px] absolute left-3 top-1/2 -translate-y-1/2">search</span>
+<input class="w-full pl-10 pr-3 py-2 text-sm border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-neutral-900" placeholder="Buscar por modelo, categoría o matrícula..." type="search"/>
+</div>
+<select class="text-sm border border-neutral-200 rounded-lg px-3 py-2 bg-white text-neutral-700">
+<option>Todas las categorías</option>
+<option>Compacto</option>
+<option>Sedán</option>
+<option>SUV</option>
+</select>
+</div>
+<!-- Compact Vehicle List -->
+<div class="bg-white border border-neutral-200 rounded-lg divide-y divide-neutral-200 overflow-hidden">
+<!-- Row 1 -->
+<div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-neutral-50">
+<div>
+<div class="flex items-center gap-2.5">
+<span class="font-semibold text-sm text-neutral-900">Vehículo de ejemplo</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-neutral-100 text-neutral-700">4 unidades</span>
+</div>
+<p class="text-xs text-neutral-500 mt-0.5">Compacto · Manual · 5 plazas</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-2 text-xs font-medium text-neutral-700 bg-white border border-neutral-200 rounded-lg hover:bg-neutral-50" type="button">
+              Editar
+            </button>
+<button class="px-3 py-2 text-xs font-semibold text-neutral-900 bg-primary/20 border border-primary/50 rounded-lg hover:bg-primary/30" id="openAvailabilityBtn" type="button">
+              Comprobar disponibilidad
+            </button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-neutral-50">
+<div>
+<div class="flex items-center gap-2.5">
+<span class="font-semibold text-sm text-neutral-900">Suzuki Swift</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-neutral-100 text-neutral-700">3 unidades</span>
+</div>
+<p class="text-xs text-neutral-500 mt-0.5">Compacto · Automático · 5 plazas</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-2 text-xs font-medium text-neutral-700 bg-white border border-neutral-200 rounded-lg hover:bg-neutral-50" type="button">
+              Editar
+            </button>
+<button class="px-3 py-2 text-xs font-semibold text-neutral-900 bg-white border border-neutral-200 rounded-lg hover:bg-neutral-50" type="button">
+              Comprobar disponibilidad
+            </button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-neutral-50">
+<div>
+<div class="flex items-center gap-2.5">
+<span class="font-semibold text-sm text-neutral-900">Suzuki Baleno</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-neutral-100 text-neutral-700">2 unidades</span>
+</div>
+<p class="text-xs text-neutral-500 mt-0.5">Hatchback · Manual · 5 plazas</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-2 text-xs font-medium text-neutral-700 bg-white border border-neutral-200 rounded-lg hover:bg-neutral-50" type="button">
+              Editar
+            </button>
+<button class="px-3 py-2 text-xs font-semibold text-neutral-900 bg-white border border-neutral-200 rounded-lg hover:bg-neutral-50" type="button">
+              Comprobar disponibilidad
+            </button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Native Semantic Modal Dialog: Comprobar disponibilidad -->
+<dialog aria-labelledby="dialogTitle" aria-modal="true" class="fixed inset-0 m-auto w-[calc(100%-1rem)] max-w-2xl max-h-[942px] bg-white text-neutral-900 rounded-xl border border-neutral-200 shadow-2xl flex-col overflow-hidden p-0 z-50" id="availabilityDialog" open="">
+<!-- Modal Header -->
+<div class="flex items-start justify-between gap-3 px-4 sm:px-6 py-4 border-b border-neutral-200 bg-white shrink-0">
+<div>
+<div class="flex flex-wrap items-center gap-2">
+<h2 class="text-base sm:text-lg font-bold text-neutral-900" id="dialogTitle">Comprobar disponibilidad</h2>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-800 border border-neutral-200">
+            4 unidades totales
+          </span>
+</div>
+<p class="text-sm text-neutral-600 mt-0.5">Vehículo de ejemplo</p>
+</div>
+<button aria-label="Cerrar diálogo" class="min-w-[44px] min-h-[44px] -mr-2 -mt-1 inline-flex items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 focus:outline-none focus:ring-2 focus:ring-neutral-900" id="closeDialogTop" type="button">
+<span aria-hidden="true" class="text-xl leading-none font-medium">×</span>
+</button>
+</div>
+<!-- Scrollable Modal Body -->
+<div class="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-4">
+<!-- Calendar Toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="flex items-center gap-1.5">
+<button aria-label="Mes anterior" class="min-h-[44px] min-w-[44px] px-2.5 inline-flex items-center justify-center gap-1 text-xs sm:text-sm font-medium text-neutral-800 bg-white border border-neutral-200 rounded-lg hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-neutral-900" id="prevMonthBtn" type="button">
+<span aria-hidden="true">←</span>
+<span class="hidden sm:inline">Mes anterior</span>
+</button>
+<input aria-label="Seleccionar mes y año" class="min-h-[44px] px-2.5 text-xs sm:text-sm font-semibold text-neutral-900 bg-white border border-neutral-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-neutral-900" id="monthPicker" type="month" value="2026-12"/>
+<button aria-label="Mes siguiente" class="min-h-[44px] min-w-[44px] px-2.5 inline-flex items-center justify-center gap-1 text-xs sm:text-sm font-medium text-neutral-800 bg-white border border-neutral-200 rounded-lg hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-neutral-900" id="nextMonthBtn" type="button">
+<span class="hidden sm:inline">Mes siguiente</span>
+<span aria-hidden="true">→</span>
+</button>
+</div>
+<button class="min-h-[44px] px-3 text-xs sm:text-sm font-medium text-neutral-800 bg-neutral-100 border border-neutral-200 rounded-lg hover:bg-neutral-200 focus:outline-none focus:ring-2 focus:ring-neutral-900" id="currentMonthBtn" type="button">
+          Este mes
+        </button>
+</div>
+<!-- Month Heading -->
+<div class="flex items-center justify-between">
+<h3 class="text-sm font-bold text-neutral-900" id="monthHeading">Diciembre 2026</h3>
+</div>
+<!-- Seven-Column Calendar Grid (Lun - Dom) -->
+<div aria-labelledby="monthHeading" class="border border-neutral-200 rounded-lg overflow-hidden bg-white" role="grid">
+<!-- Weekday Headers -->
+<div class="grid grid-cols-7 bg-neutral-50 border-b border-neutral-200 text-center" role="row">
+<div class="py-2 text-[11px] sm:text-xs font-semibold text-neutral-600" role="columnheader">Lun</div>
+<div class="py-2 text-[11px] sm:text-xs font-semibold text-neutral-600" role="columnheader">Mar</div>
+<div class="py-2 text-[11px] sm:text-xs font-semibold text-neutral-600" role="columnheader">Mié</div>
+<div class="py-2 text-[11px] sm:text-xs font-semibold text-neutral-600" role="columnheader">Jue</div>
+<div class="py-2 text-[11px] sm:text-xs font-semibold text-neutral-600" role="columnheader">Vie</div>
+<div class="py-2 text-[11px] sm:text-xs font-semibold text-neutral-600" role="columnheader">Sáb</div>
+<div class="py-2 text-[11px] sm:text-xs font-semibold text-neutral-600" role="columnheader">Dom</div>
+</div>
+<!-- Calendar Days Grid (Populated via JS for December 2026) -->
+<div class="grid grid-cols-7 divide-x divide-y divide-neutral-200" id="calendarGrid">
+<!-- Rendered by script -->
+</div>
+</div>
+<!-- Compact Summary Bar & Legend -->
+<div class="bg-neutral-50 border border-neutral-200 rounded-lg p-3 space-y-2.5">
+<div class="text-xs sm:text-sm font-semibold text-neutral-900">
+          Días con disponibilidad: 26 · Días sin cupo: 5
+        </div>
+<div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-neutral-700">
+<div class="inline-flex items-center gap-1.5">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-4 h-4 rounded bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-[10px]">✓</span>
+<span><strong>Libre</strong> (4/4 disp.)</span>
+</div>
+<div class="inline-flex items-center gap-1.5">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-4 h-4 rounded bg-amber-50 text-amber-900 border border-amber-200 font-bold text-[10px]">◐</span>
+<span><strong>Parcial</strong> (1–3/4 disp.)</span>
+</div>
+<div class="inline-flex items-center gap-1.5">
+<span aria-hidden="true" class="inline-flex items-center justify-center w-4 h-4 rounded bg-red-50 text-red-800 border border-red-200 font-bold text-[10px]">×</span>
+<span><strong>Sin cupo</strong> (0/4 disp.)</span>
+</div>
+</div>
+</div>
+<!-- Selected Day Detail Panel -->
+<div class="border border-neutral-200 rounded-lg p-3.5 bg-white" id="dayDetailPanel">
+<div class="flex flex-wrap items-center justify-between gap-2">
+<div class="text-sm font-bold text-neutral-900" id="detailDate">Martes, 15 de diciembre de 2026</div>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200" id="detailBadge">
+<span aria-hidden="true">◐</span> Parcial
+          </span>
+</div>
+<div class="mt-2 text-xs sm:text-sm text-neutral-700 flex flex-wrap gap-x-4 gap-y-1" id="detailCounts">
+<span><strong>2 unidades disponibles</strong></span>
+<span aria-hidden="true" class="text-neutral-400">·</span>
+<span>2 unidades ocupadas</span>
+</div>
+</div>
+<!-- Informational Note -->
+<p class="text-xs text-neutral-600 leading-relaxed flex items-start gap-2">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px] text-neutral-500 shrink-0 mt-0.5">info</span>
+<span>Solo las contrataciones confirmadas ocupan unidades. El día de devolución vuelve a estar disponible.</span>
+</p>
+</div>
+<!-- Modal Footer -->
+<div class="px-4 sm:px-6 py-3 border-t border-neutral-200 bg-white flex justify-end shrink-0">
+<button class="min-h-[44px] px-5 bg-neutral-900 text-white text-sm font-semibold rounded-lg hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-primary" id="closeDialogFooter" type="button">
+        Cerrar
+      </button>
+</div>
+</dialog>
+<script>
+    (function () {
+      const dialog = document.getElementById('availabilityDialog');
+      const openBtn = document.getElementById('openAvailabilityBtn');
+      const closeTop = document.getElementById('closeDialogTop');
+      const closeFooter = document.getElementById('closeDialogFooter');
+      const calendarGrid = document.getElementById('calendarGrid');
+      const detailDate = document.getElementById('detailDate');
+      const detailBadge = document.getElementById('detailBadge');
+      const detailCounts = document.getElementById('detailCounts');
+      const monthPicker = document.getElementById('monthPicker');
+      const currentMonthBtn = document.getElementById('currentMonthBtn');
+
+      const totalUnits = 4;
+      let selectedDay = 15;
+
+      // December 2026: 31 days. Starts on Tuesday (1 leading empty cell for Monday).
+      // 26 days with availability (Libre or Parcial), 5 days Sin cupo (0 disp.)
+      const decAvailability = {
+        1: 4, 2: 4, 3: 3, 4: 2, 5: 1, 6: 0, 7: 0,
+        8: 2, 9: 4, 10: 4, 11: 3, 12: 2, 13: 2, 14: 3,
+        15: 2, 16: 2, 17: 4, 18: 4, 19: 1, 20: 0, 21: 0,
+        22: 2, 23: 3, 24: 1, 25: 0, 26: 2, 27: 3, 28: 4,
+        29: 4, 30: 3, 31: 2
+      };
+
+      const weekdayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+
+      function getStateInfo(avail) {
+        if (avail === totalUnits) {
+          return {
+            label: 'Libre',
+            symbol: '&#10003;',
+            cellClass: 'bg-emerald-50/60 hover:bg-emerald-50 text-neutral-900',
+            badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+            textClass: 'text-emerald-800'
+          };
+        } else if (avail > 0) {
+          return {
+            label: 'Parcial',
+            symbol: '&#9680;',
+            cellClass: 'bg-amber-50/60 hover:bg-amber-50 text-neutral-900',
+            badgeClass: 'bg-amber-50 text-amber-900 border-amber-200',
+            textClass: 'text-amber-900'
+          };
+        } else {
+          return {
+            label: 'Sin cupo',
+            symbol: '&times;',
+            cellClass: 'bg-red-50/60 hover:bg-red-50 text-neutral-700',
+            badgeClass: 'bg-red-50 text-red-800 border-red-200',
+            textClass: 'text-red-800'
+          };
+        }
+      }
+
+      function updateDetailPanel(day) {
+        const avail = decAvailability[day];
+        const occupied = totalUnits - avail;
+        const dateObj = new Date(2026, 11, day);
+        const weekday = weekdayNames[dateObj.getDay()];
+        const info = getStateInfo(avail);
+
+        detailDate.textContent = `${weekday}, ${day} de diciembre de 2026`;
+        detailBadge.className = `inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-semibold border ${info.badgeClass}`;
+        detailBadge.innerHTML = `<span aria-hidden="true">${info.symbol}</span> ${info.label}`;
+
+        const availText = avail === 1 ? '1 unidad disponible' : `${avail} unidades disponibles`;
+        const occText = occupied === 1 ? '1 unidad ocupada' : `${occupied} unidades ocupadas`;
+        detailCounts.innerHTML = `<span><strong>${availText}</strong></span><span class="text-neutral-400" aria-hidden="true">&middot;</span><span>${occText}</span>`;
+      }
+
+      function renderCalendar() {
+        calendarGrid.innerHTML = '';
+
+        // 1 leading empty cell (Monday Nov 30)
+        const leadingEmpty = document.createElement('div');
+        leadingEmpty.className = 'min-h-[54px] sm:min-h-[64px] bg-neutral-50/70';
+        leadingEmpty.setAttribute('aria-hidden', 'true');
+        calendarGrid.appendChild(leadingEmpty);
+
+        // 31 days of December 2026
+        for (let day = 1; day <= 31; day++) {
+          const avail = decAvailability[day];
+          const info = getStateInfo(avail);
+          const isSelected = day === selectedDay;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'gridcell');
+          btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          btn.setAttribute('aria-label', `${day} de diciembre de 2026, ${avail} disponibles, ${info.label}`);
+          btn.className = `min-h-[54px] sm:min-h-[64px] p-1 sm:p-1.5 flex flex-col justify-between text-left transition-colors focus:outline-none relative ${info.cellClass} ${isSelected ? 'ring-2 ring-inset ring-neutral-900 bg-primary/20' : ''}`;
+
+          btn.innerHTML = `
+            <div class="flex items-center justify-between w-full">
+              <span class="text-xs sm:text-sm font-bold ${isSelected ? 'text-neutral-900' : ''}">${day}</span>
+              <span class="text-[10px] font-bold ${info.textClass}" aria-hidden="true">${info.symbol}</span>
+            </div>
+            <div class="text-[10px] sm:text-[11px] font-medium leading-tight ${info.textClass}">
+              ${avail} disp.
+            </div>
+            ${isSelected ? '<span class="absolute bottom-0 left-0 right-0 h-1 bg-primary" aria-hidden="true"></span>' : ''}
+          `;
+
+          btn.addEventListener('click', function () {
+            selectedDay = day;
+            renderCalendar();
+            updateDetailPanel(day);
+          });
+
+          calendarGrid.appendChild(btn);
+        }
+
+        // 3 trailing empty cells (Fri Jan 1, Sat Jan 2, Sun Jan 3) to complete 5 weeks (35 cells)
+        for (let i = 0; i < 3; i++) {
+          const trailingEmpty = document.createElement('div');
+          trailingEmpty.className = 'min-h-[54px] sm:min-h-[64px] bg-neutral-50/70';
+          trailingEmpty.setAttribute('aria-hidden', 'true');
+          calendarGrid.appendChild(trailingEmpty);
+        }
+      }
+
+      function closeDialog() {
+        dialog.close();
+      }
+
+      openBtn.addEventListener('click', function () {
+        if (!dialog.open) {
+          dialog.showModal();
+        }
+      });
+
+      closeTop.addEventListener('click', closeDialog);
+      closeFooter.addEventListener('click', closeDialog);
+
+      currentMonthBtn.addEventListener('click', function () {
+        monthPicker.value = '2026-12';
+        selectedDay = 15;
+        renderCalendar();
+        updateDetailPanel(15);
+      });
+
+      renderCalendar();
+      updateDetailPanel(selectedDay);
+    })();
+  </script>
+</body></html>

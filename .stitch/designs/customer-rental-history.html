@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Historial de contrataciones — L Rent A Car</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #f8f8f5;
+      color: #151515;
+    }
+    .font-headline {
+      font-family: 'Barlow Condensed', 'Public Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    /* Responsive stacked table for narrow screens (< 768px) */
+    @media (max-width: 767px) {
+      .responsive-table thead {
+        display: none;
+      }
+      .responsive-table,
+      .responsive-table tbody,
+      .responsive-table tr,
+      .responsive-table td {
+        display: block;
+        width: 100%;
+      }
+      .responsive-table tr {
+        border-bottom: 1px solid #dde2e5;
+        padding: 1rem;
+      }
+      .responsive-table tr:last-child {
+        border-bottom: none;
+      }
+      .responsive-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.375rem 0;
+        border: none;
+        text-align: right;
+        gap: 1rem;
+      }
+      .responsive-table td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        font-size: 0.75rem;
+        color: #4f5963;
+        text-align: left;
+        flex-shrink: 0;
+      }
+      .responsive-table td.actions-cell {
+        padding-top: 0.75rem;
+        margin-top: 0.25rem;
+        border-top: 1px dashed #dde2e5;
+        justify-content: flex-end;
+      }
+      .responsive-table td.actions-cell::before {
+        display: none;
+      }
+      .responsive-table td.actions-cell a,
+      .responsive-table td.actions-cell button {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background-light text-neutral-900 antialiased min-h-screen overflow-x-hidden">
+<!-- Mobile Header (only visible < md) -->
+<header class="md:hidden flex items-center justify-between bg-white border-b border-neutral-200 px-4 py-3 sticky top-0 z-30">
+<div class="flex items-center gap-3">
+<button aria-label="Abrir menú" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-neutral-200 text-neutral-800 hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-900" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div>
+<span class="font-headline text-lg font-bold text-neutral-900 block leading-tight">L Rent A Car</span>
+<span class="text-xs text-neutral-500 block">Panel de Administración</span>
+</div>
+</div>
+<div aria-label="Selector de idioma" class="inline-flex rounded-lg border border-neutral-200 bg-neutral-50 p-0.5 text-xs font-semibold" role="group">
+<button class="px-2.5 py-1.5 rounded bg-primary text-neutral-900" type="button">ES</button>
+<button class="px-2.5 py-1.5 rounded text-neutral-600 hover:text-neutral-900" type="button">EN</button>
+</div>
+</header>
+<!-- Mobile Backdrop -->
+<div aria-hidden="true" class="fixed inset-0 bg-neutral-900/40 z-30 hidden md:hidden" id="sidebar-backdrop"></div>
+<!-- SideNavBar (Shared Component) -->
+<aside aria-label="Navegación principal" class="fixed left-0 top-0 h-full w-64 bg-white border-r border-neutral-200 flex flex-col justify-between p-4 z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-150" id="side-nav">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center justify-between px-2 pb-5 mb-4 border-b border-neutral-200">
+<div>
+<div class="font-headline text-lg font-bold text-neutral-900 leading-tight">L Rent A Car</div>
+<div class="text-xs text-neutral-500 mt-0.5">Panel de Administración</div>
+</div>
+<button aria-label="Cerrar menú" class="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100" id="close-menu-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Primary Navigation Tabs -->
+<nav class="space-y-1 text-sm">
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-opacity duration-150" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span>Reservas</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-opacity duration-150" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span>Contrataciones</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded-r-lg font-bold text-neutral-900 border-l-2 border-primary bg-primary/15 transition-opacity duration-150" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Clientes</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-opacity duration-150" href="#">
+<span class="material-symbols-outlined">directions_car</span>
+<span>Vehículos</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-opacity duration-150" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span>Negocio</span>
+</a>
+</nav>
+</div>
+<!-- Footer Tabs -->
+<div class="pt-4 border-t border-neutral-200 space-y-1 text-sm">
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-opacity duration-150" href="#">
+<span class="material-symbols-outlined">open_in_new</span>
+<span>Ver catálogo</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded-lg text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900 transition-opacity duration-150" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Cerrar sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:pl-64 min-h-screen">
+<div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+<!-- Encabezado compacto superior -->
+<header class="mb-6">
+<div class="flex items-center justify-between gap-4 mb-2">
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 hover:text-neutral-900 focus:outline-none focus:underline" href="#">
+<span>← Volver a clientes</span>
+</a>
+<div aria-label="Selector de idioma" class="hidden md:inline-flex rounded-lg border border-neutral-200 bg-white p-0.5 text-xs font-semibold" role="group">
+<button class="px-2.5 py-1 rounded bg-primary text-neutral-900" type="button">ES</button>
+<button class="px-2.5 py-1 rounded text-neutral-600 hover:text-neutral-900" type="button">EN</button>
+</div>
+</div>
+<h1 class="font-headline text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">Historial de contrataciones</h1>
+<p class="text-sm text-neutral-600 mt-1">Consulta las contrataciones registradas para este cliente.</p>
+</header>
+<!-- Franja de contexto del cliente -->
+<section aria-label="Contexto del cliente" class="bg-white border border-neutral-200 rounded-xl p-4 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<div class="min-w-0">
+<h2 class="text-base font-bold text-neutral-900 truncate">Cliente de ejemplo</h2>
+<p class="text-sm text-neutral-600 mt-0.5">WhatsApp: +505 0000 0000</p>
+</div>
+<div class="flex-shrink-0">
+<a class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg border border-neutral-300 bg-white text-sm font-semibold text-neutral-900 hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-neutral-900 transition-colors w-full sm:w-auto" href="#">
+            Ver expediente
+          </a>
+</div>
+</section>
+<!-- Panel de tabla operativa compacta -->
+<section aria-label="Listado de contrataciones" class="bg-white border border-neutral-200 rounded-xl overflow-hidden">
+<div class="w-full">
+<table class="responsive-table w-full text-left border-collapse">
+<thead>
+<tr class="bg-neutral-50 border-b border-neutral-200 text-xs font-semibold text-neutral-600">
+<th class="py-3 px-4" scope="col">Contratación</th>
+<th class="py-3 px-4" scope="col">Vehículo</th>
+<th class="py-3 px-4" scope="col">Retiro</th>
+<th class="py-3 px-4" scope="col">Devolución</th>
+<th class="py-3 px-4" scope="col">Estado</th>
+<th class="py-3 px-4 text-right" scope="col">Total del servicio</th>
+<th class="py-3 px-4 text-right" scope="col">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-neutral-200 text-sm">
+<!-- Fila 1 -->
+<tr class="hover:bg-neutral-50/70 transition-colors">
+<td class="py-3 px-4 align-middle" data-label="Contratación">
+<div class="font-semibold text-neutral-900">CT-000028</div>
+<div class="text-xs text-neutral-500">15 dic 2026</div>
+</td>
+<td class="py-3 px-4 align-middle font-medium text-neutral-900" data-label="Vehículo">
+                  Suzuki Swift
+                </td>
+<td class="py-3 px-4 align-middle text-neutral-700 whitespace-nowrap" data-label="Retiro">
+                  18 dic 2026, 09:00
+                </td>
+<td class="py-3 px-4 align-middle text-neutral-700 whitespace-nowrap" data-label="Devolución">
+                  21 dic 2026, 09:00
+                </td>
+<td class="py-3 px-4 align-middle" data-label="Estado">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-50 text-[#075985] border border-sky-200">
+                    Confirmada
+                  </span>
+</td>
+<td class="py-3 px-4 align-middle md:text-right font-semibold text-neutral-900 whitespace-nowrap" data-label="Total del servicio">
+                  US$ 145.00
+                </td>
+<td class="actions-cell py-3 px-4 align-middle md:text-right">
+<a class="inline-flex items-center justify-center min-h-[36px] px-3 py-1.5 rounded-lg border border-neutral-300 bg-white text-xs font-semibold text-neutral-900 hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-900 transition-colors" href="#">
+                    Ver detalle
+                  </a>
+</td>
+</tr>
+<!-- Fila 2 -->
+<tr class="hover:bg-neutral-50/70 transition-colors">
+<td class="py-3 px-4 align-middle" data-label="Contratación">
+<div class="font-semibold text-neutral-900">CT-000019</div>
+<div class="text-xs text-neutral-500">02 nov 2026</div>
+</td>
+<td class="py-3 px-4 align-middle font-medium text-neutral-900" data-label="Vehículo">
+                  Suzuki Alto
+                </td>
+<td class="py-3 px-4 align-middle text-neutral-700 whitespace-nowrap" data-label="Retiro">
+                  05 nov 2026, 10:00
+                </td>
+<td class="py-3 px-4 align-middle text-neutral-700 whitespace-nowrap" data-label="Devolución">
+                  08 nov 2026, 10:00
+                </td>
+<td class="py-3 px-4 align-middle" data-label="Estado">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-50 text-[#166534] border border-green-200">
+                    Completada
+                  </span>
+</td>
+<td class="py-3 px-4 align-middle md:text-right font-semibold text-neutral-900 whitespace-nowrap" data-label="Total del servicio">
+                  C$ 3,845.55
+                </td>
+<td class="actions-cell py-3 px-4 align-middle md:text-right">
+<a class="inline-flex items-center justify-center min-h-[36px] px-3 py-1.5 rounded-lg border border-neutral-300 bg-white text-xs font-semibold text-neutral-900 hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-900 transition-colors" href="#">
+                    Ver detalle
+                  </a>
+</td>
+</tr>
+<!-- Fila 3 -->
+<tr class="hover:bg-neutral-50/70 transition-colors">
+<td class="py-3 px-4 align-middle" data-label="Contratación">
+<div class="font-semibold text-neutral-900">CT-000011</div>
+<div class="text-xs text-neutral-500">10 oct 2026</div>
+</td>
+<td class="py-3 px-4 align-middle font-medium text-neutral-900" data-label="Vehículo">
+                  Toyota Hilux
+                </td>
+<td class="py-3 px-4 align-middle text-neutral-700 whitespace-nowrap" data-label="Retiro">
+                  12 oct 2026, 08:00
+                </td>
+<td class="py-3 px-4 align-middle text-neutral-700 whitespace-nowrap" data-label="Devolución">
+                  14 oct 2026, 08:00
+                </td>
+<td class="py-3 px-4 align-middle" data-label="Estado">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-50 text-[#b91c1c] border border-red-200">
+                    Cancelada
+                  </span>
+</td>
+<td class="py-3 px-4 align-middle md:text-right font-semibold text-neutral-900 whitespace-nowrap" data-label="Total del servicio">
+                  US$ 150.00
+                </td>
+<td class="actions-cell py-3 px-4 align-middle md:text-right">
+<a class="inline-flex items-center justify-center min-h-[36px] px-3 py-1.5 rounded-lg border border-neutral-300 bg-white text-xs font-semibold text-neutral-900 hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-900 transition-colors" href="#">
+                    Ver detalle
+                  </a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Nota breve al pie del panel -->
+<div class="px-4 py-2.5 bg-neutral-50 border-t border-neutral-200 text-xs text-neutral-600">
+          Incluye contrataciones confirmadas, completadas y canceladas.
+        </div>
+<!-- Paginación inferior accesible -->
+<nav aria-label="Paginación" class="px-4 py-3 bg-white border-t border-neutral-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+<div class="text-xs text-neutral-600">
+            Mostrando 1–25 de 28
+          </div>
+<div class="flex items-center justify-between sm:justify-end gap-2">
+<button class="min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-lg border border-neutral-200 bg-neutral-50 text-xs font-semibold text-neutral-400 cursor-not-allowed" disabled="" type="button">
+              Anterior
+            </button>
+<span class="text-xs font-medium text-neutral-700 px-2">Página 1 de 2</span>
+<button class="min-h-[44px] sm:min-h-[36px] px-3 py-1.5 rounded-lg border border-neutral-300 bg-white text-xs font-semibold text-neutral-900 hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-neutral-900" type="button">
+              Siguiente
+            </button>
+</div>
+</nav>
+</section>
+</div>
+</main>
+<script>
+    (function () {
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const closeMenuBtn = document.getElementById('close-menu-btn');
+      const sideNav = document.getElementById('side-nav');
+      const backdrop = document.getElementById('sidebar-backdrop');
+
+      function openMenu() {
+        sideNav.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+
+      function closeMenu() {
+        sideNav.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMenu);
+      if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeMenu);
+      if (backdrop) backdrop.addEventListener('click', closeMenu);
+    })();
+  </script>
+</body></html>

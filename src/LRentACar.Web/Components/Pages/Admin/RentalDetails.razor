@@ -8,7 +8,7 @@
 @inject ILogger<RentalDetails> Logger
 
 <PageTitle>@(_detail is null ? RentalAdminText.Get("Rentals") : RentalAdminText.Get("RentalHeading", _detail.Number)) · @ReservationAdminText.Get("Administration")</PageTitle>
-<div class="reservation-admin-detail-toolbar"><a class="secondary-back-link" href="@RentalAdminText.Url("/admin/contrataciones")">← @RentalAdminText.Get("Back")</a><div class="reservation-admin-language"><LanguageSelector /></div></div>
+<div class="reservation-admin-detail-toolbar"><a class="secondary-back-link" href="@BackUrl">← @(FromCustomerHistory ? CustomerAdminText.Get("BackToHistory") : RentalAdminText.Get("Back"))</a><div class="reservation-admin-language"><LanguageSelector /></div></div>
 @if (_loading) {<LoadingSkeleton Kind="form" Count="4" Label="@RentalAdminText.Get("Loading")" />}
 else if (_loadError is not null) {<div class="admin-note" role="alert">@_loadError <button type="button" class="btn-secondary mt-3" @onclick="LoadAsync">@RentalAdminText.Get("Retry")</button></div>}
 else if (_detail is null) {<h1 class="page-heading">@RentalAdminText.Get("NotFound")</h1>}
@@ -62,6 +62,7 @@ else
             @if (_detail.ReservationId is { } reservationId) {<section class="admin-panel admin-form-section"><h2 class="panel-heading">@RentalAdminText.Get("Source")</h2><a class="admin-text-action mt-3" href="@ReservationAdminText.DetailUrl(reservationId)">@($"LR-{reservationId:D6}")</a></section>}
             @if (summaryCharges is null) {<p class="admin-note" role="status">@RentalAdminText.Get("ChargesPreviewUnavailable")</p>}
             else if (_chargesDirty) {<p class="admin-note" role="status">@RentalAdminText.Get("AdditionalChargesPreview")</p>}
+            <section class="admin-panel admin-form-section"><h2 class="panel-heading">@VehiclePlateAdminText.Get("Plate")</h2><p class="mt-3 break-words font-semibold" translate="no">@(_detail.VehiclePlate ?? VehiclePlateAdminText.Get("LegacyPlate"))</p></section>
             <RentalQuoteSummary Quote="_detail.Quote" AdditionalCharges="@(summaryCharges ?? _detail.AdditionalCharges)" />
         </aside>
     </div>
@@ -71,6 +72,14 @@ else
 
 @code {
     [Parameter] public Guid Id { get; set; }
+    [SupplyParameterFromQuery(Name = "customerHistory")] public Guid? CustomerHistory { get; set; }
+    [SupplyParameterFromQuery(Name = "historyPage")] public int? HistoryPage { get; set; }
+    [SupplyParameterFromQuery(Name = "customerSearch")] public string? CustomerSearch { get; set; }
+    [SupplyParameterFromQuery(Name = "customerPage")] public int? CustomerPage { get; set; }
+    private bool FromCustomerHistory => CustomerHistory.HasValue && _detail?.CustomerId == CustomerHistory;
+    private string BackUrl => FromCustomerHistory
+        ? CustomerAdminText.HistoryUrl(CustomerHistory!.Value, CustomerSearch?.Length <= 120 ? CustomerSearch : null, Math.Max(1, CustomerPage ?? 1), Math.Max(1, HistoryPage ?? 1))
+        : RentalAdminText.Url("/admin/contrataciones");
     private RentalDetail? _detail;
     private string? _error, _loadError, _message, _pendingStatus;
     private bool _loading = true, _busy;

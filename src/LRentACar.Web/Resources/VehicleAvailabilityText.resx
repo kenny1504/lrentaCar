@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="CheckAvailability" xml:space="preserve"><value>Comprobar disponibilidad</value></data>
+  <data name="Availability" xml:space="preserve"><value>Disponibilidad</value></data>
+  <data name="ForVehicle" xml:space="preserve"><value>Comprobar disponibilidad de {0}</value></data>
+  <data name="Close" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Month" xml:space="preserve"><value>Mes y año</value></data>
+  <data name="PreviousMonth" xml:space="preserve"><value>Mes anterior</value></data>
+  <data name="NextMonth" xml:space="preserve"><value>Mes siguiente</value></data>
+  <data name="ThisMonth" xml:space="preserve"><value>Este mes</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="Loading" xml:space="preserve"><value>Consultando disponibilidad…</value></data>
+  <data name="LoadError" xml:space="preserve"><value>No se pudo consultar la disponibilidad. Intenta de nuevo.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="InvalidMonth" xml:space="preserve"><value>Selecciona un mes y año válidos.</value></data>
+  <data name="TotalUnits" xml:space="preserve"><value>Unidades en esta ficha: {0}</value></data>
+  <data name="Free" xml:space="preserve"><value>Libre</value></data>
+  <data name="Partial" xml:space="preserve"><value>Parcial</value></data>
+  <data name="Full" xml:space="preserve"><value>Sin cupo</value></data>
+  <data name="AvailableShort" xml:space="preserve"><value>{0} disp.</value></data>
+  <data name="AvailableCompact" xml:space="preserve"><value>{0}</value></data>
+  <data name="DayLabel" xml:space="preserve"><value>{0}: {1}. Unidades disponibles: {2} de {3}.</value></data>
+  <data name="Summary" xml:space="preserve"><value>Días con disponibilidad: {0} · Días sin cupo: {1}</value></data>
+  <data name="SelectedDay" xml:space="preserve"><value>Día seleccionado</value></data>
+  <data name="UnitsAvailable" xml:space="preserve"><value>Unidades disponibles: {0} de {1}</value></data>
+  <data name="UnitsOccupied" xml:space="preserve"><value>Unidades ocupadas: {0}</value></data>
+  <data name="NoRentals" xml:space="preserve"><value>No hay contrataciones confirmadas para este día.</value></data>
+  <data name="ConfirmedRentals" xml:space="preserve"><value>Contrataciones que ocupan este día</value></data>
+  <data name="RentalPeriod" xml:space="preserve"><value>Retiro: {0} · Devolución: {1}</value></data>
+  <data name="OpenRental" xml:space="preserve"><value>Ver contratación {0}</value></data>
+  <data name="Rules" xml:space="preserve"><value>Solo las contrataciones confirmadas ocupan unidades. Las solicitudes pendientes no apartan cupo. El día de devolución libera la unidad para una nueva contratación.</value></data>
+  <data name="SnapshotNote" xml:space="preserve"><value>La disponibilidad puede cambiar al confirmar o cancelar una contratación.</value></data>
+  <data name="SavedQuantity" xml:space="preserve"><value>Se consulta la cantidad guardada del vehículo.</value></data>
+  <data name="Calendar" xml:space="preserve"><value>Disponibilidad de {0} — {1}</value></data>
+  <data name="Today" xml:space="preserve"><value>Hoy</value></data>
+</root>

@@ -14,7 +14,11 @@
 <p class="admin-eyebrow"><a href="/admin" class="inline-flex min-h-11 items-center gap-2 hover:text-ink hover:underline"><span aria-hidden="true">←</span>Volver a vehículos</a></p>
 <div class="page-actions">
     <div><h1 class="page-heading">@(Id.HasValue ? "Editar vehículo" : "Agregar vehículo")</h1><p class="page-intro">Información, fotografías y tarifas de tu flota.</p></div>
-    <button type="submit" form="vehicle-form" class="btn-primary admin-header-save" disabled="@(_busy || _vehicle is null)" aria-busy="@_busy"><LoadingSpinner Visible="_busy" />@(_busy ? "Guardando…" : Id.HasValue ? "Guardar cambios" : "Guardar vehículo")</button>
+    <div class="flex flex-wrap items-center gap-3">
+        @if (Id.HasValue && _vehicle is not null)
+        { <button type="button" class="btn-secondary" disabled="@_busy" @onclick="() => _availabilityDialog!.OpenAsync(Id.Value, _vehicle.Name)"><AdminIcon Name="calendar" />@VehicleAvailabilityText.Get("CheckAvailability")</button> }
+        <button type="submit" form="vehicle-form" class="btn-primary admin-header-save" disabled="@(_busy || _vehicle is null)" aria-busy="@_busy"><LoadingSpinner Visible="_busy" />@(_busy ? "Guardando…" : Id.HasValue ? "Guardar cambios" : "Guardar vehículo")</button>
+    </div>
 </div>
 <AdminFeedback Message="@_message" IsError="@_isError" Revision="_feedbackRevision" />
 @if (_vehicle is null || _editContext is null || _settings is null)
@@ -28,7 +32,7 @@
 }
 else
 {
-    <EditForm EditContext="_editContext" OnValidSubmit="SaveAsync" OnInvalidSubmit="InvalidSubmit" FormName="vehicle-editor" id="vehicle-form">
+    <EditForm EditContext="_editContext" OnValidSubmit="SaveAsync" OnInvalidSubmit="InvalidSubmit" FormName="vehicle-editor" id="vehicle-form" novalidate>
         <UnsavedChangesGuard @ref="_changesGuard" />
         <AdminValidationFocus @ref="_validationFocus" FormId="vehicle-form" />
         <DataAnnotationsValidator />
@@ -50,6 +54,7 @@ else
                             <div id="vehicle-quantity-error"><ValidationMessage For="() => _vehicle.Quantity" /></div>
                             <p id="vehicle-quantity-help" class="mt-2 text-sm text-muted">@PublicText.Get("VehicleQuantityHelp")</p>
                         </div>
+                        <VehiclePlatesEditor Vehicle="_vehicle" />
                         <div><label class="field-label" for="vehicle-year">Año (opcional)</label><InputNumber TValue="int?" id="vehicle-year" aria-describedby="vehicle-year-error" name="vehicle-year" class="field" @bind-Value="_vehicle.Year" min="1950" max="2100" inputmode="numeric" autocomplete="off" /><div id="vehicle-year-error"><ValidationMessage For="() => _vehicle.Year" /></div></div>
                         <div><label class="field-label" for="vehicle-mileage">Kilometraje (km)</label><InputNumber id="vehicle-mileage" aria-describedby="vehicle-mileage-error" name="vehicle-mileage" class="field" @bind-Value="_vehicle.MileageKm" min="0" max="9999999" /><div id="vehicle-mileage-error"><ValidationMessage For="() => _vehicle.MileageKm" /></div></div>
                         <div><label class="field-label" for="vehicle-category">Categoría</label><InputSelect id="vehicle-category" aria-describedby="vehicle-category-error" name="vehicle-category" class="field" @bind-Value="_vehicle.CategoryId"><option value="@Guid.Empty">Selecciona una categoría</option>@foreach(var category in _categories){<option value="@category.Id">@category.Name</option>}</InputSelect><div id="vehicle-category-error"><ValidationMessage For="() => _vehicle.CategoryId" /></div></div>
@@ -131,7 +136,10 @@ else
 <ConfirmationDialog IsOpen="_confirmDelete" Title="@PublicText.Get("AdminVehicleDeleteTitle")" Message="@PublicText.Get("AdminVehicleDeleteMessage")" ConfirmText="@PublicText.Get("AdminVehicleDeleteConfirm")" CancelText="@PublicText.Get("Cancelar")" IsBusy="_busy" OnConfirm="DeleteVehicleAsync" OnCancel="() => _confirmDelete = false" ReturnFocus="_vehicleDeleteButton" />
 <ConfirmationDialog IsOpen="_pendingPhotoDelete.HasValue" Title="@PublicText.Get("AdminPhotoDeleteTitle")" Message="@PublicText.Get("AdminPhotoDeleteMessage")" ConfirmText="@PublicText.Get("AdminPhotoDeleteConfirm")" CancelText="@PublicText.Get("Cancelar")" IsBusy="_busy" OnConfirm="DeletePhotoAsync" OnCancel="() => _pendingPhotoDelete = null" ReturnFocus="_photoDeleteReturnFocus" />
 
+<VehicleAvailabilityDialog @ref="_availabilityDialog" />
+
 @code {
+    private VehicleAvailabilityDialog? _availabilityDialog;
     private string SectionHref(string id) => $"{Navigation.Uri.Split('#')[0]}#{id}";
     [Parameter] public Guid? Id { get; set; }
     private Vehicle? _vehicle;

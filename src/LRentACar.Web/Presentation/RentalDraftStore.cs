@@ -13,6 +13,6 @@ public sealed class RentalDraftStore(IMemoryCache cache)
 }
 
 public sealed record RentalEditorDraft(ReservationSelection Selection, Guid CustomerId, long? ReservationId, string Notes, Guid SubmissionId,
-    IReadOnlyList<RentalChargeDraft>? AdditionalCharges = null);
+    IReadOnlyList<RentalChargeDraft>? AdditionalCharges = null, Guid? VehicleUnitId = null);
 
 public sealed record RentalChargeDraft(string Description, string Amount);

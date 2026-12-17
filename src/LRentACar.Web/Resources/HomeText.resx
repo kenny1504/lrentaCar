@@ -4,7 +4,7 @@
   <resheader name="version"><value>2.0</value></resheader>
   <data name="HeroTitleStart" xml:space="preserve"><value>Tu viaje por Nicaragua</value></data>
   <data name="HeroTitleEnd" xml:space="preserve"><value>empieza aquí.</value></data>
-  <data name="HeroDescription" xml:space="preserve"><value>Elige tu vehículo y recorre Nicaragua a tu ritmo, desde Managua.</value></data>
+  <data name="HeroDescription" xml:space="preserve"><value>Elige tu vehículo y recorre Nicaragua a tu ritmo, desde cualquier parte de Nicaragua.</value></data>
   <data name="HeroChat" xml:space="preserve"><value>Consultar viaje</value></data>
   <data name="HeroFleet" xml:space="preserve"><value>Ver la flota</value></data>
   <data name="DepositBenefit" xml:space="preserve"><value>Depósito por vehículo</value></data>

@@ -11,10 +11,45 @@ public interface IVehicleAvailabilityService
         CancellationToken ct = default);
 }
 
+public sealed record VehicleAvailabilityDay(DateOnly Date, int AvailableUnits);
+
+public sealed record VehicleAvailabilityRental(Guid Id, string Number, DateOnly PickupDate, DateOnly ReturnDate,
+    string? VehiclePlate = null);
+
+public sealed record VehicleAvailabilityMonth(Guid VehicleId, string VehicleName, DateOnly MonthStart, int TotalUnits,
+    IReadOnlyList<VehicleAvailabilityDay> Days, IReadOnlyList<VehicleAvailabilityRental> Rentals);
+
+public interface IAdminVehicleAvailabilityService
+{
+    Task<VehicleAvailabilityMonth> GetMonthAsync(Guid vehicleId, int year, int month, CancellationToken ct = default);
+}
+
 public sealed record RentalOccupancy(DateTime PickupAt, DateTime ReturnAt);
 
 public static class RentalCapacity
 {
+    public static IReadOnlyList<VehicleAvailabilityDay> MonthlyAvailability(int quantity, int year, int month,
+        IEnumerable<RentalOccupancy> rentals)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(quantity, 1);
+        ArgumentOutOfRangeException.ThrowIfLessThan(year, 1);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(year, 9998);
+        ArgumentOutOfRangeException.ThrowIfLessThan(month, 1);
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(month, 12);
+        ArgumentNullException.ThrowIfNull(rentals);
+        var occupancy = rentals.ToArray();
+        var monthStart = new DateOnly(year, month, 1);
+        var days = new VehicleAvailabilityDay[DateTime.DaysInMonth(year, month)];
+        for (var index = 0; index < days.Length; index++)
+        {
+            var date = monthStart.AddDays(index);
+            var pickup = date.ToDateTime(TimeOnly.MinValue, DateTimeKind.Unspecified);
+            days[index] = new VehicleAvailabilityDay(date,
+                AvailableUnits(quantity, pickup, pickup.AddDays(1), occupancy));
+        }
+        return Array.AsReadOnly(days);
+    }
+
     public static int AvailableUnits(int quantity, DateTime pickup, DateTime returned, IEnumerable<RentalOccupancy> rentals)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(quantity, 1);

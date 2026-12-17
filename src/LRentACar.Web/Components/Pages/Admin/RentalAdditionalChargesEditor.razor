@@ -3,7 +3,7 @@
 
 <div class="rental-charges-editor">
     <div class="rental-charges-toolbar">
-        <h2 id="@HeadingId" class="panel-heading">@RentalAdminText.Get("AdditionalCharges")</h2>
+        <h2 id="@HeadingId" class="panel-heading">@if (HeadingNumber is not null) {<span class="rental-group-number" aria-hidden="true">@HeadingNumber</span>}@(HeadingText ?? RentalAdminText.Get("AdditionalCharges"))</h2>
         <button @ref="_addButton" class="btn-secondary" type="button" disabled="@(Charges.Count >= RentalAdditionalCharges.MaximumCount)" @onclick="Add">@RentalAdminText.Get("AddAdditionalCharge")</button>
     </div>
     <p id="@(IdPrefix + "-help")" class="mt-2 text-sm text-muted">@RentalAdminText.Get("AdditionalChargesCompactHelp", Currency)</p>
@@ -72,6 +72,8 @@
     [Parameter, EditorRequired] public string Currency { get; set; } = "USD";
     [Parameter] public string IdPrefix { get; set; } = "rental-charges";
     [Parameter] public string HeadingId { get; set; } = "rental-charges-heading";
+    [Parameter] public string? HeadingNumber { get; set; }
+    [Parameter] public string? HeadingText { get; set; }
     [Parameter] public EventCallback Changed { get; set; }
     [Parameter] public EventCallback<bool> PendingChanged { get; set; }
     public bool HasPendingChanges => _dialogOpen && (_draft.Description != _originalDescription || _draft.Amount != _originalAmount);

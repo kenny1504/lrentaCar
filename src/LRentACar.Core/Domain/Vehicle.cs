@@ -74,6 +74,7 @@ public sealed class Vehicle : IValidatableObject
     public int SortOrder { get; set; }
 
     public List<VehiclePhoto> Photos { get; set; } = [];
+    public List<VehicleUnit> Units { get; set; } = [];
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
@@ -82,6 +83,9 @@ public sealed class Vehicle : IValidatableObject
 
         if (DepositUsd is { } deposit && decimal.Round(deposit, 2) != deposit)
             yield return new ValidationResult(RentalPolicyText.DepositDecimals, [nameof(DepositUsd)]);
+
+        foreach (var error in VehiclePlatePolicy.ValidateUnits(this))
+            yield return error;
 
         foreach (var (name, value) in new[]
                  {

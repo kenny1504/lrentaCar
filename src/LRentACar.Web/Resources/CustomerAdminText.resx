@@ -124,4 +124,20 @@
   <data name="ModalDocumentsHelp" xml:space="preserve"><value>Los documentos seleccionados se cargarán al guardar. La fotografía frontal de la licencia es necesaria para confirmar la contratación.</value></data>
   <data name="CloseCustomer" xml:space="preserve"><value>Cerrar registro de cliente</value></data>
   <data name="ModalSelectionHelp" xml:space="preserve"><value>Al guardar, el cliente quedará seleccionado en esta contratación.</value></data>
+  <data name="ViewHistory" xml:space="preserve"><value>Ver historial</value></data>
+  <data name="ViewHistoryFor" xml:space="preserve"><value>Ver historial de contrataciones de {0}</value></data>
+  <data name="ViewRentalDetailFor" xml:space="preserve"><value>Ver detalle de la contratación {0}</value></data>
+  <data name="HistoryViewDetail" xml:space="preserve"><value>Ver detalle</value></data>
+  <data name="HistoryShowing" xml:space="preserve"><value>Mostrando {0}–{1} de {2} contrataciones</value></data>
+  <data name="HistoryPagination" xml:space="preserve"><value>Paginación del historial de contrataciones</value></data>
+  <data name="BackToHistory" xml:space="preserve"><value>Volver al historial del cliente</value></data>
+  <data name="RentalHistoryFor" xml:space="preserve"><value>Historial de contrataciones de {0}</value></data>
+  <data name="HistoryIntro" xml:space="preserve"><value>Consulta qué vehículo rentó este cliente y cuándo lo contrató.</value></data>
+  <data name="LoadingHistory" xml:space="preserve"><value>Cargando el historial de contrataciones…</value></data>
+  <data name="LoadHistoryError" xml:space="preserve"><value>No se pudo cargar el historial de contrataciones. Vuelve a intentarlo.</value></data>
+  <data name="HistoryEmptyHelp" xml:space="preserve"><value>Las contrataciones de este cliente aparecerán aquí cuando se registren.</value></data>
+  <data name="HistoryRegisteredAt" xml:space="preserve"><value>Registrada el</value></data>
+  <data name="HistoryServiceTotal" xml:space="preserve"><value>Total del servicio</value></data>
+  <data name="HistoryScope" xml:space="preserve"><value>Incluye contrataciones confirmadas, completadas y canceladas, de la más reciente a la más antigua.</value></data>
+  <data name="HistoryTotalHelp" xml:space="preserve"><value>El total incluye renta y recargos; el depósito se consulta por separado en el detalle.</value></data>
 </root>

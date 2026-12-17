@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Placas de las unidades</value></data>
+  <data name="Help" xml:space="preserve"><value>Registra una placa diferente por cada unidad. Solo se muestran en administración.</value></data>
+  <data name="Progress" xml:space="preserve"><value>{0} de {1} placas</value></data>
+  <data name="UnitLabel" xml:space="preserve"><value>Placa de la unidad {0}</value></data>
+  <data name="Remove" xml:space="preserve"><value>Quitar</value></data>
+  <data name="RemoveLabel" xml:space="preserve"><value>Quitar la placa de la unidad {0}</value></data>
+  <data name="RemoveHelp" xml:space="preserve"><value>La cantidad se redujo. Elige cuáles placas quitar para conservar {0} unidades.</value></data>
+  <data name="MoreNeeded" xml:space="preserve"><value>Faltan {0} campos de placa para completar la cantidad indicada.</value></data>
+  <data name="AddMore" xml:space="preserve"><value>Agregar campos de placa</value></data>
+  <data name="Plate" xml:space="preserve"><value>Placa de la unidad</value></data>
+  <data name="VehiclePlates" xml:space="preserve"><value>Placas</value></data>
+  <data name="PlateRequired" xml:space="preserve"><value>Selecciona la placa de la unidad que vas a rentar.</value></data>
+  <data name="ChoosePlate" xml:space="preserve"><value>Selecciona una placa</value></data>
+  <data name="PlateUnavailable" xml:space="preserve"><value>No hay placas disponibles para estas fechas.</value></data>
+  <data name="PlateUnavailableHelp" xml:space="preserve"><value>Selecciona otro vehículo o cambia las fechas para consultar las unidades disponibles.</value></data>
+  <data name="UnitsLoading" xml:space="preserve"><value>Consultando placas disponibles…</value></data>
+  <data name="UnitsLoadError" xml:space="preserve"><value>No se pudieron consultar las placas disponibles. Intenta de nuevo.</value></data>
+  <data name="UnitsRetry" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="DatesFirst" xml:space="preserve"><value>Selecciona un vehículo y fechas válidas para consultar sus placas disponibles.</value></data>
+  <data name="PlatesMissing" xml:space="preserve"><value>Completa las placas en la ficha del vehículo antes de contratarlo.</value></data>
+  <data name="LegacyPlate" xml:space="preserve"><value>Sin placa registrada</value></data>
+  <data name="SelectedPlate" xml:space="preserve"><value>Placa seleccionada: {0}</value></data>
+  <data name="UnitChoiceHelp" xml:space="preserve"><value>Selecciona la placa de la unidad que vas a rentar. Solo se muestran las disponibles para estas fechas.</value></data>
+  <data name="PlateSearchPlaceholder" xml:space="preserve"><value>Buscar por placa…</value></data>
+  <data name="VehicleSearchPlaceholder" xml:space="preserve"><value>Nombre, marca, modelo o placa…</value></data>
+  <data name="LegacyHelp" xml:space="preserve"><value>Registra las placas reales de estas unidades antes de confirmar nuevas contrataciones.</value></data>
+</root>

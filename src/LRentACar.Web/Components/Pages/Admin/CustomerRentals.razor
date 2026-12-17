@@ -1,0 +1,127 @@
+@page "/admin/clientes/{Id:guid}/contrataciones"
+@attribute [Authorize(Roles = "Administrator")]
+@attribute [StreamRendering]
+@layout AdminLayout
+@rendermode InteractiveServer
+@inject ICustomerService CustomersService
+@inject IAdminRentalService RentalService
+@inject ILogger<CustomerRentals> Logger
+
+<PageTitle>@CustomerAdminText.Get("RentalHistory") · @CustomerAdminText.Get("Administration")</PageTitle>
+<div class="reservation-admin-detail-toolbar">
+    <a class="admin-text-action" href="@CustomerAdminText.ListUrl(Search, Math.Max(1, CustomerPage ?? 1))"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18" /></svg>@CustomerAdminText.Get("BackToCustomers")</a>
+    <div class="reservation-admin-language"><LanguageSelector /></div>
+</div>
+<div class="page-actions">
+    <div><h1 class="page-heading">@CustomerAdminText.Get("RentalHistory")</h1><p class="page-intro">@CustomerAdminText.Get("HistoryIntro")</p></div>
+</div>
+@if (_error is not null)
+{
+    <AdminLoadError Message="@_error" OnRetry="LoadAsync" />
+}
+else if (_notFound)
+{
+    <p class="admin-note" role="alert">@CustomerAdminText.Get("NotFound")</p>
+}
+else if (_customer is null || _page is null)
+{
+    <LoadingSkeleton Kind="list" Count="4" Label="@CustomerAdminText.Get("LoadingHistory")" />
+}
+else
+{
+    <section class="admin-panel mb-6 flex min-w-0 flex-wrap items-center justify-between gap-4 p-5" aria-label="@CustomerAdminText.Get("Customer")">
+        <div class="min-w-0"><h2 class="break-words text-base font-semibold">@_customer.FirstName @_customer.LastName</h2><p class="mt-1 break-words text-sm text-muted">@CustomerAdminText.Get("WhatsApp"): @_customer.MobilePhone</p></div>
+        <a class="btn-secondary" href="@CustomerAdminText.EditorUrl(Id)">@RentalAdminText.Get("ViewCustomerFile")</a>
+    </section>
+    @if (_page.TotalCount == 0)
+    {
+        <section class="admin-panel admin-entity-empty"><AdminIcon Name="calendar" /><h2>@CustomerAdminText.Get("NoRentals")</h2><p>@CustomerAdminText.Get("HistoryEmptyHelp")</p></section>
+    }
+    else
+    {
+        <section class="admin-panel reservation-admin-results" aria-label="@CustomerAdminText.Get("RentalHistory")">
+            <table class="reservation-admin-table">
+                <caption class="sr-only">@CustomerAdminText.Get("RentalHistoryFor", $"{_customer.FirstName} {_customer.LastName}")</caption>
+                <thead><tr><th scope="col">@CustomerAdminText.Get("RentalNumber")</th><th scope="col">@CustomerAdminText.Get("Vehicle")</th><th scope="col">@RentalAdminText.Get("PickupDate")</th><th scope="col">@RentalAdminText.Get("ReturnDate")</th><th scope="col">@CustomerAdminText.Get("Status")</th><th scope="col">@CustomerAdminText.Get("HistoryServiceTotal")</th><th scope="col">@CustomerAdminText.Get("Actions")</th></tr></thead>
+                <tbody>
+                    @foreach (var item in _page.Items)
+                    {
+                        <tr @key="item.Id">
+                            <td><strong>@item.Number</strong><span class="reservation-admin-meta">@CustomerAdminText.Get("HistoryRegisteredAt"): @ReservationAdminText.CreatedAt(item.CreatedAtUtc)</span></td>
+                            <td>@item.VehicleName<span class="reservation-admin-meta" translate="no">@VehiclePlateAdminText.Get("Plate"): @(item.VehiclePlate ?? VehiclePlateAdminText.Get("LegacyPlate"))</span></td>
+                            <td class="tabular-nums">@CustomerAdminText.Date(item.PickupDate)</td>
+                            <td class="tabular-nums">@CustomerAdminText.Date(item.ReturnDate)</td>
+                            <td><span class="admin-badge @RentalAdminText.StatusClass(item.Status)">@RentalAdminText.Status(item.Status)</span></td>
+                            <td class="reservation-admin-amount">@CatalogDisplay.Price(item.Total, item.Currency)</td>
+                            <td><a class="admin-text-action admin-row-action" href="@RentalDetailUrl(item.Id)" aria-label="@CustomerAdminText.Get("ViewRentalDetailFor", item.Number)">@CustomerAdminText.Get("HistoryViewDetail")</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <ul class="reservation-admin-cards" aria-label="@CustomerAdminText.Get("RentalHistory")">
+                @foreach (var item in _page.Items)
+                {
+                    <li @key="item.Id">
+                        <div class="reservation-admin-card-heading"><strong>@item.Number</strong><span class="admin-badge @RentalAdminText.StatusClass(item.Status)">@RentalAdminText.Status(item.Status)</span></div>
+                        <p class="reservation-admin-meta">@CustomerAdminText.Get("HistoryRegisteredAt"): @ReservationAdminText.CreatedAt(item.CreatedAtUtc)</p>
+                        <p class="reservation-admin-card-vehicle">@item.VehicleName<span class="reservation-admin-meta" translate="no">@VehiclePlateAdminText.Get("Plate"): @(item.VehiclePlate ?? VehiclePlateAdminText.Get("LegacyPlate"))</span></p>
+                        <dl class="reservation-admin-card-dates"><div><dt>@RentalAdminText.Get("PickupDate")</dt><dd>@CustomerAdminText.Date(item.PickupDate)</dd></div><div><dt>@RentalAdminText.Get("ReturnDate")</dt><dd>@CustomerAdminText.Date(item.ReturnDate)</dd></div></dl>
+                        <div class="reservation-admin-card-footer"><div><span class="block text-xs text-muted">@CustomerAdminText.Get("HistoryServiceTotal")</span><strong>@CatalogDisplay.Price(item.Total, item.Currency)</strong></div><a class="admin-text-action admin-row-action" href="@RentalDetailUrl(item.Id)" aria-label="@CustomerAdminText.Get("ViewRentalDetailFor", item.Number)">@CustomerAdminText.Get("HistoryViewDetail")</a></div>
+                    </li>
+                }
+            </ul>
+            <p class="border-t border-line px-5 py-4 text-xs leading-relaxed text-muted">@CustomerAdminText.Get("HistoryScope") @CustomerAdminText.Get("HistoryTotalHelp")</p>
+            <div class="reservation-admin-pagination">
+                <p>@CustomerAdminText.Get("HistoryShowing", FirstResult, LastResult, _page.TotalCount)</p>
+                <nav aria-label="@CustomerAdminText.Get("HistoryPagination")">
+                    @if (_page.PageNumber > 1) {<a class="btn-secondary" rel="prev" href="@HistoryPageUrl(_page.PageNumber - 1)">@CustomerAdminText.Get("Previous")</a>}
+                    else {<span class="btn-secondary" aria-disabled="true">@CustomerAdminText.Get("Previous")</span>}
+                    <span class="reservation-admin-page-count" aria-current="page">@CustomerAdminText.Get("PageOf", _page.PageNumber, _page.TotalPages)</span>
+                    @if (_page.PageNumber < _page.TotalPages) {<a class="btn-secondary" rel="next" href="@HistoryPageUrl(_page.PageNumber + 1)">@CustomerAdminText.Get("Next")</a>}
+                    else {<span class="btn-secondary" aria-disabled="true">@CustomerAdminText.Get("Next")</span>}
+                </nav>
+            </div>
+        </section>
+    }
+}
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+    [SupplyParameterFromQuery(Name = "search")] public string? Search { get; set; }
+    [SupplyParameterFromQuery(Name = "customerPage")] public int? CustomerPage { get; set; }
+    [SupplyParameterFromQuery(Name = "page")] public int? Page { get; set; }
+    private LRentACar.Core.CustomerEditor? _customer;
+    private RentalListPage? _page;
+    private string? _error;
+    private bool _notFound;
+    private int FirstResult => _page is null ? 0 : (_page.PageNumber - 1) * _page.PageSize + 1;
+    private int LastResult => _page is null ? 0 : Math.Min(FirstResult + _page.Items.Count - 1, _page.TotalCount);
+    private string HistoryPageUrl(int page) => CustomerAdminText.HistoryUrl(Id, Search, Math.Max(1, CustomerPage ?? 1), page);
+    private string RentalDetailUrl(Guid rentalId) => Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(
+        RentalAdminText.Url($"/admin/contrataciones/{rentalId:D}"), new Dictionary<string, string?>
+        {
+            ["customerHistory"] = Id.ToString("D"),
+            ["historyPage"] = (_page?.PageNumber ?? 1).ToString(CultureInfo.InvariantCulture),
+            ["customerSearch"] = Search,
+            ["customerPage"] = Math.Max(1, CustomerPage ?? 1).ToString(CultureInfo.InvariantCulture)
+        });
+    protected override Task OnParametersSetAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _customer = null; _page = null; _error = null; _notFound = false;
+        if (Search?.Length > 120) { _error = CustomerAdminText.Get("SearchTooLong"); return; }
+        try
+        {
+            var detail = await CustomersService.GetCustomerAsync(Id);
+            if (detail is null) { _notFound = true; return; }
+            _customer = detail.Customer;
+            _page = await RentalService.GetRentalsAsync(new RentalListFilter { CustomerId = Id, Page = Math.Max(1, Page ?? 1) });
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError("Customer rental history could not be loaded ({ExceptionType}).", ex.GetType().Name);
+            _error = CustomerAdminText.Get("LoadHistoryError");
+        }
+    }
+}

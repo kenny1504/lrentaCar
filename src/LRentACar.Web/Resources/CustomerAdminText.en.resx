@@ -124,4 +124,20 @@
   <data name="ModalDocumentsHelp" xml:space="preserve"><value>Selected documents will upload when you save. A front photo of the licence is required to confirm the rental.</value></data>
   <data name="CloseCustomer" xml:space="preserve"><value>Close customer registration</value></data>
   <data name="ModalSelectionHelp" xml:space="preserve"><value>Saving will select this customer for the current rental.</value></data>
+  <data name="ViewHistory" xml:space="preserve"><value>View history</value></data>
+  <data name="ViewHistoryFor" xml:space="preserve"><value>View history for {0}</value></data>
+  <data name="ViewRentalDetailFor" xml:space="preserve"><value>View details for rental {0}</value></data>
+  <data name="HistoryViewDetail" xml:space="preserve"><value>View details</value></data>
+  <data name="HistoryShowing" xml:space="preserve"><value>Showing {0}–{1} of {2} rentals</value></data>
+  <data name="HistoryPagination" xml:space="preserve"><value>Rental history pagination</value></data>
+  <data name="BackToHistory" xml:space="preserve"><value>Back to customer history</value></data>
+  <data name="RentalHistoryFor" xml:space="preserve"><value>Rental history for {0}</value></data>
+  <data name="HistoryIntro" xml:space="preserve"><value>See which vehicles this customer rented and when they booked them.</value></data>
+  <data name="LoadingHistory" xml:space="preserve"><value>Loading rental history…</value></data>
+  <data name="LoadHistoryError" xml:space="preserve"><value>Rental history could not be loaded. Please try again.</value></data>
+  <data name="HistoryEmptyHelp" xml:space="preserve"><value>This customer's rentals will appear here once they are registered.</value></data>
+  <data name="HistoryRegisteredAt" xml:space="preserve"><value>Registered on</value></data>
+  <data name="HistoryServiceTotal" xml:space="preserve"><value>Service total</value></data>
+  <data name="HistoryScope" xml:space="preserve"><value>Includes confirmed, completed and cancelled rentals, from newest to oldest.</value></data>
+  <data name="HistoryTotalHelp" xml:space="preserve"><value>The total includes rent and additional charges; the deposit is shown separately in the details.</value></data>
 </root>

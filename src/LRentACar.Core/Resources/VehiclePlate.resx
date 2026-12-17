@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PlateCount" xml:space="preserve"><value>Registra exactamente {0} placas, una por cada unidad del vehículo.</value></data>
+  <data name="PlateRequired" xml:space="preserve"><value>La placa de cada unidad es obligatoria.</value></data>
+  <data name="PlateInvalid" xml:space="preserve"><value>Utiliza hasta {0} letras, números, espacios o guiones para cada placa.</value></data>
+  <data name="PlateDuplicate" xml:space="preserve"><value>No se puede repetir una placa. Revisa también las placas de otros vehículos.</value></data>
+  <data name="UnitsChanged" xml:space="preserve"><value>La lista de unidades cambió. Recarga el vehículo y revisa sus placas.</value></data>
+  <data name="UnitCommitted" xml:space="preserve"><value>No puedes retirar esta unidad ni cambiar su placa porque tiene una contratación confirmada vigente o futura.</value></data>
+  <data name="DeleteVehicleWithRentals" xml:space="preserve"><value>Este vehículo tiene contrataciones registradas. Consérvalo como borrador para mantener su historial.</value></data>
+  <data name="UnitRequired" xml:space="preserve"><value>Selecciona la placa del vehículo que vas a rentar.</value></data>
+  <data name="UnitUnavailable" xml:space="preserve"><value>La unidad con esta placa no está disponible para las fechas seleccionadas. Selecciona otra placa.</value></data>
+  <data name="UnitsIncomplete" xml:space="preserve"><value>Completa las placas de todas las unidades en la ficha del vehículo antes de contratarlo.</value></data>
+</root>

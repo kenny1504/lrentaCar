@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Choose" xml:space="preserve"><value>Select an option…</value></data>
+  <data name="Search" xml:space="preserve"><value>Search options</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Type to search…</value></data>
+  <data name="Loading" xml:space="preserve"><value>Searching…</value></data>
+  <data name="NoResults" xml:space="preserve"><value>No results. Try another search.</value></data>
+  <data name="ResultsCount" xml:space="preserve"><value>{0} options available.</value></data>
+  <data name="OneResult" xml:space="preserve"><value>1 option available.</value></data>
+  <data name="KeyboardHelp" xml:space="preserve"><value>Use the arrow keys to browse and Enter to select. Escape closes without changing your selection.</value></data>
+</root>

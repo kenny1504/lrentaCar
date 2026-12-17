@@ -1,0 +1,24 @@
+@layer components {
+  .searchable-select { @apply relative min-w-0; }
+  .searchable-select-trigger { @apply flex min-h-12 w-full items-center justify-between gap-3 rounded-control border border-muted/65 bg-white px-3 py-2.5 text-left text-base text-ink hover:border-ink disabled:cursor-not-allowed disabled:bg-soft disabled:text-muted; }
+  .searchable-select-trigger > svg { @apply shrink-0; }
+  .searchable-select-trigger[aria-invalid=true] { @apply border-error; }
+  .searchable-select-value { @apply min-w-0 flex-1; overflow-wrap: anywhere; }
+  .searchable-select-value.is-placeholder { @apply text-muted; }
+  .searchable-select-panel { @apply absolute inset-x-0 top-full z-40 mt-2 flex min-w-0 flex-col overflow-hidden rounded-control border border-muted/65 bg-white shadow-popover; max-height: min(var(--select-available-height, 24rem), calc(100dvh - 1.5rem)); }
+  .searchable-select[data-placement=top] > .searchable-select-panel { @apply top-auto bottom-full mt-0 mb-2; }
+  .searchable-select-search { @apply relative shrink-0 border-b border-line p-2; }
+  .searchable-select-search > svg { @apply pointer-events-none absolute top-1/2 left-5 -translate-y-1/2 text-muted; }
+  .searchable-select-search > .field { @apply min-h-11 pl-10; }
+  .searchable-select-options { @apply min-h-0 flex-1 overflow-y-auto overscroll-contain p-1.5; max-height: min(16rem, 40dvh); scrollbar-gutter: stable; }
+  .searchable-select-options:empty { @apply hidden; }
+  .searchable-select-option { @apply flex min-h-11 w-full items-center justify-between gap-3 rounded-md border border-transparent px-3 py-2.5 text-left text-sm text-ink hover:bg-soft; }
+  .searchable-select-option > svg { @apply shrink-0; }
+  .searchable-select-option[aria-selected=true] { @apply bg-brand/15 font-semibold; }
+  .searchable-select-option.is-active { @apply border-ink bg-soft; }
+  .searchable-select-option-copy { @apply min-w-0 flex-1; overflow-wrap: anywhere; }
+  .searchable-select-option-copy > span { @apply block; }
+  .searchable-select-option-copy > small { @apply mt-1 block text-xs leading-relaxed font-normal text-muted; }
+  .searchable-select-status { @apply shrink-0 border-t border-line px-4 py-2.5 text-xs leading-relaxed text-muted; }
+  .searchable-select :focus-visible { outline-offset: 2px; }
+}

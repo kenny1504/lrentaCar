@@ -16,8 +16,10 @@
 @import "./admin-reservations.css";
 @import "./admin-rentals.css";
 @import "./admin-rental-charges.css";
+@import "./admin-vehicle-availability.css";
 @import "./admin-customers.css";
 @import "./phone-input.css";
+@import "./searchable-select.css";
 @source "../Components";
 @source "../Presentation";
 

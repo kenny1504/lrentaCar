@@ -238,6 +238,9 @@ public sealed class CatalogSeedImporter(
             // DataAnnotations skips object-level validation after a required-property failure.
             results.AddRange(vehicle.Validate(context));
         }
+        // The authorized historical source contains no plates. Preserve that unknown state;
+        // completing plates remains mandatory when an administrator edits the vehicle.
+        results.RemoveAll(result => result.MemberNames.SequenceEqual([nameof(Vehicle.Units)]));
         if (results.Count > 0)
             throw new CatalogValidationException(string.Join(" ", results.Select(result => result.ErrorMessage)));
     }

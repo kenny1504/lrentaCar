@@ -15,89 +15,139 @@
 
 <PageTitle>@RentalAdminText.Get("NewRental") · @ReservationAdminText.Get("Administration")</PageTitle>
 <div class="reservation-admin-detail-toolbar"><a class="secondary-back-link" href="@RentalAdminText.Url("/admin/contrataciones")">← @RentalAdminText.Get("Back")</a><div class="reservation-admin-language"><LanguageSelector /></div></div>
-<div class="page-actions"><div><h1 class="page-heading">@RentalAdminText.Get("NewRental")</h1><p class="page-intro">@RentalAdminText.Get("NewRentalIntro")</p></div></div>
+<div class="page-actions rental-page-heading"><div><h1 class="page-heading">@RentalAdminText.Get("NewRental")</h1><p class="page-intro">@RentalAdminText.Get("NewRentalFormIntro")</p></div></div>
 @if (_loading)
-{<LoadingSkeleton Kind="form" Count="4" Label="@RentalAdminText.Get("Loading")" />}
+{
+    <LoadingSkeleton Kind="form" Count="4" Label="@RentalAdminText.Get("Loading")" />
+}
 else if (_loadError is not null)
-{<div class="admin-note" role="alert">@_loadError <button class="btn-secondary mt-3" type="button" @onclick="LoadAsync">@RentalAdminText.Get("Retry")</button></div>}
+{
+    <div class="admin-note" role="alert">@_loadError <button class="btn-secondary mt-3" type="button" @onclick="LoadAsync">@RentalAdminText.Get("Retry")</button></div>
+}
 else
 {
-    <form id="rental-customer-search-form" @onsubmit="SearchCustomersAsync" @onsubmit:preventDefault></form>
     <EditForm EditContext="_editContext" OnSubmit="ReviewQuoteAsync" FormName="rental-editor" id="rental-form">
         <UnsavedChangesGuard @ref="_guard" KeepsChanges="PreserveCustomerNavigation" AdditionalChanges="@(_createCustomerDirty || _chargeDialogDirty)" />
         <AdminValidationFocus @ref="_validationFocus" FormId="rental-form" />
         <DataAnnotationsValidator />
-        <ValidationSummary role="alert" />
         <fieldset disabled="@(_busy || !RendererInfo.IsInteractive)" class="min-w-0">
-            <div class="rental-editor-grid">
-                <div class="min-w-0 space-y-6">
-                    <section class="admin-panel admin-form-section" aria-labelledby="rental-customer-heading">
-                        <h2 id="rental-customer-heading" class="panel-heading">@RentalAdminText.Get("Client")</h2>
-                        <p class="mt-3 text-sm text-muted" aria-live="polite">@CustomerHelpText</p>
-                        @if (_selectedCustomer is not null)
-                        {<span class="admin-badge @(CustomerReady ? "admin-badge-published" : "admin-badge-draft") mt-3" role="status">@CustomerAdminText.Get(CustomerReady ? "FileReady" : "FilePending")</span>}
-                        <div class="mt-5 flex flex-wrap items-end gap-3"><div class="min-w-0 flex-1"><label class="field-label" for="rental-customer-search">@RentalAdminText.Get("CustomerSearch")</label><input id="rental-customer-search" form="rental-customer-search-form" name="customer-search" class="field" type="search" maxlength="120" autocomplete="off" @bind="_customerSearch" @bind:event="oninput" /></div><button class="btn-secondary" type="submit" form="rental-customer-search-form">@RentalAdminText.Get("Search")</button></div>
-                        <div class="mt-4"><label class="field-label" for="rental-customer">@RentalAdminText.Get("Client")</label><InputSelect id="rental-customer" name="customer" class="field" @bind-Value="_customerId" @bind-Value:after="CustomerChangedAsync"><option value="@Guid.Empty">@RentalAdminText.Get("ChooseCustomer")</option>@foreach (var customer in _customers) {<option value="@customer.Id">@customer.Name · @customer.MobilePhone</option>}</InputSelect></div>
-                        @if (_customers.Count == 0 && _source is null) {<p class="mt-3 text-sm text-muted">@RentalAdminText.Get("CustomerNoResults")</p>}
+            <div class="rental-editor-grid rental-new-editor">
+                <div class="rental-form-surface">
+                    <section class="rental-form-group" aria-labelledby="rental-customer-heading">
+                        <div class="rental-group-header">
+                            <h2 id="rental-customer-heading" class="panel-heading"><span class="rental-group-number" aria-hidden="true">1</span>@RentalAdminText.Get("Client")</h2>
+                            <button @ref="_registerCustomerButton" class="btn-secondary rental-inline-action" type="button" @onclick="OpenCustomer">@RentalAdminText.Get(_source is not null && _customerId == Guid.Empty ? "CompleteReservationCustomer" : "NewCustomer")</button>
+                        </div>
+                        <label id="rental-customer-label" class="field-label" for="rental-customer">@RentalAdminText.Get("CustomerSelectLabel")</label>
+                        <SearchableSelect Id="rental-customer" Name="customer" Value="@CustomerValue" ValueChanged="SelectCustomerAsync" Options="CustomerOptions" Placeholder="@RentalAdminText.Get("CustomerSearchPlaceholder")" SearchPlaceholder="@RentalAdminText.Get("CustomerSearchPlaceholder")" LabelledBy="rental-customer-label" DescribedBy="rental-customer-help rental-customer-error" Invalid="@(_customerError is not null)" SearchChanged="SearchCustomersAsync" Loading="_customerSearching" />
+                        @if (_customerSearchError is not null)
+                        {
+                            <div class="rental-search-error" role="alert">@_customerSearchError <button class="admin-text-action" type="button" @onclick="RetryCustomerSearchAsync">@RentalAdminText.Get("Retry")</button></div>
+                        }
+                        <p id="rental-customer-error" class="validation-message" role="alert">@_customerError</p>
                         @if (CustomerSummary is { } customerSummary)
                         {
-                            <dl class="reservation-admin-data mt-4 break-words" aria-live="polite">
-                                <div><dt>@RentalAdminText.Get("Client")</dt><dd>@ReservationAdminText.Value($"{customerSummary.FirstName} {customerSummary.LastName}".Trim())</dd></div>
-                                <div><dt>@RentalAdminText.Get("Phone")</dt><dd>@customerSummary.MobilePhone</dd></div>
-                                <div><dt>@RentalAdminText.Get("Email")</dt><dd>@ReservationAdminText.Value(customerSummary.Email)</dd></div>
-                                <div><dt>@RentalAdminText.Get("Address")</dt><dd>@ReservationAdminText.Value(customerSummary.Address)<span class="reservation-admin-meta">@customerSummary.City</span></dd></div>
-                            </dl>
+                            <div class="rental-customer-summary" aria-live="polite">
+                                <div class="min-w-0">
+                                    <p class="font-semibold">@ReservationAdminText.Value($"{customerSummary.FirstName} {customerSummary.LastName}".Trim())</p>
+                                    <p class="mt-1 text-sm text-muted">@customerSummary.MobilePhone @if (!string.IsNullOrWhiteSpace(customerSummary.Email)) {<span> · @customerSummary.Email</span>}</p>
+                                </div>
+                                @if (_selectedCustomer is not null)
+                                {
+                                    <div class="rental-customer-file-actions">
+                                        <span class="admin-badge @(CustomerReady ? "admin-badge-published" : "admin-badge-draft")">@CustomerAdminText.Get(CustomerReady ? "FileReady" : "FilePending")</span>
+                                        <a class="admin-text-action admin-row-action" href="@CustomerEditorUrl(_customerId)">@RentalAdminText.Get(CustomerReady ? "ViewCustomerFile" : "EditCustomer")</a>
+                                    </div>
+                                }
+                            </div>
                         }
-                        <div class="mt-4 flex flex-wrap gap-3"><button class="admin-text-action" type="button" @onclick="() => _createCustomer = true">@RentalAdminText.Get(_source is not null && _customerId == Guid.Empty ? "CompleteReservationCustomer" : "NewCustomer")</button>@if (_customerId != Guid.Empty) {<a class="admin-text-action" href="@CustomerEditorUrl(_customerId)">@RentalAdminText.Get(CustomerReady ? "ViewCustomerFile" : "EditCustomer")</a>}</div>
+                        <p id="rental-customer-help" class="rental-group-help" aria-live="polite">@CustomerHelpText</p>
                         @if (_customerCreated) {<p class="mt-3 text-sm text-success" role="status">@CustomerAdminText.Get("CustomerSelected")</p>}
                     </section>
-                    <section class="admin-panel admin-form-section" aria-labelledby="rental-trip-heading">
-                        <h2 id="rental-trip-heading" class="panel-heading">@RentalAdminText.Get("Trip")</h2>
-                        @if (_source is not null) {<p class="admin-note mt-4">@RentalAdminText.Get("SourceSnapshot")</p>}
-                        <fieldset disabled="@(_source is not null)" class="mt-5 grid min-w-0 gap-4 sm:grid-cols-2">
-                            <div class="sm:col-span-2"><label class="field-label" for="rental-vehicle">@RentalAdminText.Get("Vehicle")</label><InputSelect id="rental-vehicle" name="vehicle" class="field" @bind-Value="_selection.VehicleId"><option value="@Guid.Empty">@RentalAdminText.Get("ChooseVehicle")</option>@foreach (var vehicle in _vehicles) {<option value="@vehicle.Id">@vehicle.Name</option>}</InputSelect></div>
+                    <section class="rental-form-group" aria-labelledby="rental-trip-heading">
+                        <div class="rental-group-header"><h2 id="rental-trip-heading" class="panel-heading"><span class="rental-group-number" aria-hidden="true">2</span>@RentalAdminText.Get("VehicleDates")</h2></div>
+                        @if (_source is not null) {<p id="rental-source-help" class="admin-note mb-5">@RentalAdminText.Get("SourceSnapshot") <a class="underline" href="@ReservationAdminText.DetailUrl(_source.Id)">@_source.ReservationNumber</a></p>}
+                        <fieldset disabled="@(_source is not null)" class="rental-fields-grid">
+                            <div class="sm:col-span-2">
+                                <label id="rental-vehicle-label" class="field-label" for="rental-vehicle">@RentalAdminText.Get("Vehicle")</label>
+                                <SearchableSelect Id="rental-vehicle" Name="vehicle" Value="@VehicleValue" ValueChanged="SelectVehicle" Options="VehicleOptions" Placeholder="@RentalAdminText.Get("ChooseVehicle")" LabelledBy="rental-vehicle-label" DescribedBy="rental-vehicle-error" Disabled="@(_source is not null)" Invalid="@(_vehicleError is not null)" />
+                                <p id="rental-vehicle-error" class="validation-message" role="alert">@_vehicleError</p>
+                            </div>
                             <div><label class="field-label" for="rental-pickup">@RentalAdminText.Get("PickupDate")</label><InputDate id="rental-pickup" aria-describedby="rental-pickup-error" name="pickup" class="field" @bind-Value="_selection.PickupDate" min="@BusinessCalendar.Today.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)" ParsingErrorMessage="@RentalAdminText.Get("InvalidDate")" /><div id="rental-pickup-error"><ValidationMessage For="() => _selection.PickupDate" /></div></div>
                             <div><label class="field-label" for="rental-return">@RentalAdminText.Get("ReturnDate")</label><InputDate id="rental-return" aria-describedby="rental-return-error" name="return" class="field" @bind-Value="_selection.ReturnDate" min="@MinimumReturnDate" ParsingErrorMessage="@RentalAdminText.Get("InvalidDate")" /><div id="rental-return-error"><ValidationMessage For="() => _selection.ReturnDate" /></div></div>
+                            <div><label id="rental-currency-label" class="field-label" for="rental-currency">@RentalAdminText.Get("Currency")</label><SearchableSelect @ref="_currencySelect" Id="rental-currency" Name="currency" Value="@_selection.Currency" ValueChanged="RequestCurrencyChange" Options="CurrencyOptions" LabelledBy="rental-currency-label" Disabled="@(_source is not null)" /></div>
+                            <div><label id="rental-period-label" class="field-label" for="rental-period">@RentalAdminText.Get("Period")</label><SearchableSelect Id="rental-period" Name="period" Value="@_selection.Period" ValueChanged="SelectPeriod" Options="PeriodOptions" LabelledBy="rental-period-label" Disabled="@(_source is not null)" /></div>
+                        </fieldset>
+                        <div class="mt-4">
+                            <label id="rental-plate-label" class="field-label" for="rental-plate">@VehiclePlateAdminText.Get("Plate")</label>
+                            <SearchableSelect Id="rental-plate" Name="vehicle-unit" Value="@VehicleUnitValue" ValueChanged="SelectVehicleUnit" Options="VehicleUnitOptions" Placeholder="@VehiclePlateAdminText.Get("ChoosePlate")" SearchPlaceholder="@VehiclePlateAdminText.Get("PlateSearchPlaceholder")" LabelledBy="rental-plate-label" DescribedBy="rental-plate-help rental-plate-error" Required="true" Disabled="@(_unitsLoading || _selection.VehicleId == Guid.Empty || _selection.ReturnDate <= _selection.PickupDate)" Loading="_unitsLoading" Invalid="@(_unitError is not null || _unitsError is not null)" />
+                            <p id="rental-plate-help" class="rental-group-help" role="status" aria-live="polite">@(_unitsLoading ? VehiclePlateAdminText.Get("UnitsLoading") : _selection.VehicleId == Guid.Empty || _selection.ReturnDate <= _selection.PickupDate ? VehiclePlateAdminText.Get("DatesFirst") : _vehicleUnits.Count == 0 && _unitsError is null ? VehiclePlateAdminText.Get("PlateUnavailableHelp") : VehiclePlateAdminText.Get("UnitChoiceHelp"))</p>
+                            <p id="rental-plate-error" class="validation-message" role="alert">@(_unitError ?? _unitsError)</p>
+                            @if (_unitsError is not null) {<button type="button" class="admin-text-action admin-row-action" @onclick="RefreshVehicleUnitsAsync">@VehiclePlateAdminText.Get("UnitsRetry")</button>}
+                        </div>
+                    </section>
+                    <section class="rental-form-group" aria-labelledby="rental-places-heading">
+                        <div class="rental-group-header"><h2 id="rental-places-heading" class="panel-heading"><span class="rental-group-number" aria-hidden="true">3</span>@RentalAdminText.Get("DeliveryReturn")</h2></div>
+                        <fieldset disabled="@(_source is not null)" class="rental-fields-grid">
                             <div class="min-w-0">
-                                <label class="field-label" for="rental-pickup-place">@RentalAdminText.Get("PickupPlace")</label><InputSelect id="rental-pickup-place" name="pickup-place" class="field" @bind-Value="_selection.PickupPlaceCode"><ReservationPlaceOptions /></InputSelect>
-                                @if (_selection.PickupPlaceCode != ReservationPlaces.LocalCode) {<div class="mt-4"><label class="field-label" for="rental-pickup-address">@RentalAdminText.Get("PickupAddress")</label><InputTextArea id="rental-pickup-address" name="pickup-address" class="field" rows="2" maxlength="500" @bind-Value="_selection.PickupAddress" /></div>}
+                                <label id="rental-pickup-place-label" class="field-label" for="rental-pickup-place">@RentalAdminText.Get("PickupPlace")</label>
+                                <SearchableSelect Id="rental-pickup-place" Name="pickup-place" Value="@_selection.PickupPlaceCode" ValueChanged="SelectPickupPlace" Options="PlaceOptions" LabelledBy="rental-pickup-place-label" Disabled="@(_source is not null)" />
+                                @if (_selection.PickupPlaceCode != ReservationPlaces.LocalCode) {<div class="mt-4"><label class="field-label" for="rental-pickup-address">@RentalAdminText.Get("PickupAddress")</label><InputTextArea id="rental-pickup-address" name="pickup-address" class="field" rows="2" maxlength="500" @bind-Value="_selection.PickupAddress" aria-describedby="rental-pickup-address-error" /><div id="rental-pickup-address-error"><ValidationMessage For="() => _selection.PickupAddress" /></div></div>}
                             </div>
                             <div class="min-w-0">
-                                <label class="field-label" for="rental-return-place">@RentalAdminText.Get("ReturnPlace")</label><InputSelect id="rental-return-place" name="return-place" class="field" @bind-Value="_selection.ReturnPlaceCode"><ReservationPlaceOptions /></InputSelect>
-                                @if (_selection.ReturnPlaceCode != ReservationPlaces.LocalCode) {<div class="mt-4"><label class="field-label" for="rental-return-address">@RentalAdminText.Get("ReturnAddress")</label><InputTextArea id="rental-return-address" name="return-address" class="field" rows="2" maxlength="500" @bind-Value="_selection.ReturnAddress" /></div>}
+                                <label id="rental-return-place-label" class="field-label" for="rental-return-place">@RentalAdminText.Get("ReturnPlace")</label>
+                                <SearchableSelect Id="rental-return-place" Name="return-place" Value="@_selection.ReturnPlaceCode" ValueChanged="SelectReturnPlace" Options="PlaceOptions" LabelledBy="rental-return-place-label" Disabled="@(_source is not null)" />
+                                @if (_selection.ReturnPlaceCode != ReservationPlaces.LocalCode) {<div class="mt-4"><label class="field-label" for="rental-return-address">@RentalAdminText.Get("ReturnAddress")</label><InputTextArea id="rental-return-address" name="return-address" class="field" rows="2" maxlength="500" @bind-Value="_selection.ReturnAddress" aria-describedby="rental-return-address-error" /><div id="rental-return-address-error"><ValidationMessage For="() => _selection.ReturnAddress" /></div></div>}
                             </div>
-                            <div><label class="field-label" for="rental-currency">@RentalAdminText.Get("Currency")</label><select @ref="_currencyElement" id="rental-currency" name="currency" class="field" @bind:get="_selection.Currency" @bind:set="RequestCurrencyChange">@if (_settings.UsdEnabled || _selection.Currency == "USD") {<option value="USD">USD</option>}@if (_settings.NioEnabled || _selection.Currency == "NIO") {<option value="NIO">NIO</option>}</select></div>
-                            <div><label class="field-label" for="rental-period">@RentalAdminText.Get("Period")</label><InputSelect id="rental-period" name="period" class="field" @bind-Value="_selection.Period">@if (_settings.DailyRentalEnabled || _selection.Period == "day") {<option value="day">@RentalAdminText.Get("Day")</option>}@if (_settings.HourlyRentalEnabled || _selection.Period == "hour") {<option value="hour">@RentalAdminText.Get("Hour")</option>}</InputSelect></div>
                         </fieldset>
                     </section>
-                    <section class="admin-panel admin-form-section" aria-labelledby="rental-charges-heading">
-                        <RentalAdditionalChargesEditor @ref="_chargesEditor" Charges="_charges" Currency="@_selection.Currency" Changed="ChargesChanged" PendingChanged="value => _chargeDialogDirty = value" />
+                    <section class="rental-form-group" aria-labelledby="rental-extras-heading">
+                        <RentalAdditionalChargesEditor @ref="_chargesEditor" HeadingId="rental-extras-heading" HeadingNumber="4" HeadingText="@RentalAdminText.Get("ChargesNotes")" Charges="_charges" Currency="@_selection.Currency" Changed="ChargesChanged" PendingChanged="value => _chargeDialogDirty = value" />
+                        <div class="mt-5"><label class="field-label" for="rental-notes">@RentalAdminText.Get("Notes")</label><textarea id="rental-notes" name="notes" class="field" maxlength="2000" rows="3" autocomplete="off" @bind="_notes" @bind:event="oninput" @bind:after="NotesChanged"></textarea></div>
                     </section>
-                    <section class="admin-panel admin-form-section"><label class="field-label" for="rental-notes">@RentalAdminText.Get("Notes")</label><textarea id="rental-notes" name="notes" class="field" maxlength="2000" rows="3" @bind="_notes" @bind:event="oninput" @bind:after="NotesChanged"></textarea></section>
                 </div>
-                <aside class="rental-summary-sidebar min-w-0 space-y-6">
-                    @if (_source is not null) {<section class="admin-panel admin-form-section"><h2 class="panel-heading">@RentalAdminText.Get("Source")</h2><a class="admin-text-action mt-3" href="@ReservationAdminText.DetailUrl(_source.Id)">@_source.ReservationNumber</a><p class="mt-2 text-sm text-muted">@ReservationAdminText.Status(_source.Status)</p></section>}
-                    @if ((_quote ?? _source?.Quote) is { } summaryQuote)
-                    {
-                        var summaryCharges = GetSummaryCharges(summaryQuote);
-                        <RentalQuoteSummary Quote="summaryQuote" AdditionalCharges="@(summaryCharges ?? [])" />
-                        @if (summaryCharges is null) {<p class="admin-note" role="status">@RentalAdminText.Get("SummaryPendingCharges")</p>}
-                    }
-                    else {<section class="admin-panel admin-form-section"><h2 class="panel-heading">@RentalAdminText.Get("Summary")</h2><p class="mt-4 text-sm text-muted">@RentalAdminText.Get("QuoteNotReviewed")</p></section>}
-                    <div class="rental-review-actions">
-                        @if (_quote is null) {<p class="text-sm text-muted">@RentalAdminText.Get("ReviewHelp")</p>}
-                        <button class="btn-secondary" type="submit" disabled="@(_busy || !RendererInfo.IsInteractive)"><LoadingSpinner Visible="_busy" />@RentalAdminText.Get("ReviewQuote")</button>
-                        @if (_quote is not null && !ChargesReviewed) {<p class="text-sm text-warning" role="status">@RentalAdminText.Get("ChargesNeedReview")</p>}
-                        @if (ChargesReviewed) {<button @ref="_confirmButton" class="btn-primary" type="button" disabled="@_busy" @onclick="OpenConfirmation">@RentalAdminText.Get("ConfirmRental")</button>}
+                <aside class="rental-summary-sidebar min-w-0" aria-label="@RentalAdminText.Get("ContractSummary")">
+                    <div class="rental-summary-surface">
+                        @if ((_quote ?? _source?.Quote) is { } summaryQuote)
+                        {
+                            var summaryCharges = GetSummaryCharges(summaryQuote);
+                            @if (SelectedUnit is { } summaryUnit) {<p class="px-5 pt-4 text-sm font-semibold break-words" translate="no">@VehiclePlateAdminText.Get("Plate"): @summaryUnit.Plate</p>}
+                            <RentalQuoteSummary Quote="summaryQuote" Compact="true" AdditionalCharges="@(summaryCharges ?? [])" />
+                            @if (summaryCharges is null) {<p class="admin-note mx-5 mb-4" role="status">@RentalAdminText.Get("SummaryPendingCharges")</p>}
+                        }
+                        else
+                        {
+                            <section class="rental-summary-empty" aria-labelledby="rental-summary">
+                                <h2 id="rental-summary" class="panel-heading">@RentalAdminText.Get("ContractSummary")</h2>
+                                <p class="text-sm text-muted">@RentalAdminText.Get("SummaryEmptyHelp")</p>
+                                @if (_vehicles.FirstOrDefault(v => v.Id == _selection.VehicleId) is { } selectedVehicle)
+                                {
+                                    <p class="mt-4 font-semibold">@selectedVehicle.Name</p>
+                                    <p class="mt-1 text-sm text-muted">@ReservationAdminText.Date(_selection.PickupDate) — @ReservationAdminText.Date(_selection.ReturnDate)</p>
+                                }
+                                <dl class="rental-empty-amounts" aria-label="@RentalAdminText.Get("SummaryAmountsPending")">
+                                    <div><dt>@RentalAdminText.Get("Total")</dt><dd>—</dd></div>
+                                    <div><dt>@RentalAdminText.Get("AdditionalChargesTotal")</dt><dd>—</dd></div>
+                                    <div><dt>@RentalAdminText.Get("Deposit")</dt><dd>—</dd></div>
+                                    <div class="rental-empty-total"><dt>@PublicText.Get("Total a pagar")</dt><dd>—</dd></div>
+                                </dl>
+                            </section>
+                        }
+                        <div class="rental-review-actions">
+                            <button class="@(ChargesReviewed ? "btn-secondary" : "btn-primary")" type="submit" disabled="@(_busy || !RendererInfo.IsInteractive)"><LoadingSpinner Visible="_busy" />@RentalAdminText.Get(_busy ? "ReviewingQuote" : "ReviewAvailabilityTotal")</button>
+                            @if (ChargesReviewed) {<button @ref="_confirmButton" class="btn-primary" type="button" disabled="@_busy" @onclick="OpenConfirmation">@RentalAdminText.Get("ConfirmRental")</button>}
+                            <p class="text-sm text-muted">@RentalAdminText.Get(ChargesReviewed ? "ReviewCompletedHelp" : "ReviewDoesNotSave")</p>
+                            @if (_quote is not null && !ChargesReviewed) {<p class="text-sm text-warning" role="status">@RentalAdminText.Get("ChargesNeedReview")</p>}
+                            @if (_error is not null) {<div id="rental-error" @ref="_errorElement" class="admin-note border-error/40 text-error" role="alert" tabindex="-1">@_error</div>}
+                        </div>
                     </div>
                 </aside>
             </div>
         </fieldset>
-        @if (_error is not null) {<div id="rental-error" @ref="_errorElement" class="admin-note mt-5 border-error/40 text-error" role="alert" tabindex="-1">@_error</div>}
     </EditForm>
 }
-<ConfirmationDialog IsOpen="_confirm" Title="@RentalAdminText.Get("ConfirmTitle")" Message="@RentalAdminText.Get(_source is null ? "ConfirmManualMessage" : "ConfirmMessage")" ConfirmText="@RentalAdminText.Get("ConfirmRental")" CancelText="@RentalAdminText.Get("Cancel")" IsBusy="_busy" OnConfirm="SaveAsync" OnCancel="() => _confirm = false" ReturnFocus="_confirmButton" />
-<ConfirmationDialog IsOpen="@(_pendingCurrency is not null)" Title="@RentalAdminText.Get("ChangeCurrencyTitle")" Message="@RentalAdminText.Get("ChangeCurrencyMessage", _selection.Currency, _pendingCurrency ?? _selection.Currency)" ConfirmText="@RentalAdminText.Get("ChangeCurrencyConfirm")" CancelText="@RentalAdminText.Get("Cancel")" IsBusy="_busy" OnConfirm="ConfirmCurrencyChange" OnCancel="() => _pendingCurrency = null" ReturnFocus="_currencyElement" />
+<ConfirmationDialog IsOpen="_confirm" Title="@RentalAdminText.Get("ConfirmTitle")" Message="@ConfirmationMessage" ConfirmText="@RentalAdminText.Get("ConfirmRental")" CancelText="@RentalAdminText.Get("Cancel")" IsBusy="_busy" OnConfirm="SaveAsync" OnCancel="() => _confirm = false" ReturnFocus="_confirmButton" />
+<ConfirmationDialog IsOpen="@(_pendingCurrency is not null)" Title="@RentalAdminText.Get("ChangeCurrencyTitle")" Message="@RentalAdminText.Get("ChangeCurrencyMessage", _selection.Currency, _pendingCurrency ?? _selection.Currency)" ConfirmText="@RentalAdminText.Get("ChangeCurrencyConfirm")" CancelText="@RentalAdminText.Get("Cancel")" IsBusy="_busy" OnConfirm="ConfirmCurrencyChange" OnCancel="() => _pendingCurrency = null" ReturnFocus="@(_currencySelect?.FocusElement ?? default)" />
 @if (_createCustomer)
 {<CustomerCreateDialog SourceReservation="_source" OnSaved="CustomerCreatedAsync" OnCancel="CloseCustomer" OnDirtyChanged="dirty => _createCustomerDirty = dirty" />}
 
@@ -120,13 +170,41 @@ else
     private string _notes = string.Empty, _customerSearch = string.Empty;
     private List<RentalChargeInput> _charges = [];
     private IReadOnlyList<RentalAdditionalCharge> _reviewedCharges = [];
-    private bool ChargesReviewed => _quote is { } quote && GetSummaryCharges(quote) is { } charges && charges.SequenceEqual(_reviewedCharges);
+    private bool ChargesReviewed => !_unitsLoading && SelectedUnit is not null && _quote is { } quote && GetSummaryCharges(quote) is { } charges && charges.SequenceEqual(_reviewedCharges);
     private RentalAdditionalChargesEditor? _chargesEditor;
-    private string? _error, _loadError, _pendingCurrency;
+    private string? _error, _loadError, _pendingCurrency, _customerError, _vehicleError, _customerSearchError;
+    private bool _customerSearching, _disposed, _restoreCustomerFocus;
+    private int _customerSearchVersion;
+    private CancellationTokenSource? _customerSearchCancellation;
+    private SearchableSelect? _currencySelect;
+    private Guid? _vehicleUnitId;
+    private IReadOnlyList<RentalVehicleUnitOption> _vehicleUnits = [];
+    private string? _unitError, _unitsError;
+    private bool _unitsLoading;
+    private int _unitsVersion;
+    private CancellationTokenSource? _unitsCancellation;
+    private RentalVehicleUnitOption? SelectedUnit => _vehicleUnits.FirstOrDefault(u => u.Id == _vehicleUnitId);
+    private string ConfirmationMessage => $"{RentalAdminText.Get(_source is null ? "ConfirmManualMessage" : "ConfirmMessage")} {VehiclePlateAdminText.Get("Plate")}: {SelectedUnit?.Plate}.";
+    private string VehicleUnitValue => _unitsLoading ? string.Empty : _vehicleUnitId?.ToString("D") ?? string.Empty;
+    private IReadOnlyList<SearchableSelectOption> VehicleUnitOptions => _vehicleUnits.Select(u => new SearchableSelectOption(u.Id.ToString("D"),
+        $"{_vehicles.FirstOrDefault(v => v.Id == _selection.VehicleId)?.Name ?? _source?.Quote.VehicleName} · {u.Plate}")).ToArray();
     private bool _loading = true, _busy, _confirm, _focusError, _createCustomer, _customerCreated, _createCustomerDirty, _chargeDialogDirty;
     private UnsavedChangesGuard? _guard;
     private AdminValidationFocus? _validationFocus;
-    private ElementReference _confirmButton, _errorElement, _currencyElement;
+    private ElementReference _confirmButton, _errorElement, _registerCustomerButton;
+    private string CustomerValue => _customerId == Guid.Empty ? string.Empty : _customerId.ToString("D");
+    private string VehicleValue => _selection.VehicleId == Guid.Empty ? string.Empty : _selection.VehicleId.ToString("D");
+    private IReadOnlyList<SearchableSelectOption> CustomerOptions => _customers.Select(c => new SearchableSelectOption(c.Id.ToString("D"), c.Name,
+        string.Join(" · ", new[] { c.MobilePhone, c.IdentityDocumentNumber }.Where(value => !string.IsNullOrWhiteSpace(value))))).ToArray();
+    private IReadOnlyList<SearchableSelectOption> VehicleOptions => _vehicles.Select(v => new SearchableSelectOption(v.Id.ToString("D"), v.Name,
+        string.Join(" · ", v.Units.Where(u => u.IsActive).Select(u => u.Plate)))).ToArray();
+    private IReadOnlyList<SearchableSelectOption> PlaceOptions => ReservationPlaces.All.Select(p => new SearchableSelectOption(p.Code, PublicText.Get(p.Name))).ToArray();
+    private IReadOnlyList<SearchableSelectOption> CurrencyOptions => new[] { "USD", "NIO" }
+        .Where(c => c == _selection.Currency || (c == "USD" ? _settings.UsdEnabled : _settings.NioEnabled))
+        .Select(c => new SearchableSelectOption(c, c)).ToArray();
+    private IReadOnlyList<SearchableSelectOption> PeriodOptions => new[] { "day", "hour" }
+        .Where(p => p == _selection.Period || (p == "day" ? _settings.DailyRentalEnabled : _settings.HourlyRentalEnabled))
+        .Select(p => new SearchableSelectOption(p, RentalAdminText.Get(p == "day" ? "Day" : "Hour"))).ToArray();
     private string MinimumReturnDate => (_selection.PickupDate < DateOnly.MaxValue ? _selection.PickupDate.AddDays(1) : DateOnly.MaxValue).ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
     private ReservationCustomer? CustomerSummary => _selectedCustomer is { Customer: var customer }
         ? new ReservationCustomer { FirstName = customer.FirstName, LastName = customer.LastName, MobilePhone = customer.MobilePhone, Email = customer.Email, Address = customer.Address, City = customer.City }
@@ -135,7 +213,7 @@ else
         ? CustomerRentalReadiness.GetErrorMessage(detail.Customer, detail.Documents.Any(d => d.Kind == CustomerDocumentKind.LicenseFront), _selection.ReturnDate)
         : null;
     private bool CustomerReady => _selectedCustomer is not null && CustomerReadinessError is null;
-    private string CustomerHelpText => _selectedCustomer is null
+    private string CustomerHelpText => _customerError is not null ? string.Empty : _selectedCustomer is null
         ? RentalAdminText.Get(_source is not null ? "ReservationCustomerHelp" : "CustomerHelp")
         : CustomerReadinessError ?? RentalAdminText.Get("CustomerReadyHelp");
     private IReadOnlyList<RentalAdditionalCharge>? GetSummaryCharges(ReservationQuote quote)
@@ -153,10 +231,14 @@ else
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (_focusError && _error is not null) { _focusError = false; await _errorElement.FocusAsync(); }
+        if (_restoreCustomerFocus) { _restoreCustomerFocus = false; await _registerCustomerButton.FocusAsync(); }
     }
     private async Task LoadAsync()
     {
-        _loading = true; _loadError = _error = _pendingCurrency = null; _quote = null; _source = null; _selectedCustomer = null;
+        _unitsCancellation?.Cancel(); _unitsCancellation = null; ++_unitsVersion;
+        _vehicleUnitId = null; _vehicleUnits = []; _unitsLoading = false; _unitError = _unitsError = null;
+        _customerSearchCancellation?.Cancel(); _customerSearchCancellation = null; ++_customerSearchVersion;
+        _loading = true; _loadError = _error = _pendingCurrency = _customerError = _vehicleError = _customerSearchError = null; _quote = null; _source = null; _selectedCustomer = null;
         _notes = _customerSearch = string.Empty; _charges = []; _reviewedCharges = []; _submissionId = Guid.NewGuid();
         if (_editContext is not null) _editContext.OnFieldChanged -= InvalidateQuote;
         try
@@ -182,7 +264,7 @@ else
             if (draft is not null && draft.ReservationId == ReservationId)
             {
                 if (_source is null) _selection = CopySelection(draft.Selection);
-                _notes = draft.Notes; _submissionId = draft.SubmissionId;
+                _notes = draft.Notes; _submissionId = draft.SubmissionId; _vehicleUnitId = draft.VehicleUnitId;
                 if (draft.Selection.Currency == _selection.Currency)
                 { _charges = draft.AdditionalCharges?.Select(charge => new RentalChargeInput { Description = charge.Description, Amount = charge.Amount }).ToList() ?? []; }
             }
@@ -193,6 +275,7 @@ else
             if (_customerId != Guid.Empty) await LoadSelectedCustomerAsync();
             _editContext = new EditContext(_selection);
             _editContext.OnFieldChanged += InvalidateQuote;
+            await RefreshVehicleUnitsAsync();
             SaveDraft();
             _guard?.Reset();
         }
@@ -203,7 +286,80 @@ else
     private void InvalidateQuote(object? sender, FieldChangedEventArgs args)
     {
         if (args.FieldIdentifier.FieldName is not (nameof(_notes) or nameof(_customerId) or nameof(_charges))) _quote = null;
+        if (args.FieldIdentifier.FieldName == nameof(ReservationSelection.VehicleId)) _vehicleError = null;
+        _customerError = null;
         _error = null; SaveDraft();
+        if (args.FieldIdentifier.FieldName is nameof(ReservationSelection.VehicleId) or nameof(ReservationSelection.PickupDate) or nameof(ReservationSelection.ReturnDate))
+        {
+            _vehicleUnitId = null; _vehicleUnits = [];
+            _ = InvokeAsync(RefreshVehicleUnitsAsync);
+        }
+    }
+    private async Task RefreshVehicleUnitsAsync()
+    {
+        if (_disposed) return;
+        _unitsCancellation?.Cancel();
+        using var cancellation = new CancellationTokenSource();
+        _unitsCancellation = cancellation;
+        var version = ++_unitsVersion;
+        _unitError = _unitsError = null;
+        _unitsLoading = false;
+        if (_selection.VehicleId == Guid.Empty || _selection.ReturnDate <= _selection.PickupDate)
+        { _vehicleUnits = []; _vehicleUnitId = null; _unitsCancellation = null; return; }
+        _unitsLoading = true;
+        try
+        {
+            var options = await RentalService.GetAvailableVehicleUnitsAsync(_selection.VehicleId, _selection.PickupDate, _selection.ReturnDate, cancellation.Token);
+            if (_disposed || version != _unitsVersion) return;
+            _vehicleUnits = options;
+            if (!options.Any(u => u.Id == _vehicleUnitId)) _vehicleUnitId = options.Count == 1 ? options[0].Id : null;
+            SaveDraft();
+        }
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested) { }
+        catch (CatalogValidationException ex) { if (!_disposed && version == _unitsVersion) { _vehicleUnits = []; _vehicleUnitId = null; _unitsError = ex.Message; } }
+        catch (Exception ex)
+        {
+            if (!_disposed && version == _unitsVersion)
+            {
+                Logger.LogError("Vehicle plates could not load ({ExceptionType}).", ex.GetType().Name);
+                _vehicleUnits = []; _vehicleUnitId = null; _unitsError = VehiclePlateAdminText.Get("UnitsLoadError");
+            }
+        }
+        finally
+        {
+            if (version == _unitsVersion) { _unitsLoading = false; _unitsCancellation = null; }
+            if (!_disposed) StateHasChanged();
+        }
+    }
+    private void SelectVehicleUnit(string value)
+    {
+        if (_unitsLoading || !Guid.TryParse(value, out var id) || !_vehicleUnits.Any(u => u.Id == id) || _vehicleUnitId == id) return;
+        _vehicleUnitId = id; _unitError = null;
+        _editContext.NotifyFieldChanged(new FieldIdentifier(this, nameof(_vehicleUnitId)));
+    }
+    private void SelectVehicle(string value)
+    {
+        if (_source is not null || !Guid.TryParse(value, out var id) || !_vehicles.Any(v => v.Id == id) || _selection.VehicleId == id) return;
+        _selection.VehicleId = id;
+        _editContext.NotifyFieldChanged(FieldIdentifier.Create(() => _selection.VehicleId));
+    }
+    private void SelectPeriod(string value)
+    {
+        if (_source is not null || !PeriodOptions.Any(p => p.Value == value) || _selection.Period == value) return;
+        _selection.Period = value;
+        _editContext.NotifyFieldChanged(FieldIdentifier.Create(() => _selection.Period));
+    }
+    private void SelectPickupPlace(string value)
+    {
+        if (_source is not null || ReservationPlaces.Find(value) is null || _selection.PickupPlaceCode == value) return;
+        _selection.PickupPlaceCode = value;
+        _editContext.NotifyFieldChanged(FieldIdentifier.Create(() => _selection.PickupPlaceCode));
+    }
+    private void SelectReturnPlace(string value)
+    {
+        if (_source is not null || ReservationPlaces.Find(value) is null || _selection.ReturnPlaceCode == value) return;
+        _selection.ReturnPlaceCode = value;
+        _editContext.NotifyFieldChanged(FieldIdentifier.Create(() => _selection.ReturnPlaceCode));
     }
     private void RequestCurrencyChange(string? currency)
     {
@@ -225,7 +381,7 @@ else
         _editContext.NotifyFieldChanged(FieldIdentifier.Create(() => _selection.Currency));
     }
     private void SaveDraft() => Drafts.Save(_administrator, _draftId, new RentalEditorDraft(CopySelection(_selection), _customerId, ReservationId, _notes, _submissionId,
-        _charges.Select(charge => new RentalChargeDraft(charge.Description, charge.Amount)).ToArray()));
+        _charges.Select(charge => new RentalChargeDraft(charge.Description, charge.Amount)).ToArray(), _vehicleUnitId));
     private void ChargesChanged() => _editContext.NotifyFieldChanged(new FieldIdentifier(this, nameof(_charges)));
     private void NotesChanged()
     {
@@ -256,28 +412,66 @@ else
         var page = await Customers.GetCustomersAsync(new CustomerListFilter { Search = _customerSearch });
         _customers = page.Items;
     }
-    private async Task SearchCustomersAsync()
+    private async Task SearchCustomersAsync(string search)
     {
-        if (_busy) return;
-        _busy = true; _error = null;
-        try { await SearchCustomersCoreAsync(); if (_customerId != Guid.Empty) await LoadSelectedCustomerAsync(); }
-        catch (CatalogValidationException ex) { _error = ex.Message; }
-        catch (Exception ex) { Logger.LogError("Customer search failed ({ExceptionType}).", ex.GetType().Name); _error = RentalAdminText.Get("LoadError"); }
-        finally { _busy = false; _focusError = _error is not null; }
+        if (_disposed) return;
+        _customerSearchCancellation?.Cancel();
+        using var cancellation = new CancellationTokenSource();
+        _customerSearchCancellation = cancellation;
+        var version = ++_customerSearchVersion;
+        _customerSearch = search;
+        _customerSearching = true; _customerSearchError = null;
+        try
+        {
+            var page = await Customers.GetCustomersAsync(new CustomerListFilter { Search = search }, cancellation.Token);
+            if (_disposed || version != _customerSearchVersion) return;
+            _customers = page.Items;
+        }
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested) { }
+        catch (Exception ex)
+        {
+            if (!_disposed && version == _customerSearchVersion)
+            {
+                Logger.LogError("Customer search failed ({ExceptionType}).", ex.GetType().Name);
+                _customers = [];
+                _customerSearchError = RentalAdminText.Get("LoadError");
+            }
+        }
+        finally
+        {
+            if (version == _customerSearchVersion) { _customerSearching = false; _customerSearchCancellation = null; }
+        }
     }
-    private async Task CustomerChangedAsync()
+    private Task RetryCustomerSearchAsync() => SearchCustomersAsync(_customerSearch);
+    private async Task SelectCustomerAsync(string value)
     {
+        if (!Guid.TryParse(value, out var id) || (_customerId == id && _selectedCustomer is not null)) return;
+        _customerId = id;
         _customerCreated = false;
-        _selectedCustomer = null; _error = null;
-        try { await LoadSelectedCustomerAsync(); }
-        catch (Exception ex) { Logger.LogError("Selected customer could not load ({ExceptionType}).", ex.GetType().Name); _error = RentalAdminText.Get("LoadError"); }
-        SaveDraft();
+        _selectedCustomer = null; _error = _customerError = null;
+        _editContext.NotifyFieldChanged(new FieldIdentifier(this, nameof(_customerId)));
+        try
+        {
+            await LoadSelectedCustomerAsync();
+            if (_disposed || _customerId != id) return;
+            if (_selectedCustomer is null) throw new CatalogValidationException(CustomerAdminText.Get("NotFound"));
+        }
+        catch (Exception ex)
+        {
+            if (_disposed || _customerId != id) return;
+            Logger.LogError("Selected customer could not load ({ExceptionType}).", ex.GetType().Name);
+            _customerId = Guid.Empty;
+            _editContext.NotifyFieldChanged(new FieldIdentifier(this, nameof(_customerId)));
+            _customerError = RentalAdminText.Get("LoadError");
+            _validationFocus?.Request();
+        }
     }
     private async Task CustomerCreatedAsync(Guid id)
     {
         var detail = await Customers.GetCustomerAsync(id) ?? throw new CatalogValidationException(CustomerAdminText.Get("NotFound"));
         _customerId = id;
         _selectedCustomer = detail;
+        _customerError = null;
         var customer = detail.Customer;
         if (!_customers.Any(c => c.Id == id))
             _customers = [.. _customers, new CustomerListItem(id, $"{customer.FirstName} {customer.LastName}", customer.MobilePhone, customer.IdentityDocumentNumber, customer.LicenseNumber, customer.City)];
@@ -285,7 +479,8 @@ else
         _customerCreated = true;
         CloseCustomer();
     }
-    private void CloseCustomer() { _createCustomer = false; _createCustomerDirty = false; }
+    private void OpenCustomer() { _createCustomer = true; }
+    private void CloseCustomer() { _createCustomer = false; _createCustomerDirty = false; _restoreCustomerFocus = true; }
     private async Task LoadSelectedCustomerAsync()
     {
         var requestedId = _customerId;
@@ -304,10 +499,17 @@ else
         if (_busy) return;
         _error = null; _quote = null;
         if (!_editContext.Validate()) { _validationFocus?.Request(); return; }
+        if (_selection.VehicleId == Guid.Empty) { _vehicleError = RentalAdminText.Get("VehicleRequired"); _validationFocus?.Request(); return; }
         _busy = true;
         try
         {
             var charges = _chargesEditor!.GetValidatedCharges();
+            await RefreshVehicleUnitsAsync();
+            if (SelectedUnit is null)
+            {
+                _unitError = _unitsError ?? VehiclePlateAdminText.Get(_vehicleUnits.Count == 0 ? "PlateUnavailable" : "PlateRequired");
+                _validationFocus?.Request(); return;
+            }
             var quote = await RentalService.GetQuoteAsync(_selection, ReservationId);
             RentalAdditionalCharges.ServiceTotal(quote, charges);
             _reviewedCharges = charges;
@@ -320,11 +522,12 @@ else
     private void OpenConfirmation()
     {
         if (_quote is null || !ChargesReviewed) return;
-        _error = _selectedCustomer is null
+        if (SelectedUnit is null) { _unitError = VehiclePlateAdminText.Get("PlateRequired"); _validationFocus?.Request(); return; }
+        _customerError = _selectedCustomer is null
             ? RentalAdminText.Get(_source is null ? "CustomerRequired" : "ReservationCustomerRequired")
             : CustomerReadinessError;
-        _focusError = _error is not null;
-        if (_error is null) _confirm = true;
+        if (_customerError is not null) _validationFocus?.Request();
+        else _confirm = true;
     }
     private async Task SaveAsync()
     {
@@ -335,7 +538,7 @@ else
             if (!_editContext.Validate()) { _confirm = false; _validationFocus?.Request(); return; }
             var charges = _chargesEditor!.GetValidatedCharges();
             if (!charges.SequenceEqual(_reviewedCharges)) throw new CatalogValidationException(RentalAdminText.Get("ReviewAdditionalCharges"));
-            var id = await RentalService.CreateRentalAsync(new RentalSubmission(_submissionId, _customerId, ReservationId, _selection, _quote.UnitPrice, _quote.Total, _quote.DepositUsd, _quote.InsuranceIncluded, _notes, charges));
+            var id = await RentalService.CreateRentalAsync(new RentalSubmission(_submissionId, _customerId, ReservationId, _selection, _quote.UnitPrice, _quote.Total, _quote.DepositUsd, _quote.InsuranceIncluded, _notes, charges, _vehicleUnitId));
             _guard?.Reset();
             Drafts.Remove(_administrator, _draftId);
             Navigation.NavigateTo(RentalAdminText.Url($"/admin/contrataciones/{id}"));
@@ -344,5 +547,11 @@ else
         catch (Exception ex) { Logger.LogError("Rental confirmation failed ({ExceptionType}).", ex.GetType().Name); _error = RentalAdminText.Get("SaveError"); _confirm = false; }
         finally { _busy = false; _focusError = _error is not null; }
     }
-    public void Dispose() { if (_editContext is not null) _editContext.OnFieldChanged -= InvalidateQuote; }
+    public void Dispose()
+    {
+        _disposed = true; ++_customerSearchVersion;
+        ++_unitsVersion; _unitsCancellation?.Cancel(); _unitsCancellation = null;
+        _customerSearchCancellation?.Cancel(); _customerSearchCancellation = null;
+        if (_editContext is not null) _editContext.OnFieldChanged -= InvalidateQuote;
+    }
 }

@@ -38,14 +38,21 @@
             <tbody>
                 @foreach (var item in _page.Items)
                 {
-                    <tr @key="item.Id"><th scope="row">@item.Name</th><td>@item.MobilePhone</td><td>@CustomerAdminText.Value(item.IdentityDocumentNumber)</td><td>@CustomerAdminText.Value(item.LicenseNumber)</td><td>@CustomerAdminText.Value(item.City)</td><td><a class="admin-text-action admin-row-action" href="@CustomerAdminText.EditorUrl(item.Id)" aria-label="@CustomerAdminText.Get("EditFileFor", item.Name)">@CustomerAdminText.Get("EditFile")</a></td></tr>
+                    <tr @key="item.Id">
+                        <th scope="row">@item.Name</th>
+                        <td>@item.MobilePhone</td>
+                        <td>@CustomerAdminText.Value(item.IdentityDocumentNumber)</td>
+                        <td>@CustomerAdminText.Value(item.LicenseNumber)</td>
+                        <td>@CustomerAdminText.Value(item.City)</td>
+                        <td><CustomerRowActions CustomerId="item.Id" CustomerName="@item.Name" Search="@Search" PageNumber="_page.PageNumber" /></td>
+                    </tr>
                 }
             </tbody>
         </table>
         <ul class="customer-cards" aria-label="@CustomerAdminText.Get("Customers")">
             @foreach (var item in _page.Items)
             {
-                <li @key="item.Id"><h2>@item.Name</h2><p class="customer-card-phone">@item.MobilePhone</p><dl><div><dt>@CustomerAdminText.Get("IdentityDocument")</dt><dd>@CustomerAdminText.Value(item.IdentityDocumentNumber)</dd></div><div><dt>@CustomerAdminText.Get("License")</dt><dd>@CustomerAdminText.Value(item.LicenseNumber)</dd></div><div><dt>@CustomerAdminText.Get("City")</dt><dd>@CustomerAdminText.Value(item.City)</dd></div></dl><a class="admin-text-action admin-row-action" href="@CustomerAdminText.EditorUrl(item.Id)" aria-label="@CustomerAdminText.Get("EditFileFor", item.Name)">@CustomerAdminText.Get("EditFile")</a></li>
+                <li @key="item.Id"><h2>@item.Name</h2><p class="customer-card-phone">@item.MobilePhone</p><dl><div><dt>@CustomerAdminText.Get("IdentityDocument")</dt><dd>@CustomerAdminText.Value(item.IdentityDocumentNumber)</dd></div><div><dt>@CustomerAdminText.Get("License")</dt><dd>@CustomerAdminText.Value(item.LicenseNumber)</dd></div><div><dt>@CustomerAdminText.Get("City")</dt><dd>@CustomerAdminText.Value(item.City)</dd></div></dl><CustomerRowActions CustomerId="item.Id" CustomerName="@item.Name" Search="@Search" PageNumber="_page.PageNumber" /></li>
             }
         </ul>
         <div class="reservation-admin-pagination">

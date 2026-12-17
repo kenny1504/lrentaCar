@@ -7,7 +7,7 @@ internal static class RentalRecordMapping
 {
     internal static RentalListItem ListItem(RentalServiceRecord rental) => new(rental.Id, rental.Number, rental.Status, rental.CreatedAtUtc,
         rental.CustomerName, rental.VehicleName, DateOnly.FromDateTime(rental.PickupAt), DateOnly.FromDateTime(rental.ReturnAt),
-        rental.Currency, rental.Total, rental.ReservationId);
+        rental.Currency, rental.Total, rental.ReservationId, rental.VehiclePlate);
 
     internal static RentalDetail Detail(RentalServiceRecord rental) => new(rental.Id, rental.Number, rental.Status,
         rental.CreatedAtUtc, rental.UpdatedAtUtc, rental.ReservationId, rental.CustomerId,
@@ -15,7 +15,7 @@ internal static class RentalRecordMapping
         JsonSerializer.Deserialize<RentalCustomerSnapshot>(rental.CustomerSnapshotJson) ?? throw new InvalidDataException("Missing rental customer snapshot."),
         JsonSerializer.Deserialize<RentalDocumentSnapshot[]>(rental.DocumentsSnapshotJson) ?? [], rental.Notes, rental.RowVersion,
         JsonSerializer.Deserialize<RentalAdditionalCharge[]>(rental.AdditionalChargesJson)
-            ?? throw new InvalidDataException("Missing rental additional charges snapshot."));
+            ?? throw new InvalidDataException("Missing rental additional charges snapshot."), rental.VehicleUnitId, rental.VehiclePlate);
 
     internal static RentalCustomerSnapshot CustomerSnapshot(Customer c) => new(c.FirstName, c.LastName, c.Email, c.MobilePhone,
         c.Address, c.City, c.IdentityDocumentType, c.IdentityDocumentNumber, c.LicenseNumber, c.LicenseCountry, c.LicenseExpiresOn,

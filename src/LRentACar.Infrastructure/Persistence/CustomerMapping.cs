@@ -45,6 +45,9 @@ internal static class CustomerMapping
             entity.HasOne<Reservation>().WithMany().HasForeignKey(r => r.ReservationId).OnDelete(DeleteBehavior.Restrict);
             entity.HasOne<Customer>().WithMany().HasForeignKey(r => r.CustomerId).OnDelete(DeleteBehavior.Restrict);
             entity.HasIndex(r => new { r.VehicleId, r.Status, r.PickupAt, r.ReturnAt });
+            entity.HasIndex(r => new { r.VehicleUnitId, r.Status, r.PickupAt, r.ReturnAt });
+            entity.HasOne<VehicleUnit>().WithMany().HasForeignKey(r => r.VehicleUnitId).OnDelete(DeleteBehavior.Restrict);
+            entity.Property(r => r.VehiclePlate).HasMaxLength(VehiclePlatePolicy.MaxPlateLength);
             entity.Property(r => r.VehicleName).HasMaxLength(140);
             entity.Property(r => r.CustomerName).HasMaxLength(201);
             entity.Property(r => r.Currency).HasMaxLength(3);
