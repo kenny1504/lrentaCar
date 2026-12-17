@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="InvalidPlace" xml:space="preserve"><value>The destination needs a valid identifier and URL slug.</value></data>
+  <data name="DuplicateSlug" xml:space="preserve"><value>A destination already uses that URL slug. Choose another one.</value></data>
+  <data name="MinimumPhotos" xml:space="preserve"><value>Save the destination as a draft and add at least three photos before publishing it.</value></data>
+  <data name="IncompleteDelete" xml:space="preserve"><value>Deletion was incomplete. The destination remains hidden with its remaining photos. Check Amazon S3 and try again.</value></data>
+  <data name="MissingStoredPhoto" xml:space="preserve"><value>The photo was not found in this site's Amazon S3 storage.</value></data>
+  <data name="SaveFirst" xml:space="preserve"><value>Save the destination before managing its photos.</value></data>
+  <data name="MaximumPhotos" xml:space="preserve"><value>You can add up to {0} photos per destination.</value></data>
+  <data name="PhotoAlreadyUsed" xml:space="preserve"><value>This photo is already associated with another record on the site.</value></data>
+  <data name="PhotoMissing" xml:space="preserve"><value>The photo no longer exists. Reload the destination.</value></data>
+  <data name="KeepMinimumPhotos" xml:space="preserve"><value>A published destination must keep at least three photos. Add another photo or hide the destination before deleting this one.</value></data>
+  <data name="PhotoListChanged" xml:space="preserve"><value>The photo list changed. Reload the destination and try again.</value></data>
+  <data name="InvalidCharacters" xml:space="preserve"><value>Remove control characters from the destination's text.</value></data>
+  <data name="InvalidUrl" xml:space="preserve"><value>Use a complete HTTPS link without credentials or custom ports.</value></data>
+  <data name="RecordConflict" xml:space="preserve"><value>The record changed or conflicts with another. Reload the page and review the data.</value></data>
+</root>

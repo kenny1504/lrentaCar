@@ -1,0 +1,60 @@
+@page "/admin/explorar"
+@attribute [Authorize]
+@attribute [StreamRendering]
+@layout AdminLayout
+@rendermode InteractiveServer
+@inject IAdminExploreService AdminExplore
+
+<PageTitle>@ExploreText.Get("Lugares para explorar") · @ExploreText.Get("Administración")</PageTitle>
+<p class="admin-eyebrow">@ExploreText.Get("Administración")</p>
+<div class="page-actions"><div><h1 class="page-heading">@ExploreText.Get("Lugares para explorar")</h1><p class="page-intro">@ExploreText.Get("Artículos, actividades y fotografías que se muestran en el sitio.")</p></div><a class="btn-primary w-full sm:w-auto" href="/admin/explorar/nuevo">@ExploreText.Get("Agregar lugar")</a></div>
+<AdminFeedback Message="@_message" IsError="_error" Revision="_revision" />
+<section class="admin-panel overflow-hidden p-0" aria-label="@ExploreText.Get("Lugares para explorar")">
+    @if (_loadError is not null) {<div class="p-5"><AdminLoadError Message="@_loadError" OnRetry="ReloadAsync" /></div>}
+    else if (_places is null) {<div class="p-5"><LoadingSkeleton Kind="list" Count="3" Label="@ExploreText.Get("Cargando lugares…")" /></div>}
+    else if (_places.Count == 0) {<div class="admin-entity-empty"><AdminIcon Name="location" /><h2>@ExploreText.Get("No hay lugares registrados.")</h2><p>@ExploreText.Get("Agrega el primer lugar para comenzar.")</p></div>}
+    else
+    {
+        <ul class="divide-y divide-line">
+            @foreach (var place in _places)
+            {
+                var cover = place.Photos.OrderBy(photo => photo.SortOrder).FirstOrDefault();
+                <li class="explore-admin-row" @key="place.Id">
+                    @if (cover is not null) {<img src="@cover.Path" alt="" width="120" height="88" loading="lazy" class="explore-admin-thumb" />}
+                    else {<span class="explore-admin-thumb flex items-center justify-center text-xs text-muted">@ExploreText.Get("Sin fotografías")</span>}
+                    <div class="min-w-0"><h2 class="break-words text-base font-semibold"><a href="@($"/admin/explorar/{place.Id}")" class="hover:underline">@ExploreText.Title(place)</a></h2><p class="mt-1 break-words text-sm text-muted">@ExploreText.Region(place) · @place.Photos.Count @ExploreText.Get("Fotografías")</p></div>
+                    <span class="admin-badge explore-admin-state @(place.IsPublished ? "admin-badge-published" : "admin-badge-draft")">@ExploreText.Get(place.IsPublished ? "Publicado" : "Borrador")</span>
+                    <div class="explore-admin-actions"><a class="admin-text-action admin-row-action" href="@($"/admin/explorar/{place.Id}")" aria-label="@(ExploreText.Get("Editar") + ": " + ExploreText.Title(place))">@ExploreText.Get("Editar")</a><button @ref="_deleteButtons[place.Id]" class="admin-delete-action admin-row-action" type="button" @onclick="() => OpenDelete(place.Id)" disabled="@_busy" aria-label="@(ExploreText.Get("Eliminar") + ": " + ExploreText.Title(place))">@ExploreText.Get("Eliminar")</button></div>
+                </li>
+            }
+        </ul>
+    }
+</section>
+<ConfirmationDialog IsOpen="_pendingDelete.HasValue" Title="@ExploreText.Get("¿Eliminar este lugar?")" Message="@ExploreText.Get("PlaceDeleteMessage")" ConfirmText="@ExploreText.Get("Eliminar")" CancelText="@ExploreText.Get("Cancelar")" IsBusy="_busy" OnConfirm="DeleteAsync" OnCancel="() => _pendingDelete = null" ReturnFocus="_deleteReturnFocus" />
+
+@code {
+    private IReadOnlyList<ExplorePlace>? _places;
+    private string? _loadError, _message;
+    private bool _busy, _error;
+    private long _revision;
+    private Guid? _pendingDelete;
+    private ElementReference? _deleteReturnFocus;
+    private readonly Dictionary<Guid, ElementReference> _deleteButtons = [];
+    protected override async Task OnInitializedAsync() => await ReloadAsync();
+    private async Task ReloadAsync()
+    {
+        _loadError = null;
+        try { _places = await AdminExplore.GetPlacesAsync(); }
+        catch (CatalogValidationException ex) { _loadError = ex.Message; }
+    }
+    private void OpenDelete(Guid id) { if (_busy) return; _pendingDelete = id; _deleteReturnFocus = _deleteButtons.GetValueOrDefault(id); }
+    private async Task DeleteAsync()
+    {
+        if (_busy || !_pendingDelete.HasValue) return;
+        _busy = true;
+        try { await AdminExplore.DeletePlaceAsync(_pendingDelete.Value); _pendingDelete = null; await ReloadAsync(); Feedback(ExploreText.Get("Lugar eliminado.")); }
+        catch (CatalogValidationException ex) { _pendingDelete = null; Feedback(ex.Message, true); }
+        finally { _busy = false; }
+    }
+    private void Feedback(string message, bool error = false) { _message = message; _error = error; _revision++; }
+}

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="mobile_stack" name="shell-type"/><title>Editar vehículo · L Rent A Car</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;max-width:100%;overflow-x:hidden;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={theme:{extend:{fontFamily:{headline:['"Barlow Condensed"','sans-serif'],body:['"Public Sans"','sans-serif']},colors:{primary:'#f4e500','on-primary':'#151515',secondary:'#f3f5f6','on-secondary':'#151515',surface:'#ffffff','on-surface':'#151515','surface-container-low':'#f3f5f6','on-surface-variant':'#52525b',ink:'#151515','on-ink':'#ffffff',success:'#166534','on-success':'#ffffff',error:'#b91c1c','on-error':'#ffffff',warning:'#92400e','on-warning':'#ffffff',info:'#075985','on-info':'#ffffff'}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface font-body flex flex-col min-h-screen"><header class="fixed top-0 inset-x-0 z-50 bg-ink/95 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-4 flex items-center justify-between gap-3"><div class="flex items-center gap-3 min-w-0"><img alt="L Rent A Car" class="h-8 w-auto object-contain shrink-0" src="https://biossoft-mereb-crm.s3.amazonaws.com/a461724ec3fb4f16990fef225a527e0e.png"/><span class="sr-only">Administración</span></div><div class="flex items-center gap-2 shrink-0"><button aria-label="Abrir menú" class="min-w-[44px] h-11 px-3 rounded-lg bg-white/10 hover:bg-white/20 text-on-ink flex items-center justify-center gap-1.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" type="button"><span class="material-symbols-outlined text-[20px]">menu</span><span>Menú</span></button></div></div></header><main class="flex flex-col relative w-full pt-16 bg-surface text-on-surface flex-1"><div class="flex flex-col w-full">
+<div class="px-4 pt-4 pb-4 border-b border-[#e5e5e5] flex flex-col gap-2">
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-on-surface-variant hover:text-on-surface min-h-[44px] w-fit -ml-1 px-1 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href="#vehiculos">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Volver a vehículos</span>
+</a>
+<div class="flex items-start justify-between gap-3">
+<div class="min-w-0">
+<h1 class="font-headline text-2xl font-bold text-on-surface tracking-tight leading-tight">Editar vehículo</h1>
+<p class="text-base font-medium text-on-surface-variant mt-0.5 truncate">Suzuki Alto</p>
+</div>
+<div class="flex flex-col items-end gap-1 shrink-0">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-success/10 text-success text-xs font-semibold" id="status-badge">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+<span>Publicado</span>
+</span>
+<span class="inline-flex items-center gap-1 text-xs font-medium text-warning" id="unsaved-indicator">
+<span class="material-symbols-outlined text-[14px]">edit_note</span>
+<span>Cambios sin guardar</span>
+</span>
+</div>
+</div>
+</div>
+<form class="flex flex-col w-full pb-28" id="edit-vehicle-form" novalidate="" title="Prototipo visual con un ejemplo de validación; no guarda datos.">
+<section class="px-4 py-5 border-b border-[#e5e5e5] flex flex-col gap-4">
+<h2 class="font-headline text-lg font-bold text-on-surface tracking-tight">Información del vehículo</h2>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="vehiculo-nombre">Nombre</label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="vehiculo-nombre" name="nombre" type="text" value="Suzuki Alto"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="vehiculo-marca">Marca</label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="vehiculo-marca" name="marca" type="text" value="Suzuki"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="vehiculo-modelo">Modelo</label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="vehiculo-modelo" name="modelo" type="text" value="Alto"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="vehiculo-categoria">Categoría</label>
+<select class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="vehiculo-categoria" name="categoria">
+<option selected="" value="Sedán">Sedán</option>
+<option value="Compacto">Compacto</option>
+<option value="SUV">SUV</option>
+<option value="Pickup">Pickup</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="vehiculo-anio">Año <span class="font-normal text-on-surface-variant">(opcional)</span></label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface placeholder:text-on-surface-variant/60 border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="vehiculo-anio" inputmode="numeric" name="anio" placeholder="Ej. 2024" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="vehiculo-transmision">Transmisión</label>
+<select class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="vehiculo-transmision" name="transmision">
+<option selected="" value="Mecánica">Mecánica</option>
+<option value="Automática">Automática</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="vehiculo-combustible">Combustible</label>
+<select class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="vehiculo-combustible" name="combustible">
+<option selected="" value="Sin especificar">Sin especificar</option>
+<option value="Gasolina">Gasolina</option>
+<option value="Diésel">Diésel</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="vehiculo-kilometraje">Kilometraje <span class="font-normal text-on-surface-variant">(opcional)</span></label>
+<input aria-describedby="kilometraje-error" aria-invalid="true" class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-error rounded-lg focus:outline-none focus:border-error focus:ring-1 focus:ring-error" id="vehiculo-kilometraje" inputmode="numeric" name="kilometraje" type="text" value="45,200 km"/>
+<p class="text-xs font-medium text-error flex items-center gap-1" id="kilometraje-error">
+<span class="material-symbols-outlined text-[15px]">error</span>
+<span>Ejemplo de validación: ingresa solo números enteros sin comas ni texto (ej. 45200).</span>
+</p>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="vehiculo-pasajeros">Pasajeros</label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="vehiculo-pasajeros" inputmode="numeric" name="pasajeros" type="number" value="5"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="vehiculo-equipaje">Equipaje (piezas)</label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="vehiculo-equipaje" inputmode="numeric" min="0" name="equipaje" type="number" value="5"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="vehiculo-traccion">Tracción <span class="font-normal text-on-surface-variant">(opcional)</span></label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface placeholder:text-on-surface-variant/60 border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="vehiculo-traccion" name="traccion" placeholder="Sin especificar" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="vehiculo-descripcion">Descripción</label>
+<textarea class="w-full px-3 py-2.5 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink resize-y" id="vehiculo-descripcion" name="descripcion" rows="3"></textarea>
+</div>
+</section>
+<section class="px-4 py-5 border-b border-[#e5e5e5] flex flex-col gap-4">
+<h2 class="font-headline text-lg font-bold text-on-surface tracking-tight">Tarifas de renta</h2>
+<div class="bg-surface-container-low rounded-lg p-3.5 flex flex-col gap-3">
+<span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Tarifa en dólares (USD)</span>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="tarifa-usd-dia">Por día (USD)</label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="tarifa-usd-dia" inputmode="decimal" name="tarifa_usd_dia" type="text" value="35.00"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="tarifa-usd-hora">Por hora (USD)</label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="tarifa-usd-hora" inputmode="decimal" name="tarifa_usd_hora" type="text" value="1.46"/>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-3.5 flex flex-col gap-3">
+<span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Tarifa en córdobas (NIO / C$)</span>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="tarifa-nio-dia">Por día (NIO)</label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="tarifa-nio-dia" inputmode="decimal" name="tarifa_nio_dia" type="text" value="1281.85"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="tarifa-nio-hora">Por hora (NIO)</label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="tarifa-nio-hora" inputmode="decimal" name="tarifa_nio_hora" type="text" value="53.47"/>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="minimo-renta">Mínimo de renta (días) <span class="font-normal text-on-surface-variant">(opcional)</span></label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="minimo-renta" inputmode="numeric" min="1" name="minimo_renta" type="number" value="3"/>
+<p class="text-xs text-on-surface-variant" id="minimo-renta-helper">3 días equivalen a 72 horas. Dejar en blanco desactiva el mínimo.</p>
+</div>
+</section>
+<section class="px-4 py-5 border-b border-[#e5e5e5] flex flex-col gap-4">
+<h2 class="font-headline text-lg font-bold text-on-surface tracking-tight">Fotografías</h2>
+<div class="w-full bg-surface-container-low rounded-xl p-2 flex items-center justify-center">
+<img alt="Suzuki Alto en la fotografía del catálogo de L Rent A Car" class="w-full max-h-64 object-contain rounded-xl" src="https://biossoft-mereb-crm.s3.amazonaws.com/021e94fb4b6344d1a51a7fb7e287d68e.png"/>
+</div>
+<div class="flex items-center gap-3">
+<label class="flex-1 min-h-[44px] px-4 py-2 rounded-lg bg-surface-container-low hover:bg-[#e5e7eb] text-on-surface text-sm font-semibold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors focus-within:outline focus-within:outline-2 focus-within:outline-primary" for="subir-foto" aria-disabled="true" title="Guarda primero los cambios pendientes del vehículo.">
+<span class="material-symbols-outlined text-[18px]">upload</span>
+<span>Subir fotografía</span>
+<input accept="image/jpeg,image/png,image/webp" class="sr-only" id="subir-foto" type="file" disabled/>
+</label>
+<button class="min-h-[44px] px-4 py-2 rounded-lg border border-[#d4d4d8] text-on-surface hover:bg-surface-container-low text-sm font-semibold inline-flex items-center justify-center gap-1.5 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" id="quitar-foto-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+<span>Quitar foto</span>
+</button>
+</div>
+<label class="inline-flex items-center gap-3 min-h-[44px] cursor-pointer w-fit">
+<input checked="" class="w-5 h-5 rounded accent-ink" name="portada" type="checkbox" disabled/>
+<span class="text-base font-medium text-on-surface">Portada actual</span>
+</label>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="texto-alternativo">Texto alternativo</label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="texto-alternativo" name="texto_alternativo" type="text" value="Suzuki Alto en la fotografía del catálogo de L Rent A Car"/>
+</div>
+<div class="bg-info/10 text-info rounded-lg p-3 flex items-start gap-2.5 text-xs leading-relaxed">
+<span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5">info</span>
+<span>Las operaciones de imagen se guardan de forma independiente. Para subir fotografías, guarda primero los cambios pendientes del vehículo.</span>
+</div>
+</section>
+<section class="px-4 py-5 border-b border-[#e5e5e5] flex flex-col gap-4">
+<h2 class="font-headline text-lg font-bold text-on-surface tracking-tight">Publicación</h2>
+<div class="grid grid-cols-3 gap-3">
+<div class="col-span-2 flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="vehiculo-slug">Slug</label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="vehiculo-slug" name="slug" type="text" value="suzuki-alto"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-semibold text-on-surface" for="vehiculo-orden">Orden</label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-surface text-on-surface border border-[#d4d4d8] rounded-lg focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink" id="vehiculo-orden" inputmode="numeric" name="orden" type="number" value="1"/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="inline-flex items-center gap-3 min-h-[44px] cursor-pointer w-fit">
+<input checked="" class="w-5 h-5 rounded accent-ink" id="publicar-catalogo" name="publicado" type="checkbox"/>
+<span class="text-base font-medium text-on-surface">Publicar en catálogo</span>
+</label>
+<p class="text-xs text-on-surface-variant pl-8">La publicación no confirma disponibilidad</p>
+</div>
+</section>
+<section class="px-4 py-5 flex flex-col gap-3">
+<h2 class="font-headline text-lg font-bold text-on-surface tracking-tight">Zona sensible</h2>
+<div class="flex flex-col gap-2">
+<button class="w-fit min-h-[44px] px-4 py-2 rounded-lg border border-error/40 text-error hover:bg-error/5 text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-error" id="eliminar-vehiculo-btn" type="button">
+<span class="material-symbols-outlined text-[18px]">delete_forever</span>
+<span>Eliminar vehículo</span>
+</button>
+<p class="text-xs text-on-surface-variant">Esta acción requiere confirmación y no se puede deshacer.</p>
+</div>
+</section>
+</form>
+<div class="fixed bottom-0 inset-x-0 z-40 bg-surface/95 backdrop-blur-sm border-t border-[#e5e5e5] px-4 py-3 pb-safe flex items-center gap-3">
+<button class="flex-1 min-h-[44px] px-4 py-2 rounded-lg bg-surface-container-low hover:bg-[#e5e7eb] text-on-surface text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" id="descartar-btn" type="button">
+      Descartar
+    </button>
+<button class="flex-[1.5] min-h-[44px] px-4 py-2 rounded-lg bg-primary hover:bg-primary/90 text-on-primary text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink" form="edit-vehicle-form" id="guardar-btn" type="submit">
+      Guardar cambios
+    </button>
+</div>
+</div>
+<script>document.getElementById("edit-vehicle-form").addEventListener("submit", function (event) { event.preventDefault(); });</script></main></body></html>

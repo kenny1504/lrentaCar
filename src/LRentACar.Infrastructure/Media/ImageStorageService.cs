@@ -136,13 +136,13 @@ public sealed class ImageStorageService : IDisposable
         }
     }
 
-    // Cleanup errors must not hide the original upload/database failure.
+    // Physical cleanup must not undo a committed database deletion or hide an upload failure.
     public async Task<bool> TryDeleteAsync(string publicPath, CancellationToken ct = default)
     {
         try { await DeleteAsync(publicPath, ct); return true; }
         catch (Exception exception) when (exception is CatalogValidationException or OperationCanceledException)
         {
-            _logger.LogWarning("No se completó la limpieza compensatoria de una imagen S3. Tipo de error: {ErrorType}.", exception.GetType().Name);
+            _logger.LogWarning("No se completó la eliminación física de una imagen S3. Tipo de error: {ErrorType}.", exception.GetType().Name);
             return false;
         }
     }

@@ -1,0 +1,16 @@
+{
+  "projectId": "10043224681305327462",
+  "designSystem": "assets/5541116542023207994",
+  "sessionId": "18431032434008111697",
+  "screenId": "2a824d3e3fe94203acba320bb274937e",
+  "title": "L Rent A Car — Inicio (Landing Comercial)",
+  "deviceType": "DESKTOP",
+  "width": 2560,
+  "height": 7066,
+  "html": "designs/home-campaign-stitch.html",
+  "screenshot": "designs/home-campaign-stitch.png",
+  "reviewImage": "designs/home-campaign-review.jpg",
+  "record": "home-campaign-2026-12-14.md",
+  "implementationRoute": "/",
+  "catalogueRoute": "/vehiculos"
+}

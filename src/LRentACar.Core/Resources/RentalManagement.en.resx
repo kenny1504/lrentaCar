@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Required" xml:space="preserve"><value>This field is required.</value></data>
+  <data name="TooLong" xml:space="preserve"><value>This field allows up to {1} characters.</value></data>
+  <data name="IdentityTypeInvalid" xml:space="preserve"><value>Select a national ID or passport.</value></data>
+  <data name="IdentityNumberInvalid" xml:space="preserve"><value>Enter a valid identity document number.</value></data>
+  <data name="LicenseNumberInvalid" xml:space="preserve"><value>Enter a valid driving licence number.</value></data>
+  <data name="CurrencyInvalid" xml:space="preserve"><value>Select an enabled rental currency.</value></data>
+  <data name="PeriodInvalid" xml:space="preserve"><value>Select an enabled rental billing period.</value></data>
+  <data name="VehicleNotPublished" xml:space="preserve"><value>This vehicle is no longer published. Select another vehicle from the catalogue.</value></data>
+  <data name="RateMissing" xml:space="preserve"><value>The vehicle has no rate available in this currency and billing period.</value></data>
+  <data name="AmountTooLarge" xml:space="preserve"><value>The selected period exceeds the amount that can be recorded. Select a shorter rental period.</value></data>
+  <data name="EmergencyPhoneInvalid" xml:space="preserve"><value>Check the emergency contact phone number.</value></data>
+  <data name="BirthDateInvalid" xml:space="preserve"><value>The date of birth must be before today.</value></data>
+  <data name="CustomerNotFound" xml:space="preserve"><value>The customer was not found. Reload the customer catalogue.</value></data>
+  <data name="RecordChanged" xml:space="preserve"><value>Another operator updated this record. Reload the page and review the changes before saving.</value></data>
+  <data name="DuplicateIdentity" xml:space="preserve"><value>A customer with this identity document already exists. Find and use their record.</value></data>
+  <data name="InvalidCharacters" xml:space="preserve"><value>Remove control characters from the customer information.</value></data>
+  <data name="SearchTooLong" xml:space="preserve"><value>Search allows up to 120 characters.</value></data>
+  <data name="StatusInvalid" xml:space="preserve"><value>Select a valid status.</value></data>
+  <data name="SubmissionInvalid" xml:space="preserve"><value>Select a customer and reload the form before confirming.</value></data>
+  <data name="NotesInvalid" xml:space="preserve"><value>Notes allow up to 2000 characters and must not contain control characters.</value></data>
+  <data name="SubmissionChanged" xml:space="preserve"><value>This operation was already saved with different information. Open the saved rental.</value></data>
+  <data name="QuoteChanged" xml:space="preserve"><value>The rate or conditions changed. Review the updated summary before confirming.</value></data>
+  <data name="ReservationAlreadyContracted" xml:space="preserve"><value>This request already has a rental. Reload its details to open it.</value></data>
+  <data name="RentalNotFound" xml:space="preserve"><value>The rental was not found.</value></data>
+  <data name="RentalStateTransitionInvalid" xml:space="preserve"><value>Only confirmed rentals can be completed or cancelled.</value></data>
+  <data name="ReservationNotFound" xml:space="preserve"><value>The reservation request was not found.</value></data>
+  <data name="ReservationNotConvertible" xml:space="preserve"><value>The request was already contracted or cancelled. Reload its details to review its status.</value></data>
+  <data name="VehicleNotFound" xml:space="preserve"><value>The requested vehicle is no longer in the catalogue.</value></data>
+  <data name="PickupDatePast" xml:space="preserve"><value>The pickup date has passed. Create a rental with current dates.</value></data>
+  <data name="HistoricalConditionsMissing" xml:space="preserve"><value>This historical request is missing required conditions. Create a manual rental and review its amounts.</value></data>
+  <data name="VehicleUnavailable" xml:space="preserve"><value>No units of this vehicle are available for the selected dates. Choose other dates or another vehicle.</value></data>
+  <data name="CustomerIncomplete" xml:space="preserve"><value>Complete first and last names, WhatsApp, national ID or passport, address, city, licence number and country, and its expiry date before confirming a rental.</value></data>
+  <data name="CustomerMissingFields" xml:space="preserve"><value>Complete these customer file details before confirming a rental: {0}.</value></data>
+  <data name="CustomerFieldFirstName" xml:space="preserve"><value>first name</value></data>
+  <data name="CustomerFieldLastName" xml:space="preserve"><value>last name</value></data>
+  <data name="CustomerFieldMobilePhone" xml:space="preserve"><value>WhatsApp</value></data>
+  <data name="CustomerFieldIdentityDocumentNumber" xml:space="preserve"><value>national ID or passport number</value></data>
+  <data name="CustomerFieldAddress" xml:space="preserve"><value>address</value></data>
+  <data name="CustomerFieldCity" xml:space="preserve"><value>city</value></data>
+  <data name="CustomerFieldLicenseNumber" xml:space="preserve"><value>driving licence number</value></data>
+  <data name="CustomerFieldLicenseCountry" xml:space="preserve"><value>driving licence issuing country</value></data>
+  <data name="CustomerFieldLicenseExpiresOn" xml:space="preserve"><value>driving licence expiry date</value></data>
+  <data name="LicenseExpiresBeforeReturn" xml:space="preserve"><value>The driving licence must remain valid through the vehicle return date.</value></data>
+  <data name="LicensePhotoRequired" xml:space="preserve"><value>Upload the front photo of the driving licence to the customer file before confirming a rental.</value></data>
+  <data name="OperationBusy" xml:space="preserve"><value>Another operator is confirming an operation for this vehicle. Please try again.</value></data>
+  <data name="ReservationCannotCancel" xml:space="preserve"><value>The request does not exist or already has a rental. Cancel a rental from its own details.</value></data>
+  <data name="AdditionalChargesTooMany" xml:space="preserve"><value>You can record up to 100 additional charges per service.</value></data>
+  <data name="AdditionalChargeInvalid" xml:space="preserve"><value>Review the additional charge entries.</value></data>
+  <data name="AdditionalChargeAmountInvalid" xml:space="preserve"><value>Each additional charge must be greater than zero and have up to two decimal places.</value></data>
+  <data name="AdditionalChargeDescriptionRequired" xml:space="preserve"><value>Enter a description for each additional charge.</value></data>
+  <data name="AdditionalChargeDescriptionInvalid" xml:space="preserve"><value>Each description allows up to 500 characters and cannot contain control characters.</value></data>
+  <data name="AdditionalChargesTotalInvalid" xml:space="preserve"><value>The rental and additional charge total exceeds the maximum allowed amount.</value></data>
+  <data name="ChargesUpdateNotAllowed" xml:space="preserve"><value>Additional charges cannot be changed for a cancelled rental.</value></data>
+  <data name="QuantityInvalid" xml:space="preserve"><value>The vehicle quantity must be a whole number of 1 or more.</value></data>
+  <data name="QuantityBelowCommitments" xml:space="preserve"><value>You cannot reduce the quantity below {0}: confirmed rentals need that many units on the same dates.</value></data>
+</root>

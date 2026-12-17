@@ -1,0 +1,15 @@
+{
+  "projectId": "10043224681305327462",
+  "designSystem": "assets/5541116542023207994",
+  "sessionId": "5900234732166255487",
+  "screenId": "2c4ba185e3034891af85b817b7f70f91",
+  "title": "L Rent A Car — Inicio (Presentación del Negocio)",
+  "deviceType": "DESKTOP",
+  "width": 2560,
+  "height": 4852,
+  "html": "designs/business-home-stitch.html",
+  "screenshot": "designs/business-home-stitch.png",
+  "implementationRoute": "/",
+  "catalogueRoute": "/vehiculos",
+  "adaptationRecord": "business-home-2026-12-14.md"
+}

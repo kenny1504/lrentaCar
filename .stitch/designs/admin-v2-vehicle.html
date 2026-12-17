@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><title>Vehiculos - L Rent A Car Admin</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={theme:{extend:{colors:{primary:'#f4e500','on-primary':'#151515','primary-container':'#f4e500','on-primary-container':'#151515',secondary:'#151515','on-secondary':'#ffffff',surface:'#ffffff','on-surface':'#151515','surface-container-low':'#f3f5f6','surface-container':'#f8f8f7','on-surface-variant':'#4f5963',outline:'#dde2e5',success:'#166534','on-success':'#ffffff',error:'#b91c1c','on-error':'#ffffff',warning:'#92400e','on-warning':'#ffffff',info:'#075985','on-info':'#ffffff'},fontFamily:{headline:['Barlow Condensed','sans-serif'],body:['Public Sans','sans-serif']}}}};</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface-container font-body text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-[#151515] text-white pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.08)]"><div class="h-14 px-4 flex items-center justify-between gap-2"><a class="flex items-center gap-2.5 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg px-1" data-path="vehiculos" href="#"><div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center shrink-0"><span class="font-headline font-bold text-on-primary text-xl leading-none">L</span></div><div class="flex flex-col"><span class="font-headline font-bold text-base tracking-tight leading-none text-white">L Rent A Car</span><span class="text-[10px] font-medium text-primary tracking-wide leading-tight">Administración</span></div></a><div class="flex items-center gap-2"><button aria-controls="admin-nav-drawer" aria-expanded="false" class="min-h-[44px] px-3 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm font-medium flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="admin-menu-toggle" onclick="const d=document.getElementById('admin-nav-drawer');const e=this.getAttribute('aria-expanded')==='true';this.setAttribute('aria-expanded',!e);d.classList.toggle('hidden');" type="button"><span class="material-symbols-outlined text-[20px]">menu</span><span>Menú</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><nav class="hidden bg-[#151515] px-4 pb-4 pt-1" data-active-classes="bg-primary text-on-primary font-semibold" id="admin-nav-drawer"><div class="flex flex-col gap-1"><a aria-current="page" class="min-h-[44px] px-3 rounded-lg flex items-center gap-3 transition-colors bg-primary text-on-primary font-semibold" data-path="vehiculos" href="#"><span class="material-symbols-outlined text-[20px]">directions_car</span><span>Vehículos</span></a><a class="min-h-[44px] px-3 rounded-lg flex items-center gap-3 text-sm text-white/80 hover:text-white hover:bg-white/10 transition-colors" data-path="negocio" href="#"><span class="material-symbols-outlined text-[20px]">storefront</span><span>Negocio</span></a><a class="min-h-[44px] px-3 rounded-lg flex items-center gap-3 text-sm text-white/80 hover:text-white hover:bg-white/10 transition-colors" data-path="ubicaciones" href="#"><span class="material-symbols-outlined text-[20px]">location_on</span><span>Ubicaciones</span></a><a class="min-h-[44px] px-3 rounded-lg flex items-center gap-3 text-sm text-white/80 hover:text-white hover:bg-white/10 transition-colors" data-path="redes-sociales" href="#"><span class="material-symbols-outlined text-[20px]">share</span><span>Redes sociales</span></a><a class="min-h-[44px] px-3 rounded-lg flex items-center gap-3 text-sm text-white/80 hover:text-white hover:bg-white/10 transition-colors" data-path="categorias" href="#"><span class="material-symbols-outlined text-[20px]">category</span><span>Categorías</span></a><a class="min-h-[44px] px-3 rounded-lg flex items-center gap-3 text-sm text-white/80 hover:text-white hover:bg-white/10 transition-colors" data-path="ver-catalogo" href="#"><span class="material-symbols-outlined text-[20px]">open_in_new</span><span>Ver catálogo</span></a><a class="min-h-[44px] px-3 rounded-lg flex items-center gap-3 text-sm text-white/80 hover:text-white hover:bg-white/10 transition-colors" data-path="cerrar-sesion" href="#"><span class="material-symbols-outlined text-[20px]">logout</span><span>Cerrar sesión</span></a></div></nav></header><main class="flex flex-col relative w-full px-4 pt-14 pb-8 bg-surface-container flex-1"><div class="flex flex-col w-full gap-5">
+<!-- Top Navigation & Header -->
+<div class="flex flex-col gap-3 pt-2">
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-on-surface-variant hover:text-on-surface w-fit min-h-[36px] rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span>Volver a vehículos</span>
+</a>
+<div class="flex flex-col gap-2">
+<div class="flex items-baseline justify-between gap-2">
+<h1 class="font-headline font-bold text-2xl text-on-surface tracking-tight leading-tight">
+          Editar vehículo
+        </h1>
+<span class="text-sm font-semibold text-on-surface-variant truncate">Suzuki Alto</span>
+</div>
+<!-- Status & Pending Changes Indicators -->
+<div class="flex flex-wrap items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success/10 text-success text-xs font-semibold" id="status-badge">
+<span class="w-1.5 h-1.5 rounded-full bg-success"></span>
+<span>Publicado</span>
+</span>
+<span class="text-xs text-on-surface-variant">
+          (Estado alternativo: <span class="font-medium text-on-surface">Borrador</span>)
+        </span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning/10 text-warning text-xs font-semibold">
+<span class="material-symbols-outlined text-[14px]">edit_note</span>
+<span>Cambios sin guardar</span>
+</span>
+</div>
+</div>
+</div>
+<!-- Form Container -->
+<form class="flex flex-col gap-5" id="vehicle-editor-form" onsubmit="event.preventDefault();">
+<!-- Section 1: Información del vehículo -->
+<section class="bg-surface rounded-2xl p-4 shadow-sm flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">directions_car</span>
+<h2 class="font-headline font-bold text-lg text-on-surface">Información del vehículo</h2>
+</div>
+<div class="flex flex-col gap-3.5">
+<!-- Nombre -->
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-on-surface" for="veh-nombre">Nombre</label>
+<input class="w-full min-h-[44px] px-3 rounded-lg bg-surface-container-low text-on-surface text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="veh-nombre" type="text" value="Suzuki Alto"/>
+</div>
+<!-- Marca & Modelo -->
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5 min-w-0">
+<label class="text-sm font-medium text-on-surface" for="veh-marca">Marca</label>
+<input class="w-full min-h-[44px] px-3 rounded-lg bg-surface-container-low text-on-surface text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="veh-marca" type="text" value="Suzuki"/>
+</div>
+<div class="flex flex-col gap-1.5 min-w-0">
+<label class="text-sm font-medium text-on-surface" for="veh-modelo">Modelo</label>
+<input class="w-full min-h-[44px] px-3 rounded-lg bg-surface-container-low text-on-surface text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="veh-modelo" type="text" value="Alto"/>
+</div>
+</div>
+<!-- Categoría & Año -->
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5 min-w-0">
+<label class="text-sm font-medium text-on-surface" for="veh-categoria">Categoría</label>
+<select class="w-full min-h-[44px] px-3 rounded-lg bg-surface-container-low text-on-surface text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="veh-categoria">
+<option selected="" value="sedan">Sedán</option>
+<option value="compacto">Compacto</option>
+<option value="suv">SUV</option>
+<option value="pickup">Pickup</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5 min-w-0">
+<label class="text-sm font-medium text-on-surface" for="veh-anio">Año <span class="text-on-surface-variant font-normal">(opcional)</span></label>
+<input class="w-full min-h-[44px] px-3 rounded-lg bg-surface-container-low text-on-surface placeholder:text-on-surface-variant/70 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="veh-anio" inputmode="numeric" placeholder="Ej. 2024" type="text"/>
+</div>
+</div>
+<!-- Transmisión & Tracción -->
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5 min-w-0">
+<label class="text-sm font-medium text-on-surface" for="veh-transmision">Transmisión</label>
+<select class="w-full min-h-[44px] px-3 rounded-lg bg-surface-container-low text-on-surface text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="veh-transmision">
+<option selected="" value="mecanica">Mecánica</option>
+<option value="automatica">Automática</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5 min-w-0">
+<label class="text-sm font-medium text-on-surface" for="veh-traccion">Tracción</label>
+<select class="w-full min-h-[44px] px-3 rounded-lg bg-surface-container-low text-on-surface text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="veh-traccion">
+<option selected="" value="4x2">4x2 / Delantera</option>
+<option value="4x4">4x4</option>
+<option value="awd">AWD</option>
+</select>
+</div>
+</div>
+<!-- Combustible -->
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-on-surface" for="veh-combustible">Combustible</label>
+<select class="w-full min-h-[44px] px-3 rounded-lg bg-surface-container-low text-on-surface text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="veh-combustible">
+<option selected="" value="gasolina">Gasolina</option>
+<option value="diesel">Diésel</option>
+<option value="hibrido">Híbrido</option>
+<option value="electrico">Eléctrico</option>
+</select>
+</div>
+<!-- Kilometraje (with inline validation error example) -->
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-on-surface" for="veh-kilometraje">Kilometraje <span class="text-on-surface-variant font-normal">(opcional)</span></label>
+<input aria-describedby="veh-kilometraje-error" aria-invalid="true" class="w-full min-h-[44px] px-3 rounded-lg bg-error/5 text-on-surface text-sm shadow-[inset_0_0_0_1.5px_#b91c1c] focus:outline-none focus-visible:ring-2 focus-visible:ring-error" id="veh-kilometraje" type="text" value="45,200 km"/>
+<p class="flex items-start gap-1.5 text-xs font-medium text-error" id="veh-kilometraje-error">
+<span class="material-symbols-outlined text-[16px] shrink-0">error</span>
+<span>Ingresa solo números enteros sin comas ni texto (ej. 45200).</span>
+</p>
+</div>
+<!-- Pasajeros & Equipaje -->
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5 min-w-0">
+<label class="text-sm font-medium text-on-surface" for="veh-pasajeros">Pasajeros</label>
+<input class="w-full min-h-[44px] px-3 rounded-lg bg-surface-container-low text-on-surface text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="veh-pasajeros" min="1" type="number" value="5"/>
+</div>
+<div class="flex flex-col gap-1.5 min-w-0">
+<label class="text-sm font-medium text-on-surface" for="veh-equipaje">Equipaje (piezas)</label>
+<input class="w-full min-h-[44px] px-3 rounded-lg bg-surface-container-low text-on-surface text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="veh-equipaje" min="0" type="number" value="2"/>
+</div>
+</div>
+<!-- Descripción -->
+<div class="flex flex-col gap-1.5">
+<label class="text-sm font-medium text-on-surface" for="veh-descripcion">Descripción</label>
+<textarea class="w-full p-3 rounded-lg bg-surface-container-low text-on-surface text-sm leading-relaxed focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="veh-descripcion" rows="3">Vehículo compacto ideal para ciudad, económico en consumo de combustible y fácil de estacionar.</textarea>
+</div>
+<!-- Orden & Slug -->
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5 min-w-0">
+<label class="text-sm font-medium text-on-surface" for="veh-orden">Orden</label>
+<input class="w-full min-h-[44px] px-3 rounded-lg bg-surface-container-low text-on-surface text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="veh-orden" min="0" type="number" value="1"/>
+</div>
+<div class="flex flex-col gap-1.5 min-w-0">
+<label class="text-sm font-medium text-on-surface" for="veh-slug">Slug</label>
+<input class="w-full min-h-[44px] px-3 rounded-lg bg-surface-container-low text-on-surface text-sm font-mono focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="veh-slug" type="text" value="suzuki-alto"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Publicación -->
+<section class="bg-surface rounded-2xl p-4 shadow-sm flex flex-col gap-3.5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">visibility</span>
+<h2 class="font-headline font-bold text-lg text-on-surface">Publicación</h2>
+</div>
+<div class="flex items-center justify-between gap-3 py-1">
+<label class="text-sm font-medium text-on-surface cursor-pointer" for="veh-publicar">
+          Publicar en catálogo
+        </label>
+<button aria-checked="true" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full bg-success transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="veh-publicar" role="switch" type="button">
+<span class="translate-x-5 pointer-events-none inline-block h-6 w-6 transform rounded-full bg-surface shadow-sm transition-transform mt-0.5 ml-0.5"></span>
+</button>
+</div>
+<div class="flex items-start gap-2.5 p-3 rounded-xl bg-info/10 text-info text-xs leading-relaxed">
+<span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5">info</span>
+<p>Los vehículos nuevos se crean inicialmente como borrador para revisar información y fotografías antes de publicarse.</p>
+</div>
+</section>
+<!-- Section 3: Fotografías -->
+<section class="bg-surface rounded-2xl p-4 shadow-sm flex flex-col gap-4">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">photo_library</span>
+<h2 class="font-headline font-bold text-lg text-on-surface">Fotografías</h2>
+</div>
+<span class="text-xs font-medium text-on-surface-variant">2 archivos</span>
+</div>
+<!-- Photo Item 1 (Cover) -->
+<div class="flex flex-col gap-3 p-3 rounded-xl bg-surface-container-low">
+<div class="relative w-full h-40 rounded-lg bg-[#f3f3f1] flex flex-col items-center justify-center gap-1.5 text-on-surface-variant">
+<span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-md bg-primary text-on-primary text-xs font-semibold shadow-sm">
+            Portada
+          </span>
+<span class="material-symbols-outlined text-[32px] opacity-60">image</span>
+<span class="text-xs font-medium">800 × 600 px</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-medium text-on-surface-variant" for="alt-1">Texto alternativo</label>
+<input class="w-full min-h-[40px] px-3 rounded-lg bg-surface text-on-surface text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="alt-1" type="text" value="Suzuki Alto vista frontal"/>
+</div>
+<div class="flex items-center justify-end gap-2">
+<button class="min-h-[40px] px-3 rounded-lg bg-surface text-error text-xs font-semibold flex items-center gap-1.5 hover:bg-error/10 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+<span>Eliminar</span>
+</button>
+</div>
+</div>
+<!-- Photo Item 2 -->
+<div class="flex flex-col gap-3 p-3 rounded-xl bg-surface-container-low">
+<div class="relative w-full h-40 rounded-lg bg-[#f3f3f1] flex flex-col items-center justify-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[32px] opacity-60">image</span>
+<span class="text-xs font-medium">800 × 600 px</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-medium text-on-surface-variant" for="alt-2">Texto alternativo</label>
+<input class="w-full min-h-[40px] px-3 rounded-lg bg-surface text-on-surface text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="alt-2" type="text" value="Suzuki Alto interior"/>
+</div>
+<div class="flex items-center justify-between gap-2">
+<button class="min-h-[40px] px-3 rounded-lg bg-surface text-on-surface text-xs font-semibold flex items-center gap-1.5 hover:bg-primary/20 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">star</span>
+<span>Usar como portada</span>
+</button>
+<button class="min-h-[40px] px-3 rounded-lg bg-surface text-error text-xs font-semibold flex items-center gap-1.5 hover:bg-error/10 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+<span>Eliminar</span>
+</button>
+</div>
+</div>
+<!-- Multiple File Upload -->
+<label class="w-full min-h-[56px] p-4 rounded-xl bg-surface-container-low hover:bg-surface-container transition-colors cursor-pointer flex flex-col items-center justify-center gap-1.5 text-center">
+<input accept="image/*" class="sr-only" multiple="" type="file"/>
+<span class="material-symbols-outlined text-[24px] text-on-surface">add_photo_alternate</span>
+<span class="text-sm font-semibold text-on-surface">Subir fotografías</span>
+<span class="text-xs text-on-surface-variant">Puedes seleccionar múltiples archivos</span>
+</label>
+</section>
+<!-- Section 4: Tarifas de renta -->
+<section class="bg-surface rounded-2xl p-4 shadow-sm flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant">payments</span>
+<h2 class="font-headline font-bold text-lg text-on-surface">Tarifas de renta</h2>
+</div>
+<!-- USD -->
+<div class="flex flex-col gap-2.5 p-3 rounded-xl bg-surface-container-low">
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wide">Tarifa en dólares (USD)</span>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5 min-w-0">
+<label class="text-xs font-medium text-on-surface" for="tarifa-usd-dia">Por día (USD)</label>
+<input class="w-full min-h-[44px] px-3 rounded-lg bg-surface text-on-surface text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="tarifa-usd-dia" step="0.01" type="number" value="35.00"/>
+</div>
+<div class="flex flex-col gap-1.5 min-w-0">
+<label class="text-xs font-medium text-on-surface" for="tarifa-usd-hora">Por hora (USD)</label>
+<input class="w-full min-h-[44px] px-3 rounded-lg bg-surface text-on-surface text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="tarifa-usd-hora" step="0.01" type="number" value="1.46"/>
+</div>
+</div>
+</div>
+<!-- NIO -->
+<div class="flex flex-col gap-2.5 p-3 rounded-xl bg-surface-container-low">
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wide">Tarifa en córdobas (NIO / C$)</span>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5 min-w-0">
+<label class="text-xs font-medium text-on-surface" for="tarifa-nio-dia">Por día (NIO)</label>
+<input class="w-full min-h-[44px] px-3 rounded-lg bg-surface text-on-surface text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="tarifa-nio-dia" step="0.01" type="number" value="1281.85"/>
+</div>
+<div class="flex flex-col gap-1.5 min-w-0">
+<label class="text-xs font-medium text-on-surface" for="tarifa-nio-hora">Por hora (NIO)</label>
+<input class="w-full min-h-[44px] px-3 rounded-lg bg-surface text-on-surface text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="tarifa-nio-hora" step="0.01" type="number" value="53.47"/>
+</div>
+</div>
+</div>
+<!-- Minimum Rental Days -->
+<div class="flex flex-col gap-3 pt-1">
+<label class="flex items-center gap-3 cursor-pointer min-h-[44px]">
+<input checked="" class="w-5 h-5 rounded accent-secondary cursor-pointer" id="min-dias-check" type="checkbox"/>
+<span class="text-sm font-medium text-on-surface">Activar mínimo de días de renta</span>
+</label>
+<div class="flex flex-col gap-1.5 pl-8" id="min-dias-container">
+<label class="text-xs font-medium text-on-surface-variant" for="min-dias-input">Mínimo de renta (días)</label>
+<input class="w-full min-h-[44px] px-3 rounded-lg bg-surface-container-low text-on-surface text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="min-dias-input" min="1" type="number" value="3"/>
+</div>
+</div>
+</section>
+<!-- Bottom Save Actions (Non-overlapping) -->
+<div class="flex items-center gap-3 pt-1">
+<button class="flex-1 min-h-[48px] px-4 rounded-xl bg-surface text-on-surface text-sm font-semibold shadow-sm hover:bg-surface-container-low transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" type="button">
+        Descartar
+      </button>
+<button class="flex-[1.5] min-h-[48px] px-4 rounded-xl bg-primary text-on-primary text-sm font-bold shadow-sm hover:opacity-95 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-secondary" type="submit">
+        Guardar cambios
+      </button>
+</div>
+</form>
+<!-- Section 5: Zona sensible -->
+<section class="bg-surface rounded-2xl p-4 shadow-sm flex flex-col gap-3 mt-1">
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+<h2 class="font-headline font-bold text-lg">Zona sensible</h2>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">
+      Esta acción requiere confirmación y no se puede deshacer.
+    </p>
+<button class="w-full min-h-[44px] px-4 rounded-xl bg-surface text-error text-sm font-semibold shadow-[inset_0_0_0_1.5px_#b91c1c] hover:bg-error/5 transition-colors flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-error" type="button">
+<span class="material-symbols-outlined text-[18px]">delete_forever</span>
+<span>Eliminar vehículo</span>
+</button>
+</section>
+</div>
+<script>
+  (function () {
+    const publishToggle = document.getElementById('veh-publicar');
+    const statusBadge = document.getElementById('status-badge');
+    if (publishToggle && statusBadge) {
+      publishToggle.addEventListener('click', function () {
+        const isChecked = this.getAttribute('aria-checked') === 'true';
+        const next = !isChecked;
+        this.setAttribute('aria-checked', String(next));
+        const knob = this.querySelector('span');
+        if (next) {
+          this.classList.remove('bg-on-surface-variant/30');
+          this.classList.add('bg-success');
+          if (knob) knob.classList.add('translate-x-5');
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success/10 text-success text-xs font-semibold';
+          statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-success"></span><span>Publicado</span>';
+        } else {
+          this.classList.remove('bg-success');
+          this.classList.add('bg-on-surface-variant/30');
+          if (knob) knob.classList.remove('translate-x-5');
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant text-xs font-semibold';
+          statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant"></span><span>Borrador</span>';
+        }
+      });
+    }
+
+    const minDiasCheck = document.getElementById('min-dias-check');
+    const minDiasContainer = document.getElementById('min-dias-container');
+    if (minDiasCheck && minDiasContainer) {
+      minDiasCheck.addEventListener('change', function () {
+        minDiasContainer.classList.toggle('hidden', !this.checked);
+      });
+    }
+  })();
+</script></main></body></html>

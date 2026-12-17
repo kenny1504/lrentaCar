@@ -52,6 +52,8 @@ public sealed class CatalogSeedImporter(
             await CompleteVehicleAsync(item, index, ct);
             completed++;
             logger.LogInformation("Semilla de catálogo: vehículo {VehicleId} completado con {PhotoCount} fotografías.", item.Id, item.Photos.Count);
+            if (item.DepositPending)
+                logger.LogWarning("Semilla de catálogo: depósito USD pendiente para vehículo {VehicleId}; sus reservas se rechazan hasta configurarlo en administración.", item.Id);
         }
 
         return new CatalogSeedImportResult(created, completed, skipped, uploaded);
@@ -89,7 +91,7 @@ public sealed class CatalogSeedImporter(
             if (string.IsNullOrWhiteSpace(item.CategorySlug) || !IsSlug(item.Slug) || item.Photos.Count < 1 || item.Photos.Count > images.MaximumImagesPerVehicle)
                 throw new CatalogValidationException("Cada vehículo necesita categoría, enlace válido y una galería dentro del límite permitido.");
             var vehicle = ToVehicle(item, Guid.NewGuid(), 0);
-            ValidateVehicle(vehicle);
+            ValidateVehicle(vehicle, item.DepositPending);
             if (item.Photos.Select(photo => photo.SourceUrl).Distinct(StringComparer.Ordinal).Count() != item.Photos.Count)
                 throw new CatalogValidationException("La galería no puede repetir una URL de origen.");
             foreach (var photo in item.Photos)
@@ -139,7 +141,7 @@ public sealed class CatalogSeedImporter(
             return ImportStart.Skip;
 
         vehicle = ToVehicle(item, categoryId, sortOrder);
-        ValidateVehicle(vehicle);
+        ValidateVehicle(vehicle, item.DepositPending);
         db.Vehicles.Add(vehicle);
         db.CatalogSeedImports.Add(new CatalogSeedImport { VehicleId = item.Id, CreatedAtUtc = DateTimeOffset.UtcNow });
         await db.SaveChangesAsync(ct);
@@ -205,6 +207,7 @@ public sealed class CatalogSeedImporter(
     private static bool SameMetadata(Vehicle current, Vehicle source) =>
         current.Name == source.Name && current.Slug == source.Slug && current.Brand == source.Brand && current.Model == source.Model &&
         current.Year == source.Year && current.MileageKm == source.MileageKm && current.CategoryId == source.CategoryId && current.MinimumRentalDays == source.MinimumRentalDays &&
+        current.DepositUsd == source.DepositUsd &&
         current.Transmission == source.Transmission && current.Drivetrain == source.Drivetrain && current.Fuel == source.Fuel &&
         current.Seats == source.Seats && current.Luggage == source.Luggage && current.AirConditioning == source.AirConditioning &&
         current.Description == source.Description && current.DailyUsd == source.DailyUsd && current.DailyNio == source.DailyNio &&
@@ -213,7 +216,7 @@ public sealed class CatalogSeedImporter(
     private static Vehicle ToVehicle(CatalogSeedVehicle source, Guid categoryId, int sortOrder) => new()
     {
         Id = source.Id, Name = source.Name, Slug = source.Slug, Brand = source.Brand, Model = source.Model,
-        Year = source.Year, MileageKm = source.MileageKm, CategoryId = categoryId, MinimumRentalDays = source.MinimumRentalDays,
+        Year = source.Year, MileageKm = source.MileageKm, CategoryId = categoryId, MinimumRentalDays = source.MinimumRentalDays, DepositUsd = source.DepositUsd,
         Transmission = source.Transmission ?? string.Empty, Drivetrain = source.Drivetrain ?? string.Empty,
         Fuel = source.Fuel ?? string.Empty, Seats = source.Seats, Luggage = source.Luggage,
         AirConditioning = source.AirConditioning, Description = source.Description,
@@ -221,10 +224,21 @@ public sealed class CatalogSeedImporter(
         SortOrder = sortOrder, IsPublished = false
     };
 
-    private static void ValidateVehicle(Vehicle vehicle)
+    private static void ValidateVehicle(Vehicle vehicle, bool depositPending)
     {
+        if (depositPending == vehicle.DepositUsd.HasValue)
+            throw new CatalogValidationException(RentalPolicyText.SeedDepositState);
+        var context = new ValidationContext(vehicle);
         var results = new List<ValidationResult>();
-        if (!Validator.TryValidateObject(vehicle, new ValidationContext(vehicle), results, validateAllProperties: true))
+        Validator.TryValidateObject(vehicle, context, results, validateAllProperties: true);
+        if (depositPending)
+        {
+            results.RemoveAll(result => result.ErrorMessage == RentalPolicyText.DepositRequired &&
+                result.MemberNames.SequenceEqual([nameof(Vehicle.DepositUsd)]));
+            // DataAnnotations skips object-level validation after a required-property failure.
+            results.AddRange(vehicle.Validate(context));
+        }
+        if (results.Count > 0)
             throw new CatalogValidationException(string.Join(" ", results.Select(result => result.ErrorMessage)));
     }
 
@@ -271,6 +285,8 @@ public sealed class CatalogSeedVehicle
     public int? Year { get; set; }
     public int? MileageKm { get; set; }
     public int? MinimumRentalDays { get; set; }
+    public decimal? DepositUsd { get; set; }
+    public bool DepositPending { get; set; }
     public string CategorySlug { get; set; } = string.Empty;
     public string? Transmission { get; set; }
     public string? Drivetrain { get; set; }

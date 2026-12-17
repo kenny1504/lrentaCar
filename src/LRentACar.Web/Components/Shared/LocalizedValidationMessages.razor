@@ -1,0 +1,62 @@
+@using System.Linq.Expressions
+@implements IDisposable
+
+@if (For is not null)
+{
+    <div id="@Id" aria-live="polite">
+        @foreach (var message in Messages)
+        {
+            <p class="validation-message">@Translate(message)</p>
+        }
+    </div>
+}
+else if (Messages.Any())
+{
+    <ul class="validation-errors" role="alert">
+        @foreach (var message in Messages)
+        {
+            <li>@Translate(message)</li>
+        }
+    </ul>
+}
+
+@code {
+    [CascadingParameter] private EditContext CurrentEditContext { get; set; } = default!;
+    [Parameter] public Expression<Func<object?>>? For { get; set; }
+    [Parameter] public string? Id { get; set; }
+    private EditContext? _subscribedContext;
+    private FieldIdentifier? _field;
+    private IEnumerable<string> Messages => _field is { } fieldIdentifier
+        ? CurrentEditContext.GetValidationMessages(fieldIdentifier)
+        : CurrentEditContext.GetValidationMessages();
+
+    protected override void OnParametersSet()
+    {
+        if (CurrentEditContext is null)
+            throw new InvalidOperationException($"{nameof(LocalizedValidationMessages)} requires an EditForm.");
+        if (_subscribedContext != CurrentEditContext)
+        {
+            Dispose();
+            _subscribedContext = CurrentEditContext;
+            _subscribedContext.OnValidationStateChanged += ValidationStateChanged;
+        }
+        _field = For is null ? null : FieldIdentifier.Create(For);
+    }
+
+    private void ValidationStateChanged(object? sender, ValidationStateChangedEventArgs args) => StateHasChanged();
+
+    private static string Translate(string message) => PublicText.Get(message switch
+    {
+        "The field Email must be a string with a maximum length of 254." => "El correo admite hasta 254 caracteres.",
+        "The field MobilePhone must be a string with a maximum length of 40." => "El teléfono admite hasta 40 caracteres.",
+        "The field Address must be a string with a maximum length of 500." => "La dirección admite hasta 500 caracteres.",
+        "The field City must be a string with a maximum length of 120." => "La ciudad admite hasta 120 caracteres.",
+        _ => message
+    });
+
+    public void Dispose()
+    {
+        if (_subscribedContext is not null)
+            _subscribedContext.OnValidationStateChanged -= ValidationStateChanged;
+    }
+}

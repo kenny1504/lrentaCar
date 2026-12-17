@@ -1,0 +1,50 @@
+@layer components {
+  .secondary-back-link { @apply inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-medium text-muted underline-offset-4 hover:text-ink hover:underline; }
+  .detail-shell { @apply pt-3 pb-7 sm:pt-4 sm:pb-10; }
+  .detail-heading { @apply mt-2 mb-5 flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2 sm:mb-6; }
+  .detail-heading h1 { @apply min-w-0 break-words text-3xl leading-tight font-bold tracking-tight sm:text-4xl; font-family: var(--font-catalog-heading); }
+  .detail-heading > p { @apply border-l-[3px] border-brand pl-3 text-sm font-medium text-muted; }
+  .detail-overview { @apply grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,1.4fr)_minmax(320px,1fr)] lg:gap-6; }
+  .detail-media { @apply min-w-0; }
+  .detail-media .gallery-preview { @apply p-2 sm:p-3; background-image: none; }
+  .detail-media .gallery-preview-action { @apply static mt-2 ml-auto flex w-fit sm:absolute sm:mt-0; }
+  .detail-highlights { @apply mt-3 grid grid-flow-col auto-cols-fr rounded-xl border border-line bg-white px-2 py-4; }
+  .detail-highlights > div { @apply grid min-w-0 content-start justify-items-center gap-1 border-l border-line px-1 text-center first:border-l-0 sm:px-3; }
+  .detail-highlights svg { @apply mx-auto mb-2 size-5 shrink-0 text-muted sm:mb-0; }
+  .detail-highlights dt { @apply max-w-full text-xs leading-5 break-words text-muted sm:flex sm:items-center sm:gap-2; }
+  .detail-highlights dd { @apply max-w-full text-sm leading-5 font-semibold break-words sm:text-base; }
+  .detail-tariffs { @apply min-w-0 rounded-2xl border border-line bg-white p-5 sm:p-6; box-shadow: var(--shadow-header); }
+  .detail-tariffs > h2, .detail-information > h2 { @apply text-xl leading-7 font-bold; font-family: var(--font-catalog-heading); }
+  .detail-booking { @apply mt-5; }
+  .detail-booking > p { @apply mt-3 text-sm leading-relaxed text-muted; }
+  .detail-information { @apply mt-6 min-w-0 border-y border-line bg-white/75 py-5 sm:mt-7 sm:py-6; }
+  .detail-specifications { @apply mt-4 grid grid-cols-2 gap-x-5 gap-y-4 lg:grid-cols-4; }
+  .detail-specifications > div { @apply min-w-0; }
+  .detail-specifications dt { @apply text-sm leading-5 text-muted; }
+  .detail-specifications dd { @apply mt-1 break-words text-base leading-6 font-semibold; }
+  .tariff-group { @apply mt-4 min-w-0 border-t border-line pt-4; }
+  .tariff-period { @apply text-base leading-6 font-semibold; }
+  .tariff-amount { @apply text-3xl leading-tight font-semibold tracking-tight; overflow-wrap: anywhere; }
+  .tariff-currency-row { @apply flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3 first:pt-0 last:pb-0; }
+  .tariff-currency-row dd { @apply min-w-0 max-w-full; overflow-wrap: anywhere; }
+  .tariff-currency-row dd > p { @apply mt-2 bg-soft px-2.5 py-2; }
+  .gallery-preview { @apply relative block w-full cursor-zoom-in overflow-hidden rounded-2xl border border-line bg-soft p-3 sm:p-5; background-image: linear-gradient(140deg, var(--color-soft), white 65%, color-mix(in srgb, var(--color-brand) 6%, transparent)); }
+  .gallery-preview-action { @apply absolute right-3 bottom-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-white px-3 py-2 text-sm font-semibold text-ink shadow-sm sm:right-5 sm:bottom-5; }
+  .gallery-thumbnail { @apply w-24 shrink-0 overflow-hidden rounded-lg border-2 border-line bg-soft p-1 hover:border-ink; }
+  .gallery-thumbnail[aria-pressed=true] { @apply border-ink bg-brand; box-shadow: 0 0 0 2px var(--color-brand); }
+  .gallery-placeholder { @apply flex aspect-[3/2] min-h-60 flex-col items-center justify-center rounded-2xl border border-line bg-soft p-6 text-center; }
+  .confirmation-dialog { @apply fixed m-auto w-[calc(100%-2rem)] max-w-lg overflow-y-auto overscroll-contain rounded-2xl border border-line bg-white p-0 text-ink shadow-dialog; max-height: calc(100dvh - max(2rem, env(safe-area-inset-top) + env(safe-area-inset-bottom))); }
+  .confirmation-dialog[open] { animation: enter-dialog 160ms ease-out; }
+  .confirmation-dialog::backdrop { background: color-mix(in srgb, var(--color-ink) 58%, transparent); }
+  .confirmation-dialog-content { @apply p-6 sm:p-8; }
+  .confirmation-dialog [aria-disabled=true] { @apply cursor-wait opacity-50; }
+  .auth-page { @apply px-5 py-8 sm:px-8 sm:py-14; }
+  .auth-shell { @apply mx-auto grid max-w-5xl overflow-hidden rounded-2xl border border-line bg-white lg:grid-cols-[1fr_1.08fr]; box-shadow: var(--shadow-popover); }
+  .auth-brand { @apply relative isolate flex min-w-0 flex-col justify-center overflow-hidden bg-ink px-6 py-10 text-white sm:p-10 lg:min-h-[440px]; }
+  .auth-road { @apply pointer-events-none absolute inset-0 -z-10 h-full w-full text-brand opacity-20; }
+  .auth-content { @apply flex min-w-0 flex-col justify-center p-6 sm:p-10; }
+  .auth-error { @apply mb-6 rounded-lg border border-error/25 bg-error/5 p-4 text-sm leading-relaxed text-error; }
+  .status-page { @apply px-5 py-8 sm:px-8 sm:py-12; }
+  .status-surface { @apply mx-auto flex min-h-[440px] max-w-5xl flex-col items-center justify-center rounded-2xl border border-line bg-white px-5 py-12 text-center sm:min-h-[520px] sm:px-10 sm:py-16; }
+  .status-route { @apply h-16 w-full max-w-xs text-line; }
+}

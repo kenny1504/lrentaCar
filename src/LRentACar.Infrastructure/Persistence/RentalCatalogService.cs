@@ -97,6 +97,7 @@ public sealed class RentalCatalogService(
 
         await using var db = await contextFactory.CreateDbContextAsync(ct);
         await using var transaction = await db.Database.BeginTransactionAsync(ct);
+        await RentalVehicleLock.AcquireAsync(db, vehicle.Id, ct);
         if (!await db.Categories.AnyAsync(c => c.Id == vehicle.CategoryId, ct))
             throw new CatalogValidationException("Selecciona una categoría existente.");
         if (await db.Vehicles.AnyAsync(v => v.Id != vehicle.Id && v.Slug == vehicle.Slug, ct))
@@ -112,41 +113,45 @@ public sealed class RentalCatalogService(
             db.Vehicles.Add(vehicle);
         }
         else
+        {
+            if (vehicle.Quantity < existing.Quantity)
+                await ValidateQuantityReductionAsync(db, vehicle, ct);
             db.Entry(existing).CurrentValues.SetValues(vehicle);
+        }
         await SaveChangesAsync(db, ct);
         await transaction.CommitAsync(ct);
         return vehicle.Id;
     }
 
+    private static async Task ValidateQuantityReductionAsync(RentalsDbContext db, Vehicle vehicle, CancellationToken ct)
+    {
+        var today = BusinessCalendar.Today.ToDateTime(TimeOnly.MinValue);
+        var commitments = await db.RentalServices.AsNoTracking()
+            .Where(r => r.VehicleId == vehicle.Id && r.Status == RentalStatuses.Confirmed && r.ReturnAt > today)
+            .Select(r => new RentalOccupancy(r.PickupAt < today ? today : r.PickupAt, r.ReturnAt))
+            .ToListAsync(ct);
+        var peak = RentalCapacity.PeakOccupancy(commitments);
+        if (vehicle.Quantity < peak)
+            throw new CatalogValidationException(RentalManagementText.Get("QuantityBelowCommitments", peak));
+    }
+
     public async Task DeleteVehicleAsync(Guid id, CancellationToken ct = default)
     {
-        var removedPhotos = 0;
-        try
+        List<string> photoPaths;
+        await using (var db = await contextFactory.CreateDbContextAsync(ct))
         {
-            // Commit each successful remote deletion with its own database change. A later AWS failure
-            // leaves remaining photos/vehicle intact instead of rolling back references to deleted objects.
-            while (true)
-            {
-                ct.ThrowIfCancellationRequested();
-                await using var db = await contextFactory.CreateDbContextAsync(ct);
-                await using var transaction = await db.Database.BeginTransactionAsync(ct);
-                var vehicle = await db.Vehicles.Include(v => v.Photos).SingleOrDefaultAsync(v => v.Id == id, ct);
-                if (vehicle is null) return;
-                var photo = vehicle.Photos.OrderBy(p => p.SortOrder).FirstOrDefault();
-                var deletingVehicle = vehicle.Photos.Count <= 1;
-                if (deletingVehicle) db.Vehicles.Remove(vehicle);
-                else db.VehiclePhotos.Remove(photo!);
-                await SaveChangesAsync(db, ct);
-                if (photo is not null) await images.DeleteAsync(photo.Path, ct);
-                await transaction.CommitAsync(ct);
-                if (deletingVehicle) return;
-                removedPhotos++;
-            }
+            await using var transaction = await db.Database.BeginTransactionAsync(ct);
+            var vehicle = await db.Vehicles.Include(v => v.Photos).SingleOrDefaultAsync(v => v.Id == id, ct);
+            if (vehicle is null) return;
+            photoPaths = vehicle.Photos.Select(photo => photo.Path).ToList();
+            db.Vehicles.Remove(vehicle);
+            await SaveChangesAsync(db, ct);
+            await transaction.CommitAsync(ct);
         }
-        catch (CatalogValidationException exception) when (removedPhotos > 0)
-        {
-            throw new CatalogValidationException("La eliminación quedó incompleta: algunas fotografías ya se eliminaron, pero el vehículo conserva las pendientes. Revisa el almacenamiento y vuelve a intentar.", exception);
-        }
+
+        // Catalogue removal is complete even when the physical files cannot be cleaned up.
+        foreach (var path in photoPaths)
+            await images.TryDeleteAsync(path, ct);
     }
 
     public async Task<Guid> SaveCategoryAsync(Category category, CancellationToken ct = default)
@@ -185,6 +190,10 @@ public sealed class RentalCatalogService(
         settings.WhatsAppNumber = Clean(settings.WhatsAppNumber);
         settings.OpeningHours = Clean(settings.OpeningHours);
         settings.LogoPath = Clean(settings.LogoPath);
+        Validate(settings);
+        var currentYear = BusinessCalendar.CurrentYear;
+        settings.YearsInBusiness = settings.GetYearsInBusiness(currentYear);
+        settings.YearsInBusinessReferenceYear = currentYear;
         Validate(settings);
         if (!string.IsNullOrEmpty(settings.LogoPath) && !IsSafeLogoPath(settings.LogoPath))
             throw new CatalogValidationException("Selecciona un logotipo almacenado en la aplicación.");
@@ -266,17 +275,22 @@ public sealed class RentalCatalogService(
 
     public async Task DeletePhotoAsync(Guid photoId, CancellationToken ct = default)
     {
-        await using var db = await contextFactory.CreateDbContextAsync(ct);
-        await using var transaction = await db.Database.BeginTransactionAsync(ct);
-        var photo = await db.VehiclePhotos.SingleOrDefaultAsync(p => p.Id == photoId, ct);
-        if (photo is null) return;
-        var vehicle = await db.Vehicles.SingleAsync(v => v.Id == photo.VehicleId, ct);
-        if (vehicle.IsPublished && await db.VehiclePhotos.CountAsync(p => p.VehicleId == vehicle.Id, ct) == 1)
-            throw new CatalogValidationException("Oculta el vehículo o agrega otra fotografía antes de eliminar su única imagen.");
-        db.VehiclePhotos.Remove(photo);
-        await SaveChangesAsync(db, ct);
-        await images.DeleteAsync(photo.Path, ct);
-        await transaction.CommitAsync(ct);
+        string photoPath;
+        await using (var db = await contextFactory.CreateDbContextAsync(ct))
+        {
+            await using var transaction = await db.Database.BeginTransactionAsync(ct);
+            var photo = await db.VehiclePhotos.SingleOrDefaultAsync(p => p.Id == photoId, ct);
+            if (photo is null) return;
+            var vehicle = await db.Vehicles.SingleAsync(v => v.Id == photo.VehicleId, ct);
+            if (vehicle.IsPublished && await db.VehiclePhotos.CountAsync(p => p.VehicleId == vehicle.Id, ct) == 1)
+                throw new CatalogValidationException("Oculta el vehículo o agrega otra fotografía antes de eliminar su única imagen.");
+            photoPath = photo.Path;
+            db.VehiclePhotos.Remove(photo);
+            await SaveChangesAsync(db, ct);
+            await transaction.CommitAsync(ct);
+        }
+
+        await images.TryDeleteAsync(photoPath, ct);
     }
 
     public async Task UpdatePhotoAltTextAsync(Guid photoId, string altText, CancellationToken ct = default)

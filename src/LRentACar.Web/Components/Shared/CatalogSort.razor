@@ -1,0 +1,27 @@
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+
+<div class="catalog-sort-control">
+    <label for="catalog-sort">@PublicText.Get("Ordenar")</label>
+    <select id="catalog-sort" name="sort" form="catalog-filter-form" value="@ActiveSort" @onchange="Change" disabled="@_navigating">
+        <option value="recommended">@PublicText.Get("Destacados")</option>
+        <option value="price-asc">@PublicText.Get("Menor precio")</option>
+        <option value="price-desc">@PublicText.Get("Mayor precio")</option>
+        <option value="name">@PublicText.Get("Nombre")</option>
+    </select>
+</div>
+
+@code {
+    [Parameter] public string? Value { get; set; }
+    private bool _navigating;
+    private string ActiveSort => Value is "price-asc" or "price-desc" or "name" ? Value : "recommended";
+    private void Change(ChangeEventArgs args)
+    {
+        if (_navigating) return;
+        var value=args.Value?.ToString();
+        var sort=value is "price-asc" or "price-desc" or "name" ? value : "recommended";
+        _navigating=true;
+        var destination=Navigation.GetUriWithQueryParameters(Navigation.BaseUri+"vehiculos"+new Uri(Navigation.Uri).Query, new Dictionary<string,object?> { ["sort"]=sort, ["page"]=null });
+        Navigation.NavigateTo(destination+"#catalogo", forceLoad:true);
+    }
+}

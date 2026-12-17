@@ -1,5 +1,8 @@
+import { initializeScrollReveal } from "./js/scroll-reveal.js";
+
 // Browser navigation events are needed before a static SSR response reaches Razor.
 export function afterWebStarted(blazor) {
+    initializeScrollReveal(blazor);
     let loading = false;
 
     function setLoading(value) {

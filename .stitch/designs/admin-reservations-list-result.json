@@ -1,0 +1,78 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "L Rent A Car · Showroom · Aprobado",
+                "theme": {
+                  "bodyFont": "PUBLIC_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#f4e500",
+                  "labelFont": "PUBLIC_SANS",
+                  "overrideNeutralColor": "#4f5963",
+                  "overridePrimaryColor": "#f4e500",
+                  "overrideSecondaryColor": "#151515",
+                  "roundness": "ROUND_EIGHT"
+                }
+              },
+              "name": "assets/5541116542023207994",
+              "version": "1"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "figaro_agent",
+            "height": "2048",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/0be447b5c49e4712b18d1e20e6338d7a:download",
+              "mimeType": "text/html",
+              "name": "projects/10043224681305327462/files/0be447b5c49e4712b18d1e20e6338d7a"
+            },
+            "id": "40d6051dba264ed18e8734c01ef748cf",
+            "name": "projects/10043224681305327462/screens/40d6051dba264ed18e8734c01ef748cf",
+            "prompt": "Create the Desktop 1440px read-only administration screen \"Reservas — Administración | L Rent A Car\" using the approved L Rent A Car visual identity (#151515 ink, #f4e500 brand yellow, #ffffff / #f3f5f6 light surfaces, Archivo headings, Public Sans body/UI, tabular-nums for dates and amounts).\n\nLAYOUT & ADMIN SHELL:\n- Left persistent admin sidebar (256px wide, light #f8f9fa background, right border):\n  - Top brand slot: original L Rent A Car logo mark (yellow square with black L) + \"L Rent A Car\" and subtitle \"Administración\".\n  - Navigation links: \"Vehículos\", \"Reservas\" (ACTIVE state with #f4e500 yellow pill background and #151515 bold text), \"Explorar\", \"Negocio\", \"Ubicaciones\", \"Redes sociales\", \"Categorías\".\n  - Bottom footer actions: \"Ver catálogo\" and \"Cerrar sesión\".\n- Main workspace (clean white/light background, generous padding, NO nested cards, NO dashboard stats, NO graphs, NO edit/create/cancel/payment controls):\n  1. Header:\n     - Heading (H1, Archivo bold): \"Reservas\"\n     - Subtitle: \"Consulta las solicitudes registradas desde el sitio web.\"\n  2. Search Toolbar (wrap-ready, 44px height controls, visible focus states):\n     - Visible label: \"Buscar reservas\"\n     - Single text input with placeholder: \"Número, cliente, WhatsApp o vehículo\"\n     - Primary button: \"Buscar\" (#f4e500 yellow background, #151515 text, 44px height).\n     - NO status filters, NO date filters.\n  3. Read-only Reservations Table (clean white container with subtle 1px border, row separators, no vehicle photos, no metric badges):\n     - Columns: \"Reserva\", \"Cliente\", \"Vehículo\", \"Fechas de renta\", \"Total de renta\", \"Estado\", \"Acciones\".\n     - Row 1:\n       - Reserva: \"LR-000005\" (bold) + \"14 dic 2026 10:00\" (muted below)\n       - Cliente: \"Cliente de ejemplo\" + \"WhatsApp de ejemplo\" (muted below)\n       - Vehículo: \"Suzuki Swift\"\n       - Fechas de renta: \"18–20 dic 2026\" (tabular-nums)\n       - Total de renta: \"US$80.00\" (tabular-nums, bold)\n       - Estado: \"Registrada\" (textual status pill with subtle border/neutral-info styling, not color alone)\n       - Acciones: \"Ver detalle\" (clear text link/button, 44px touch target)\n     - Row 2:\n       - Reserva: \"LR-000004\" + \"14 dic 2026 09:00\"\n       - Cliente: \"Sin especificar\" (muted/italic) + \"WhatsApp de ejemplo\"\n       - Vehículo: \"Toyota Hilux\"\n       - Fechas de renta: \"20–22 dic 2026\"\n       - Total de renta: \"US$150.00\"\n       - Estado: \"Registrada\"\n       - Acciones: \"Ver detalle\"\n     - Row 3:\n       - Reserva: \"LR-000003\" + \"13 dic 2026 16:00\"\n       - Cliente: \"Cliente de ejemplo\" + \"WhatsApp de ejemplo\"\n       - Vehículo: \"Suzuki Alto\"\n       - Fechas de renta: \"18–20 dic 2026\"\n       - Total de renta: \"C$2,563.70\"\n       - Estado: \"Registrada\"\n       - Acciones: \"Ver detalle\"\n  4. Table Footer / Pagination:\n     - Left: \"Mostrando 1–3 de 3\"\n     - Right: \"Anterior\" and \"Siguiente\" buttons (both visibly disabled because there is only one page, 44px height).\n- Do NOT include duplicate empty/error state panels on the same screen.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/733f05424eaf40d3814e75531db28c6c:download",
+              "name": "projects/10043224681305327462/files/733f05424eaf40d3814e75531db28c6c"
+            },
+            "theme": {
+              "bodyFont": "PUBLIC_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#f4e500",
+              "labelFont": "PUBLIC_SANS",
+              "overrideNeutralColor": "#4f5963",
+              "overridePrimaryColor": "#f4e500",
+              "overrideSecondaryColor": "#151515",
+              "roundness": "ROUND_EIGHT"
+            },
+            "title": "Reservas — Administración | L Rent A Car",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "He creado la vista de administración de solo lectura **Reservas — Administración | L Rent A Car** (`1440px`) siguiendo la identidad visual aprobada (`#151515`, `#f4e500`, **Archivo** y **Public Sans**) y la estructura del panel administrativo existente:\n\n1. **Navegación lateral de administración**:\n   - Incluye el espacio para el logotipo original de **L Rent A Car** con el subtítulo `Administración`, los enlaces `Vehículos`, `Reservas` (activo), `Explorar`, `Negocio`, `Ubicaciones`, `Redes sociales`, `Categorías`, y las acciones inferiores `Ver catálogo` y `Cerrar sesión`.\n2. **Encabezado y búsqueda única**:\n   - Título **«Reservas»** con la descripción *«Consulta las solicitudes registradas desde el sitio web.»*\n   - Campo único con etiqueta visible **«Buscar reservas»**, placeholder `Número, cliente, WhatsApp o vehículo` y botón **«Buscar»** de `44px`, sin filtros adicionales de estado o fecha.\n3. **Tabla de registros de solo lectura (datos sintéticos de demostración)**:\n   - Columnas alineadas: `Reserva`, `Cliente`, `Vehículo`, `Fechas de renta`, `Total de renta` (con moneda explícita y cifras tabulares), `Estado` (`Registrada` con texto explícito) y `Acciones` (`Ver detalle`).\n   - Muestra los 3 registros sintéticos solicitados (`LR-000005`, `LR-000004` con cliente *Sin especificar*, y `LR-000003` en córdobas), sin fotografías de vehículos ni métricas globales.\n4. **Pie de tabla y paginación**:\n   - Texto `Mostrando 1–3 de 3` y botones `Anterior` / `Siguiente` deshabilitados al tratarse de una sola página.\n\n*Nota de implementación*: Los estados vacío y de error en línea deben manejarse condicionalmente en tiempo de ejecución sobre los datos reales de SQL, sin duplicar paneles en esta vista.\n\n¿Deseas realizar algún ajuste o generar la vista de detalle de reserva en escritorio?"
+    },
+    {
+      "suggestion": "Generar vista de detalle de reserva (Escritorio)"
+    },
+    {
+      "suggestion": "Generar versión móvil de Reservas (390px)"
+    },
+    {
+      "suggestion": "Ajustar espaciado o columnas de la tabla"
+    }
+  ],
+  "projectId": "10043224681305327462",
+  "sessionId": "10357372301362605142"
+}

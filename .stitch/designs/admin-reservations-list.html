@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reservas — Administración | L Rent A Car</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #151515;
+      background-color: #ffffff;
+    }
+    .font-archivo {
+      font-family: 'Archivo', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-white text-neutral-900 antialiased flex">
+<!-- Left Persistent Admin Sidebar (256px) -->
+<aside aria-label="Navegación de administración" class="w-64 shrink-0 bg-slate-50 border-r border-slate-200 flex flex-col justify-between min-h-screen">
+<div>
+<!-- Top Brand Slot -->
+<div class="px-5 py-6 border-b border-slate-200 flex items-center gap-3">
+<div aria-hidden="true" class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center shrink-0 select-none">
+<span class="font-archivo font-bold text-xl leading-none text-neutral-900">L</span>
+</div>
+<div class="min-w-0">
+<p class="font-archivo font-bold text-base leading-tight text-neutral-900 truncate">L Rent A Car</p>
+<p class="text-xs font-medium text-slate-600 mt-0.5">Administración</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="p-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-200/60 hover:text-neutral-900 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-slate-500">directions_car</span>
+<span>Vehículos</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-bold bg-primary text-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-neutral-900">calendar_month</span>
+<span>Reservas</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-200/60 hover:text-neutral-900 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-slate-500">explore</span>
+<span>Explorar</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-200/60 hover:text-neutral-900 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-slate-500">storefront</span>
+<span>Negocio</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-200/60 hover:text-neutral-900 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-slate-500">location_on</span>
+<span>Ubicaciones</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-200/60 hover:text-neutral-900 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-slate-500">share</span>
+<span>Redes sociales</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-200/60 hover:text-neutral-900 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-slate-500">category</span>
+<span>Categorías</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Footer Actions -->
+<div class="p-3 border-t border-slate-200 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-200/60 hover:text-neutral-900 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-slate-500">open_in_new</span>
+<span>Ver catálogo</span>
+</a>
+<button class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-200/60 hover:text-neutral-900 transition-colors text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-slate-500">logout</span>
+<span>Cerrar sesión</span>
+</button>
+</div>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 min-w-0 bg-white">
+<div class="max-w-6xl mx-auto px-8 py-8">
+<!-- 1. Header -->
+<header class="mb-6">
+<h1 class="font-archivo font-bold text-2xl leading-tight text-neutral-900">Reservas</h1>
+<p class="text-sm text-slate-600 mt-1">Consulta las solicitudes registradas desde el sitio web.</p>
+</header>
+<!-- 2. Search Toolbar -->
+<section aria-label="Búsqueda de reservas" class="mb-6">
+<form action="#" class="flex flex-wrap items-end gap-3" method="get">
+<div class="flex-1 min-w-[280px] max-w-md">
+<label class="block text-sm font-medium text-neutral-900 mb-1.5" for="search-reservas">
+              Buscar reservas
+            </label>
+<input class="w-full h-11 px-3.5 rounded-lg border border-slate-300 bg-white text-sm text-neutral-900 placeholder:text-slate-500 focus:border-neutral-900 focus:ring-2 focus:ring-neutral-900/15 focus:outline-none" id="search-reservas" name="search" placeholder="Número, cliente, WhatsApp o vehículo" type="text"/>
+</div>
+<button class="h-11 px-5 rounded-lg bg-primary text-neutral-900 font-semibold text-sm hover:opacity-90 active:opacity-80 transition-opacity focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 inline-flex items-center justify-center" type="submit">
+            Buscar
+          </button>
+</form>
+</section>
+<!-- 3. Read-only Reservations Table -->
+<section aria-label="Listado de reservas" class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 border-b border-slate-200">
+<th class="py-3 px-4 text-xs font-semibold text-slate-600 tracking-normal" scope="col">Reserva</th>
+<th class="py-3 px-4 text-xs font-semibold text-slate-600 tracking-normal" scope="col">Cliente</th>
+<th class="py-3 px-4 text-xs font-semibold text-slate-600 tracking-normal" scope="col">Vehículo</th>
+<th class="py-3 px-4 text-xs font-semibold text-slate-600 tracking-normal" scope="col">Fechas de renta</th>
+<th class="py-3 px-4 text-xs font-semibold text-slate-600 tracking-normal" scope="col">Total de renta</th>
+<th class="py-3 px-4 text-xs font-semibold text-slate-600 tracking-normal" scope="col">Estado</th>
+<th class="py-3 px-4 text-xs font-semibold text-slate-600 tracking-normal text-right" scope="col">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 text-sm">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/70 transition-colors">
+<td class="py-3.5 px-4 align-middle">
+<div class="font-bold text-neutral-900 tabular-nums">LR-000005</div>
+<div class="text-xs text-slate-600 mt-0.5 tabular-nums">14 dic 2026 10:00</div>
+</td>
+<td class="py-3.5 px-4 align-middle">
+<div class="font-medium text-neutral-900">Cliente de ejemplo</div>
+<div class="text-xs text-slate-600 mt-0.5">WhatsApp de ejemplo</div>
+</td>
+<td class="py-3.5 px-4 align-middle text-neutral-900">
+                  Suzuki Swift
+                </td>
+<td class="py-3.5 px-4 align-middle text-neutral-900 tabular-nums whitespace-nowrap">
+                  18–20 dic 2026
+                </td>
+<td class="py-3.5 px-4 align-middle font-bold text-neutral-900 tabular-nums whitespace-nowrap">
+                  US$80.00
+                </td>
+<td class="py-3.5 px-4 align-middle">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-sky-50 text-sky-800 border border-sky-200">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-sky-700"></span>
+                    Registrada
+                  </span>
+</td>
+<td class="py-3.5 px-4 align-middle text-right">
+<a class="inline-flex items-center justify-center min-h-[44px] px-2 text-sm font-semibold text-neutral-900 underline underline-offset-4 decoration-slate-300 hover:decoration-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 rounded" href="#">
+                    Ver detalle
+                  </a>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/70 transition-colors">
+<td class="py-3.5 px-4 align-middle">
+<div class="font-bold text-neutral-900 tabular-nums">LR-000004</div>
+<div class="text-xs text-slate-600 mt-0.5 tabular-nums">14 dic 2026 09:00</div>
+</td>
+<td class="py-3.5 px-4 align-middle">
+<div class="italic text-slate-600">Sin especificar</div>
+<div class="text-xs text-slate-600 mt-0.5">WhatsApp de ejemplo</div>
+</td>
+<td class="py-3.5 px-4 align-middle text-neutral-900">
+                  Toyota Hilux
+                </td>
+<td class="py-3.5 px-4 align-middle text-neutral-900 tabular-nums whitespace-nowrap">
+                  20–22 dic 2026
+                </td>
+<td class="py-3.5 px-4 align-middle font-bold text-neutral-900 tabular-nums whitespace-nowrap">
+                  US$150.00
+                </td>
+<td class="py-3.5 px-4 align-middle">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-sky-50 text-sky-800 border border-sky-200">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-sky-700"></span>
+                    Registrada
+                  </span>
+</td>
+<td class="py-3.5 px-4 align-middle text-right">
+<a class="inline-flex items-center justify-center min-h-[44px] px-2 text-sm font-semibold text-neutral-900 underline underline-offset-4 decoration-slate-300 hover:decoration-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 rounded" href="#">
+                    Ver detalle
+                  </a>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/70 transition-colors">
+<td class="py-3.5 px-4 align-middle">
+<div class="font-bold text-neutral-900 tabular-nums">LR-000003</div>
+<div class="text-xs text-slate-600 mt-0.5 tabular-nums">13 dic 2026 16:00</div>
+</td>
+<td class="py-3.5 px-4 align-middle">
+<div class="font-medium text-neutral-900">Cliente de ejemplo</div>
+<div class="text-xs text-slate-600 mt-0.5">WhatsApp de ejemplo</div>
+</td>
+<td class="py-3.5 px-4 align-middle text-neutral-900">
+                  Suzuki Alto
+                </td>
+<td class="py-3.5 px-4 align-middle text-neutral-900 tabular-nums whitespace-nowrap">
+                  18–20 dic 2026
+                </td>
+<td class="py-3.5 px-4 align-middle font-bold text-neutral-900 tabular-nums whitespace-nowrap">
+                  C$2,563.70
+                </td>
+<td class="py-3.5 px-4 align-middle">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-sky-50 text-sky-800 border border-sky-200">
+<span aria-hidden="true" class="w-1.5 h-1.5 rounded-full bg-sky-700"></span>
+                    Registrada
+                  </span>
+</td>
+<td class="py-3.5 px-4 align-middle text-right">
+<a class="inline-flex items-center justify-center min-h-[44px] px-2 text-sm font-semibold text-neutral-900 underline underline-offset-4 decoration-slate-300 hover:decoration-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 rounded" href="#">
+                    Ver detalle
+                  </a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- 4. Table Footer / Pagination -->
+<div class="px-4 py-3 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+<p class="text-sm text-slate-600 tabular-nums">
+            Mostrando 1–3 de 3
+          </p>
+<div class="flex items-center gap-2">
+<button aria-disabled="true" class="h-11 px-4 rounded-lg border border-slate-200 bg-slate-100 text-sm font-medium text-slate-400 cursor-not-allowed" disabled="" type="button">
+              Anterior
+            </button>
+<button aria-disabled="true" class="h-11 px-4 rounded-lg border border-slate-200 bg-slate-100 text-sm font-medium text-slate-400 cursor-not-allowed" disabled="" type="button">
+              Siguiente
+            </button>
+</div>
+</div>
+</section>
+</div>
+</main>
+</body></html>

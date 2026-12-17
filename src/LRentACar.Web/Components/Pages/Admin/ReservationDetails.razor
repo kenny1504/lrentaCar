@@ -1,0 +1,173 @@
+@page "/admin/reservas/{Id:long}"
+@attribute [Authorize(Roles = "Administrator")]
+@attribute [StreamRendering(false)]
+@layout AdminLayout
+@rendermode InteractiveServer
+@inject IAdminReservationService AdminReservations
+@inject NavigationManager Navigation
+@inject ILogger<ReservationDetails> Logger
+
+<PageTitle>@(_detail is null ? ReservationAdminText.Get("Reservation") : ReservationAdminText.Get("ReservationHeading", _detail.ReservationNumber)) · @ReservationAdminText.Get("Administration")</PageTitle>
+<div class="reservation-admin-detail-toolbar"><a class="secondary-back-link" href="@ReservationAdminText.ListUrl(Search, Math.Max(1, Page ?? 1), Status)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14" /></svg>@ReservationAdminText.Get("Back")</a><div class="reservation-admin-language"><LanguageSelector /></div></div>
+
+@if (_loadError is not null)
+{
+    <div class="admin-load-error" role="alert"><span class="admin-load-error-icon" aria-hidden="true">!</span><div><h2>@ReservationAdminText.Get("LoadError")</h2><p>@_loadError</p><button type="button" class="btn-secondary mt-4" @onclick="LoadAsync">@ReservationAdminText.Get("Retry")</button></div></div>
+}
+else if (_loading)
+{
+    <LoadingSkeleton Kind="form" Count="4" Label="@ReservationAdminText.Get("LoadingDetail")" />
+}
+else if (_detail is null)
+{
+    <section class="admin-panel admin-entity-empty"><h1 class="page-heading">@ReservationAdminText.Get("NotFoundHeading")</h1><p>@ReservationAdminText.Get("NotFoundText")</p></section>
+}
+else
+{
+    var quote = _detail.Quote;
+    var customer = _detail.Customer;
+    <header class="reservation-admin-detail-heading">
+        <div><h1 class="page-heading">@ReservationAdminText.Get("ReservationHeading", _detail.ReservationNumber)</h1><p>@ReservationAdminText.Get("CreatedInManagua", ReservationAdminText.CreatedAt(_detail.CreatedAtUtc))</p></div>
+        <span class="admin-badge @ReservationAdminText.StatusClass(_detail.Status)">@ReservationAdminText.Status(_detail.Status)</span>
+    </header>
+    @if (_reviewError is not null)
+    {
+        <div class="admin-note mb-5" role="alert">@_reviewError <button type="button" class="admin-text-action" @onclick="ReviewAsync" disabled="@_busy">@ReservationAdminText.Get("RetryReview")</button></div>
+    }
+    <div class="mb-6 flex flex-wrap items-center gap-3">
+        @if (_detail.RentalId is { } rentalId)
+        {<a class="btn-primary" href="@RentalAdminText.Url($"/admin/contrataciones/{rentalId}")">@ReservationAdminText.Get("OpenRental")</a>}
+        else if (_detail.Status is "Registered" or "Reviewed")
+        {
+            <a class="btn-primary" href="@RentalAdminText.Url($"/admin/contrataciones/nueva?reservation={Id}")">@RentalAdminText.Get("ConvertReservation")</a>
+            <button type="button" @ref="_cancelButton" class="admin-delete-action" disabled="@_busy" @onclick="() => _confirmCancel = true">@ReservationAdminText.Get("CancelRequest")</button>
+        }
+        @if (_detail.ReviewedAtUtc is { } reviewedAt)
+        {<p class="text-xs text-muted">@ReservationAdminText.Get("ReviewedAt", ReservationAdminText.CreatedAt(reviewedAt))</p>}
+    </div>
+    @if (_actionError is not null) {<p class="admin-note mb-5" role="alert">@_actionError</p>}
+    <div class="reservation-admin-detail-grid">
+        <section class="reservation-admin-section" aria-labelledby="reservation-customer-heading">
+            <h2 id="reservation-customer-heading">@ReservationAdminText.Get("Client")</h2>
+            <dl class="reservation-admin-data">
+                <div><dt>@ReservationAdminText.Get("FirstName")</dt><dd>@ReservationAdminText.Value(customer.FirstName)</dd></div>
+                <div><dt>@ReservationAdminText.Get("LastName")</dt><dd>@ReservationAdminText.Value(customer.LastName)</dd></div>
+                <div><dt>@ReservationAdminText.Get("Email")</dt><dd>@ReservationAdminText.Value(customer.Email)</dd></div>
+                <div><dt>@ReservationAdminText.Get("WhatsApp")</dt><dd>@ReservationAdminText.Value(customer.MobilePhone)</dd></div>
+                <div><dt>@ReservationAdminText.Get("Address")</dt><dd>@ReservationAdminText.Value(customer.Address)</dd></div>
+                <div><dt>@ReservationAdminText.Get("City")</dt><dd>@ReservationAdminText.Value(customer.City)</dd></div>
+            </dl>
+        </section>
+        <section class="reservation-admin-section" aria-labelledby="reservation-trip-heading">
+            <h2 id="reservation-trip-heading">@ReservationAdminText.Get("Trip")</h2>
+            <dl class="reservation-admin-data">
+                <div><dt>@ReservationAdminText.Get("Vehicle")</dt><dd class="font-semibold">@quote.VehicleName</dd></div>
+                <div><dt>@ReservationAdminText.Get("PickupPlace")</dt><dd>@PublicText.Get(ReservationAdminText.Value(quote.PickupLocationName))@if (!string.IsNullOrWhiteSpace(quote.PickupLocationAddress)) {<span class="reservation-admin-meta whitespace-pre-line">@quote.PickupLocationAddress</span>}</dd></div>
+                <div><dt>@ReservationAdminText.Get("PickupDate")</dt><dd>@ReservationAdminText.Date(DateOnly.FromDateTime(quote.PickupAt))</dd></div>
+                <div><dt>@ReservationAdminText.Get("ReturnPlace")</dt><dd>@PublicText.Get(ReservationAdminText.Value(quote.ReturnLocationName))@if (!string.IsNullOrWhiteSpace(quote.ReturnLocationAddress)) {<span class="reservation-admin-meta whitespace-pre-line">@quote.ReturnLocationAddress</span>}</dd></div>
+                <div><dt>@ReservationAdminText.Get("ReturnDate")</dt><dd>@ReservationAdminText.Date(DateOnly.FromDateTime(quote.ReturnAt))</dd></div>
+                <div><dt>@ReservationAdminText.Get("Minimum")</dt><dd>@(quote.MinimumRentalDays is { } days ? ReservationAdminText.Get("MinimumDays", days) : ReservationAdminText.Get("Unspecified"))</dd></div>
+            </dl>
+        </section>
+        <section class="reservation-admin-section" aria-labelledby="reservation-amounts-heading">
+            <h2 id="reservation-amounts-heading">@ReservationAdminText.Get("Amounts")</h2>
+            <dl class="reservation-admin-data">
+                <div><dt>@ReservationAdminText.Get(quote.Period == "hour" ? "HourlyRate" : "DailyRate")</dt><dd>@CatalogDisplay.Price(quote.UnitPrice, quote.Currency)</dd></div>
+                <div><dt>@ReservationAdminText.Get(quote.Period == "hour" ? "Hours" : "Days")</dt><dd>@quote.RentalUnits.ToString("N0", CultureInfo.CurrentCulture)</dd></div>
+                <div><dt>@ReservationAdminText.Get("Total")</dt><dd>@CatalogDisplay.Price(quote.Total, quote.Currency)</dd></div>
+                <div><dt>@ReservationAdminText.Get("Deposit")</dt><dd>@(quote.DepositUsd.HasValue ? CatalogDisplay.Price(quote.DepositUsd, "USD") : ReservationAdminText.Get("Unspecified"))<span class="reservation-admin-meta">@ReservationAdminText.Get("DepositNote")</span></dd></div>
+                <div><dt>@ReservationAdminText.Get("Insurance")</dt><dd>@ReservationAdminText.Get(quote.InsuranceIncluded switch { true => "InsuranceIncluded", false => "InsuranceNotIncluded", null => "Unspecified" })</dd></div>
+                <ReservationPaymentTotal Quote="quote" Class="reservation-admin-total" />
+            </dl>
+        </section>
+        <section class="reservation-admin-section" aria-labelledby="reservation-notes-heading">
+            <h2 id="reservation-notes-heading">@ReservationAdminText.Get("Notes")</h2>
+            <p class="reservation-admin-notes">@ReservationAdminText.Value(customer.Notes)</p>
+        </section>
+    </div>
+    <p class="reservation-admin-snapshot-note">@ReservationAdminText.Get("SnapshotNote")</p>
+}
+
+<ConfirmationDialog IsOpen="_confirmCancel" Title="@ReservationAdminText.Get("CancelTitle")" Message="@ReservationAdminText.Get("CancelMessage")" ConfirmText="@ReservationAdminText.Get("CancelRequest")" IsBusy="_busy" OnConfirm="CancelAsync" OnCancel="() => _confirmCancel = false" ReturnFocus="_cancelButton" />
+
+@code {
+    [Parameter] public long Id { get; set; }
+    [SupplyParameterFromQuery(Name = "search")] public string? Search { get; set; }
+    [SupplyParameterFromQuery(Name = "page")] public int? Page { get; set; }
+    [SupplyParameterFromQuery(Name = "status")] public string? Status { get; set; }
+    private AdminReservationDetail? _detail;
+    private string? _loadError;
+    private bool _loading = true;
+    private bool _busy, _confirmCancel;
+    private long? _reviewAttemptedId;
+    private string? _reviewError, _actionError;
+    private ElementReference _cancelButton;
+
+    protected override Task OnParametersSetAsync() => LoadAsync();
+
+    // An interactive visit is a deliberate opening of this request. SSR, prefetches and
+    // list reads stay read-only; revisiting never changes a contracted/cancelled request.
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!_loading && _detail?.Status == "Registered" && _reviewAttemptedId != Id)
+        {
+            _reviewAttemptedId = Id;
+            await ReviewAsync();
+            StateHasChanged();
+        }
+    }
+
+    private async Task ReviewAsync()
+    {
+        if (_busy) return;
+        _busy = true;
+        _reviewError = null;
+        try
+        {
+            await AdminReservations.MarkReviewedAsync(Id);
+            _detail = await AdminReservations.GetReservationAsync(Id);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError("Reservation review could not be recorded ({ExceptionType}).", ex.GetType().Name);
+            _reviewError = ReservationAdminText.Get("ReviewError");
+        }
+        finally { _busy = false; }
+    }
+
+    private async Task CancelAsync()
+    {
+        if (_busy) return;
+        _busy = true;
+        _actionError = null;
+        try
+        {
+            await AdminReservations.CancelReservationAsync(Id);
+            _detail = await AdminReservations.GetReservationAsync(Id);
+            _confirmCancel = false;
+        }
+        catch (CatalogValidationException ex) { _actionError = ex.Message; _confirmCancel = false; }
+        catch (Exception ex)
+        {
+            Logger.LogError("Reservation cancellation failed ({ExceptionType}).", ex.GetType().Name);
+            _actionError = ReservationAdminText.Get("CancelError");
+            _confirmCancel = false;
+        }
+        finally { _busy = false; }
+    }
+
+    private async Task LoadAsync()
+    {
+        _loadError = null;
+        _loading = true;
+        _detail = null;
+        try { _detail = await AdminReservations.GetReservationAsync(Id); }
+        catch (Exception ex)
+        {
+            Logger.LogError("Reservation details could not be loaded ({ExceptionType}).", ex.GetType().Name);
+            _loadError = ReservationAdminText.Get("LoadDetailError");
+        }
+        finally { _loading = false; }
+        if (_detail is null && _loadError is null) Navigation.NotFound();
+    }
+}

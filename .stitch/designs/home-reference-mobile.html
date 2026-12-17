@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>L Rent A Car — Inicio (Showroom Comercial)</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+    }
+    .font-heading {
+      font-family: 'Archivo', sans-serif;
+    }
+    .bg-showroom-dark {
+      background-color: #151515;
+    }
+    .bg-showroom-soft {
+      background-color: #f3f5f6;
+    }
+    .border-showroom-line {
+      border-color: #dde2e5;
+    }
+    .text-showroom-muted {
+      color: #4f5963;
+    }
+    .hero-radial {
+      background-image: radial-gradient(circle at 82% 18%, rgba(244, 229, 0, 0.16) 0%, rgba(21, 21, 21, 0) 58%);
+    }
+    .dot-texture {
+      background-image: radial-gradient(rgba(21, 21, 21, 0.055) 0.7px, transparent 0.7px);
+      background-size: 20px 20px;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-showroom-soft text-neutral-900 antialiased selection:bg-primary selection:text-neutral-900">
+<!-- 390px Mobile Companion Shell -->
+<div class="w-full max-w-[390px] mx-auto bg-white min-h-screen shadow-sm relative overflow-x-hidden">
+<!-- 1. Compact 65px Header -->
+<header class="sticky top-0 z-40 h-[65px] bg-white/95 backdrop-blur-sm px-4 flex items-center justify-between shadow-sm">
+<a class="flex items-center gap-2.5 min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-lg pr-1" href="#inicio">
+<span class="w-8 h-8 rounded-lg bg-primary text-neutral-900 font-heading font-extrabold text-lg flex items-center justify-center tracking-tight">L</span>
+<span class="font-heading font-bold text-lg tracking-tight text-neutral-900">L Rent A Car</span>
+</a>
+<div class="flex items-center gap-1.5">
+<div aria-label="Idioma" class="flex items-center bg-showroom-soft rounded-lg p-0.5" role="group">
+<button aria-pressed="true" class="lang-btn min-h-[36px] px-2.5 rounded-md text-xs font-bold bg-white text-neutral-900 shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" data-lang="es" type="button">ES</button>
+<button aria-pressed="false" class="lang-btn min-h-[36px] px-2.5 rounded-md text-xs font-semibold text-showroom-muted hover:text-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" data-lang="en" type="button">EN</button>
+</div>
+<button aria-controls="mobile-drawer" aria-expanded="false" aria-label="Abrir menú de navegación" class="w-11 h-11 rounded-lg flex items-center justify-center text-neutral-900 hover:bg-showroom-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-150" id="menu-open-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Navigation Drawer (Shared Component) -->
+<div aria-hidden="true" class="fixed inset-0 bg-black/50 z-50 hidden opacity-0 transition-opacity duration-200" id="drawer-backdrop"></div>
+<aside aria-hidden="true" aria-label="Menú principal" class="fixed left-0 top-0 h-full w-72 bg-white z-50 rounded-r-xl border-r border-showroom-line flex flex-col p-4 gap-2 -translate-x-full transition-transform duration-200" id="mobile-drawer">
+<div class="flex items-center justify-between pb-3 mb-2 border-b border-showroom-line">
+<div class="flex items-center gap-2.5">
+<span class="w-7 h-7 rounded-lg bg-primary text-neutral-900 font-heading font-extrabold text-base flex items-center justify-center">L</span>
+<span class="font-heading text-xl font-bold text-neutral-900">L Rent A Car</span>
+</div>
+<button aria-label="Cerrar menú" class="w-11 h-11 rounded-lg flex items-center justify-center text-neutral-900 hover:bg-showroom-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" id="menu-close-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="flex flex-col gap-1.5">
+<a class="drawer-link flex items-center gap-3 text-showroom-muted hover:bg-showroom-soft rounded-lg px-4 py-3 text-sm font-medium min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-150" href="#flota">
+<span class="material-symbols-outlined text-xl">directions_car</span>
+<span>Nuestra flota</span>
+</a>
+<a class="drawer-link flex items-center gap-3 text-showroom-muted hover:bg-showroom-soft rounded-lg px-4 py-3 text-sm font-medium min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-150" href="#condiciones">
+<span class="material-symbols-outlined text-xl">description</span>
+<span>Condiciones</span>
+</a>
+<a class="drawer-link flex items-center gap-3 text-showroom-muted hover:bg-showroom-soft rounded-lg px-4 py-3 text-sm font-medium min-h-[44px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-150" href="#contacto">
+<span class="material-symbols-outlined text-xl">call</span>
+<span>Contacto</span>
+</a>
+</nav>
+</aside>
+<main id="inicio">
+<!-- 2. Dark Hero (#151515) -->
+<section class="bg-showroom-dark hero-radial text-white px-4 pt-7 pb-14">
+<p class="text-[11px] font-bold tracking-[0.14em] text-primary mb-3">• L RENT A CAR · NICARAGUA</p>
+<h1 class="font-heading font-extrabold text-[34px] leading-[1.08] tracking-tight mb-3">
+          Tu auto ideal te espera <span class="text-primary">aquí.</span>
+</h1>
+<p class="text-neutral-300 text-base leading-relaxed mb-6">
+          Alquila y conduce con libertad. Tu viaje, a tu ritmo.
+        </p>
+<div class="flex flex-col gap-3 mb-6">
+<a class="min-h-[44px] w-full rounded-lg bg-primary text-neutral-900 font-bold text-sm flex items-center justify-center px-4 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-150" href="#flota">
+            Explorar la flota
+          </a>
+<a class="min-h-[44px] w-full rounded-lg border border-white/25 text-white font-semibold text-sm flex items-center justify-center px-4 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-150" href="#condiciones">
+            Ver condiciones
+          </a>
+</div>
+<ul class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-neutral-300 mb-7">
+<li class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Seguro incluido</span>
+</li>
+<li class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Depósito por vehículo</span>
+</li>
+<li class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+<span>Asesoría personalizada</span>
+</li>
+</ul>
+<!-- Framed red car over Managua Palacio photo -->
+<div class="rounded-2xl overflow-hidden border border-white/15 bg-neutral-900">
+<div class="relative aspect-[16/10] w-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A sleek red compact Toyota sedan parked in front of the historic Palacio Nacional de la Cultura in Managua, Nicaragua, captured in crisp late-afternoon sunlight. The composition is framed for a modern automotive showroom with deep #151515 dark tones, subtle warm yellow ambient highlights, authentic architectural details, and clean high-contrast editorial photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzmvjDh37Y-owWzhAV76gq78PhYrIReleJu7Co89bUhhspW8a158dNrIf1DoPGcd0cEPeWnRcd7foKbUXf60EkzSnud1Xh0VtGl6jeET5JXB9rU8x3NT_f99xgiEQdXn4fBIYmapieoit7VWTPS0SV5TjxF_6OuVqEzP4C1SbzewHdiYzfq9hZXFhm6Zun83eR3DUYEoagj-FqI_kZPJs4gvkfZhmNej8n01r5yctegtR3TyBjMfRzSapwvIeWOMk"/>
+</div>
+<div class="px-4 py-3 bg-neutral-900/95 flex items-center justify-between gap-3">
+<p class="text-sm font-semibold text-white">Tu próxima ruta empieza aquí.</p>
+<a aria-label="Explorar la flota" class="w-11 h-11 shrink-0 rounded-lg bg-primary text-neutral-900 flex items-center justify-center hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-150" href="#flota">
+<span class="material-symbols-outlined">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 3. Floating Search Strip -->
+<section aria-label="Buscador rápido de vehículos" class="px-4 -mt-7 relative z-20 mb-10">
+<form action="#flota" class="bg-white rounded-2xl border border-showroom-line shadow-md p-4" method="get">
+<div class="mb-3.5">
+<h2 class="font-heading font-bold text-lg text-neutral-900">¿Cómo quieres moverte?</h2>
+<p class="text-xs text-showroom-muted">Elige tu vehículo y modalidad.</p>
+</div>
+<div class="space-y-3">
+<div>
+<label class="block text-[11px] font-bold tracking-wider text-showroom-muted mb-1" for="search-category">CATEGORÍA</label>
+<select class="w-full min-h-[44px] rounded-lg border border-showroom-line bg-showroom-soft/60 text-sm font-medium text-neutral-900 px-3 focus:border-neutral-900 focus:ring-0" id="search-category" name="category">
+<option value="">Todas las categorías</option>
+<option value="sedan">Sedán</option>
+<option value="compacto">Compacto</option>
+<option value="4x4">4x4</option>
+<option value="microbus">Microbús</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-[11px] font-bold tracking-wider text-showroom-muted mb-1" for="search-currency">MONEDA</label>
+<select class="w-full min-h-[44px] rounded-lg border border-showroom-line bg-showroom-soft/60 text-sm font-medium text-neutral-900 px-3 focus:border-neutral-900 focus:ring-0" id="search-currency" name="currency">
+<option value="USD">USD / NIO</option>
+<option value="USD_ONLY">USD</option>
+<option value="NIO_ONLY">NIO</option>
+</select>
+</div>
+<div>
+<label class="block text-[11px] font-bold tracking-wider text-showroom-muted mb-1" for="search-period">PERÍODO</label>
+<select class="w-full min-h-[44px] rounded-lg border border-showroom-line bg-showroom-soft/60 text-sm font-medium text-neutral-900 px-3 focus:border-neutral-900 focus:ring-0" id="search-period" name="period">
+<option value="day">Por día / Por hora</option>
+<option value="daily">Por día</option>
+<option value="hourly">Por hora</option>
+</select>
+</div>
+</div>
+<button class="w-full min-h-[44px] rounded-lg bg-primary text-neutral-900 font-bold text-sm flex items-center justify-center hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-150" type="submit">
+              Ver vehículos
+            </button>
+</div>
+</form>
+</section>
+<!-- 4. Fleet Discovery ('Una opción para cada viaje.') -->
+<section class="px-4 py-6 dot-texture" id="flota">
+<div class="mb-5">
+<h2 class="font-heading font-extrabold text-2xl text-neutral-900 tracking-tight mb-1.5">Una opción para cada viaje.</h2>
+<p class="text-sm text-showroom-muted leading-relaxed mb-2">Vehículos listos para viajes de placer y negocios en toda Nicaragua.</p>
+<a class="inline-flex items-center min-h-[44px] text-sm font-bold text-neutral-900 underline decoration-primary decoration-2 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded" href="#flota">
+            Explorar catálogo →
+          </a>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Vehicle 1: Suzuki Alto -->
+<article class="bg-white rounded-2xl border border-showroom-line overflow-hidden">
+<div class="aspect-[16/10] bg-showroom-soft overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A clean, modern Suzuki Alto city sedan photographed in a bright, neutral #f3f5f6 studio-style outdoor setting in Managua. Full vehicle visible from front three-quarter angle with natural daylight, crisp body lines, and a minimalist light-mode automotive showroom aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_O0eWxbuItk5W95_0Lxzp-3SFvspJS3LclsKN6DAPLREUNbVRoUY2nrM45b9UJD5c0RTkF9BIQpkRqJNBKYGOTaunD0HKYxA30Gd-ssYZy4zEnYi1HI2LlO_ga_KDxw-DlCQDPI6JjNAAkVjEkiOwWNHMtldBpMYj-e55gv8C3N6yQcN_O9JsxRrho95g6ke5XRD9HUj68o53rjMduUKN5xYetkYbxDIVbVJrfpLZ8oFA5cJOmB7XP0eB9Eebnuo"/>
+</div>
+<div class="p-4 flex items-center justify-between gap-3">
+<div>
+<p class="text-[11px] font-bold tracking-wider text-showroom-muted">SEDÁN</p>
+<h3 class="font-heading font-bold text-lg text-neutral-900">Suzuki Alto</h3>
+</div>
+<a class="min-h-[44px] px-3.5 rounded-lg bg-showroom-soft text-neutral-900 font-semibold text-sm inline-flex items-center hover:bg-primary transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href="#flota">
+                Ver vehículo →
+              </a>
+</div>
+</article>
+<!-- Vehicle 2: Suzuki Swift -->
+<article class="bg-white rounded-2xl border border-showroom-line overflow-hidden">
+<div class="aspect-[16/10] bg-showroom-soft overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A sporty Suzuki Swift compact hatchback parked on clean pavement in bright natural daylight. The entire car is clearly visible in a front three-quarter view against a soft #f3f5f6 urban backdrop, matching a crisp light-mode commercial car rental showroom." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAoiMwZnHeYJ6dOp8Xxq6rH0jLRjZ7T57HaUyjh8DHIcgQ2PaBwqAL8OeQMP86yDQtZtqdnX8YJvwV4u4KBBOGtZ5no0qGmSxwGWVdBDCKb4FUOx33TlL227cKMeonn06e2nkjsdiDBJHiVgtJjFylKhtsbj7B9A-RuY-SKf5wfSa5eu8yl-PyIzYavpSPAwJiIjwsuTvEwY_YwfqWt_lAed7kvX5FpjkJecaWaHw_9RhIyVtLoGfWQL964FVTjOg4"/>
+</div>
+<div class="p-4 flex items-center justify-between gap-3">
+<div>
+<p class="text-[11px] font-bold tracking-wider text-showroom-muted">COMPACTO</p>
+<h3 class="font-heading font-bold text-lg text-neutral-900">Suzuki Swift</h3>
+</div>
+<a class="min-h-[44px] px-3.5 rounded-lg bg-showroom-soft text-neutral-900 font-semibold text-sm inline-flex items-center hover:bg-primary transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href="#flota">
+                Ver vehículo →
+              </a>
+</div>
+</article>
+<!-- Vehicle 3: Toyota Hilux -->
+<article class="bg-white rounded-2xl border border-showroom-line overflow-hidden">
+<div class="aspect-[16/10] bg-showroom-soft overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A rugged Toyota Hilux 4x4 double-cab pickup truck photographed outdoors in Nicaragua under clear daylight. The entire vehicle is framed cleanly from a three-quarter front angle on a light neutral surface, conveying reliability and readiness for highway and rural routes." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBE0vkM0clgffAI1gCVRZ_MaU87AeiVEsj-3R0sO9TSqAlv--v69u8E4MKtWbH0xjyrYBN7Ds47UqCSM8hNNrqkasd3tYUBJI6eQwVJFiSlHYmv5hrYWGK5I3TSxhZTThQfclKWckjtq7G6ql556wBAOBQTDB2THP1hdZGXf4iDYjKquKwwTEGc5vI1u7o6EheulfmLbx0NfZHs9KiS3ft99vfdEYNa7MDs1xw7aRsxUdbOavtPb8v0tjNpkjRvzwk"/>
+</div>
+<div class="p-4 flex items-center justify-between gap-3">
+<div>
+<p class="text-[11px] font-bold tracking-wider text-showroom-muted">4X4</p>
+<h3 class="font-heading font-bold text-lg text-neutral-900">Toyota Hilux</h3>
+</div>
+<a class="min-h-[44px] px-3.5 rounded-lg bg-showroom-soft text-neutral-900 font-semibold text-sm inline-flex items-center hover:bg-primary transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href="#flota">
+                Ver vehículo →
+              </a>
+</div>
+</article>
+<!-- Vehicle 4: Toyota Hiace -->
+<article class="bg-white rounded-2xl border border-showroom-line overflow-hidden">
+<div class="aspect-[16/10] bg-showroom-soft overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A spacious white Toyota Hiace passenger microbus parked cleanly on a bright #f3f5f6 paved lot. Full vehicle visible from a front three-quarter perspective in crisp natural daylight, styled for a clean, trustworthy Nicaraguan car rental showroom." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANy-AFMGcCHXjAhtjtBAVjgZcHAww5DH07lL_QHgGGEiO48cTo_QwTMzPA8ulabgNhuu235wohpx8yP7_dfh-C_isw4K6p0V5CKRJOYYzWywIuGXlsg00xg821i4Sy0c980d5AsSiVw-plIZXCvhMj3NsASwBeKRbVmOwIRuJRt19NVIbJkgJ5lKnBGyr729vvIQDfpLdwd2KtiKkyU16Tom1vLEJ6oXyV-ZzjBQSPUw6hTEUHFqS2G6c9gTKAvnw"/>
+</div>
+<div class="p-4 flex items-center justify-between gap-3">
+<div>
+<p class="text-[11px] font-bold tracking-wider text-showroom-muted">MICROBÚS</p>
+<h3 class="font-heading font-bold text-lg text-neutral-900">Toyota Hiace</h3>
+</div>
+<a class="min-h-[44px] px-3.5 rounded-lg bg-showroom-soft text-neutral-900 font-semibold text-sm inline-flex items-center hover:bg-primary transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href="#flota">
+                Ver vehículo →
+              </a>
+</div>
+</article>
+</div>
+</section>
+<!-- 5. Trust & Conditions ('Todo claro, antes de salir.') -->
+<section class="px-4 py-10 bg-white" id="condiciones">
+<h2 class="font-heading font-extrabold text-2xl text-neutral-900 tracking-tight mb-5">Todo claro, antes de salir.</h2>
+<!-- Dark Social/Brand Card -->
+<div class="bg-showroom-dark text-white rounded-2xl p-5 mb-6">
+<div class="flex items-center gap-3 mb-4">
+<span class="w-10 h-10 rounded-lg bg-primary text-neutral-900 font-heading font-extrabold text-xl flex items-center justify-center">L</span>
+<div>
+<p class="font-heading font-bold text-base leading-tight">L Rent A Car</p>
+<p class="text-xs text-neutral-400">@l.rent.a.car.nic · Nicaragua</p>
+</div>
+</div>
+<div class="flex flex-col gap-2 text-xs text-neutral-300">
+<a class="min-h-[44px] px-3 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-between focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href="#contacto">
+<span>Instagram @l.rent.a.car.nic</span>
+<span class="material-symbols-outlined text-base text-primary">north_east</span>
+</a>
+<a class="min-h-[44px] px-3 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-between focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href="#contacto">
+<span>Facebook L Rent A Car Nic</span>
+<span class="material-symbols-outlined text-base text-primary">north_east</span>
+</a>
+<a class="min-h-[44px] px-3 rounded-lg bg-white/5 hover:bg-white/10 flex items-center justify-between focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href="#contacto">
+<span>TikTok @l.rent.a.car.nic</span>
+<span class="material-symbols-outlined text-base text-primary">north_east</span>
+</a>
+</div>
+</div>
+<!-- Numbered Real Conditions -->
+<ol class="space-y-4 mb-6">
+<li class="p-4 rounded-2xl bg-showroom-soft border border-showroom-line flex gap-3.5">
+<span class="font-heading font-extrabold text-lg text-neutral-900 bg-primary w-9 h-9 rounded-lg shrink-0 flex items-center justify-center">01</span>
+<div>
+<h3 class="font-heading font-bold text-base text-neutral-900 mb-1">Mínimo según vehículo</h3>
+<p class="text-sm text-showroom-muted leading-relaxed">Al menos 2 días de renta, según la categoría y modelo seleccionado.</p>
+</div>
+</li>
+<li class="p-4 rounded-2xl bg-showroom-soft border border-showroom-line flex gap-3.5">
+<span class="font-heading font-extrabold text-lg text-neutral-900 bg-primary w-9 h-9 rounded-lg shrink-0 flex items-center justify-center">02</span>
+<div>
+<h3 class="font-heading font-bold text-base text-neutral-900 mb-1">Depósito en USD por vehículo</h3>
+<p class="text-sm text-showroom-muted leading-relaxed">Configurado individualmente y separado del monto total de la renta.</p>
+</div>
+</li>
+<li class="p-4 rounded-2xl bg-showroom-soft border border-showroom-line flex gap-3.5">
+<span class="font-heading font-extrabold text-lg text-neutral-900 bg-primary w-9 h-9 rounded-lg shrink-0 flex items-center justify-center">03</span>
+<div>
+<h3 class="font-heading font-bold text-base text-neutral-900 mb-1">Seguro incluido</h3>
+<p class="text-sm text-showroom-muted leading-relaxed">Cobertura incluida según la configuración vigente del negocio.</p>
+</div>
+</li>
+</ol>
+<a class="w-full min-h-[44px] rounded-lg border border-neutral-900 text-neutral-900 font-bold text-sm flex items-center justify-center hover:bg-showroom-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150" href="#condiciones">
+          Consultar condiciones →
+        </a>
+</section>
+<!-- 6. Destinations ('Nicaragua te espera.') -->
+<section class="px-4 py-10 bg-showroom-soft">
+<div class="mb-5">
+<h2 class="font-heading font-extrabold text-2xl text-neutral-900 tracking-tight mb-1.5">Nicaragua te espera.</h2>
+<a class="inline-flex items-center min-h-[44px] text-sm font-bold text-neutral-900 underline decoration-primary decoration-2 underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded" href="#flota">
+            Explorar Nicaragua →
+          </a>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Destination 1: Granada -->
+<article class="bg-white rounded-2xl border border-showroom-line overflow-hidden">
+<div class="aspect-[16/10] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Vibrant colonial street in Granada, Nicaragua, featuring warm yellow cathedral facades, cobblestone roads, and clear blue tropical sky in bright natural daylight. Authentic travel photography with crisp details and welcoming editorial mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUZ9u9fYag7k7TwC8cMqQC32bF0avY5Vf2UbC8vXVLF9f0Fikbqyp7_5hkndPoTAd_2VyFY_pl1oUfA821frvB2QWXMmADJSt96khbnESwwcxaBTxSXLWJqt_EsyQXvRVnt4NxGZhWZ5t5FBr1ZgD7ZJN32NXHjCHsiq2XawnraQE3yTs7iMsAolXkkkk4KMOAOJvFUUJhBRlktBM0adckFv9ZBBFyC4i67VzBDLVbdp3zkkiMK_rDkfZ0MhcPdts"/>
+</div>
+<div class="p-4">
+<p class="text-[11px] font-bold tracking-wider text-showroom-muted mb-1">PACÍFICO SUR</p>
+<h3 class="font-heading font-bold text-lg text-neutral-900 mb-1.5">Granada</h3>
+<p class="text-sm text-showroom-muted leading-relaxed mb-3">Arquitectura colonial, isletas y rutas accesibles desde Managua.</p>
+<a class="inline-flex items-center min-h-[44px] text-sm font-bold text-neutral-900 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded" href="#flota">
+                Ver ruta →
+              </a>
+</div>
+</article>
+<!-- Destination 2: San Juan del Sur -->
+<article class="bg-white rounded-2xl border border-showroom-line overflow-hidden">
+<div class="aspect-[16/10] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Scenic coastal bay of San Juan del Sur in Rivas, Nicaragua, with gentle Pacific ocean waves, golden sand, and lush green hills under warm afternoon sunlight. Clean, authentic travel photography with natural colors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-MenHmTQX9nu1vvA-IA42Sp24RQ20hTX7b3iUSq_yDE9kXQll5x_MYtT6hAqEXKIJgwCzk0VJeAdjQpJ3YoIoqA_yKsm7MgbJDN3PCjuko4hXJ0cPREfUMGiZMKShPFy9ywmmjs0sW6hMsHF9QmbRHNaNyuLhIcjI3tu-ag7DuJDB5dowBkOgmF1zffJ5HHDF_VlsebBl1QMFq2daA1CZ6xNNrMO3E8Xx9Xc7VELoVxtPbxEO98COkt94btYKw-k"/>
+</div>
+<div class="p-4">
+<p class="text-[11px] font-bold tracking-wider text-showroom-muted mb-1">RIVAS</p>
+<h3 class="font-heading font-bold text-lg text-neutral-900 mb-1.5">San Juan del Sur</h3>
+<p class="text-sm text-showroom-muted leading-relaxed mb-3">Playas del Pacífico, miradores costeros y escapadas de fin de semana.</p>
+<a class="inline-flex items-center min-h-[44px] text-sm font-bold text-neutral-900 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded" href="#flota">
+                Ver ruta →
+              </a>
+</div>
+</article>
+<!-- Destination 3: Ometepe -->
+<article class="bg-white rounded-2xl border border-showroom-line overflow-hidden">
+<div class="aspect-[16/10] overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Panoramic view of Isla de Ometepe rising from Lake Cocibolca in Nicaragua, showing the twin volcanic peaks surrounded by calm water and tropical greenery in clear morning light. Authentic landscape photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTf47pRTpQkVFpOc7fFzLWB-dDp3jf2Jp7AtLCdRnKI9pF7c3UExBC-WZuCvmMZHPWy3t3swVXDlkefmWeTb-xkI6O_q7ES1BhYdVV610qelozWr0X93QJQAnfh50Y_Vrd3yWX4gKPNsjhQPEQHByTj2FHU4h2zS3rJQurB1ZG5Noa_1wS0r_UstW8Q-BVbGvUVqBMga6HiSefXjaxXxBXHVkG48ntxWJG3AbodLAAKMvyUz3Ce5iA4R2ohARDzhM"/>
+</div>
+<div class="p-4">
+<p class="text-[11px] font-bold tracking-wider text-showroom-muted mb-1">LAGO COCIBOLCA</p>
+<h3 class="font-heading font-bold text-lg text-neutral-900 mb-1.5">Ometepe</h3>
+<p class="text-sm text-showroom-muted leading-relaxed mb-3">Dos volcanes, senderos naturales y carreteras ideales para 4x4.</p>
+<a class="inline-flex items-center min-h-[44px] text-sm font-bold text-neutral-900 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded" href="#flota">
+                Ver ruta →
+              </a>
+</div>
+</article>
+</div>
+</section>
+<!-- 7. Contact Band -->
+<section class="px-4 py-8 bg-white border-t border-showroom-line" id="contacto">
+<div class="rounded-2xl bg-showroom-soft p-5 border border-showroom-line">
+<h2 class="font-heading font-extrabold text-xl text-neutral-900 mb-1">Estamos en Managua.</h2>
+<p class="text-sm text-showroom-muted mb-4">Oficina Principal · Managua, Nicaragua</p>
+<a class="min-h-[44px] w-full rounded-lg bg-neutral-900 text-white font-bold text-sm flex items-center justify-center hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-150" href="#contacto">
+            Ir a Contacto →
+          </a>
+</div>
+</section>
+</main>
+<!-- 8. Dark Footer -->
+<footer class="bg-showroom-dark text-white px-4 pt-9 pb-8">
+<div class="pb-7 mb-7 border-b border-white/15">
+<h2 class="font-heading font-extrabold text-2xl leading-tight mb-4">Tu próximo viaje empieza aquí.</h2>
+<a class="min-h-[44px] w-full rounded-lg bg-primary text-neutral-900 font-bold text-sm flex items-center justify-center hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-150" href="#flota">
+          Consultar vehículos
+        </a>
+</div>
+<div class="mb-7">
+<div class="flex items-center gap-2.5 mb-2">
+<span class="w-7 h-7 rounded-lg bg-primary text-neutral-900 font-heading font-extrabold text-base flex items-center justify-center">L</span>
+<span class="font-heading font-bold text-base">L Rent A Car</span>
+</div>
+<p class="text-xs text-neutral-400 leading-relaxed">
+          Renta de vehículos en Managua, Nicaragua. Flota lista para viajes de placer y negocios.
+        </p>
+</div>
+<div class="grid grid-cols-2 gap-6 text-xs mb-7">
+<div>
+<h3 class="font-bold text-white mb-2.5">Ubicaciones</h3>
+<ul class="space-y-2 text-neutral-400">
+<li>Managua</li>
+<li>Granada</li>
+<li>San Juan del Sur</li>
+<li>Ometepe</li>
+</ul>
+</div>
+<div>
+<h3 class="font-bold text-white mb-2.5">Categorías</h3>
+<ul class="space-y-2 text-neutral-400">
+<li><a class="hover:text-white" href="#flota">Sedán</a></li>
+<li><a class="hover:text-white" href="#flota">Compacto</a></li>
+<li><a class="hover:text-white" href="#flota">4x4</a></li>
+<li><a class="hover:text-white" href="#flota">Microbús</a></li>
+</ul>
+</div>
+<div>
+<h3 class="font-bold text-white mb-2.5">Empresa</h3>
+<ul class="space-y-2 text-neutral-400">
+<li><a class="hover:text-white" href="#flota">Nuestra flota</a></li>
+<li><a class="hover:text-white" href="#condiciones">Condiciones</a></li>
+<li><a class="hover:text-white" href="#contacto">Contacto</a></li>
+</ul>
+</div>
+<div class="bg-white/5 rounded-xl p-3 border border-white/10">
+<h3 class="font-bold text-white mb-1">¿Cotización rápida?</h3>
+<p class="text-[11px] text-neutral-400 mb-2.5">Asesoría personalizada para tu ruta.</p>
+<a class="inline-flex items-center min-h-[36px] text-xs font-bold text-primary hover:underline" href="#contacto">
+            Escribir ahora →
+          </a>
+</div>
+</div>
+<div class="pt-5 border-t border-white/15 flex flex-col gap-3 text-xs text-neutral-400">
+<p>© L Rent A Car · Nicaragua</p>
+<div class="flex items-center gap-4">
+<a class="hover:text-white min-h-[44px] inline-flex items-center" href="#contacto">Instagram</a>
+<a class="hover:text-white min-h-[44px] inline-flex items-center" href="#contacto">Facebook</a>
+<a class="hover:text-white min-h-[44px] inline-flex items-center" href="#contacto">TikTok</a>
+</div>
+</div>
+</footer>
+</div>
+<script>
+    (function () {
+      const openBtn = document.getElementById('menu-open-btn');
+      const closeBtn = document.getElementById('menu-close-btn');
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const drawerLinks = document.querySelectorAll('.drawer-link');
+      const langBtns = document.querySelectorAll('.lang-btn');
+
+      function openDrawer() {
+        drawer.classList.remove('-translate-x-full');
+        drawer.setAttribute('aria-hidden', 'false');
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => backdrop.classList.remove('opacity-0'));
+        backdrop.setAttribute('aria-hidden', 'false');
+        openBtn.setAttribute('aria-expanded', 'true');
+        closeBtn.focus();
+      }
+
+      function closeDrawer() {
+        drawer.classList.add('-translate-x-full');
+        drawer.setAttribute('aria-hidden', 'true');
+        backdrop.classList.add('opacity-0');
+        setTimeout(() => backdrop.classList.add('hidden'), 200);
+        backdrop.setAttribute('aria-hidden', 'true');
+        openBtn.setAttribute('aria-expanded', 'false');
+        openBtn.focus();
+      }
+
+      openBtn.addEventListener('click', openDrawer);
+      closeBtn.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+      drawerLinks.forEach(link => link.addEventListener('click', closeDrawer));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && drawer.getAttribute('aria-hidden') === 'false') {
+          closeDrawer();
+        }
+      });
+
+      langBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          langBtns.forEach(b => {
+            b.classList.remove('bg-white', 'text-neutral-900', 'shadow-sm', 'font-bold');
+            b.classList.add('text-showroom-muted', 'font-semibold');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('bg-white', 'text-neutral-900', 'shadow-sm', 'font-bold');
+          btn.classList.remove('text-showroom-muted', 'font-semibold');
+          btn.setAttribute('aria-pressed', 'true');
+        });
+      });
+    })();
+  </script>
+</body></html>

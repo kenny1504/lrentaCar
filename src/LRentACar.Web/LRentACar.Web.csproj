@@ -11,6 +11,7 @@
     <ProjectReference Include="..\LRentACar.Core\LRentACar.Core.csproj" />
     <ProjectReference Include="..\LRentACar.Infrastructure\LRentACar.Infrastructure.csproj" />
     <Content Update="Seed\catalogue.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Update="Seed\explore.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="BuildTailwind" BeforeTargets="PrepareForBuild" Condition="'$(SkipTailwindBuild)' != 'true' and '$(DesignTimeBuild)' != 'true'">
     <Exec Command="npm run build:css" WorkingDirectory="$(MSBuildProjectDirectory)" />

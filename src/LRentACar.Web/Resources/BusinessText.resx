@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="ReviewedTagline" xml:space="preserve"><value>En {0} te ayudamos a elegir la mejor opción para ti. Considera el consumo de combustible y la comodidad que necesitas para disfrutar cada recorrido.</value></data>
+  <data name="TaglineFallback" xml:space="preserve"><value>Vehículos en renta en Nicaragua. Explora la flota y consulta sus tarifas.</value></data>
+  <data name="Tenure" xml:space="preserve"><value>{0} años acompañando tus viajes.</value></data>
+  <data name="TenureSingular" xml:space="preserve"><value>{0} año acompañando tus viajes.</value></data>
+  <data name="MainOfficeAddress" xml:space="preserve"><value>Costado norte de los semáforos de Linda Vista, en el primer callejón a mano derecha, Managua, Nicaragua, 12019.</value></data>
+  <data name="TemplateHelp" xml:space="preserve"><value>Usa {years} para insertar los años vigentes de antigüedad. Este valor se obtiene de la configuración del negocio y aumenta cada año; evita escribir una cifra fija.</value></data>
+  <data name="LanguageHelp" xml:space="preserve"><value>Los textos personalizados se publican en su idioma original. El mensaje y la frase de trayectoria heredados cuentan con versiones revisadas en español e inglés.</value></data>
+</root>

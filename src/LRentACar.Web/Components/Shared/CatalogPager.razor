@@ -1,0 +1,45 @@
+@inject NavigationManager Navigation
+
+@if(TotalPages>1)
+{
+    <nav class="catalog-pagination" aria-label="@PublicText.Get("Paginación de vehículos")">
+        @if(ActivePage>1)
+        {
+            <a class="catalog-page-control" href="@PageUrl(ActivePage-1)" rel="prev" data-enhance="false" aria-label="@PublicText.Get("Página anterior")">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m14 6-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+        }
+        else
+        {
+            <button class="catalog-page-control" type="button" disabled aria-label="@PublicText.Get("Página anterior")">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m14 6-6 6 6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+        }
+        <span class="sr-only">@PublicText.Get("Página {0} de {1}",ActivePage,PageCount)</span>
+        @if(ActivePage<PageCount)
+        {
+            <a class="catalog-page-control" href="@PageUrl(ActivePage+1)" rel="next" data-enhance="false" aria-label="@PublicText.Get("Página siguiente")">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+        }
+        else
+        {
+            <button class="catalog-page-control" type="button" disabled aria-label="@PublicText.Get("Página siguiente")">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10 6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+        }
+    </nav>
+}
+
+@code {
+    [Parameter] public int CurrentPage {get;set;}=1;
+    [Parameter] public int TotalPages {get;set;}=1;
+    private int PageCount=>Math.Max(1,TotalPages);
+    private int ActivePage=>Math.Clamp(CurrentPage,1,PageCount);
+    private string PageUrl(int page)
+    {
+        var current=new Uri(Navigation.Uri);
+        var target=current.GetLeftPart(UriPartial.Path)+current.Query;
+        return Navigation.GetUriWithQueryParameters(target,new Dictionary<string,object?>{["page"]=page>1 ? page : null})+"#catalogo";
+    }
+}

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Canales directos" xml:space="preserve"><value>Direct contact</value></data>
+  <data name="Conversemos sobre tu consulta." xml:space="preserve"><value>Let's talk about your inquiry.</value></data>
+  <data name="Solicita tu cotización" xml:space="preserve"><value>Request a quote</value></data>
+  <data name="Cuéntanos qué vehículo buscas y las fechas de tu viaje. Prepara tu consulta para compartirla con el negocio." xml:space="preserve"><value>Tell us which vehicle you need and your travel dates. Prepare your inquiry to share it with our team.</value></data>
+  <data name="{0} años acompañando tus viajes" xml:space="preserve"><value>{0} years along for the journey</value></data>
+  <data name="Conoce {0}" xml:space="preserve"><value>Meet {0}</value></data>
+  <data name="Consulta la flota" xml:space="preserve"><value>Browse the fleet</value></data>
+  <data name="Vehículos y tarifas publicados para elegir tu próximo recorrido." xml:space="preserve"><value>Browse published vehicles and rates for your next journey.</value></data>
+  <data name="Trato directo" xml:space="preserve"><value>Talk to us directly</value></data>
+  <data name="Consulta las condiciones con el negocio antes de reservar." xml:space="preserve"><value>Check the rental conditions with our team before booking.</value></data>
+  <data name="Explora Nicaragua" xml:space="preserve"><value>Explore Nicaragua</value></data>
+  <data name="Descubre destinos para planear tu recorrido." xml:space="preserve"><value>Discover destinations to plan your route.</value></data>
+  <data name="Explorar el catálogo" xml:space="preserve"><value>Browse the catalogue</value></data>
+  <data name="Consultar por WhatsApp" xml:space="preserve"><value>Ask on WhatsApp</value></data>
+  <data name="Teléfono" xml:space="preserve"><value>Phone</value></data>
+  <data name="Correo electrónico" xml:space="preserve"><value>Email</value></data>
+  <data name="Horario de atención" xml:space="preserve"><value>Opening hours</value></data>
+  <data name="Síguenos" xml:space="preserve"><value>Follow us</value></data>
+  <data name="Nuestras ubicaciones" xml:space="preserve"><value>Our locations</value></data>
+  <data name="Ver en el mapa" xml:space="preserve"><value>View on the map</value></data>
+  <data name="Mapa de {0}" xml:space="preserve"><value>Map of {0}</value></data>
+  <data name="Pronto compartiremos nuestros canales de atención." xml:space="preserve"><value>Our contact details will be available soon.</value></data>
+  <data name="Estamos actualizando nuestras ubicaciones." xml:space="preserve"><value>We are updating our locations.</value></data>
+  <data name="Conversemos sobre tu próximo viaje." xml:space="preserve"><value>Let's talk about your next trip.</value></data>
+  <data name="Consulta por el vehículo que necesitas, las tarifas y las condiciones de renta." xml:space="preserve"><value>Ask about the vehicle you need, rates and rental conditions.</value></data>
+  <data name="Nombre completo" xml:space="preserve"><value>Full name</value></data>
+  <data name="WhatsApp o teléfono" xml:space="preserve"><value>WhatsApp or phone</value></data>
+  <data name="Tipo de vehículo" xml:space="preserve"><value>Vehicle type</value></data>
+  <data name="Fecha de retiro" xml:space="preserve"><value>Pickup date</value></data>
+  <data name="Fecha de devolución" xml:space="preserve"><value>Return date</value></data>
+  <data name="Detalles del recorrido o consulta" xml:space="preserve"><value>Trip details or inquiry</value></data>
+  <data name="Ej. Carlos Mendoza…" xml:space="preserve"><value>E.g. Carlos Mendoza…</value></data>
+  <data name="Ej. +505 8888 0000…" xml:space="preserve"><value>E.g. +505 8888 0000…</value></data>
+  <data name="tu@correo.com…" xml:space="preserve"><value>you@example.com…</value></data>
+  <data name="Sin preferencia" xml:space="preserve"><value>No preference</value></data>
+  <data name="Cuéntanos sobre tu recorrido o lo que necesitas consultar…" xml:space="preserve"><value>Tell us about your trip or what you would like to ask…</value></data>
+  <data name="Solo el teléfono es obligatorio. La consulta no confirma disponibilidad ni una reserva." xml:space="preserve"><value>Only your phone number is required. An inquiry does not confirm availability or a reservation.</value></data>
+  <data name="La consulta no confirma disponibilidad ni una reserva." xml:space="preserve"><value>An inquiry does not confirm availability or a reservation.</value></data>
+  <data name="Revisa el mensaje y envíalo desde tu aplicación." xml:space="preserve"><value>Review your message and send it from your app.</value></data>
+  <data name="Preparar consulta" xml:space="preserve"><value>Prepare inquiry</value></data>
+  <data name="Revisa los campos señalados para preparar tu consulta." xml:space="preserve"><value>Check the highlighted fields to prepare your inquiry.</value></data>
+  <data name="Tu mensaje está preparado. Todavía no se ha enviado." xml:space="preserve"><value>Your message is ready. It has not been sent yet.</value></data>
+  <data name="Continuar en WhatsApp" xml:space="preserve"><value>Continue to WhatsApp</value></data>
+  <data name="Continuar en correo" xml:space="preserve"><value>Continue to email</value></data>
+  <data name="Pronto podrás preparar tu consulta. Por ahora, utiliza los canales de contacto publicados." xml:space="preserve"><value>You will be able to prepare an inquiry soon. For now, use the contact details shown.</value></data>
+  <data name="Escribe una fecha válida." xml:space="preserve"><value>Enter a valid date.</value></data>
+  <data name="Escribe un teléfono válido de 8 a 15 dígitos." xml:space="preserve"><value>Enter a valid phone number with 8 to 15 digits.</value></data>
+  <data name="Escribe un correo electrónico válido." xml:space="preserve"><value>Enter a valid email address.</value></data>
+  <data name="La devolución debe ser posterior al retiro." xml:space="preserve"><value>The return date must be after the pickup date.</value></data>
+  <data name="Selecciona una categoría disponible." xml:space="preserve"><value>Select an available category.</value></data>
+  <data name="Este campo admite hasta {0} caracteres." xml:space="preserve"><value>This field allows up to {0} characters.</value></data>
+  <data name="Consulta de renta" xml:space="preserve"><value>Car rental inquiry</value></data>
+  <data name="Hola, quisiera una cotización de renta." xml:space="preserve"><value>Hello, I would like a car rental quote.</value></data>
+</root>

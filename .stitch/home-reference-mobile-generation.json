@@ -1,0 +1,78 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "L Rent A Car · Showroom · Aprobado",
+                "theme": {
+                  "bodyFont": "PUBLIC_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#f4e500",
+                  "labelFont": "PUBLIC_SANS",
+                  "overrideNeutralColor": "#4f5963",
+                  "overridePrimaryColor": "#f4e500",
+                  "overrideSecondaryColor": "#151515",
+                  "roundness": "ROUND_EIGHT"
+                }
+              },
+              "name": "assets/5541116542023207994",
+              "version": "1"
+            },
+            "deviceType": "MOBILE",
+            "generatedBy": "figaro_agent",
+            "height": "11608",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/f35ffdfbe29547928799d42c5c05bbaa:download",
+              "mimeType": "text/html",
+              "name": "projects/10043224681305327462/files/f35ffdfbe29547928799d42c5c05bbaa"
+            },
+            "id": "338f3fdc4c244057b736db8fbbda6cb9",
+            "name": "projects/10043224681305327462/screens/338f3fdc4c244057b736db8fbbda6cb9",
+            "prompt": "Create a full-page 390px mobile companion for the L Rent A Car — Inicio (Showroom Comercial) desktop screen, preserving the exact section order, content, typography (Archivo headings, Public Sans body/UI), and Showroom design tokens (#151515 dark, #F4E500 yellow, #FFFFFF, #F3F5F6).\n\n1. Compact 65px Header: Original L Rent A Car logo (yellow L badge + wordmark), ES / EN language toggle, and an accessible 44px menu button.\n2. Dark Hero (#151515):\n   - Eyebrow: '• L RENT A CAR · NICARAGUA'\n   - Headline: 'Tu auto ideal te espera aquí.' ('aquí.' in #F4E500)\n   - Copy: 'Alquila y conduce con libertad. Tu viaje, a tu ritmo.'\n   - Two stacked or side-by-side 44px-tall CTAs: 'Explorar la flota' (primary #F4E500) and 'Ver condiciones' (secondary outlined)\n   - Three confirmed benefits: 'Seguro incluido', 'Depósito por vehículo', 'Asesoría personalizada'\n   - Framed red car over Managua Palacio photo with caption bar 'Tu próxima ruta empieza aquí.' and yellow arrow button.\n3. Floating Search Strip:\n   - Heading: '¿Cómo quieres moverte?' and 'Elige tu vehículo y modalidad.'\n   - Stacked 'CATEGORÍA' ('Todas las categorías') select, followed by 'MONEDA' ('USD / NIO') and 'PERÍODO' ('Por día / Por hora') side by side, and full-width 44px 'Ver vehículos' yellow CTA button.\n4. Fleet Discovery ('Una opción para cada viaje.'):\n   - Subtitle: 'Vehículos listos para viajes de placer y negocios en toda Nicaragua.' and 'Explorar catálogo →'\n   - Four real vehicles stacked in one column (no prices, no ratings, no invented specs):\n     - SEDÁN · Suzuki Alto · 'Ver vehículo →'\n     - COMPACTO · Suzuki Swift · 'Ver vehículo →'\n     - 4X4 · Toyota Hilux · 'Ver vehículo →'\n     - MICROBÚS · Toyota Hiace · 'Ver vehículo →'\n5. Trust & Conditions ('Todo claro, antes de salir.'):\n   - Dark social/brand card with yellow L badge, 'L Rent A Car', '@l.rent.a.car.nic · Nicaragua', and social links (Instagram @l.rent.a.car.nic, Facebook L Rent A Car Nic, TikTok @l.rent.a.car.nic).\n   - Numbered real conditions:\n     - 01 Mínimo según vehículo — Al menos 2 días de renta, según la categoría y modelo seleccionado.\n     - 02 Depósito en USD por vehículo — Configurado individualmente y separado del monto total de la renta.\n     - 03 Seguro incluido — Cobertura incluida según la configuración vigente del negocio.\n   - CTA button: 'Consultar condiciones →'\n6. Destinations ('Nicaragua te espera.'):\n   - Link: 'Explorar Nicaragua →'\n   - Three equal editorial destination cards stacked in one column:\n     - PACÍFICO SUR · Granada — 'Arquitectura colonial, isletas y rutas accesibles desde Managua.' · 'Ver ruta →'\n     - RIVAS · San Juan del Sur — 'Playas del Pacífico, miradores costeros y escapadas de fin de semana.' · 'Ver ruta →'\n     - LAGO COCIBOLCA · Ometepe — 'Dos volcanes, senderos naturales y carreteras ideales para 4x4.' · 'Ver ruta →'\n7. Contact Band: 'Estamos en Managua.' · 'Oficina Principal · Managua, Nicaragua' · 'Ir a Contacto →'\n8. Dark Footer: 'Tu próximo viaje empieza aquí.' + 'Consultar vehículos' CTA, brand summary, Ubicaciones, Categorías, Empresa, '¿Cotización rápida?' card, and '© L Rent A Car · Nicaragua' with Instagram, Facebook, TikTok links.\n\nUse native accessible semantic controls, 44px minimum touch targets, clear focus-visible outlines, and prefers-reduced-motion support. Do not invent ratings, years, guarantees, prices, stock, or policies.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/b64574220dd442e8ae8e1fb2542e97ee:download",
+              "name": "projects/10043224681305327462/files/b64574220dd442e8ae8e1fb2542e97ee"
+            },
+            "theme": {
+              "bodyFont": "PUBLIC_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#f4e500",
+              "labelFont": "PUBLIC_SANS",
+              "overrideNeutralColor": "#4f5963",
+              "overridePrimaryColor": "#f4e500",
+              "overrideSecondaryColor": "#151515",
+              "roundness": "ROUND_EIGHT"
+            },
+            "title": "L Rent A Car — Inicio (Showroom Comercial · Móvil)",
+            "width": "780"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "I have created the 390px mobile companion for the **L Rent A Car — Inicio (Showroom Comercial)** home screen (`L Rent A Car — Inicio (Showroom Comercial · Móvil)`), preserving the exact section order, content, and approved Showroom design system (`#151515`, `#F4E500`, `#FFFFFF`, `#F3F5F6`, **Archivo** headings, and **Public Sans** body/UI):\n\n1. **Compact 65px Header**: Original **L Rent A Car** logo, `ES / EN` language toggle, and an accessible `44px` menu button.\n2. **Dark Hero**: Stacked **«Tu auto ideal te espera aquí.»** headline, *«Alquila y conduce con libertad. Tu viaje, a tu ritmo.»* copy, **Explorar la flota** and **Ver condiciones** CTAs, the three confirmed benefits (`Seguro incluido`, `Depósito por vehículo`, `Asesoría personalizada`), and the framed red car over the Managua Palacio photo with the **«Tu próxima ruta empieza aquí.»** caption bar.\n3. **Floating Search Strip**: Stacked **CATEGORÍA** (`Todas las categorías`), **MONEDA** (`USD / NIO`) and **PERÍODO** (`Por día / Por hora`) side by side, and a full-width **Ver vehículos** CTA.\n4. **Fleet Discovery («Una opción para cada viaje.»)**: Single-column stack of the four real vehicles (**Suzuki Alto**, **Suzuki Swift**, **Toyota Hilux**, **Toyota Hiace**) without invented prices, ratings, or specs.\n5. **Trust & Conditions («Todo claro, antes de salir.»)**: Dark brand/social card (`@l.rent.a.car.nic · Nicaragua` with Instagram, Facebook, and TikTok links) followed by the three numbered real conditions (`01`, `02`, `03`) and **Consultar condiciones →**.\n6. **Destinations («Nicaragua te espera.»)**: Three equal editorial destination cards (**Granada**, **San Juan del Sur**, **Ometepe**) stacked in a single column with **Explorar Nicaragua →**.\n7. **Contact Band & Footer**: **«Estamos en Managua.»** (`Oficina Principal · Managua, Nicaragua`) and the dark footer with **«Tu próximo viaje empieza aquí.»**, navigation columns, and social links.\n\nAll interactive elements use native semantic controls, `44px` minimum touch targets, clear focus states, and `prefers-reduced-motion` support."
+    },
+    {
+      "suggestion": "Refine spacing or card proportions on mobile"
+    },
+    {
+      "suggestion": "Create the mobile catalogue (/vehiculos) view"
+    },
+    {
+      "suggestion": "Review accessibility and contrast details"
+    }
+  ],
+  "projectId": "10043224681305327462",
+  "sessionId": "12104406129294629650"
+}

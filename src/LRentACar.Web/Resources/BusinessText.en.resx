@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="ReviewedTagline" xml:space="preserve"><value>At {0}, we help you choose the right vehicle. Consider fuel use and the comfort you need to enjoy every journey.</value></data>
+  <data name="TaglineFallback" xml:space="preserve"><value>Vehicle rentals in Nicaragua. Explore the fleet and check the rates.</value></data>
+  <data name="Tenure" xml:space="preserve"><value>{0} years sharing your journeys.</value></data>
+  <data name="TenureSingular" xml:space="preserve"><value>{0} year sharing your journeys.</value></data>
+  <data name="MainOfficeAddress" xml:space="preserve"><value>North side of the Linda Vista traffic lights, in the first alley on the right, Managua, Nicaragua, 12019.</value></data>
+  <data name="TemplateHelp" xml:space="preserve"><value>Use {years} to insert the current years in business. This value comes from the business settings and increases each year; avoid entering a fixed number.</value></data>
+  <data name="LanguageHelp" xml:space="preserve"><value>Custom text is published in its original language. The legacy main message and tenure statement have reviewed Spanish and English versions.</value></data>
+</root>

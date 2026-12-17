@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>L Rent A Car — Referencia de estados secundarios — Showroom V2</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={theme:{extend:{colors:{primary:'#f4e500','on-primary':'#151515','primary-container':'#f4e500','on-primary-container':'#151515',surface:'#ffffff','surface-container-low':'#f7f7f7','surface-container-high':'#f3f5f6','on-surface':'#151515','on-surface-variant':'#4f5963',outline:'#dde2e5',success:'#166534',error:'#b91c1c',warning:'#92400e',info:'#075985'},fontFamily:{body:['"Public Sans"','sans-serif'],headline:['"Barlow Condensed"','sans-serif']}}}}</script></head><body class="bg-surface font-body text-on-surface antialiased"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 max-w-[1440px] mx-auto px-6 lg:px-12 flex items-center justify-between gap-6"><div class="flex items-center gap-4 min-w-0"><div class="flex items-center gap-2 shrink-0"><span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-primary text-on-primary font-headline font-bold text-lg tracking-tight">L</span><span class="font-headline font-bold text-lg tracking-tight text-on-surface">L Rent A Car</span></div><span class="hidden sm:inline-block text-on-surface-variant text-sm truncate">Referencia de estados secundarios — Showroom V2</span></div><div class="flex items-center gap-6"><nav class="hidden md:flex items-center gap-2" data-active-classes="bg-primary text-on-primary font-semibold rounded-lg"><a aria-current="page" class="px-3 py-1.5 transition-colors bg-primary text-on-primary font-semibold rounded-lg" data-path="referencia-de-estados" href="#">Referencia de estados</a><a class="px-3 py-1.5 text-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="showroom-v2" href="#">Showroom V2</a></nav><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-[calc(100vh-5rem)]"><div class="flex flex-col w-full">
+<!-- Section 1: Estado 404 -->
+<section class="w-full py-16 lg:py-24 bg-surface">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+<div class="flex items-center gap-3 mb-8">
+<span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-surface-container-high text-on-surface-variant text-xs font-semibold tracking-wide">01</span>
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Estado 404 · Página no encontrada</span>
+</div>
+<div class="w-full rounded-2xl bg-surface shadow-sm py-20 lg:py-28 px-6 flex flex-col items-center justify-center text-center relative overflow-hidden">
+<!-- Restrained fine-line SVG road/route contour motif -->
+<div aria-hidden="true" class="w-full max-w-md mb-6 flex items-center justify-center">
+<svg class="w-full h-auto text-outline" fill="none" viewbox="0 0 360 88">
+<path d="M12 68C68 68 88 24 148 24C208 24 220 64 280 64C312 64 332 46 348 34" stroke="currentColor" stroke-dasharray="5 5" stroke-linecap="round" stroke-width="1.5"></path>
+<path d="M12 76C72 76 92 32 148 32C204 32 216 72 280 72C314 72 336 54 348 42" opacity="0.55" stroke="currentColor" stroke-linecap="round" stroke-width="1"></path>
+<circle class="fill-primary" cx="148" cy="24" r="5"></circle>
+<circle class="stroke-primary" cx="148" cy="24" opacity="0.45" r="9" stroke-width="1.5"></circle>
+</svg>
+</div>
+<p class="font-headline font-bold text-7xl sm:text-8xl leading-none tracking-tight text-on-surface mb-4">404</p>
+<h2 class="font-headline font-semibold text-3xl sm:text-4xl text-on-surface tracking-tight mb-3 max-w-xl">
+          Este camino no lleva a ningún vehículo.
+        </h2>
+<p class="text-base text-on-surface-variant max-w-md mb-8">
+          La página no existe o el vehículo ya no está publicado.
+        </p>
+<a class="inline-flex items-center justify-center min-h-[44px] px-6 rounded-lg bg-primary text-on-primary font-semibold text-sm hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-on-surface" href="#">
+          Explorar el catálogo
+        </a>
+</div>
+</div>
+</section>
+<!-- Section 2: Estado de Error -->
+<section class="w-full py-16 lg:py-24 bg-surface-container-low">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+<div class="flex items-center gap-3 mb-8">
+<span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-surface text-on-surface-variant text-xs font-semibold tracking-wide">02</span>
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Estado de Error · Operación interrumpida</span>
+</div>
+<div class="w-full rounded-2xl bg-surface shadow-sm py-20 lg:py-28 px-6 flex flex-col items-center justify-center text-center">
+<div class="w-12 h-12 rounded-full bg-error/10 flex items-center justify-center mb-6">
+<span aria-hidden="true" class="material-symbols-outlined text-error text-[24px]">error_outline</span>
+</div>
+<h2 class="font-headline font-semibold text-3xl sm:text-4xl text-on-surface tracking-tight mb-3 max-w-xl">
+          No pudimos completar la operación.
+        </h2>
+<p class="text-base text-on-surface-variant max-w-md mb-8">
+          Intenta de nuevo en un momento o comunícate con nosotros.
+        </p>
+<a class="inline-flex items-center justify-center min-h-[44px] px-6 rounded-lg bg-surface-container-high text-on-surface font-semibold text-sm hover:bg-outline/40 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-on-surface" href="#">
+          Volver al inicio
+        </a>
+</div>
+</div>
+</section>
+<!-- Section 3: Diálogo de Confirmación (Modal) -->
+<section class="w-full py-16 lg:py-24 bg-surface">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-12">
+<div class="flex items-center gap-3 mb-8">
+<span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-surface-container-high text-on-surface-variant text-xs font-semibold tracking-wide">03</span>
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Diálogo de Confirmación (Modal) · Estados por defecto y ocupado</span>
+</div>
+<div class="w-full rounded-2xl bg-surface-container-high p-6 sm:p-10 lg:p-14">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+<!-- Default State Modal -->
+<div class="flex flex-col gap-3">
+<span class="text-xs font-medium text-on-surface-variant">Estado por defecto</span>
+<div aria-labelledby="modal-title-default" aria-modal="true" class="w-full rounded-2xl bg-surface shadow-md p-6 sm:p-8 flex flex-col gap-6" role="dialog">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-error text-[20px]">delete_outline</span>
+</div>
+<div class="flex flex-col gap-2 min-w-0">
+<h3 class="font-headline font-semibold text-2xl text-on-surface tracking-tight" id="modal-title-default">
+                    ¿Eliminar este registro?
+                  </h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                    Esta acción eliminará el elemento de forma permanente y no se puede deshacer.
+                  </p>
+</div>
+</div>
+<div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2">
+<button class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-surface-container-high text-on-surface font-semibold text-sm hover:bg-outline/50 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-on-surface" type="button">
+                  Cancelar
+                </button>
+<button class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-error text-surface font-semibold text-sm hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-error" type="button">
+                  Eliminar
+                </button>
+</div>
+</div>
+</div>
+<!-- Busy State Modal -->
+<div class="flex flex-col gap-3">
+<span class="text-xs font-medium text-on-surface-variant">Estado ocupado (Procesando)</span>
+<div aria-labelledby="modal-title-busy" aria-modal="true" class="w-full rounded-2xl bg-surface shadow-md p-6 sm:p-8 flex flex-col gap-6" role="dialog">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-error text-[20px]">delete_outline</span>
+</div>
+<div class="flex flex-col gap-2 min-w-0">
+<h3 class="font-headline font-semibold text-2xl text-on-surface tracking-tight" id="modal-title-busy">
+                    ¿Eliminar este registro?
+                  </h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">
+                    Esta acción eliminará el elemento de forma permanente y no se puede deshacer.
+                  </p>
+</div>
+</div>
+<div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 pt-2">
+<button class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-lg bg-surface-container-high text-on-surface-variant font-semibold text-sm opacity-50 cursor-not-allowed" disabled="" type="button">
+                  Cancelar
+                </button>
+<button aria-busy="true" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-lg bg-error/80 text-surface font-semibold text-sm cursor-wait" disabled="" type="button">
+<svg aria-hidden="true" class="w-4 h-4 animate-spin" fill="none" viewbox="0 0 24 24">
+<circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+<path class="opacity-90" d="M4 12a8 8 0 018-8v3a5 5 0 00-5 5H4z" fill="currentColor"></path>
+</svg>
+<span>Procesando…</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Esqueletos Contextuales (Loading Skeletons) -->
+<section class="w-full py-16 lg:py-24 bg-surface-container-low">
+<div class="max-w-[1440px] mx-auto px-6 lg:px-12 flex flex-col gap-16">
+<div class="flex items-center gap-3">
+<span class="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-surface text-on-surface-variant text-xs font-semibold tracking-wide">04</span>
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Esqueletos Contextuales · Estados de carga</span>
+</div>
+<!-- 4.1 Detalle de vehículo -->
+<div class="flex flex-col gap-4">
+<h3 class="font-headline font-semibold text-xl text-on-surface">Detalle de vehículo</h3>
+<div aria-hidden="true" class="w-full rounded-2xl bg-surface p-6 lg:p-8 shadow-sm">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left column: Poster + thumbnails + specs -->
+<div class="lg:col-span-8 flex flex-col gap-6">
+<div class="w-full aspect-[1004/591] rounded-2xl bg-surface-container-high animate-pulse"></div>
+<div class="grid grid-cols-4 sm:grid-cols-6 gap-3">
+<div class="aspect-video rounded-lg bg-surface-container-high animate-pulse"></div>
+<div class="aspect-video rounded-lg bg-surface-container-high animate-pulse"></div>
+<div class="aspect-video rounded-lg bg-surface-container-high animate-pulse"></div>
+<div class="aspect-video rounded-lg bg-surface-container-high animate-pulse"></div>
+</div>
+<div class="rounded-2xl bg-surface-container-low p-6 flex flex-col gap-4">
+<div class="h-6 w-48 rounded-lg bg-outline/60 animate-pulse"></div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+<div class="h-14 rounded-lg bg-surface-container-high animate-pulse"></div>
+<div class="h-14 rounded-lg bg-surface-container-high animate-pulse"></div>
+<div class="h-14 rounded-lg bg-surface-container-high animate-pulse"></div>
+<div class="h-14 rounded-lg bg-surface-container-high animate-pulse"></div>
+</div>
+<div class="flex flex-col gap-2.5 pt-2">
+<div class="h-3.5 w-full rounded bg-outline/50 animate-pulse"></div>
+<div class="h-3.5 w-5/6 rounded bg-outline/50 animate-pulse"></div>
+<div class="h-3.5 w-2/3 rounded bg-outline/50 animate-pulse"></div>
+</div>
+</div>
+</div>
+<!-- Right column: Tariff sidebar -->
+<div class="lg:col-span-4">
+<div class="rounded-2xl bg-surface-container-low p-6 flex flex-col gap-5">
+<div class="h-7 w-2/3 rounded-lg bg-outline/60 animate-pulse"></div>
+<div class="h-4 w-1/2 rounded bg-outline/40 animate-pulse"></div>
+<div class="h-12 w-full rounded-lg bg-surface-container-high animate-pulse"></div>
+<div class="flex flex-col gap-3">
+<div class="h-10 w-full rounded-lg bg-surface-container-high animate-pulse"></div>
+<div class="h-10 w-full rounded-lg bg-surface-container-high animate-pulse"></div>
+<div class="h-10 w-full rounded-lg bg-surface-container-high animate-pulse"></div>
+</div>
+<div class="h-11 w-full rounded-lg bg-outline/60 animate-pulse mt-2"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 4.2 Contacto y ubicaciones -->
+<div class="flex flex-col gap-4">
+<h3 class="font-headline font-semibold text-xl text-on-surface">Contacto y ubicaciones</h3>
+<div aria-hidden="true" class="w-full rounded-2xl bg-surface p-6 lg:p-8 shadow-sm flex flex-col gap-6">
+<div class="flex flex-col gap-2.5 max-w-lg">
+<div class="h-7 w-64 rounded-lg bg-outline/60 animate-pulse"></div>
+<div class="h-4 w-full rounded bg-outline/40 animate-pulse"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="rounded-2xl bg-surface-container-low p-6 flex flex-col gap-4">
+<div class="h-5 w-40 rounded bg-outline/60 animate-pulse"></div>
+<div class="h-44 w-full rounded-xl bg-surface-container-high animate-pulse"></div>
+<div class="h-4 w-3/4 rounded bg-outline/50 animate-pulse"></div>
+<div class="h-4 w-1/2 rounded bg-outline/40 animate-pulse"></div>
+</div>
+<div class="rounded-2xl bg-surface-container-low p-6 flex flex-col gap-4">
+<div class="h-5 w-44 rounded bg-outline/60 animate-pulse"></div>
+<div class="h-44 w-full rounded-xl bg-surface-container-high animate-pulse"></div>
+<div class="h-4 w-2/3 rounded bg-outline/50 animate-pulse"></div>
+<div class="h-4 w-1/2 rounded bg-outline/40 animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- 4.3 Lista de administración (Vehículos) -->
+<div class="flex flex-col gap-4">
+<h3 class="font-headline font-semibold text-xl text-on-surface">Lista de administración (Vehículos)</h3>
+<div aria-hidden="true" class="w-full rounded-2xl bg-surface p-6 lg:p-8 shadow-sm flex flex-col gap-6">
+<!-- Toolbar skeleton -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div class="h-11 w-full sm:w-80 rounded-lg bg-surface-container-high animate-pulse"></div>
+<div class="flex items-center gap-3">
+<div class="h-11 w-28 rounded-lg bg-surface-container-high animate-pulse"></div>
+<div class="h-11 w-36 rounded-lg bg-outline/60 animate-pulse"></div>
+</div>
+</div>
+<!-- 5 Row shapes -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between gap-4 p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-4 min-w-0 flex-1">
+<div class="w-16 h-11 rounded-lg bg-surface-container-high shrink-0 animate-pulse"></div>
+<div class="flex flex-col gap-2 flex-1 max-w-xs">
+<div class="h-4 w-40 rounded bg-outline/60 animate-pulse"></div>
+<div class="h-3 w-24 rounded bg-outline/40 animate-pulse"></div>
+</div>
+</div>
+<div class="hidden sm:block h-6 w-20 rounded-full bg-surface-container-high animate-pulse"></div>
+<div class="h-9 w-24 rounded-lg bg-surface-container-high shrink-0 animate-pulse"></div>
+</div>
+<div class="flex items-center justify-between gap-4 p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-4 min-w-0 flex-1">
+<div class="w-16 h-11 rounded-lg bg-surface-container-high shrink-0 animate-pulse"></div>
+<div class="flex flex-col gap-2 flex-1 max-w-xs">
+<div class="h-4 w-48 rounded bg-outline/60 animate-pulse"></div>
+<div class="h-3 w-28 rounded bg-outline/40 animate-pulse"></div>
+</div>
+</div>
+<div class="hidden sm:block h-6 w-20 rounded-full bg-surface-container-high animate-pulse"></div>
+<div class="h-9 w-24 rounded-lg bg-surface-container-high shrink-0 animate-pulse"></div>
+</div>
+<div class="flex items-center justify-between gap-4 p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-4 min-w-0 flex-1">
+<div class="w-16 h-11 rounded-lg bg-surface-container-high shrink-0 animate-pulse"></div>
+<div class="flex flex-col gap-2 flex-1 max-w-xs">
+<div class="h-4 w-36 rounded bg-outline/60 animate-pulse"></div>
+<div class="h-3 w-20 rounded bg-outline/40 animate-pulse"></div>
+</div>
+</div>
+<div class="hidden sm:block h-6 w-20 rounded-full bg-surface-container-high animate-pulse"></div>
+<div class="h-9 w-24 rounded-lg bg-surface-container-high shrink-0 animate-pulse"></div>
+</div>
+<div class="flex items-center justify-between gap-4 p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-4 min-w-0 flex-1">
+<div class="w-16 h-11 rounded-lg bg-surface-container-high shrink-0 animate-pulse"></div>
+<div class="flex flex-col gap-2 flex-1 max-w-xs">
+<div class="h-4 w-44 rounded bg-outline/60 animate-pulse"></div>
+<div class="h-3 w-24 rounded bg-outline/40 animate-pulse"></div>
+</div>
+</div>
+<div class="hidden sm:block h-6 w-20 rounded-full bg-surface-container-high animate-pulse"></div>
+<div class="h-9 w-24 rounded-lg bg-surface-container-high shrink-0 animate-pulse"></div>
+</div>
+<div class="flex items-center justify-between gap-4 p-3 rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-4 min-w-0 flex-1">
+<div class="w-16 h-11 rounded-lg bg-surface-container-high shrink-0 animate-pulse"></div>
+<div class="flex flex-col gap-2 flex-1 max-w-xs">
+<div class="h-4 w-40 rounded bg-outline/60 animate-pulse"></div>
+<div class="h-3 w-28 rounded bg-outline/40 animate-pulse"></div>
+</div>
+</div>
+<div class="hidden sm:block h-6 w-20 rounded-full bg-surface-container-high animate-pulse"></div>
+<div class="h-9 w-24 rounded-lg bg-surface-container-high shrink-0 animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- 4.4 Formulario de administración -->
+<div class="flex flex-col gap-4">
+<h3 class="font-headline font-semibold text-xl text-on-surface">Formulario de administración</h3>
+<div aria-hidden="true" class="w-full rounded-2xl bg-surface p-6 lg:p-8 shadow-sm flex flex-col gap-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-2">
+<div class="h-3.5 w-24 rounded bg-outline/60 animate-pulse"></div>
+<div class="h-11 w-full rounded-lg bg-surface-container-high animate-pulse"></div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="h-3.5 w-28 rounded bg-outline/60 animate-pulse"></div>
+<div class="h-11 w-full rounded-lg bg-surface-container-high animate-pulse"></div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="h-3.5 w-20 rounded bg-outline/60 animate-pulse"></div>
+<div class="h-11 w-full rounded-lg bg-surface-container-high animate-pulse"></div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="h-3.5 w-32 rounded bg-outline/60 animate-pulse"></div>
+<div class="h-11 w-full rounded-lg bg-surface-container-high animate-pulse"></div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="h-3.5 w-24 rounded bg-outline/60 animate-pulse"></div>
+<div class="h-11 w-full rounded-lg bg-surface-container-high animate-pulse"></div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="h-3.5 w-28 rounded bg-outline/60 animate-pulse"></div>
+<div class="h-11 w-full rounded-lg bg-surface-container-high animate-pulse"></div>
+</div>
+</div>
+<!-- Action footer skeleton -->
+<div class="flex items-center justify-end gap-3 pt-2">
+<div class="h-11 w-28 rounded-lg bg-surface-container-high animate-pulse"></div>
+<div class="h-11 w-36 rounded-lg bg-outline/60 animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-low py-8"><div class="max-w-[1440px] mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-on-surface-variant"><span>L Rent A Car · Showroom V2</span><span>Referencia de estados secundarios</span></div></footer></body></html>

@@ -1,0 +1,6 @@
+{
+  "projectId":"10043224681305327462",
+  "designSystem":"assets/5541116542023207994",
+  "deviceType":"DESKTOP",
+  "prompt":"Design the existing administrator access page for L Rent A Car using the selected approved V2 system. Full readable 1440px desktop screen, no moodboard. Keep the public header original logo. Focused split access composition: restrained expressive automotive graphic using abstract road/path lines only in the brand panel, heading Tu catálogo, a tu manera. and supporting Inicia sesión para administrar tu negocio y tu flota. The main white area contains Administración heading and a real form with visible labels Correo electrónico, Contraseña, primary action Iniciar sesión and Volver al catálogo link. No social login, password reset, signup, dashboard metrics or extra capabilities exist. Also show a large clearly readable companion state or below-form variant Administración pendiente de configurar; El responsable de la instalación debe crear la cuenta inicial antes de habilitar el acceso. Current runtime has no account, so this honest state replaces the form. A login error variant uses El correo o la contraseña no son correctos. No credentials or fake account data. Design hierarchy should be modern and confident yet usable, with minimal decoration around fields. Adapt naturally to 390px stacked layout."
+}

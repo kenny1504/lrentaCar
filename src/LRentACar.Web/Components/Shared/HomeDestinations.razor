@@ -1,0 +1,66 @@
+@if (FeaturedPlaces.Count > 0)
+{
+    <section class="home-destinations home-section content-shell" aria-labelledby="home-destinations-title">
+        <div class="home-section-heading">
+            <div>
+                <h2 id="home-destinations-title">@PublicText.Get("Nicaragua te espera.")</h2>
+                <p>@PublicText.Get("Ideas para tu próxima ruta, desde nuestra guía de Nicaragua.")</p>
+            </div>
+            <a href="/explorar" class="home-text-link">@ExploreText.Get("Explorar Nicaragua") <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
+        </div>
+        <div class="home-destination-grid">
+            @foreach (var place in FeaturedPlaces)
+            {
+                var photo = place.Photos.OrderBy(item => item.SortOrder).First(item => !string.IsNullOrWhiteSpace(item.Path));
+                var credit = ExploreText.Credit(photo);
+                <article class="home-destination" data-scroll-reveal @key="place.Id">
+                    <a href="@($"/explorar/{place.Slug}")">
+                        <div class="home-destination-photo">
+                            <img src="@photo.Path" alt="@ExploreText.Alt(photo)" width="800" height="600" loading="lazy" />
+                        </div>
+                        <div class="home-destination-copy">
+                            <p>@ExploreText.Region(place)</p>
+                            <h3>@ExploreText.Title(place)</h3>
+                            <span class="home-destination-link">@HomeText.Get("RoutesCta") <ArrowIcon /></span>
+                        </div>
+                    </a>
+                    @if (!string.IsNullOrWhiteSpace(credit) || !string.IsNullOrWhiteSpace(photo.License) || !string.IsNullOrWhiteSpace(photo.SourceUrl))
+                    {
+                        <p class="home-destination-credit">
+                            @if (!string.IsNullOrWhiteSpace(photo.SourceUrl))
+                            {
+                                <a href="@photo.SourceUrl" target="_blank" rel="noopener noreferrer">@(string.IsNullOrWhiteSpace(credit) ? ExploreText.Get("Fotografía original") : credit)</a>
+                            }
+                            else if (!string.IsNullOrWhiteSpace(credit))
+                            {
+                                <span>@credit</span>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(photo.License))
+                            {
+                                @if (ExploreText.LicenseUrl(photo) is { } licenseUrl)
+                                {
+                                    <a href="@licenseUrl" target="_blank" rel="noopener noreferrer">@photo.License</a>
+                                }
+                                else
+                                {
+                                    <span>@photo.License</span>
+                                }
+                            }
+                        </p>
+                    }
+                </article>
+            }
+        </div>
+    </section>
+}
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<ExplorePlace> Places { get; set; } = [];
+
+    private IReadOnlyList<ExplorePlace> FeaturedPlaces => Places
+        .Where(place => place.IsPublished
+            && !string.IsNullOrWhiteSpace(place.Slug)
+            && place.Photos.Count(photo => !string.IsNullOrWhiteSpace(photo.Path)) >= ExploreLimits.MinimumPublishedPhotos)
+        .Take(3)
+        .ToArray();
+}

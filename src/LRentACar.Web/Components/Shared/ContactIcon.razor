@@ -1,0 +1,28 @@
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    @switch (Kind)
+    {
+        case "phone":
+            <path d="m5 3 4 4-2 3c2 3 4 5 7 7l3-2 4 4c-1 3-3 3-5 2C9 18 6 15 3 8 2 6 2 4 5 3Z" />
+            break;
+        case "mail":
+            <rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 6 9 7 9-7" />
+            break;
+        case "clock":
+            <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" />
+            break;
+        case "location":
+            <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" />
+            break;
+        case "car":
+            <path d="m5 10 2-6h10l2 6M3 10h18v8H3zM6 18v3m12-3v3M6 14h2m8 0h2" />
+            break;
+        case "compass":
+            <circle cx="12" cy="12" r="9" /><path d="m16 8-2 6-6 2 2-6 6-2Z" />
+            break;
+        default:
+            <path d="M21 11.5a9 9 0 0 1-13.3 8L3 21l1.5-4.7A9 9 0 1 1 21 11.5Z" /><path d="M8 11h8m-8 4h5" />
+            break;
+    }
+</svg>
+
+@code { [Parameter] public string Kind { get; set; } = "chat"; }

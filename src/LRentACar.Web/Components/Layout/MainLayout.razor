@@ -1,48 +1,52 @@
 @inherits LayoutComponentBase
 @inject ICatalogService Catalog
-<div class="flex min-h-dvh flex-col">
-    <header class="on-dark border-b border-white/10 bg-ink text-white">
-        <div class="content-shell flex min-h-24 items-center justify-between gap-5">
-            <a href="/" class="block shrink-0 rounded-md hover:opacity-85" aria-label="@($"{_settings.Name}, inicio")">
-                <img src="@Logo" alt="" width="1774" height="887" fetchpriority="high" class="h-20 w-40 object-contain sm:w-44" />
+<div class="flex min-h-dvh min-w-0 flex-col">
+    <header class="site-header on-dark border-b border-white/10 bg-ink text-white">
+        <div class="content-shell relative flex min-h-16 items-center justify-between gap-2 sm:gap-5">
+            <a href="/" class="block shrink-0 rounded-md hover:opacity-85" aria-label="@PublicText.Get("{0}, inicio", _settings.Name)">
+                <img src="@Logo" alt="" width="1774" height="887" fetchpriority="high" class="h-14 w-24 object-contain sm:w-28" />
             </a>
-            <nav class="hidden items-center gap-8 md:flex" aria-label="Navegación principal">
-                <NavLink href="/vehiculos" class="site-nav-link">Catálogo</NavLink>
-                <NavLink href="/ubicaciones" class="site-nav-link">Ubicaciones</NavLink>
-                <NavLink href="/contacto" class="site-nav-link">Contacto</NavLink>
+            <nav class="site-primary-nav hidden items-center gap-8 md:flex" aria-label="@PublicText.Get("Navegación principal")">
+                <NavLink href="/" Match="NavLinkMatch.All" class="site-nav-link">@PublicText.Get("Inicio")</NavLink>
+                <NavLink href="/vehiculos" class="site-nav-link">@PublicText.Get("Catálogo")</NavLink>
+                <NavLink href="/explorar" class="site-nav-link">@ExploreText.Get("EXPLORAR")</NavLink>
+                <NavLink href="/contacto" class="site-nav-link">@PublicText.Get("Contacto")</NavLink>
             </nav>
-            @if (CatalogDisplay.WhatsApp(_settings) is { } whatsapp)
-            { <a href="@whatsapp" target="_blank" rel="noopener noreferrer" class="btn-primary hidden lg:inline-flex">Consultar por WhatsApp</a> }
+            <div class="site-header-actions ml-auto flex items-center gap-2 md:ml-0">
+                <LanguageSelector />
+                @if (CatalogDisplay.WhatsApp(_settings) is { } whatsapp)
+                { <a href="@whatsapp" target="_blank" rel="noopener noreferrer" class="site-header-contact hidden lg:inline-flex">@PublicText.Get("Escríbenos por WhatsApp")</a> }
+            </div>
             <details class="group relative shrink-0 md:hidden">
-                <summary class="menu-toggle">
-                    <span>Menú</span>
+                <summary class="menu-toggle gap-2 px-3 sm:gap-3 sm:px-4">
+                    <span>@PublicText.Get("Menú")</span>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
                 </summary>
-                <nav class="absolute right-0 top-full z-30 mt-3 flex min-w-56 flex-col gap-1 rounded-xl border border-white/20 bg-ink p-3 shadow-xl" aria-label="Navegación móvil">
-                    <NavLink href="/vehiculos" class="site-nav-link px-3">Catálogo</NavLink>
-                    <NavLink href="/ubicaciones" class="site-nav-link px-3">Ubicaciones</NavLink>
-                    <NavLink href="/contacto" class="site-nav-link px-3">Contacto</NavLink>
+                <nav class="site-mobile-nav absolute right-0 top-full z-30 mt-3 flex min-w-56 flex-col gap-1 rounded-xl border border-white/20 bg-ink p-3 shadow-xl" aria-label="@PublicText.Get("Navegación móvil")">
+                    <NavLink href="/" Match="NavLinkMatch.All" class="site-nav-link px-3">@PublicText.Get("Inicio")</NavLink>
+                    <NavLink href="/vehiculos" class="site-nav-link px-3">@PublicText.Get("Catálogo")</NavLink>
+                    <NavLink href="/explorar" class="site-nav-link px-3">@ExploreText.Get("EXPLORAR")</NavLink>
+                    <NavLink href="/contacto" class="site-nav-link px-3">@PublicText.Get("Contacto")</NavLink>
                 </nav>
             </details>
         </div>
     </header>
-    <main id="contenido" class="flex-1">@Body</main>
-    <footer class="on-dark mt-16 bg-ink text-white">
-        <div class="content-shell flex flex-col gap-6 py-8 text-sm sm:flex-row sm:items-center sm:justify-between">
-            <div class="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-3">
-                <a href="/" class="block rounded-md hover:opacity-85" aria-label="@($"{_settings.Name}, inicio")"><img src="@Logo" alt="" width="1774" height="887" loading="lazy" class="h-16 w-32 object-contain" /></a>
-                <span class="text-white/65">Nicaragua</span>
-            </div>
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
-                <a href="/contacto" class="inline-flex min-h-11 items-center hover:underline hover:underline-offset-4">Contacto</a>
-                <a href="/admin" class="inline-flex min-h-11 items-center text-white/70 hover:text-white hover:underline hover:underline-offset-4">Administración</a>
-                <span class="text-white/60">© @DateTime.UtcNow.Year</span>
-            </div>
-        </div>
-    </footer>
+    <main id="contenido" class="showroom-texture min-w-0 flex-1">@Body</main>
+    <PublicFooter Content="_content" Categories="_footerCategories" />
 </div>
 @code {
     private BusinessSettings _settings = new();
+    private BusinessContent _content = new(new BusinessSettings(),[],[]);
+    private IReadOnlyList<Category> _footerCategories = [];
     private string Logo => string.IsNullOrWhiteSpace(_settings.LogoPath) ? "/images/logo.png" : _settings.LogoPath;
-    protected override async Task OnInitializedAsync() => _settings = (await Catalog.GetBusinessContentAsync()).Settings;
+    protected override async Task OnInitializedAsync()
+    {
+        _content = await Catalog.GetBusinessContentAsync();
+        _settings = _content.Settings;
+        var categoriesTask = Catalog.GetCategoriesAsync();
+        var vehiclesTask = Catalog.GetVehiclesAsync();
+        await Task.WhenAll(categoriesTask, vehiclesTask);
+        var publishedCategoryIds = (await vehiclesTask).Where(vehicle => vehicle.IsPublished).Select(vehicle => vehicle.CategoryId).ToHashSet();
+        _footerCategories = (await categoriesTask).Where(category => publishedCategoryIds.Contains(category.Id)).ToArray();
+    }
 }

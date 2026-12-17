@@ -6,15 +6,17 @@ El catálogo permite compartir enlaces, explorar fotografías y características
 
 Desde la administración se habilitan las monedas y modalidades que utilizará el negocio. Debe mantenerse al menos una moneda y una modalidad; las opciones deshabilitadas dejan de aparecer en el catálogo sin borrar los importes guardados.
 
+La administración incorpora [solicitudes, clientes y contrataciones](docs/customer-rentals.md): abrir una solicitud registrada la marca como revisada; se puede convertir en un servicio confirmado o registrar el servicio manualmente. El catálogo de clientes conserva su expediente, documentos e historial. Las fotos de identidad y licencia se guardan en `App_Data/customer-documents` en la raíz local, fuera de Git y de las rutas públicas, con nombres únicos y versiones que no se sobrescriben. [Configuración, acceso y respaldo de documentos](docs/customer-documents.md).
+
 Las decisiones y reglas del proyecto están en [app.md](app.md) y [Agent.md](Agent.md).
 
 ## Ejecución local con Rider
 
 Requisitos: JetBrains Rider compatible con .NET 10, el SDK seleccionado en `global.json` y Node.js 24 con npm. Docker no es necesario para la ejecución local directa.
 
-Este checkout también puede utilizar el SDK local descargado en `.tools/dotnet/dotnet.exe`. La configuración personal `LRentACar.slnx.DotSettings.user`, excluida de Git, selecciona el ejecutable y MSBuild del SDK local 10.0.404 en este equipo. Si se cambia de ubicación o de SDK, actualizar esas rutas desde **Build, Execution, Deployment → Toolset and Build**. En otro equipo sin .NET 10 global, seleccionar allí el ejecutable local como **.NET CLI executable path** y su MSBuild. La carpeta `.tools` está excluida de Git y Docker; no debe copiarse al servidor. `global.json` permite el feature band compatible más reciente de .NET 10.
+Este checkout también puede utilizar el SDK local descargado en `.tools/dotnet/dotnet.exe`. La configuración personal `LRentACar.sln.DotSettings.user`, excluida de Git, selecciona el ejecutable y MSBuild del SDK local 10.0.404 en este equipo. Rider conserva el nombre `.sln.DotSettings.user` incluso al abrir una solución `.slnx`; un archivo llamado `.slnx.DotSettings.user` no se carga. Si se cambia de ubicación o de SDK, actualizar esas rutas desde **Build, Execution, Deployment → Toolset and Build**. En otro equipo sin .NET 10 global, seleccionar allí el ejecutable local como **.NET CLI executable path** y su MSBuild. La carpeta `.tools` está excluida de Git y Docker; no debe copiarse al servidor. `global.json` permite el feature band compatible más reciente de .NET 10.
 
-1. Abrir `LRentACar.slnx` en Rider como solución; abrir únicamente la carpeta del repositorio no carga necesariamente los proyectos .NET. Si la carpeta ya estaba abierta, usar **File → Open** para seleccionar la solución.
+1. Abrir `LRentACar.slnx` en Rider como solución y esperar a que aparezcan sus tres proyectos: Core, Infrastructure y Web. Si la carpeta ya estaba abierta, usar **File → Open** para seleccionar la solución. Una carpeta abierta como solución virtual no carga estos proyectos ni su configuración personal; ejecutar en ese estado produce `Selected project was not found` o `Project is not specified`.
 2. Desde la terminal de `src/LRentACar.Web`, instalar y compilar los estilos:
 
    ```text
@@ -26,6 +28,8 @@ Este checkout también puede utilizar el SDK local descargado en `.tools/dotnet/
 4. Seleccionar **LRentACar Development**, configuración compartida en `.run/LRentACar Development.run.xml`. Utiliza el perfil `http`, de tipo `Project`, definido en `Properties/launchSettings.json` del proyecto Web, con entorno `Development` y framework `net10.0`.
 5. Ejecutar o depurar desde Rider. La configuración compila el proyecto y Tailwind antes de iniciar, por lo que no es necesario compilar manualmente los estilos después de cada cambio para ejecutar. El arranque aplica las migraciones pendientes a `rentacar`. La URL local prevista es [http://localhost:5100](http://localhost:5100).
 6. Durante cambios visuales, mantener `npm run dev:css` en una terminal del proyecto Web para regenerar Tailwind.
+
+En este equipo, Rider utiliza el mapa de teclas **Visual Studio 2022**: **Ctrl+F5** ejecuta la configuración seleccionada, **Alt+F5** inicia Debug y **Shift+F5** detiene la ejecución. Los botones **Run** y **Debug** de la barra superior realizan las mismas acciones. La solución real, el toolset local y el perfil **LRentACar Development** quedaron cargados y se comprobaron ambas modalidades desde Rider; ver [la evidencia de ejecución](docs/verification.md#configuración-local-de-rider).
 
 Como alternativa de ejecución desde la raíz:
 
@@ -55,9 +59,13 @@ dotnet run --project src/LRentACar.Web --launch-profile http -- --seed-catalogue
 
 En Docker: `docker compose run --rm web --seed-catalogue`. No se ejecuta durante un arranque normal. El historial SQL y los identificadores estables evitan duplicados y conservan las ediciones posteriores. Los años, kilometraje y otras especificaciones no publicadas permanecen desconocidos. Consultar [datos de origen y funcionamiento de la semilla](docs/catalogue-seed.md) y [resultados efectivos de verificación](docs/verification.md).
 
-La semilla incluye las cuatro tarifas iniciales autorizadas por vehículo y un mínimo inicial de tres días, opcional y editable para cada uno. Dejar el mínimo vacío desactiva esa restricción; no hay un mínimo global obligatorio. La modalidad horaria conserva su duración equivalente: tres días son 72 horas. Los importes NIO se prepararon con 36.6243 NIO/USD oficial de 2026 y los importes USD/hora con diaria / 24, con redondeo a dos decimales; después se guardan y editan de forma independiente, sin conversión automática. Son precios comerciales iniciales basados en referencias, no cotizaciones del sitio anterior ni una oferta de renta independiente por hora comprobada. [Tarifas, fuentes, mínimos y límites](docs/market-pricing.md).
+La semilla incluye las cuatro tarifas iniciales autorizadas por vehículo. Según la aclaración del negocio del 14 de diciembre de 2026, el **mínimo de renta es global**, se administra en `/admin/negocio` mediante `BusinessSettings.MinimumRentalDays`, inicia en **dos días** y admite **1–365**. Sustituye las reglas anteriores por vehículo; `Vehicle.MinimumRentalDays` se conserva solo como legado. La modalidad horaria conserva la duración equivalente: N días son N × 24 horas. Los importes NIO se prepararon con 36.6243 NIO/USD oficial de 2026 y los importes USD/hora con diaria / 24, con redondeo a dos decimales; después se guardan y editan de forma independiente, sin conversión automática. Son precios comerciales iniciales basados en referencias, no cotizaciones del sitio anterior ni una oferta de renta independiente por hora comprobada. [Tarifas, fuentes, mínimos y límites](docs/market-pricing.md).
 
-Repetir una importación completada no actualiza tarifas ni mínimos. Para registros ya importados, utilizar la administración o una operación de datos autorizada que conserve tarifas existentes no nulas y el resto de la información. Seguros, impuestos, depósitos y demás condiciones del negocio requieren su definición propia. El estado real de aplicación a `rentacar` se documenta en la verificación.
+En Negocio también se registran los **años de antigüedad**, inicialmente **13 con referencia 2026**. La aplicación suma la diferencia con el año actual de `America/Managua`: muestra 14 desde enero de 2027 y 15 desde enero de 2028, sin edición anual. Una corrección manual toma como referencia el año vigente; guardar otros datos no debe volver a sumar el incremento. No se infiere una fecha exacta de fundación.
+
+El depósito es obligatorio y **dinámico por cada registro de auto**: el operador guarda un importe USD positivo, con hasta dos decimales, en cada ficha. USD 100 para sedanes/pequeños y USD 200 para camionetas son referencias iniciales; se admiten otros importes y no se calculan ni heredan por categoría. Recategorizar conserva el depósito. Se presenta separado del total de renta, siempre en USD y sin conversión a NIO. El **seguro está incluido en la tarifa sin cargo adicional** y su inclusión se administra en Negocio; coberturas, deducibles, devolución del depósito, impuestos y demás condiciones todavía requieren definición propia.
+
+Repetir una importación completada no actualiza tarifas, mínimos ni depósitos. Las condiciones nuevas requieren revisar su migración específica, verificar el destino `rentacar` y preparar respaldo antes de aplicarla, conservando tarifas y demás información. Las nuevas reservas guardan snapshots de depósito y seguro; los registros históricos no reciben condiciones que no se registraron en ellos. La preparación local y una compilación no acreditan la aplicación de la migración ni la persistencia real, documentadas por separado en [la verificación](docs/verification.md).
 
 ## Configurar fotografías y logotipo en S3
 

@@ -1,0 +1,32 @@
+<div class="content-shell @(Kind == "detail" ? "detail-shell" : "py-10 sm:py-14")" role="status" aria-live="polite" aria-busy="true">
+    <span class="sr-only">@(PublicText.Get(Kind == "detail" ? "Cargando información del vehículo…" : "Cargando contacto y ubicaciones…"))</span>
+    <div aria-hidden="true">
+        <div class="skeleton h-5 w-36"></div>
+        @if (Kind == "detail")
+        {
+            <div class="detail-heading"><div class="skeleton h-10 w-3/4 max-w-lg"></div></div>
+            <div class="detail-overview">
+                <div class="min-w-0">
+                    <div class="skeleton aspect-[16/10] w-full rounded-2xl"></div>
+                    <div class="mt-3 grid grid-cols-3 gap-3">@for (var item = 0; item < 3; item++){<div class="skeleton h-20"></div>}</div>
+                </div>
+                <div class="space-y-5 rounded-2xl border border-line p-6"><div class="skeleton h-8 w-3/4"></div><div class="skeleton h-4 w-1/2"></div><div class="skeleton h-16"></div><div class="skeleton h-16"></div><div class="skeleton h-12"></div><div class="skeleton h-10"></div></div>
+            </div>
+            <div class="detail-information"><div class="skeleton h-7 w-2/3 max-w-xs"></div><div class="detail-specifications">@for (var item = 0; item < 4; item++){<div class="skeleton h-12"></div>}</div></div>
+        }
+        else
+        {
+            <div class="skeleton mt-6 h-12 w-3/4 max-w-lg"></div>
+            <div class="skeleton mt-4 h-5 w-2/3 max-w-md"></div>
+            <div class="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
+                @for (var section = 0; section < 2; section++)
+                {
+                    <div class="min-h-60 space-y-5 rounded-2xl border border-line p-6 sm:p-8"><div class="skeleton h-8 w-2/3"></div><div class="skeleton h-5 w-4/5"></div><div class="skeleton h-5 w-3/5"></div><div class="skeleton h-11 w-40"></div></div>
+                }
+            </div>
+        }
+    </div>
+</div>
+@code {
+    [Parameter] public string Kind { get; set; } = "detail";
+}

@@ -1,0 +1,10 @@
+<option value="@ReservationPlaces.LocalCode">@PublicText.Get("En local")</option>
+<option value="@ReservationPlaces.AirportCode">@PublicText.Get("Aeropuerto")</option>
+<optgroup label="@PublicText.Get("Departamentos")">
+    @foreach (var place in ReservationPlaces.All.Where(place => place.Kind == ReservationPlaceKind.Department))
+    { <option value="@place.Code">@PublicText.Get(place.Name)</option> }
+</optgroup>
+<optgroup label="@PublicText.Get("Regiones autónomas")">
+    @foreach (var place in ReservationPlaces.All.Where(place => place.Kind == ReservationPlaceKind.AutonomousRegion))
+    { <option value="@place.Code">@PublicText.Get(place.Name)</option> }
+</optgroup>

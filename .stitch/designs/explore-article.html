@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Puerto Salvador Allende — Explorar | L Rent A Car</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"],
+            "headline": ["Barlow Condensed", "sans-serif"],
+            "body": ["Public Sans", "sans-serif"],
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+    }
+    .font-headline {
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 antialiased flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-zinc-950 text-white w-full sticky top-0 z-50">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6 py-3.5">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 text-xl font-headline font-bold tracking-tight text-white hover:opacity-90 transition-opacity duration-150" href="#">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-zinc-950 font-headline font-bold text-lg leading-none">L</span>
+<span>L Rent A Car</span>
+</a>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+<a class="text-zinc-300 hover:text-primary transition-colors duration-150" href="#">Inicio</a>
+<a class="text-zinc-300 hover:text-primary transition-colors duration-150" href="#">Catálogo</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1" href="#">EXPLORAR</a>
+<a class="text-zinc-300 hover:text-primary transition-colors duration-150" href="#">Ubicaciones</a>
+<a class="text-zinc-300 hover:text-primary transition-colors duration-150" href="#">Contacto</a>
+</nav>
+<!-- Language Selector & Mobile Menu Button -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 text-xs font-semibold tracking-wide">
+<button class="text-primary px-1.5 py-0.5 rounded" type="button">ES</button>
+<span class="text-zinc-600">/</span>
+<button class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded transition-colors duration-150" type="button">EN</button>
+</div>
+<button aria-label="Abrir menú" class="md:hidden text-zinc-300 hover:text-primary p-1" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden md:hidden bg-zinc-900 px-6 py-4 space-y-3 text-sm font-medium" id="mobile-menu">
+<a class="block text-zinc-300 hover:text-primary" href="#">Inicio</a>
+<a class="block text-zinc-300 hover:text-primary" href="#">Catálogo</a>
+<a class="block text-primary font-bold" href="#">EXPLORAR</a>
+<a class="block text-zinc-300 hover:text-primary" href="#">Ubicaciones</a>
+<a class="block text-zinc-300 hover:text-primary" href="#">Contacto</a>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 bg-white">
+<article class="max-w-5xl mx-auto px-6 py-10 md:py-14">
+<!-- 1. Top Navigation Breadcrumb / Back Link -->
+<div class="mb-8">
+<a class="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 hover:text-zinc-950 transition-colors duration-150 group" href="#">
+<span class="material-symbols-outlined text-base transition-transform duration-150 group-hover:-translate-x-0.5">arrow_back</span>
+<span>Volver a Explorar</span>
+</a>
+</div>
+<!-- 2. Article Header -->
+<header class="max-w-3xl mb-10">
+<div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-3">
+<span class="material-symbols-outlined text-sm text-zinc-500">location_on</span>
+<span>Managua</span>
+</div>
+<h1 class="font-headline text-4xl md:text-5xl font-bold text-zinc-950 tracking-tight leading-tight mb-4">
+          Puerto Salvador Allende
+        </h1>
+<p class="text-lg md:text-xl text-zinc-600 leading-relaxed">
+          Un paseo lacustre frente al Lago Xolotlán que combina espacios abiertos para caminar, gastronomía variada y vistas panorámicas hacia los volcanes del norte de Managua.
+        </p>
+</header>
+<!-- 3. Panoramic Hero Photograph -->
+<figure class="mb-12">
+<div class="w-full aspect-[16/9] md:aspect-[21/9] rounded-xl overflow-hidden bg-zinc-100">
+<img class="w-full h-full object-cover" data-alt="Wide panoramic editorial travel photograph of Puerto Salvador Allende waterfront promenade in Managua, Nicaragua, during late afternoon golden hour. Clean paved boardwalks lined with palm trees, benches, and warm ambient lighting stretch along the calm waters of Lake Xolotlán, with the distant silhouette of Momotombo volcano on the horizon under a soft pastel sky. Natural documentary photography style, crisp details, authentic travel magazine aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTLnLZztY61ZF0YXZ0A4HM9rwoXFvVYK_Dw9PgyvqnmC1dNA0M0IWceDT-0kr7ardWTIatEWiA_2rp-ti8s649vX5M57_BbDk7bheBYkoP83UyF3UPjkNCqF2OXlOxk0zR8ZOSb5nEwo1qcsC-lxXunxU-CkW_ITHC2K9RkXe-RnfLRdlhm7BeQVOkQG4j-KW7c2zabMEyg_725umRY_rryB5Jvjq4ebBFelLN8Y_puGkwmdExfirppkFSr8BUbak"/>
+</div>
+<figcaption class="mt-2.5 text-xs text-zinc-500 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+<span>Paseo costero de Puerto Salvador Allende frente al Lago Xolotlán, Managua.</span>
+</figcaption>
+</figure>
+<!-- 4. Readable Editorial Prose -->
+<section class="max-w-[720px] mx-auto space-y-6 text-base md:text-[17px] text-zinc-700 leading-relaxed mb-14">
+<p>
+          Ubicado en la costa sur del Lago Xolotlán, Puerto Salvador Allende se ha consolidado como uno de los principales puntos de encuentro urbano y recreativo de Managua. Su trazado amplio y peatonal invita a recorrer la orilla del lago con calma, lejos del ritmo acelerado de las avenidas principales de la capital.
+        </p>
+<p>
+          El complejo integra áreas verdes, plazas abiertas y muelles desde donde es posible apreciar la extensión del lago y, en días despejados, la silueta característica del volcán Momotombo en el horizonte. Durante la tarde, la brisa lacustre suaviza la temperatura y convierte el malecón en un espacio ideal para caminar en familia o con amigos.
+        </p>
+<p>
+          A lo largo del recorrido conviven restaurantes de cocina nacional e internacional, cafeterías y quioscos de comida tradicional, lo que permite adaptar la visita tanto a una caminata breve al caer el sol como a una velada completa frente al agua.
+        </p>
+</section>
+<!-- 5. "Qué hacer" Section -->
+<section class="max-w-[720px] mx-auto mb-16">
+<div class="bg-zinc-50 border border-zinc-200 rounded-xl p-6 md:p-8">
+<h2 class="font-headline text-2xl md:text-3xl font-bold text-zinc-950 mb-6">
+            Qué hacer
+          </h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+<div class="bg-white border border-zinc-200 rounded-lg p-5">
+<div class="flex items-center gap-2.5 mb-2">
+<span class="material-symbols-outlined text-zinc-800">directions_walk</span>
+<h3 class="font-semibold text-zinc-950 text-base">Recorrer el malecón</h3>
+</div>
+<p class="text-sm text-zinc-600 leading-relaxed">
+                Caminar por los senderos peatonales bordeados de palmeras y plazas abiertas a lo largo de la costa del lago.
+              </p>
+</div>
+<div class="bg-white border border-zinc-200 rounded-lg p-5">
+<div class="flex items-center gap-2.5 mb-2">
+<span class="material-symbols-outlined text-zinc-800">restaurant</span>
+<h3 class="font-semibold text-zinc-950 text-base">Gastronomía frente al lago</h3>
+</div>
+<p class="text-sm text-zinc-600 leading-relaxed">
+                Disfrutar de restaurantes, terrazas y quioscos con opciones de cocina nicaragüense e internacional.
+              </p>
+</div>
+<div class="bg-white border border-zinc-200 rounded-lg p-5">
+<div class="flex items-center gap-2.5 mb-2">
+<span class="material-symbols-outlined text-zinc-800">directions_boat</span>
+<h3 class="font-semibold text-zinc-950 text-base">Paseos en lancha</h3>
+</div>
+<p class="text-sm text-zinc-600 leading-relaxed">
+                Abordar recorridos acuáticos sobre el Lago Xolotlán para observar la costa de Managua desde el agua.
+              </p>
+</div>
+<div class="bg-white border border-zinc-200 rounded-lg p-5">
+<div class="flex items-center gap-2.5 mb-2">
+<span class="material-symbols-outlined text-zinc-800">wb_twilight</span>
+<h3 class="font-semibold text-zinc-950 text-base">Vistas al atardecer</h3>
+</div>
+<p class="text-sm text-zinc-600 leading-relaxed">
+                Contemplar la puesta de sol sobre el agua y la panorámica hacia los volcanes cuando despeja el cielo.
+              </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Two Additional Authentic Tourism Photographs Side-by-Side -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+<figure>
+<div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-zinc-100">
+<img class="w-full h-full object-cover" data-alt="Authentic travel photograph of lakefront dining terraces and outdoor seating at Puerto Salvador Allende in Managua, Nicaragua. Warm string lights illuminate wooden tables overlooking the calm dark water of Lake Xolotlán at dusk. Visitors enjoying a relaxed evening atmosphere, natural documentary lighting, crisp architectural and environmental details, clean editorial travel style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR00Qj9QV9cssL4Kedy6BQQAw7LyxMc5Naba58Ji5bXUjrII4A2pwxAP5HJ29JFP0RQnGg-A6NFRydN5QsdEiegEURN6lYzFgVwO0dVLxIFmXfthOAeJJniLtT7zmdR-AMMp59YrzjZcLBw592PBHm17FBxzqD8tOTi4qN9TG6HPRKbB2hSCjhSL3MMAV3S4XLET47ZK_N9tFoyTbmS_3Z4QPCLT7-ggad6lOP54fHk_MV_RgL97bDfdfdRvx5CCY"/>
+</div>
+<figcaption class="mt-2.5 text-xs text-zinc-500 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+<span>Terrazas y restaurantes con vista al Lago Xolotlán al caer la tarde.</span>
+</figcaption>
+</figure>
+<figure>
+<div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-zinc-100">
+<img class="w-full h-full object-cover" data-alt="Authentic editorial travel photograph of a passenger tour boat docked at the pier of Puerto Salvador Allende on Lake Xolotlán, Managua. Clear afternoon light, gentle ripples on the lake surface, and open sky with soft clouds. Clean, realistic documentary photography aesthetic suitable for a modern travel guide." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPZRODT8WdsYbnGoQ2pzXUyiwd-wlIBl-4JnzxWpTIXAgBh9nDl4upAUkshHka81cmtWWyOoGjoetUIT2EgM0ysOD-fyOfNBJF4tmkTZypY2CiEO678s2PNVnqQowmaQct6rQQmFQ_AUDxhRmYFNh3EfdlYs3Nn0NqmLnGAK-bPAg1CW1otuy9uT7nlB23hlxU_D8kfx2uxpMXj5qNvrNTUJg4jwm9wvKuBG6sc0OHiLdF1u8gBCOYQ1WtdzbMiDk"/>
+</div>
+<figcaption class="mt-2.5 text-xs text-zinc-500 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-sm">photo_camera</span>
+<span>Muelle de embarque para recorridos lacustres en Puerto Salvador Allende.</span>
+</figcaption>
+</figure>
+</section>
+</article>
+</main>
+<!-- 7. Compact Dark Footer -->
+<footer class="bg-zinc-950 text-zinc-400 w-full">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-7xl mx-auto px-6 py-5 gap-4 text-sm">
+<div class="flex items-center gap-3">
+<span class="font-headline font-bold text-base text-white">L Rent A Car</span>
+<span class="text-zinc-600">·</span>
+<span>Nicaragua</span>
+</div>
+<nav class="flex flex-wrap justify-center items-center gap-6">
+<a class="hover:text-white transition-colors duration-150" href="#">Inicio</a>
+<a class="hover:text-white transition-colors duration-150" href="#">Catálogo</a>
+<a class="text-primary font-medium" href="#">Explorar</a>
+<a class="hover:text-white transition-colors duration-150" href="#">Ubicaciones</a>
+<a class="hover:text-white transition-colors duration-150" href="#">Contacto</a>
+</nav>
+<p class="text-xs text-zinc-500">
+        © 2026 L Rent A Car. Todos los derechos reservados.
+      </p>
+</div>
+</footer>
+<script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body></html>

@@ -1,0 +1,43 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "LRentACar.Web/1.0.0": {
+        "dependencies": {
+          "LRentACar.Core": "1.0.0"
+        },
+        "runtime": {
+          "LRentACar.Web.dll": {}
+        },
+        "resources": {
+          "en/LRentACar.Web.resources.dll": {
+            "locale": "en"
+          }
+        }
+      },
+      "LRentACar.Core/1.0.0": {
+        "runtime": {
+          "LRentACar.Core.dll": {
+            "fileVersion": "0.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "LRentACar.Web/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "LRentACar.Core/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

@@ -1,0 +1,130 @@
+@page "/vehiculos"
+@* Keep the current catalogue in place until the filtered SSR response is ready. *@
+@attribute [StreamRendering(false)]
+@inject ICatalogService CatalogService
+@inject NavigationManager Navigation
+<PageTitle>@_settings.Name · @PublicText.Get("Catálogo de vehículos")</PageTitle>
+<HeadContent><meta name="description" content="@PublicText.Get("Explora el catálogo de L Rent A Car. Consulta vehículos y tarifas por categoría, moneda y modalidad de renta.")" /><link rel="canonical" href="@(Navigation.BaseUri + "vehiculos")" /></HeadContent>
+@if (_loading)
+{ <CatalogSkeleton /> }
+else
+{
+    <div class="public-catalog-surface is-catalog">
+        <section class="public-hero editorial-hero on-dark" aria-labelledby="catalog-page-title">
+            <div class="editorial-backdrop" aria-hidden="true">
+                <div class="editorial-destination">
+                    <img src="/images/managua-palacio-nacional.jpg?v=actual-2026-3" alt="" width="1024" height="683" />
+                    <span class="editorial-destination-caption">Managua, Nicaragua</span>
+                </div>
+            </div>
+            <div class="content-shell editorial-hero-grid">
+                <div class="editorial-hero-copy">
+                    <h1 id="catalog-page-title">@PublicText.Get("Nicaragua, a tu ritmo.")</h1>
+                    <p>@BusinessText.Tagline(_settings)</p>
+                </div>
+                <div class="editorial-hero-media">
+                    <img src="/images/hero-car.png" alt="@PublicText.Get("Vehículo de L Rent A Car")" width="1500" height="700" fetchpriority="high" />
+                </div>
+            </div>
+            <div class="content-shell editorial-search">
+                <CatalogSearch Settings="_settings" Search="@Search" Category="@Category" Currency="@_currency" Period="@_period" Minimum="@Minimum" Maximum="@Maximum" Sort="@Sort" />
+            </div>
+        </section>
+    <div class="public-showroom is-catalog"><div class="content-shell catalog-workspace">
+        <aside class="catalog-sidebar" aria-label="@PublicText.Get("Filtros de flota")">
+            <CatalogFilters Settings="_settings" PriceRanges="_priceRanges" Search="@Search" Category="@Category" Currency="@_currency" Period="@_period" Minimum="@Minimum" Maximum="@Maximum" Sort="@Sort" Error="@_filterError" />
+        </aside>
+        <section id="catalogo" class="catalog-section scroll-mt-6" aria-labelledby="catalog-title">
+            <div class="catalog-heading">
+                <div class="catalog-summary">
+                    <h2 id="catalog-title">@PublicText.Get("Nuestra flota")</h2>
+                    <p class="catalog-result-count" role="status">@PublicText.Get("Tarifas en {0}",_currency) <span aria-hidden="true">·</span> @CatalogDisplay.Period(_period)</p>
+                </div>
+                <CatalogSort Value="@Sort" />
+            </div>
+            <CatalogCategoryTabs Categories="_categories" CategoryCounts="_categoryCounts" Selected="@Category" Currency="@_currency" Period="@_period" Search="@Search" Sort="@Sort" Minimum="@Minimum" Maximum="@Maximum" />
+            @if(HasFilters)
+            {
+                <div class="catalog-applied-filters">
+                    @if(!string.IsNullOrWhiteSpace(Search)){<span>“@Search”</span>}
+                    @if(!string.IsNullOrEmpty(Category)){<span>@PublicText.Category(_categories.FirstOrDefault(c=>c.Slug==Category)?.Name ?? PublicText.Get("Categoría no disponible"))</span>}
+                    @if(!string.IsNullOrEmpty(Minimum) || !string.IsNullOrEmpty(Maximum))
+                    {<span>@PublicText.Get("Presupuesto: {0} – {1} {2} {3}",string.IsNullOrEmpty(Minimum) ? PublicText.Get("sin mínimo") : Minimum,string.IsNullOrEmpty(Maximum) ? PublicText.Get("sin máximo") : Maximum,_currency,CatalogDisplay.Period(_period))</span>}
+                </div>
+            }
+            <div class="catalog-results">
+            @if (_filterError is not null)
+            {
+                <noscript><p role="alert" class="mb-5 rounded-control border border-error/25 bg-error/5 p-4 text-sm text-error">@_filterError <a href="#catalog-min" class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">@PublicText.Get("Revisar presupuesto")</a></p></noscript>
+            }
+            @if (_vehicles.Count > 0)
+            {
+                <div class="vehicle-grid">
+                    @foreach (var vehicle in PagedVehicles)
+                    { <VehicleCard Vehicle="vehicle" Settings="_settings" Category="@(_categories.FirstOrDefault(c=>c.Id==vehicle.CategoryId)?.Name ?? "")" Period="@_period" Currency="@_currency" TitleLevel="3" ReturnUrl="@CatalogNavigation.FromCurrentPage(Navigation.Uri)" PrioritizeImage="@ReferenceEquals(vehicle,FirstVisibleVehicle)" /> }
+                </div>
+                <CatalogPager CurrentPage="CurrentPage" TotalPages="TotalPages" />
+            }
+            else
+            {
+                <div class="empty-state">
+                    <h3>@(HasFilters ? PublicText.Get("No encontramos vehículos con estos filtros") : PublicText.Get("Estamos preparando nuestra flota"))</h3>
+                    <p class="mt-3 max-w-lg leading-relaxed text-muted">@(HasFilters ? PublicText.Get("Prueba otra categoría o amplía el rango de precio.") : PublicText.Get("Consulta con nosotros para encontrar el vehículo que necesitas."))</p>
+                    <a href="@(HasFilters ? ClearFiltersUrl : "/contacto")" class="btn-primary mt-6">@(HasFilters ? PublicText.Get("Ver todo el catálogo") : PublicText.Get("Contactar"))</a>
+                </div>
+            }
+            </div>
+        </section>
+    </div></div>
+    </div>
+}
+@code {
+    [SupplyParameterFromQuery(Name="search")] public string? Search { get; set; }
+    [SupplyParameterFromQuery(Name="category")] public string? Category { get; set; }
+    [SupplyParameterFromQuery(Name="currency")] public string? Currency { get; set; }
+    [SupplyParameterFromQuery(Name="period")] public string? Period { get; set; }
+    [SupplyParameterFromQuery(Name="min")] public string? Minimum { get; set; }
+    [SupplyParameterFromQuery(Name="max")] public string? Maximum { get; set; }
+    [SupplyParameterFromQuery(Name="sort")] public string? Sort { get; set; }
+    [SupplyParameterFromQuery(Name="page")] public string? Page { get; set; }
+    private const int PageSize = 6;
+    private int TotalPages => Math.Max(1,(_vehicles.Count+PageSize-1)/PageSize);
+    private int CurrentPage => Math.Clamp(int.TryParse(Page,NumberStyles.Integer,CultureInfo.InvariantCulture,out var page) ? page : 1,1,TotalPages);
+    private IEnumerable<Vehicle> PagedVehicles => _vehicles.Skip((CurrentPage-1)*PageSize).Take(PageSize);
+    private Vehicle? FirstVisibleVehicle => _vehicles.ElementAtOrDefault((CurrentPage-1)*PageSize);
+    private BusinessSettings _settings = new();
+    private IReadOnlyList<Category> _categories = [];
+    private IReadOnlyList<Vehicle> _vehicles = [];
+    private IReadOnlyList<CatalogPriceRange> _priceRanges = [];
+    private IReadOnlyDictionary<Guid,int> _categoryCounts = new Dictionary<Guid,int>();
+    private string _currency = "USD", _period = "day";
+    private string? _filterError;
+    private bool _loading=true;
+    private bool HasFilters => !string.IsNullOrWhiteSpace(Search) || !string.IsNullOrEmpty(Category) || !string.IsNullOrEmpty(Minimum) || !string.IsNullOrEmpty(Maximum);
+    private string ClearFiltersUrl => Navigation.GetUriWithQueryParameters(Navigation.BaseUri+"vehiculos", new Dictionary<string,object?> { ["lang"]=PublicText.Language,["currency"]=_currency, ["period"]=_period, ["sort"]=Sort is "price-asc" or "price-desc" or "name" ? Sort : null })+"#catalogo";
+    protected override async Task OnParametersSetAsync()
+    {
+        _loading=true;
+        try {
+        _settings = (await CatalogService.GetBusinessContentAsync()).Settings;
+        _categories = await CatalogService.GetCategoriesAsync();
+        _currency = CatalogDisplay.Currency(_settings,Currency);
+        _period = CatalogDisplay.RentalPeriod(_settings,Period);
+        var allVehicles = await CatalogService.GetVehiclesAsync();
+        _categoryCounts = _categories.ToDictionary(category=>category.Id,category=>allVehicles.Count(vehicle=>vehicle.CategoryId==category.Id));
+        _priceRanges = CatalogPriceRange.FromVehicles(allVehicles,_settings);
+        _filterError = null;
+        var min = ParsePrice(Minimum); var max = ParsePrice(Maximum);
+        if(min > max) _filterError = PublicText.Get("El precio hasta debe ser igual o mayor que el precio desde.");
+        _vehicles = _filterError is not null ? [] : !HasFilters && string.IsNullOrEmpty(Sort) ? allVehicles : await CatalogService.GetVehiclesAsync(new CatalogFilter{ Search=Search, Category=Category, Currency=_currency, Period=_period, MinimumPrice=min,MaximumPrice=max,Sort=Sort??"recommended"});
+        }
+        finally { _loading=false; }
+    }
+    private decimal? ParsePrice(string? text)
+    {
+        if(string.IsNullOrWhiteSpace(text)) return null;
+        if(decimal.TryParse(text,NumberStyles.AllowDecimalPoint,CultureInfo.InvariantCulture,out var value) && value>=0 && value<=999999999.99m && decimal.Round(value,2)==value) return value;
+        _filterError = PublicText.Get("Escribe un precio válido, cero o mayor, con un máximo de dos decimales."); return null;
+    }
+}
+

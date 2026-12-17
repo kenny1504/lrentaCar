@@ -1,0 +1,20 @@
+Palacio Nacional de la Cultura, Managua, Nicaragua
+
+Source: Instituto Nicaraguense de Turismo, official Nicaragua tourism website.
+https://www.visitanicaragua.com/museos/palacio-nacional-de-la-cultura/
+Image: https://www.visitanicaragua.com/wp-content/uploads/2026/08/Palacio-nacional-1024x683.jpg
+
+Downloaded on 14 December 2026. The official site publishes the image in its
+2026/08 media directory; the actual capture date and photographer are not
+specified. Do not describe the photo as taken in 2026.
+Copyright: Instituto Nicaraguense de Turismo; the source site reserves rights.
+No Creative Commons or public-domain license is asserted for this replacement.
+
+Local asset: managua-palacio-nacional.jpg, 1024 x 683 pixels.
+The original downloaded JPEG is used byte-for-byte, without AI generation,
+retouching or removal of objects. It shows the paved esplanade and facade
+without hanging banners or political propaganda visible in the photograph.
+
+The historical 2007 photograph and its rejected ImageGen retouch are no
+longer the active header resource. Home and catalogue share this replacement
+with a new cache version in their image URLs.

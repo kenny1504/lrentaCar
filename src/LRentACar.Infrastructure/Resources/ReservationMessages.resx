@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Introduction" xml:space="preserve"><value>Hola, he realizado una reserva.</value></data>
+  <data name="ReservationNumber" xml:space="preserve"><value>Número de reserva: {0}</value></data>
+  <data name="Vehicle" xml:space="preserve"><value>Auto: {0}</value></data>
+  <data name="Customer" xml:space="preserve"><value>Cliente: {0}</value></data>
+  <data name="CustomerWhatsApp" xml:space="preserve"><value>WhatsApp del cliente: {0}</value></data>
+  <data name="AdminSearchTooLong" xml:space="preserve"><value>La búsqueda admite hasta {0} caracteres.</value></data>
+  <data name="Pickup" xml:space="preserve"><value>Retiro: {0} — {1}</value></data>
+  <data name="PickupAddress" xml:space="preserve"><value>Dirección de retiro: {0}</value></data>
+  <data name="Return" xml:space="preserve"><value>Devolución: {0} — {1}</value></data>
+  <data name="ReturnAddress" xml:space="preserve"><value>Dirección de devolución: {0}</value></data>
+  <data name="PickupPlaceInvalid" xml:space="preserve"><value>Selecciona En local, Aeropuerto o un departamento o región de Nicaragua para el retiro.</value></data>
+  <data name="ReturnPlaceInvalid" xml:space="preserve"><value>Selecciona En local, Aeropuerto o un departamento o región de Nicaragua para la devolución.</value></data>
+  <data name="PickupAddressTooLong" xml:space="preserve"><value>La dirección de retiro admite hasta 500 caracteres.</value></data>
+  <data name="ReturnAddressTooLong" xml:space="preserve"><value>La dirección de devolución admite hasta 500 caracteres.</value></data>
+  <data name="PlaceAddressInvalidCharacters" xml:space="preserve"><value>Revisa las direcciones de retiro y devolución y retira los caracteres de control.</value></data>
+  <data name="Rental" xml:space="preserve"><value>Renta: {0} {1}</value></data>
+  <data name="Hour" xml:space="preserve"><value>hora</value></data>
+  <data name="Hours" xml:space="preserve"><value>horas</value></data>
+  <data name="Day" xml:space="preserve"><value>día</value></data>
+  <data name="Days" xml:space="preserve"><value>días</value></data>
+  <data name="Total" xml:space="preserve"><value>Subtotal de renta: {0} {1}</value></data>
+  <data name="Deposit" xml:space="preserve"><value>Depósito obligatorio: USD {0}</value></data>
+  <data name="PaymentTotalUsd" xml:space="preserve"><value>Total a pagar: USD {0}</value></data>
+  <data name="PaymentTotalSeparateCurrencies" xml:space="preserve"><value>Total a pagar: {0} {1} + USD {2}. Importes en monedas distintas, sin conversión.</value></data>
+  <data name="PaymentTotalUnknownDeposit" xml:space="preserve"><value>Total a pagar pendiente: el depósito no está registrado en esta reserva.</value></data>
+  <data name="InsuranceIncluded" xml:space="preserve"><value>Seguro incluido en la tarifa, sin cargo adicional.</value></data>
+  <data name="DepositNotConfigured" xml:space="preserve"><value>El negocio debe configurar el depósito de este vehículo antes de recibir reservas.</value></data>
+  <data name="ConditionsChanged" xml:space="preserve"><value>Las condiciones de depósito o seguro cambiaron. Vuelve al resumen para revisarlas antes de confirmar.</value></data>
+  <data name="ConfirmationPending" xml:space="preserve"><value>Quedo pendiente de la confirmación de disponibilidad del negocio.</value></data>
+  <data name="PickupDatePast" xml:space="preserve"><value>La fecha de retiro debe ser hoy o una fecha posterior, según la fecha de Nicaragua.</value></data>
+  <data name="ReturnDateAfterPickup" xml:space="preserve"><value>La fecha de devolución debe ser posterior a la fecha de retiro.</value></data>
+  <data name="MinimumRentalDay" xml:space="preserve"><value>Este vehículo requiere un mínimo de {0} día de renta.</value></data>
+  <data name="MinimumRentalDays" xml:space="preserve"><value>Este vehículo requiere un mínimo de {0} días de renta.</value></data>
+  <data name="PlaceLocal" xml:space="preserve"><value>En local</value></data>
+  <data name="PlaceAirport" xml:space="preserve"><value>Aeropuerto</value></data>
+  <data name="PlaceNorthCaribbean" xml:space="preserve"><value>Región Autónoma de la Costa Caribe Norte</value></data>
+  <data name="PlaceSouthCaribbean" xml:space="preserve"><value>Región Autónoma de la Costa Caribe Sur</value></data>
+  <data name="PaymentTotalBeforeLocationChargeUsd" xml:space="preserve"><value>Total antes de posibles recargos: USD {0}</value></data>
+  <data name="PaymentTotalBeforeLocationChargeSeparateCurrencies" xml:space="preserve"><value>Total antes de posibles recargos: {0} {1} + USD {2}. Importes en monedas distintas, sin conversión.</value></data>
+  <data name="LocationChargeNotice" xml:space="preserve"><value>La entrega o el retiro fuera del local puede tener un costo adicional según la ubicación solicitada, no incluido en el total mostrado. La empresa valorará el cargo y confirmará su importe, si corresponde, al contratar el servicio.</value></data>
+</root>

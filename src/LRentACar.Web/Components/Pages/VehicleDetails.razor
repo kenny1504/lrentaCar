@@ -2,51 +2,86 @@
 @attribute [StreamRendering(false)]
 @inject ICatalogService Catalog
 @inject NavigationManager Navigation
-<PageTitle>@(_vehicle?.Name ?? "Vehículo") · @_settings.Name</PageTitle>
+<PageTitle>@(_vehicle?.Name ?? PublicText.Get("Vehículo")) · @_settings.Name</PageTitle>
 @if (_loading)
-{ <CatalogSkeleton /> }
+{ <PublicPageSkeleton Kind="detail" /> }
 else if (_vehicle is not null)
 {
     <HeadContent><meta name="description" content="@(_vehicle.Description.Length > 155 ? _vehicle.Description[..155] : _vehicle.Description)" /><meta property="og:title" content="@(_vehicle.Name + " · " + _settings.Name)" /><meta property="og:image" content="@Navigation.ToAbsoluteUri(_photo?.Path ?? "/images/hero-car.png")" /><link rel="canonical" href="@Navigation.ToAbsoluteUri($"/vehiculos/{_vehicle.Slug}")" /></HeadContent>
-    <div class="content-shell py-8 sm:py-10">
-        <a href="/vehiculos" class="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-gray-600 underline-offset-4 hover:text-ink hover:underline"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14" /></svg>Volver al catálogo</a>
-        <h1 class="page-heading mt-5 break-words">@_vehicle.Name</h1>
-        <p class="page-intro mt-2">@CategoryAndYear</p>
-        <div class="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1.7fr)_minmax(300px,1fr)]">
-            <div class="min-w-0">
-                <VehicleGallery Photos="_vehicle.Photos" InitialPhotoId="_photo?.Id" VehicleName="_vehicle.Name" @rendermode="InteractiveServer" />
+    <div class="vehicle-detail-page">
+    <div class="content-shell detail-shell">
+        <a href="@BackToCatalog" class="secondary-back-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14" /></svg>@PublicText.Get("Volver al catálogo")</a>
+        <header class="detail-heading">
+            <h1>@_vehicle.Name</h1>
+            @if (!string.IsNullOrWhiteSpace(CategoryAndYear))
+            { <p>@CategoryAndYear</p> }
+        </header>
+        <div class="detail-overview">
+            <div class="detail-media">
+                <VehicleGallery Photos="_vehicle.Photos" InitialPhotoId="_photo?.Id" VehicleName="@_vehicle.Name" @rendermode="InteractiveServer" />
+                @if (HasHighlights)
+                {
+                    <dl class="detail-highlights">
+                        @if (_vehicle.Seats is {} seats)
+                        {
+                            <div>
+                                <dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="7" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>@PublicText.Get("Pasajeros")</dt><dd>@seats</dd>
+                            </div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(_vehicle.Transmission))
+                        {
+                            <div>
+                                <dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M7 4v16m10-16v16M7 8h10M7 16h10"/><circle cx="7" cy="4" r="1.5"/><circle cx="17" cy="4" r="1.5"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>@PublicText.Get("Transmisión")</dt><dd>@PublicText.Transmission(_vehicle.Transmission)</dd>
+                            </div>
+                        }
+                        @if (_vehicle.Luggage is {} luggage)
+                        {
+                            <div>
+                                <dt><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="6" width="14" height="14" rx="2"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M9 10v6m6-6v6M8 20v2m8-2v2"/></svg>@PublicText.Get("Equipaje")</dt><dd>@PublicText.Get("{0} piezas", luggage)</dd>
+                            </div>
+                        }
+                    </dl>
+                }
             </div>
-            <aside class="quote-panel flex flex-col lg:sticky lg:top-6 lg:row-span-2" aria-labelledby="tariffs-title">
-                <h2 id="tariffs-title" class="panel-heading mb-0">Tarifas de renta</h2>
-                <div class="order-2 lg:order-1">
-                @if(_settings.DailyRentalEnabled){<TariffGroup Title="Por día" Vehicle="_vehicle" Settings="_settings" Period="day" />}
-                @if(_settings.HourlyRentalEnabled){<TariffGroup Title="Por hora" Vehicle="_vehicle" Settings="_settings" Period="hour" />}
+            <aside class="detail-tariffs" aria-labelledby="tariffs-title">
+                <h2 id="tariffs-title">@PublicText.Get("Tarifas de renta")</h2>
+                <div>
+                @if(_settings.DailyRentalEnabled){<TariffGroup Title="@PublicText.Get("Por día")" Vehicle="_vehicle" Settings="_settings" Period="day" />}
+                @if(_settings.HourlyRentalEnabled){<TariffGroup Title="@PublicText.Get("Por hora")" Vehicle="_vehicle" Settings="_settings" Period="hour" />}
                 </div>
-                <div class="order-1 lg:order-2">
-                @if (CatalogDisplay.WhatsApp(_settings,$"Hola, me interesa cotizar {_vehicle.Name}. {Navigation.ToAbsoluteUri($"/vehiculos/{Slug}")}") is {} whatsapp)
-                {<a href="@whatsapp" target="_blank" rel="noopener noreferrer" class="btn-primary mt-6 w-full">Solicitar cotización</a>}
-                <a href="/contacto" class="@(CatalogDisplay.WhatsApp(_settings) is null ? "btn-primary mt-5 w-full" : "btn-secondary mt-3 w-full")">Contactar</a>
-                <p class="mt-5 text-sm leading-relaxed text-gray-500">La cotización no confirma una reserva. Consulta las condiciones y disponibilidad con la rentadora.</p>
+                <RentalConditions DepositUsd="_vehicle.DepositUsd" InsuranceIncluded="_settings.InsuranceIncluded" />
+                <div class="detail-booking">
+                <a href="@ReservationUrl" class="btn-primary w-full">@PublicText.Get("Reservar")<ArrowIcon /></a>
+                <p>@PublicText.Get("VehicleAvailabilityDatesHelp")</p>
                 </div>
             </aside>
-        <section class="min-w-0 lg:col-start-1" aria-labelledby="vehicle-info"><h2 id="vehicle-info" class="panel-heading">Información del vehículo</h2>
-            <dl class="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-line py-6 sm:grid-cols-3">
-                @foreach(var spec in Specifications()) {<div class="min-w-0"><dt class="text-sm text-gray-500">@spec.Label</dt><dd class="mt-1 break-words font-semibold">@spec.Value</dd></div>}
-            </dl>
-            @if(!string.IsNullOrWhiteSpace(_vehicle.Description)){<h3 class="mt-8 font-display text-2xl font-semibold">Descripción</h3><p class="mt-3 max-w-3xl break-words whitespace-pre-line leading-relaxed text-gray-600">@_vehicle.Description</p>}
-        </section>
         </div>
+        <section class="detail-information" aria-labelledby="vehicle-info"><h2 id="vehicle-info">@PublicText.Get("Información del vehículo")</h2>
+            <dl class="detail-specifications">
+                @foreach(var spec in Specifications()) {<div><dt>@spec.Label</dt><dd>@spec.Value</dd></div>}
+            </dl>
+            @if(!string.IsNullOrWhiteSpace(_vehicle.Description)){<h3 class="mt-7 font-display text-2xl font-semibold">@PublicText.Get("Descripción")</h3><p class="mt-3 max-w-3xl break-words whitespace-pre-line leading-relaxed text-muted">@_vehicle.Description</p>}
+        </section>
+    </div>
     </div>
 }
 @code {
     [Parameter] public string Slug { get; set; } = "";
     [SupplyParameterFromQuery(Name="photo")] public string? SelectedPhoto { get; set; }
+    [SupplyParameterFromQuery(Name="currency")] public string? Currency { get; set; }
+    [SupplyParameterFromQuery(Name="period")] public string? Period { get; set; }
+    [SupplyParameterFromQuery(Name="returnUrl")] public string? ReturnUrl { get; set; }
     private Vehicle? _vehicle;
     private VehiclePhoto? _photo;
     private BusinessSettings _settings=new();
+    private string BackToCatalog=>CatalogNavigation.ReturnUrl(ReturnUrl ?? Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString("/vehiculos",new Dictionary<string,string?>
+        { ["currency"]=CatalogDisplay.Currency(_settings,Currency),["period"]=CatalogDisplay.RentalPeriod(_settings,Period) }));
+    private string ReservationUrl=>Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString($"/vehiculos/{Slug}/reservar",new Dictionary<string,string?>
+        { ["lang"]=PublicText.Language,["currency"]=CatalogDisplay.Currency(_settings,Currency),["period"]=CatalogDisplay.RentalPeriod(_settings,Period),["returnUrl"]=BackToCatalog });
     private string _category="";
-    private string CategoryAndYear => string.Join(" · ", new[] { _category, _vehicle?.Year?.ToString(CultureInfo.InvariantCulture) }.Where(value => !string.IsNullOrWhiteSpace(value)));
+    private string CategoryAndYear => string.Join(" · ", new[] { PublicText.Category(_category), _vehicle?.Year?.ToString(CultureInfo.InvariantCulture) }.Where(value => !string.IsNullOrWhiteSpace(value)));
     private bool _loading=true;
+    private bool HasHighlights => _vehicle is not null && (_vehicle.Seats.HasValue || !string.IsNullOrWhiteSpace(_vehicle.Transmission) || _vehicle.Luggage.HasValue);
     protected override async Task OnParametersSetAsync()
     {
         _loading=true;
@@ -63,13 +98,10 @@ else if (_vehicle is not null)
     private IEnumerable<(string Label,string Value)> Specifications()
     {
         if(_vehicle is null) yield break;
-        yield return ("Marca",_vehicle.Brand); yield return ("Modelo",_vehicle.Model);
-        yield return ("Año",_vehicle.Year?.ToString(CultureInfo.InvariantCulture) ?? "Sin especificar");
-        if(_vehicle.MileageKm is {} mileage) yield return ("Kilometraje",$"{mileage.ToString("N0",CultureInfo.GetCultureInfo("es-NI"))} km");
-        if(!string.IsNullOrWhiteSpace(_vehicle.Transmission)) yield return ("Transmisión",_vehicle.Transmission);
-        if(!string.IsNullOrWhiteSpace(_vehicle.Drivetrain)) yield return ("Tracción",_vehicle.Drivetrain);
-        yield return ("Combustible",string.IsNullOrWhiteSpace(_vehicle.Fuel) ? "Sin especificar" : _vehicle.Fuel);
-        if(_vehicle.Seats is {} seats) yield return ("Pasajeros",seats.ToString());
-        if(_vehicle.Luggage is {} luggage) yield return ("Equipaje",$"{luggage} piezas");
+        yield return (PublicText.Get("Marca"),_vehicle.Brand); yield return (PublicText.Get("Modelo"),_vehicle.Model);
+        yield return (PublicText.Get("Año"),_vehicle.Year?.ToString(CultureInfo.InvariantCulture) ?? PublicText.Get("Sin especificar"));
+        if(_vehicle.MileageKm is {} mileage) yield return (PublicText.Get("Kilometraje"),$"{mileage.ToString("N0",CultureInfo.CurrentCulture)} km");
+        if(!string.IsNullOrWhiteSpace(_vehicle.Drivetrain)) yield return (PublicText.Get("Tracción"),_vehicle.Drivetrain);
+        yield return (PublicText.Get("Combustible"),string.IsNullOrWhiteSpace(_vehicle.Fuel) ? PublicText.Get("Sin especificar") : PublicText.Fuel(_vehicle.Fuel));
     }
 }

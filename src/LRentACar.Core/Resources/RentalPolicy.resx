@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="MinimumRequired" xml:space="preserve"><value>Indica el mínimo de días de renta.</value></data>
+  <data name="MinimumRange" xml:space="preserve"><value>La renta mínima debe estar entre 1 y 365 días.</value></data>
+  <data name="YearsInBusinessRange" xml:space="preserve"><value>Los años de antigüedad deben estar entre 0 y 1000.</value></data>
+  <data name="ReferenceYearRange" xml:space="preserve"><value>El año de referencia debe estar entre 1 y 9999.</value></data>
+  <data name="DepositRequired" xml:space="preserve"><value>Indica el depósito obligatorio en USD.</value></data>
+  <data name="DepositRange" xml:space="preserve"><value>El depósito en USD debe ser mayor a cero y no superar 999999999.99.</value></data>
+  <data name="DepositDecimals" xml:space="preserve"><value>Utiliza como máximo dos decimales en el depósito.</value></data>
+  <data name="SeedDepositState" xml:space="preserve"><value>La semilla debe indicar un depósito USD o marcarlo explícitamente como pendiente, sin combinar ambas opciones.</value></data>
+</root>

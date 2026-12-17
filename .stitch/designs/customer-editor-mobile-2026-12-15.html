@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nuevo cliente — L Rent A Car Administración</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #f8f8f5;
+      color: #151515;
+    }
+    .font-heading {
+      font-family: 'Archivo', sans-serif;
+    }
+    .bg-admin-dark {
+      background-color: #151515;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light text-neutral-900 antialiased min-h-screen flex flex-col">
+<!-- Mobile Admin Header (390px optimized) -->
+<header class="bg-admin-dark text-white sticky top-0 z-30">
+<div class="max-w-md mx-auto px-4 h-16 flex items-center justify-between gap-3">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-primary text-neutral-900 flex items-center justify-center shrink-0">
+<span aria-hidden="true" class="material-symbols-outlined text-xl">directions_car</span>
+</div>
+<div class="min-w-0">
+<p class="font-heading text-base font-bold leading-tight tracking-tight truncate">L Rent A Car</p>
+<p class="text-xs text-neutral-400 leading-tight truncate">Administración</p>
+</div>
+</div>
+<button aria-controls="mobile-admin-menu" aria-expanded="false" class="inline-flex items-center gap-1.5 px-3 min-h-[44px] rounded-lg text-sm font-medium text-white bg-neutral-800 hover:bg-neutral-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors duration-150 motion-reduce:transition-none shrink-0" id="menu-toggle" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-lg">menu</span>
+<span>Menú</span>
+</button>
+</div>
+<!-- Collapsible Mobile Admin Navigation -->
+<nav aria-label="Navegación de administración" class="hidden border-t border-neutral-800 bg-admin-dark" id="mobile-admin-menu">
+<div class="max-w-md mx-auto px-4 py-3 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-sm font-medium text-neutral-300 hover:bg-neutral-800 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-lg">directions_car</span>
+<span>Nuestra flota</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-sm font-semibold bg-primary text-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-lg">group</span>
+<span>Clientes</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-sm font-medium text-neutral-300 hover:bg-neutral-800 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-lg">description</span>
+<span>Condiciones</span>
+</a>
+<a class="flex items-center gap-3 px-3 min-h-[44px] rounded-lg text-sm font-medium text-neutral-300 hover:bg-neutral-800 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-lg">call</span>
+<span>Contacto</span>
+</a>
+</div>
+</nav>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-md mx-auto px-4 pt-4 pb-8">
+<!-- Page Header -->
+<div class="mb-5">
+<a class="inline-flex items-center gap-1 text-sm font-medium text-neutral-600 hover:text-neutral-900 min-h-[44px] -ml-1 px-1 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-neutral-900" href="#">
+<span>← Volver a clientes</span>
+</a>
+<h1 class="font-heading text-2xl font-bold text-neutral-900 tracking-tight mt-1">Nuevo cliente</h1>
+<p class="text-sm text-neutral-600 mt-1">Completa el expediente para contratar una renta.</p>
+</div>
+<!-- Customer File Form -->
+<form class="space-y-4" novalidate="">
+<!-- Section 1: Identidad y contacto -->
+<section aria-labelledby="section-identidad" class="bg-white border border-neutral-200 rounded-xl p-4 space-y-4">
+<h2 class="font-heading text-base font-bold text-neutral-900 pb-2 border-b border-neutral-200" id="section-identidad">
+          Identidad y contacto
+        </h2>
+<!-- Paired row: Nombre * and Apellidos * -->
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="nombre">
+              Nombre <span aria-hidden="true" class="text-red-700">*</span>
+</label>
+<input autocomplete="given-name" class="w-full min-h-[44px] px-3 py-2 text-base bg-white border border-neutral-300 rounded-lg text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900" id="nombre" name="nombre" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="apellidos">
+              Apellidos <span aria-hidden="true" class="text-red-700">*</span>
+</label>
+<input autocomplete="family-name" class="w-full min-h-[44px] px-3 py-2 text-base bg-white border border-neutral-300 rounded-lg text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900" id="apellidos" name="apellidos" required="" type="text"/>
+</div>
+</div>
+<!-- WhatsApp * with separate country prefix selector -->
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="whatsapp-numero">
+            WhatsApp <span aria-hidden="true" class="text-red-700">*</span>
+</label>
+<div class="flex gap-2">
+<select aria-label="Código de país para WhatsApp" class="w-24 shrink-0 min-h-[44px] px-2.5 py-2 text-base bg-neutral-50 border border-neutral-300 rounded-lg text-neutral-900 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900" id="whatsapp-prefijo" name="whatsapp_prefijo">
+<option selected="" value="+505">+505</option>
+<option value="+506">+506</option>
+<option value="+504">+504</option>
+<option value="+503">+503</option>
+<option value="+502">+502</option>
+<option value="+1">+1</option>
+</select>
+<input autocomplete="tel-national" class="flex-1 min-w-0 min-h-[44px] px-3 py-2 text-base bg-white border border-neutral-300 rounded-lg text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900" id="whatsapp-numero" inputmode="tel" name="whatsapp_numero" placeholder="8888 8888" required="" type="tel"/>
+</div>
+</div>
+<!-- Correo electrónico -->
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="correo">
+            Correo electrónico
+          </label>
+<input autocomplete="email" class="w-full min-h-[44px] px-3 py-2 text-base bg-white border border-neutral-300 rounded-lg text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900" id="correo" name="correo" placeholder="cliente@correo.com" type="email"/>
+</div>
+<!-- Paired row: Tipo de documento * and Número * (with sample inline validation error) -->
+<div class="grid grid-cols-2 gap-3 items-start">
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="tipo-documento">
+              Tipo de documento <span aria-hidden="true" class="text-red-700">*</span>
+</label>
+<select class="w-full min-h-[44px] px-2.5 py-2 text-base bg-white border border-neutral-300 rounded-lg text-neutral-900 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900" id="tipo-documento" name="tipo_documento" required="">
+<option selected="" value="cedula">Cédula</option>
+<option value="pasaporte">Pasaporte</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="numero-documento">
+              Número <span aria-hidden="true" class="text-red-700">*</span>
+</label>
+<input aria-describedby="numero-documento-error" aria-invalid="true" class="w-full min-h-[44px] px-3 py-2 text-base bg-white border-2 border-red-700 rounded-lg text-neutral-900 placeholder:text-neutral-400 focus:border-red-700 focus:ring-1 focus:ring-red-700" id="numero-documento" name="numero_documento" required="" type="text"/>
+</div>
+</div>
+<p class="text-xs font-medium text-red-700 flex items-center gap-1.5 -mt-2" id="numero-documento-error" role="alert">
+<span aria-hidden="true" class="material-symbols-outlined text-base shrink-0">error</span>
+<span>Ingresa un número de documento válido.</span>
+</p>
+<!-- Fecha de nacimiento -->
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="fecha-nacimiento">
+            Fecha de nacimiento
+          </label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-white border border-neutral-300 rounded-lg text-neutral-900 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900" id="fecha-nacimiento" name="fecha_nacimiento" type="date"/>
+</div>
+</section>
+<!-- Section 2: Domicilio -->
+<section aria-labelledby="section-domicilio" class="bg-white border border-neutral-200 rounded-xl p-4 space-y-4">
+<h2 class="font-heading text-base font-bold text-neutral-900 pb-2 border-b border-neutral-200" id="section-domicilio">
+          Domicilio
+        </h2>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="ciudad">
+            Ciudad
+          </label>
+<input autocomplete="address-level2" class="w-full min-h-[44px] px-3 py-2 text-base bg-white border border-neutral-300 rounded-lg text-neutral-900 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900" id="ciudad" name="ciudad" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="direccion">
+            Dirección
+          </label>
+<input autocomplete="street-address" class="w-full min-h-[44px] px-3 py-2 text-base bg-white border border-neutral-300 rounded-lg text-neutral-900 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900" id="direccion" name="direccion" type="text"/>
+</div>
+</section>
+<!-- Section 3: Licencia de conducir -->
+<section aria-labelledby="section-licencia" class="bg-white border border-neutral-200 rounded-xl p-4 space-y-4">
+<h2 class="font-heading text-base font-bold text-neutral-900 pb-2 border-b border-neutral-200" id="section-licencia">
+          Licencia de conducir
+        </h2>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="licencia-numero">
+            Número <span aria-hidden="true" class="text-red-700">*</span>
+</label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-white border border-neutral-300 rounded-lg text-neutral-900 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900" id="licencia-numero" name="licencia_numero" required="" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="licencia-pais">
+              País emisor
+            </label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-white border border-neutral-300 rounded-lg text-neutral-900 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900" id="licencia-pais" name="licencia_pais" type="text" value="Nicaragua"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="licencia-vencimiento">
+              Vencimiento
+            </label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-white border border-neutral-300 rounded-lg text-neutral-900 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900" id="licencia-vencimiento" name="licencia_vencimiento" type="date"/>
+</div>
+</div>
+</section>
+<!-- Section 4: Contacto de emergencia -->
+<section aria-labelledby="section-emergencia" class="bg-white border border-neutral-200 rounded-xl p-4 space-y-4">
+<h2 class="font-heading text-base font-bold text-neutral-900 pb-2 border-b border-neutral-200" id="section-emergencia">
+          Contacto de emergencia
+        </h2>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="emergencia-nombre">
+              Nombre
+            </label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-white border border-neutral-300 rounded-lg text-neutral-900 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900" id="emergencia-nombre" name="emergencia_nombre" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="emergencia-telefono">
+              Teléfono
+            </label>
+<input class="w-full min-h-[44px] px-3 py-2 text-base bg-white border border-neutral-300 rounded-lg text-neutral-900 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900" id="emergencia-telefono" inputmode="tel" name="emergencia_telefono" type="tel"/>
+</div>
+</div>
+</section>
+<!-- Section 5: Notas administrativas -->
+<section aria-labelledby="section-notas" class="bg-white border border-neutral-200 rounded-xl p-4 space-y-3">
+<h2 class="font-heading text-base font-bold text-neutral-900 pb-2 border-b border-neutral-200" id="section-notas">
+          Notas administrativas
+        </h2>
+<div>
+<label class="sr-only" for="notas-administrativas">Notas administrativas</label>
+<textarea class="w-full px-3 py-2.5 text-base bg-white border border-neutral-300 rounded-lg text-neutral-900 placeholder:text-neutral-400 focus:border-neutral-900 focus:ring-1 focus:ring-neutral-900" id="notas-administrativas" name="notas_administrativas" placeholder="Observaciones internas sobre el expediente..." rows="3"></textarea>
+</div>
+</section>
+<!-- Section 6: Compact Customer-File Summary (Collapsible disclosure) -->
+<details class="bg-white border border-neutral-200 rounded-xl group">
+<summary class="flex items-center justify-between gap-3 px-4 min-h-[44px] py-3 cursor-pointer list-none select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-neutral-900 rounded-xl">
+<div class="flex items-center gap-2 min-w-0">
+<span class="font-heading text-sm font-bold text-neutral-900">Estado del expediente</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-700 border border-neutral-200">
+              Borrador
+            </span>
+</div>
+<span aria-hidden="true" class="material-symbols-outlined text-neutral-500 transition-transform duration-150 group-open:rotate-180">
+            expand_more
+          </span>
+</summary>
+<div class="px-4 pb-4 pt-2 border-t border-neutral-200 text-sm space-y-2">
+<div class="flex items-center justify-between text-neutral-600">
+<span>Datos obligatorios</span>
+<span class="font-medium text-neutral-900">Pendiente</span>
+</div>
+<div class="flex items-center justify-between text-neutral-600">
+<span>Documentos privados</span>
+<span class="font-medium text-neutral-900">0 de 4</span>
+</div>
+</div>
+</details>
+<!-- Section 7: Documentos privados -->
+<section aria-labelledby="section-documentos" class="bg-white border border-neutral-200 rounded-xl p-4 space-y-3">
+<div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-neutral-200">
+<h2 class="font-heading text-base font-bold text-neutral-900" id="section-documentos">
+            Documentos privados
+          </h2>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-medium bg-neutral-100 text-neutral-700 border border-neutral-200">
+<span aria-hidden="true" class="material-symbols-outlined text-sm">lock</span>
+<span>Acceso exclusivo de administración</span>
+</span>
+</div>
+<p class="text-xs text-neutral-600 leading-relaxed">
+          Guarda primero el cliente para habilitar la carga de documentos. Formatos JPEG o PNG, máximo 8 MiB.
+        </p>
+<ul class="divide-y divide-neutral-200 border border-neutral-200 rounded-lg bg-neutral-50">
+<li class="flex items-center justify-between gap-3 px-3 min-h-[44px] py-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<span aria-hidden="true" class="material-symbols-outlined text-neutral-400 text-lg shrink-0">badge</span>
+<span class="text-sm font-medium text-neutral-700 truncate">Identidad: frente</span>
+</div>
+<span class="text-xs text-neutral-500 shrink-0">Sin archivo</span>
+</li>
+<li class="flex items-center justify-between gap-3 px-3 min-h-[44px] py-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<span aria-hidden="true" class="material-symbols-outlined text-neutral-400 text-lg shrink-0">badge</span>
+<span class="text-sm font-medium text-neutral-700 truncate">Identidad: reverso</span>
+</div>
+<span class="text-xs text-neutral-500 shrink-0">Sin archivo</span>
+</li>
+<li class="flex items-center justify-between gap-3 px-3 min-h-[44px] py-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<span aria-hidden="true" class="material-symbols-outlined text-neutral-400 text-lg shrink-0">directions_car</span>
+<span class="text-sm font-medium text-neutral-700 truncate">Licencia: frente</span>
+</div>
+<span class="text-xs text-neutral-500 shrink-0">Sin archivo</span>
+</li>
+<li class="flex items-center justify-between gap-3 px-3 min-h-[44px] py-2">
+<div class="flex items-center gap-2.5 min-w-0">
+<span aria-hidden="true" class="material-symbols-outlined text-neutral-400 text-lg shrink-0">directions_car</span>
+<span class="text-sm font-medium text-neutral-700 truncate">Licencia: reverso</span>
+</div>
+<span class="text-xs text-neutral-500 shrink-0">Sin archivo</span>
+</li>
+</ul>
+</section>
+<!-- Bottom Actions (In-flow, non-overlapping, 44px min height) -->
+<div class="pt-2 flex flex-col gap-2.5">
+<button class="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-primary text-neutral-900 font-semibold text-base hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 transition-opacity duration-150 motion-reduce:transition-none" type="submit">
+          Guardar cliente
+        </button>
+<a class="w-full min-h-[44px] px-4 py-2.5 rounded-lg bg-white border border-neutral-300 text-neutral-800 font-medium text-base text-center inline-flex items-center justify-center hover:bg-neutral-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 transition-colors duration-150 motion-reduce:transition-none" href="#">
+          Cancelar
+        </a>
+</div>
+</form>
+</main>
+<script>
+    (function () {
+      const toggle = document.getElementById('menu-toggle');
+      const menu = document.getElementById('mobile-admin-menu');
+      if (!toggle || !menu) return;
+
+      toggle.addEventListener('click', function () {
+        const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!isExpanded));
+        menu.classList.toggle('hidden', isExpanded);
+      });
+    })();
+  </script>
+</body></html>

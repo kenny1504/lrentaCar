@@ -2,42 +2,142 @@
 @page "/ubicaciones"
 @attribute [StreamRendering]
 @inject ICatalogService Catalog
-<PageTitle>Contacto y ubicaciones · @_content.Settings.Name</PageTitle>
-@if(_loading)
-{ <CatalogSkeleton /> }
+@inject LocationMap Maps
+
+<PageTitle>@PublicText.Get("Contacto y ubicaciones") · @_content.Settings.Name</PageTitle>
+@if (_loading)
+{
+    <PublicPageSkeleton Kind="contact" />
+}
 else
 {
-<section class="public-heading" aria-labelledby="contact-heading">
-    <div class="content-shell">
-        <h1 id="contact-heading" class="page-heading max-w-4xl text-white">Conversemos sobre tu próximo viaje.</h1>
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">Consulta por el vehículo que necesitas, las tarifas y las condiciones de renta.</p>
-    </div>
-</section>
-<div class="content-shell py-10 sm:py-14">
-    <div class="grid items-start gap-6 lg:grid-cols-2 lg:gap-8">
-        <section class="admin-panel min-h-64 sm:p-8" aria-labelledby="contact-channels"><h2 id="contact-channels" class="panel-heading">Contacto</h2>
-            @if(CatalogDisplay.WhatsApp(_content.Settings) is {} whatsapp){<a class="btn-primary" href="@whatsapp" target="_blank" rel="noopener noreferrer">Consultar por WhatsApp</a>}
-            <dl class="mt-6 space-y-6">
-                @if(!string.IsNullOrWhiteSpace(_content.Settings.Phone)){<div><dt class="text-sm text-gray-500">Teléfono</dt><dd class="mt-1"><a class="font-semibold underline underline-offset-4" href="@("tel:"+_content.Settings.Phone)">@_content.Settings.Phone</a></dd></div>}
-                @if(!string.IsNullOrWhiteSpace(_content.Settings.Email)){<div><dt class="text-sm text-gray-500">Correo electrónico</dt><dd class="mt-1 break-words"><a class="font-semibold underline underline-offset-4" href="@("mailto:"+_content.Settings.Email)">@_content.Settings.Email</a></dd></div>}
-                @if(!string.IsNullOrWhiteSpace(_content.Settings.OpeningHours)){<div><dt class="text-sm text-gray-500">Horario de atención</dt><dd class="mt-1 break-words whitespace-pre-line">@_content.Settings.OpeningHours</dd></div>}
-            </dl>
-            @if(!HasContact){<p class="max-w-md text-lg leading-relaxed text-gray-600">Pronto compartiremos nuestros canales de atención.</p>}
-            @if(_content.SocialLinks.Count>0){<h3 class="mt-8 font-semibold">Síguenos</h3><div class="mt-4 flex flex-wrap gap-3">@foreach(var social in _content.SocialLinks){<a href="@social.Url" target="_blank" rel="noopener noreferrer" class="btn-secondary">@social.Platform</a>}</div>}
+    <div class="content-shell contact-shell">
+        <section class="contact-intro" aria-labelledby="contact-heading">
+            <div>
+                <h1 id="contact-heading">@ContactText.Get("Conversemos sobre tu próximo viaje.")</h1>
+                <p>@ContactText.Get("Consulta por el vehículo que necesitas, las tarifas y las condiciones de renta.")</p>
+            </div>
+            <a class="btn-secondary contact-catalog-link" href="/vehiculos">@ContactText.Get("Explorar el catálogo") <ArrowIcon /></a>
         </section>
-        <section class="admin-panel min-h-64 sm:p-8" aria-labelledby="locations-title"><h2 id="locations-title" class="panel-heading">Nuestras ubicaciones</h2>
-            <div class="divide-y divide-line">@foreach(var location in _content.Locations){<article class="py-6 first:pt-0 last:pb-0"><h3 class="break-words font-display text-2xl font-semibold">@location.Name</h3><p class="mt-3 max-w-md break-words whitespace-pre-line leading-relaxed text-gray-600">@location.Address</p>@if(!string.IsNullOrWhiteSpace(location.Phone)){<a class="mt-3 inline-block text-sm font-semibold underline underline-offset-4" href="@("tel:"+location.Phone)">@location.Phone</a>}@if(!string.IsNullOrWhiteSpace(location.MapUrl)){<div><a class="btn-secondary mt-5" href="@location.MapUrl" target="_blank" rel="noopener noreferrer">Ver en el mapa</a></div>}</article>}
-                @if(_content.Locations.Count==0){<p class="max-w-md text-lg leading-relaxed text-gray-600">Estamos actualizando nuestras ubicaciones.</p>}
+        <div class="contact-grid">
+            <div class="contact-sidebar">
+                <section class="contact-panel" aria-labelledby="contact-channels">
+                    <header class="contact-panel-heading">
+                        <h2 id="contact-channels">@ContactText.Get("Canales directos")</h2>
+                        <p>@ContactText.Get("Conversemos sobre tu consulta.")</p>
+                    </header>
+                    @if (CatalogDisplay.WhatsApp(_content.Settings) is { } whatsapp)
+                    {
+                        <a class="btn-primary contact-whatsapp" href="@whatsapp" target="_blank" rel="noopener noreferrer"><ContactIcon Kind="chat" />@ContactText.Get("Consultar por WhatsApp")</a>
+                    }
+                    @if (HasContactDetails)
+                    {
+                        <dl class="contact-channel-list">
+                            @if (!string.IsNullOrWhiteSpace(_content.Settings.Phone))
+                            {
+                                <div><dt><span class="contact-channel-icon"><ContactIcon Kind="phone" /></span>@ContactText.Get("Teléfono")</dt><dd><a href="@("tel:" + _content.Settings.Phone)">@_content.Settings.Phone</a></dd></div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(_content.Settings.Email))
+                            {
+                                <div><dt><span class="contact-channel-icon"><ContactIcon Kind="mail" /></span>@ContactText.Get("Correo electrónico")</dt><dd><a href="@("mailto:" + _content.Settings.Email)">@_content.Settings.Email</a></dd></div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(_content.Settings.OpeningHours))
+                            {
+                                <div><dt><span class="contact-channel-icon"><ContactIcon Kind="clock" /></span>@ContactText.Get("Horario de atención")</dt><dd class="contact-hours">@_content.Settings.OpeningHours</dd></div>
+                            }
+                        </dl>
+                    }
+                    @if (!HasContactDetails && CatalogDisplay.WhatsApp(_content.Settings) is null)
+                    {
+                        <p class="contact-empty-copy">@ContactText.Get("Pronto compartiremos nuestros canales de atención.")</p>
+                    }
+                    @if (_content.SocialLinks.Count > 0)
+                    {
+                        <div class="contact-socials">
+                            <h3>@ContactText.Get("Síguenos")</h3>
+                            <div>
+                                @foreach (var social in _content.SocialLinks)
+                                {
+                                    <a href="@social.Url" target="_blank" rel="noopener noreferrer">@social.Platform</a>
+                                }
+                            </div>
+                        </div>
+                    }
+                </section>
+                <section class="contact-panel contact-locations" aria-labelledby="locations-title">
+                    <header class="contact-location-heading"><h2 id="locations-title">@ContactText.Get("Nuestras ubicaciones")</h2><ContactIcon Kind="location" /></header>
+                    @foreach (var location in _content.Locations)
+                    {
+                        <article class="contact-location">
+                            <h3>@location.Name</h3>
+                            <p>@BusinessText.Address(location.Address)</p>
+                            @if (!string.IsNullOrWhiteSpace(location.Phone))
+                            {
+                                <a class="contact-location-phone" href="@("tel:" + location.Phone)"><ContactIcon Kind="phone" />@location.Phone</a>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(location.MapUrl))
+                            {
+                                @if (_mapSources.GetValueOrDefault(location.Id) is { } mapSource)
+                                {
+                                    <iframe class="contact-map" src="@Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString(mapSource, "hl", CultureInfo.CurrentUICulture.TwoLetterISOLanguageName)"
+                                            title="@ContactText.Get("Mapa de {0}", location.Name)" width="600" height="338"
+                                            loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                                }
+                                <a class="btn-secondary contact-map-link" href="@location.MapUrl" target="_blank" rel="noopener noreferrer">@ContactText.Get("Ver en el mapa")<ArrowIcon /></a>
+                            }
+                        </article>
+                    }
+                    @if (_content.Locations.Count == 0)
+                    {
+                        <p class="contact-empty-copy">@ContactText.Get("Estamos actualizando nuestras ubicaciones.")</p>
+                    }
+                </section>
+            </div>
+            <ContactQuoteForm Settings="_content.Settings" Categories="_categories" @rendermode="InteractiveServer" />
+        </div>
+        <section class="contact-about" aria-labelledby="contact-about-title">
+            <div class="contact-about-intro">
+                @if (_content.Settings.CurrentYearsInBusiness > 0)
+                {
+                    <p class="contact-tenure">@BusinessText.Tenure(_content.Settings)</p>
+                }
+                <h2 id="contact-about-title">@ContactText.Get("Conoce {0}", _content.Settings.Name)</h2>
+                @if (!string.IsNullOrWhiteSpace(_content.Settings.Description) && !BusinessText.IsTenureOnly(_content.Settings.Description))
+                {
+                    <p class="contact-about-description">@BusinessText.Description(_content.Settings)</p>
+                }
+            </div>
+            <div class="contact-about-links">
+                <a href="/vehiculos"><ContactIcon Kind="car" /><h3>@ContactText.Get("Consulta la flota")</h3><p>@ContactText.Get("Vehículos y tarifas publicados para elegir tu próximo recorrido.")</p></a>
+                <a href="@DirectContact"><ContactIcon Kind="chat" /><h3>@ContactText.Get("Trato directo")</h3><p>@ContactText.Get("Consulta las condiciones con el negocio antes de reservar.")</p></a>
+                <a href="/explorar"><ContactIcon Kind="compass" /><h3>@ContactText.Get("Explora Nicaragua")</h3><p>@ContactText.Get("Descubre destinos para planear tu recorrido.")</p></a>
             </div>
         </section>
     </div>
-    @if(!string.IsNullOrWhiteSpace(_content.Settings.Description)){<section class="mt-12 max-w-3xl border-t border-line pt-8"><h2 class="panel-heading">Conoce @_content.Settings.Name</h2><p class="mt-4 break-words whitespace-pre-line leading-relaxed text-gray-600">@_content.Settings.Description</p></section>}
-</div>
 }
 @code {
-    private BusinessContent _content=new(new BusinessSettings(),[],[]);
-    private bool HasContact=>!string.IsNullOrWhiteSpace(_content.Settings.Phone)||!string.IsNullOrWhiteSpace(_content.Settings.Email)||CatalogDisplay.WhatsApp(_content.Settings)is not null;
-    private bool _loading=true;
-    protected override async Task OnInitializedAsync(){try{_content=await Catalog.GetBusinessContentAsync();}finally{_loading=false;}}
-}
+    private BusinessContent _content = new(new BusinessSettings(), [], []);
+    private IReadOnlyList<Category> _categories = [];
+    private Dictionary<Guid, string?> _mapSources = [];
+    private bool _loading = true;
+    private bool HasContactDetails => !string.IsNullOrWhiteSpace(_content.Settings.Phone)
+        || !string.IsNullOrWhiteSpace(_content.Settings.Email) || !string.IsNullOrWhiteSpace(_content.Settings.OpeningHours);
+    private string DirectContact => CatalogDisplay.WhatsApp(_content.Settings)
+        ?? (!string.IsNullOrWhiteSpace(_content.Settings.Email) ? "mailto:" + _content.Settings.Email : "#contact-channels");
 
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var contentTask = Catalog.GetBusinessContentAsync();
+            var categoriesTask = Catalog.GetCategoriesAsync();
+            await Task.WhenAll(contentTask, categoriesTask);
+            _content = await contentTask;
+            _categories = await categoriesTask;
+            var sources = await Task.WhenAll(_content.Locations.Select(async location =>
+                (location.Id, Url: await Maps.GetEmbedUrlAsync(location.MapUrl))));
+            _mapSources = sources.ToDictionary(source => source.Id, source => source.Url);
+        }
+        finally { _loading = false; }
+    }
+}

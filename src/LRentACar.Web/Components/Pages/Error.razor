@@ -1,9 +1,10 @@
 @page "/error"
-<PageTitle>No pudimos cargar la página · L Rent A Car</PageTitle>
-<div class="content-shell py-14 sm:py-20">
-    <section class="empty-state mx-auto max-w-3xl px-6 py-12 text-center sm:px-12 sm:py-16">
-        <h1 class="page-heading mx-auto max-w-xl">No pudimos completar la operación.</h1>
-        <p class="page-intro mx-auto mt-5 max-w-md">Intenta de nuevo en un momento o comunícate con nosotros.</p>
-        <a href="/" class="btn-primary mt-8">Volver al inicio</a>
+<PageTitle>@PublicText.Get("No pudimos cargar la página") · L Rent A Car</PageTitle>
+<div class="status-page">
+    <section class="status-surface" aria-labelledby="error-title">
+        <div class="mb-6 flex size-14 items-center justify-center rounded-2xl bg-error/8 text-error" aria-hidden="true"><svg width="29" height="29" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v6m0 4v.01" /></svg></div>
+        <h1 id="error-title" class="page-heading max-w-xl">@PublicText.Get("No pudimos completar la operación.")</h1>
+        <p class="page-intro mt-5 max-w-md">@PublicText.Get("Intenta de nuevo en un momento o comunícate con nosotros.")</p>
+        <a href="/" class="btn-primary mt-8">@PublicText.Get("Volver al inicio")</a>
     </section>
 </div>

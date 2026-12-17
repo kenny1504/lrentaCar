@@ -1,0 +1,127 @@
+@inject IAdminExploreService AdminExplore
+@inject ImageStorageService ImageStorage
+
+<section class="admin-panel admin-form-section" aria-labelledby="explore-photos-title">
+    <div class="admin-section-header"><h2 id="explore-photos-title" class="panel-heading">@ExploreText.Get("Fotografías")</h2><p>@ExploreText.Get("JPG, PNG o WebP; hasta {0} MB por archivo y {1} fotografías.", ImageStorage.MaximumFileSizeBytes / 1024 / 1024, ExploreLimits.MaximumPhotos)</p></div>
+    <p class="mb-5 text-sm text-muted">@ExploreText.Get("Las fotografías y sus datos se guardan al instante. Guarda antes los cambios del artículo.")</p>
+    <AdminFeedback Message="@_message" IsError="@_error" Revision="_revision" />
+    <fieldset disabled="@(_busy || ArticleDirty)" class="min-w-0">
+        <div class="admin-photo-grid">
+            @foreach (var photo in OrderedPhotos)
+            {
+                <div class="admin-photo" @key="photo.Id">
+                    <div class="admin-photo-image"><img src="@photo.Path" alt="@ExploreText.Alt(photo)" width="600" height="400" loading="lazy" />@if(photo.Id == OrderedPhotos.First().Id){<span class="admin-photo-cover">@ExploreText.Get("Portada")</span>}</div>
+                    @foreach (var field in PhotoFields)
+                    {
+                        var inputId = $"explore-photo-{photo.Id}-{field.Key}";
+                        <div class="mt-3"><label class="field-label" for="@inputId">@ExploreText.Get(field.Label)</label><input id="@inputId" name="@inputId" type="@(field.Key == "source" ? "url" : "text")" class="field text-sm" maxlength="@field.MaxLength" value="@PhotoValue(photo, field.Key)" @onchange="args => UpdateAsync(photo, field.Key, args.Value?.ToString() ?? string.Empty)" autocomplete="off" aria-invalid="@(_fieldErrors.ContainsKey((photo.Id, field.Key)) ? "true" : null)" aria-describedby="@(_fieldErrors.ContainsKey((photo.Id, field.Key)) ? inputId + "-error" : null)" />@if(_fieldErrors.TryGetValue((photo.Id, field.Key), out var fieldError)){<p id="@(inputId + "-error")" class="mt-2 text-sm text-error" role="alert">@fieldError</p>}</div>
+                    }
+                    <div class="admin-photo-actions flex-wrap">
+                        <button type="button" class="admin-text-action" @onclick="() => MoveAsync(photo.Id, -1)" disabled="@(_busy || ArticleDirty || photo.Id == OrderedPhotos.First().Id)" aria-label="@(ExploreText.Get("Subir") + ": " + ExploreText.Alt(photo))">@ExploreText.Get("Subir")</button>
+                        <button type="button" class="admin-text-action" @onclick="() => MoveAsync(photo.Id, 1)" disabled="@(_busy || ArticleDirty || photo.Id == OrderedPhotos.Last().Id)" aria-label="@(ExploreText.Get("Bajar") + ": " + ExploreText.Alt(photo))">@ExploreText.Get("Bajar")</button>
+                        <button @ref="_deleteButtons[photo.Id]" type="button" class="admin-delete-action" @onclick="() => OpenDelete(photo.Id)">@ExploreText.Get("Eliminar fotografía")</button>
+                    </div>
+                </div>
+            }
+        </div>
+        @if (_busy) {<div class="mt-5" role="status"><LoadingSpinner Label="@PublicText.Get("Procesando…")" /></div>}
+        <div class="admin-upload"><label class="admin-upload-title" for="explore-photo-upload"><AdminIcon Name="upload" /><span>@ExploreText.Get("Agregar fotografías")</span></label><InputFile id="explore-photo-upload" name="explore-photo-upload" OnChange="UploadAsync" multiple accept="image/jpeg,image/png,image/webp" disabled="@(_busy || ArticleDirty || Place.Photos.Count >= ExploreLimits.MaximumPhotos)" class="field max-w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-ink file:px-3 file:py-2 file:text-white" /></div>
+    </fieldset>
+</section>
+<ConfirmationDialog IsOpen="_pendingDelete.HasValue" Title="@ExploreText.Get("¿Eliminar esta fotografía?")" Message="@ExploreText.Get("PhotoDeleteMessage")" ConfirmText="@ExploreText.Get("Eliminar fotografía")" CancelText="@ExploreText.Get("Cancelar")" IsBusy="_busy" OnConfirm="DeleteAsync" OnCancel="() => _pendingDelete = null" ReturnFocus="_deleteReturnFocus" />
+
+@code {
+    [Parameter, EditorRequired] public ExplorePlace Place { get; set; } = default!;
+    [Parameter] public bool ArticleDirty { get; set; }
+    [Parameter] public EventCallback PhotosChanged { get; set; }
+    private bool _busy, _error;
+    private string? _message;
+    private long _revision;
+    private Guid? _pendingDelete;
+    private ElementReference? _deleteReturnFocus;
+    private readonly Dictionary<Guid, ElementReference> _deleteButtons = [];
+    private readonly Dictionary<(Guid Id, string Field), string> _pendingValues = [];
+    private readonly Dictionary<(Guid Id, string Field), string> _fieldErrors = [];
+    private IEnumerable<ExplorePhoto> OrderedPhotos => Place.Photos.OrderBy(photo => photo.SortOrder);
+    private static readonly (string Key, string Label, int MaxLength)[] PhotoFields = [("alt", "Texto alternativo (ES)", 250), ("altEn", "Texto alternativo (EN)", 250), ("credit", "Autor o atribución", 1000), ("source", "Fuente (URL HTTPS)", 2048), ("license", "Licencia", 160)];
+
+    private string PhotoValue(ExplorePhoto photo, string key) => _pendingValues.TryGetValue((photo.Id, key), out var pending) ? pending : key switch { "alt" => photo.AltText, "altEn" => photo.AltTextEn, "credit" => photo.Attribution, "source" => photo.SourceUrl, _ => photo.License };
+    private void Feedback(string message, bool error = false) { _message = message; _error = error; _revision++; }
+    private async Task RefreshAsync()
+    {
+        var current = await AdminExplore.GetPlaceAsync(Place.Id);
+        if (current is not null) Place.Photos = current.Photos;
+        await PhotosChanged.InvokeAsync();
+    }
+    private async Task UpdateAsync(ExplorePhoto source, string field, string value)
+    {
+        if (_busy || ArticleDirty) return;
+        _pendingValues[(source.Id, field)] = value;
+        var photo = new ExplorePhoto { Id = source.Id, PlaceId = Place.Id, Path = source.Path, AltText = source.AltText, AltTextEn = source.AltTextEn, Attribution = source.Attribution, SourceUrl = source.SourceUrl, License = source.License, SortOrder = source.SortOrder };
+        switch (field) { case "alt": photo.AltText = value; break; case "altEn": photo.AltTextEn = value; break; case "credit": photo.Attribution = value; break; case "source": photo.SourceUrl = value; break; case "license": photo.License = value; break; }
+        _busy = true;
+        try
+        {
+            await AdminExplore.UpdatePhotoAsync(photo);
+            _pendingValues.Remove((source.Id, field)); _fieldErrors.Remove((source.Id, field));
+            await RefreshAsync();
+            if (_fieldErrors.Count == 0) Feedback(ExploreText.Get("Datos de fotografía guardados."));
+        }
+        catch (CatalogValidationException ex) { _fieldErrors[(source.Id, field)] = ex.Message; Feedback(ex.Message, true); }
+        finally { _busy = false; }
+    }
+    private async Task UploadAsync(InputFileChangeEventArgs args)
+    {
+        if (_busy || ArticleDirty) return;
+        _busy = true;
+        var uploaded = 0;
+        try
+        {
+            var available = ExploreLimits.MaximumPhotos - Place.Photos.Count;
+            if (args.FileCount > available) throw new CatalogValidationException(ExploreText.Get("Selecciona como máximo {0} fotografías más.", available));
+            foreach (var file in args.GetMultipleFiles(ExploreLimits.MaximumPhotos))
+            {
+                string? path = null;
+                try
+                {
+                    await using var stream = file.OpenReadStream(ImageStorage.MaximumFileSizeBytes);
+                    path = await ImageStorage.SaveAsync(stream, file.Name, file.ContentType);
+                    await AdminExplore.AddPhotoAsync(Place.Id, new ExplorePhoto { PlaceId = Place.Id, Path = path, AltText = Place.Title, AltTextEn = Place.TitleEn });
+                    uploaded++;
+                }
+                catch { if (path is not null) await ImageStorage.TryDeleteAsync(path); throw; }
+            }
+            Feedback(ExploreText.Get("Se agregaron {0} fotografías.", uploaded));
+        }
+        catch (CatalogValidationException ex) { Feedback(ex.Message, true); }
+        catch (IOException) { Feedback(ExploreText.Get("No se pudo cargar una fotografía. Comprueba el formato y el tamaño del archivo."), true); }
+        finally
+        {
+            try { await RefreshAsync(); }
+            catch (CatalogValidationException ex) { Feedback(ex.Message, true); }
+            _busy = false;
+        }
+    }
+    private async Task MoveAsync(Guid photoId, int direction)
+    {
+        if (_busy || ArticleDirty) return;
+        var ids = OrderedPhotos.Select(photo => photo.Id).ToList();
+        var index = ids.IndexOf(photoId);
+        var target = index + direction;
+        if (index < 0 || target < 0 || target >= ids.Count) return;
+        (ids[index], ids[target]) = (ids[target], ids[index]);
+        _busy = true;
+        try { await AdminExplore.ReorderPhotosAsync(Place.Id, ids); await RefreshAsync(); Feedback(ExploreText.Get("Orden de fotografías actualizado.")); }
+        catch (CatalogValidationException ex) { Feedback(ex.Message, true); }
+        finally { _busy = false; }
+    }
+    private void OpenDelete(Guid id) { if (_busy || ArticleDirty) return; _pendingDelete = id; _deleteReturnFocus = _deleteButtons.GetValueOrDefault(id); }
+    private async Task DeleteAsync()
+    {
+        if (_busy || !_pendingDelete.HasValue) return;
+        _busy = true;
+        try { await AdminExplore.DeletePhotoAsync(_pendingDelete.Value); _pendingDelete = null; await RefreshAsync(); Feedback(ExploreText.Get("Fotografía eliminada.")); }
+        catch (CatalogValidationException ex) { _pendingDelete = null; Feedback(ex.Message, true); }
+        finally { _busy = false; }
+    }
+}

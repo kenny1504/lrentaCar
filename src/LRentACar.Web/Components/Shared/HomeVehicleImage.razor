@@ -1,0 +1,10 @@
+@if (CatalogPhotos.Cover(Vehicle) is { } photo)
+{
+    <div class="home-car-photo @(CatalogPhotos.CanCrop(Vehicle) ? "home-car-crop" : "")">
+        <span class="home-car-frame"><img src="@photo.Path" alt="@photo.AltText" width="1004" height="591" loading="lazy" /></span>
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public Vehicle Vehicle { get; set; } = default!;
+}

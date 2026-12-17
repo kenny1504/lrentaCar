@@ -1,0 +1,98 @@
+@page "/explorar"
+@attribute [StreamRendering]
+@inject IExploreService ExploreService
+
+<PageTitle>@ExploreText.Get("Explorar Nicaragua") · L Rent A Car</PageTitle>
+<HeadContent><meta name="description" content="@ExploreText.Get("Descubre Managua y otros destinos para tu próximo viaje.")" /></HeadContent>
+<div class="explore-page">
+    <header class="explore-introduction on-dark">
+        <div class="content-shell">
+            <h1>@ExploreText.Get("Explorar") <span translate="no">Nicaragua</span></h1>
+            <p>@ExploreText.Get("Descubre Managua y otros destinos para tu próximo viaje.")</p>
+        </div>
+    </header>
+    <div class="content-shell explore-shell">
+        <div class="explore-search-panel">
+            <form action="/explorar#destinos" method="get" class="explore-search" role="search" aria-label="@ExploreText.Get("Buscar lugar")">
+                <input type="hidden" name="lang" value="@CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" />
+                <div class="min-w-0">
+                    <label class="field-label" for="explore-search">@ExploreText.Get("Buscar lugar")</label>
+                    <div class="explore-input-icon">
+                        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></svg>
+                        <input id="explore-search" class="field" type="search" name="search" value="@Search" maxlength="160" placeholder="@ExploreText.Get("Nombre o actividad…")" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="min-w-0">
+                    <label class="field-label" for="explore-region">@ExploreText.Get("Región")</label>
+                    <select id="explore-region" name="region" class="field" value="@Region">
+                        <option value="">@ExploreText.Get("Todas las regiones")</option>
+                        @foreach (var region in _regions)
+                        {
+                            <option value="@region.Value" selected="@IsRegion(region.Value)">@region.Label</option>
+                        }
+                    </select>
+                </div>
+                <button class="btn-primary" type="submit">@ExploreText.Get("Buscar") <ArrowIcon /></button>
+            </form>
+            <div class="explore-search-context">
+                <nav class="explore-region-links" aria-label="@ExploreText.Get("Región")">
+                    <a href="@RegionHref(null)" aria-current="@(string.IsNullOrWhiteSpace(Region) ? "page" : null)">@ExploreText.Get("Todos los destinos")</a>
+                    @foreach (var region in _regions)
+                    {
+                        <a href="@RegionHref(region.Value)" aria-current="@(IsRegion(region.Value) ? "page" : null)">@region.Label</a>
+                    }
+                </nav>
+                @if (_places is not null)
+                {
+                    <p class="explore-result-count" role="status">@ExploreText.Get(_places.Count == 1 ? "1 lugar para explorar" : "{0} lugares para explorar", _places.Count)</p>
+                }
+            </div>
+        </div>
+        <div id="destinos" class="explore-results">
+            @if (_places is null)
+            {
+                <LoadingSkeleton Kind="cards" Count="3" Label="@ExploreText.Get("Cargando lugares…")" />
+            }
+            else if (_places.Count == 0)
+            {
+                <div class="explore-empty"><h2>@ExploreText.Get("No encontramos lugares")</h2><p>@ExploreText.Get("Prueba otro nombre o elige todas las regiones.")</p><a href="@RegionHref(null, clearSearch: true)" class="btn-secondary">@ExploreText.Get("Limpiar filtros")</a></div>
+            }
+            else
+            {
+                <ExplorePlaceCard Place="@_places[0]" Featured="true" @key="_places[0].Id" />
+                @if (_places.Count > 1)
+                {
+                    <section aria-labelledby="explore-places-title" class="explore-directory">
+                        <h2 id="explore-places-title">@ExploreText.Get("Lugares para explorar")</h2>
+                        <div class="explore-grid">
+                            @foreach (var place in _places.Skip(1))
+                            {
+                                <ExplorePlaceCard Place="@place" @key="place.Id" />
+                            }
+                        </div>
+                    </section>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "search")] public string? Search { get; set; }
+    [SupplyParameterFromQuery(Name = "region")] public string? Region { get; set; }
+    private IReadOnlyList<ExplorePlace>? _places;
+    private IReadOnlyList<(string Value, string Label)> _regions = [];
+    private bool IsRegion(string value) => string.Equals(Region, value, StringComparison.OrdinalIgnoreCase);
+    private string RegionHref(string? region, bool clearSearch = false) => Microsoft.AspNetCore.WebUtilities.QueryHelpers.AddQueryString("/explorar", new Dictionary<string, string?>
+    {
+        ["search"] = clearSearch || string.IsNullOrWhiteSpace(Search) ? null : Search,
+        ["region"] = region,
+        ["lang"] = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName
+    }) + "#destinos";
+    protected override async Task OnParametersSetAsync()
+    {
+        var all = await ExploreService.GetPlacesAsync();
+        _regions = all.GroupBy(place => place.Region).Select(group => (group.Key, ExploreText.Region(group.First()))).OrderBy(item => item.Item2).ToList();
+        _places = string.IsNullOrWhiteSpace(Search) && string.IsNullOrWhiteSpace(Region) ? all : await ExploreService.GetPlacesAsync(Search, Region);
+    }
+}

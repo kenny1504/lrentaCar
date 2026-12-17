@@ -1,0 +1,171 @@
+@page "/vehiculos/{Slug}/reservar"
+@rendermode InteractiveServer
+<PageTitle>@PublicText.Get("Reservar {0}", _vehicle?.Name) · @_business.Settings.Name</PageTitle>
+<HeadContent><meta name="robots" content="noindex, nofollow" /></HeadContent>
+<div class="reservation-page">
+    <div class="content-shell py-6 sm:py-9">
+        <a href="@VehicleUrl" class="secondary-back-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14" /></svg>@PublicText.Get("Volver al vehículo")</a>
+        <header class="reservation-header">
+            <h1 @ref="_heading" tabindex="-1" class="page-heading">@StepTitle</h1>
+            @if (_receipt is null)
+            {
+                <nav aria-label="@PublicText.Get("Progreso de reserva")"><ol class="reservation-steps">
+                    @foreach (var step in new[] { (Number: 1, Label: "Tu viaje"), (Number: 2, Label: "Resumen"), (Number: 3, Label: "Tus datos") })
+                    { <li aria-current="@(_step == step.Number ? "step" : null)" class="@(_step == step.Number ? "is-current" : "")"><span>@step.Number</span>@PublicText.Get(step.Label)</li> }
+                </ol></nav>
+            }
+        </header>
+        @if (_error is not null)
+        { <div @ref="_errorElement" tabindex="-1" class="reservation-error" role="alert">@ReservationErrorText(_error)</div> }
+        @if (_loading)
+        { <PublicPageSkeleton Kind="detail" /> }
+        else if (_vehicle is not null)
+        {
+            @if (_receipt is not null)
+            {
+                <section class="reservation-panel max-w-2xl" aria-label="@PublicText.Get("Reserva registrada")">
+                    <p class="text-sm font-semibold text-success" role="status">@PublicText.Get("Tu reserva se guardó correctamente.")</p>
+                    <p class="mt-3 font-display text-3xl font-semibold">@_receipt.ReservationNumber</p>
+                    <p class="mt-4">@string.Join(" · ", new[] { _receipt.CustomerName, _receipt.Quote.VehicleName }.Where(value => !string.IsNullOrWhiteSpace(value)))</p>
+                    <p class="mt-2 text-muted">@DateText(_receipt.Quote.PickupAt) — @DateText(_receipt.Quote.ReturnAt)</p>
+                    <dl class="reservation-totals"><ReservationPaymentTotal Quote="_receipt.Quote" /></dl>
+                    <p class="mt-5 text-sm leading-relaxed text-muted">@PublicText.Get("Abrimos WhatsApp Web con el resumen preparado. Envía el mensaje para coordinar con la rentadora.")</p>
+                    <a class="btn-primary mt-5" href="@_receipt.WhatsAppUrl" rel="noreferrer">@PublicText.Get("Abrir WhatsApp Web")</a>
+                </section>
+            }
+            else
+            {
+                @if (!HasConfiguration)
+                {
+                    <div class="reservation-notice mb-6" role="status">
+                        <p class="font-semibold">@PublicText.Get("Puedes revisar tu reserva. El guardado estará disponible al configurar el contacto.")</p>
+                        <p class="mt-2">@MissingConfigurationText</p>
+                        <a href="/contacto" class="secondary-back-link mt-2">@PublicText.Get("Ver información de contacto")</a>
+                    </div>
+                }
+                <div class="reservation-grid" aria-busy="@(_busy ? "true" : "false")">
+                    <section class="reservation-panel" aria-labelledby="reservation-section">
+                        @if (_step == 1)
+                        {
+                            <h2 id="reservation-section" class="panel-heading">@PublicText.Get("Retiro y devolución")</h2>
+                            <form @onsubmit="ShowSummaryAsync" @onsubmit:preventDefault>
+                                <fieldset disabled="@_busy">
+                                    <legend class="sr-only">@PublicText.Get("Datos del viaje")</legend>
+                                    <div class="reservation-fields">
+                                        <div>
+                                            <label class="field-label" for="pickup-location">@PublicText.Get("Lugar de retiro")</label>
+                                            <select id="pickup-location" name="pickupLocation" class="field" @bind="_selection.PickupPlaceCode" aria-describedby="@(ReservationLocationCharges.RequiresAssessment(_selection.PickupPlaceCode, _selection.ReturnPlaceCode) ? "reservation-location-charge" : null)" required><ReservationPlaceOptions /></select>
+                                            @if (_selection.PickupPlaceCode != ReservationPlaces.LocalCode)
+                                            {
+                                                <div class="mt-4">
+                                                    <label class="field-label" for="pickup-address">@PublicText.Get("ReservationPickupAddressLabel")</label>
+                                                    <textarea id="pickup-address" name="pickupAddress" class="field" rows="2" maxlength="@ReservationSelection.MaximumAddressLength" autocomplete="off" aria-describedby="pickup-address-help" placeholder="@PublicText.Get(_selection.PickupPlaceCode == ReservationPlaces.AirportCode ? "ReservationAirportAddressPlaceholder" : "ReservationAddressPlaceholder")" @bind="_selection.PickupAddress"></textarea>
+                                                    <p id="pickup-address-help" class="mt-2 text-sm text-muted">@PublicText.Get("ReservationAddressHelp", ReservationSelection.MaximumAddressLength)</p>
+                                                </div>
+                                            }
+                                        </div>
+                                        <div>
+                                            <label class="field-label" for="return-location">@PublicText.Get("Lugar de devolución")</label>
+                                            <select id="return-location" name="returnLocation" class="field" @bind="_selection.ReturnPlaceCode" aria-describedby="@(ReservationLocationCharges.RequiresAssessment(_selection.PickupPlaceCode, _selection.ReturnPlaceCode) ? "reservation-location-charge" : null)" required><ReservationPlaceOptions /></select>
+                                            @if (_selection.ReturnPlaceCode != ReservationPlaces.LocalCode)
+                                            {
+                                                <div class="mt-4">
+                                                    <label class="field-label" for="return-address">@PublicText.Get("ReservationReturnAddressLabel")</label>
+                                                    <textarea id="return-address" name="returnAddress" class="field" rows="2" maxlength="@ReservationSelection.MaximumAddressLength" autocomplete="off" aria-describedby="return-address-help" placeholder="@PublicText.Get(_selection.ReturnPlaceCode == ReservationPlaces.AirportCode ? "ReservationAirportAddressPlaceholder" : "ReservationAddressPlaceholder")" @bind="_selection.ReturnAddress"></textarea>
+                                                    <p id="return-address-help" class="mt-2 text-sm text-muted">@PublicText.Get("ReservationAddressHelp", ReservationSelection.MaximumAddressLength)</p>
+                                                </div>
+                                            }
+                                        </div>
+                                        <div><label class="field-label" for="pickup-date">@PublicText.Get("Fecha de retiro")</label><input id="pickup-date" name="pickupDate" class="field" type="date" min="@DateMinimum" @bind="_selection.PickupDate" @bind:after="DatesChangedAsync" aria-describedby="vehicle-availability" required /></div>
+                                        <div><label class="field-label" for="return-date">@PublicText.Get("Fecha de devolución")</label><input id="return-date" name="returnDate" class="field" type="date" min="@_selection.PickupDate.AddDays(_business.Settings.MinimumRentalDays).ToString("yyyy-MM-dd")" @bind="_selection.ReturnDate" @bind:after="DatesChangedAsync" aria-describedby="vehicle-availability" required /></div>
+                                        <div><label class="field-label" for="rental-currency">@PublicText.Get("Moneda")</label><select id="rental-currency" name="currency" class="field" @bind="_selection.Currency">@if(_business.Settings.UsdEnabled){<option value="USD">@PublicText.Get("USD · Dólares")</option>}@if(_business.Settings.NioEnabled){<option value="NIO">@PublicText.Get("NIO · Córdobas")</option>}</select></div>
+                                        <div><label class="field-label" for="rental-period">@PublicText.Get("Modalidad")</label><select id="rental-period" name="period" class="field" @bind="_selection.Period">@if(_business.Settings.DailyRentalEnabled){<option value="day">@PublicText.Get("Por día")</option>}@if(_business.Settings.HourlyRentalEnabled){<option value="hour">@PublicText.Get("Por hora")</option>}</select></div>
+                                    </div>
+                                    <div id="vehicle-availability" class="reservation-notice mt-5" role="status" aria-live="polite" aria-atomic="true" aria-busy="@(_checkingAvailability ? "true" : "false")">
+                                        @if (_checkingAvailability)
+                                        { <p><LoadingSpinner Visible="true" />@PublicText.Get("VehicleAvailabilityChecking")</p> }
+                                        else if (_availabilityError is not null)
+                                        {
+                                            <p>@PublicText.Get(_availabilityError)</p>
+                                            <button type="button" class="btn-secondary mt-3" @onclick="CheckAvailabilityAsync" disabled="@_busy">@PublicText.Get("VehicleAvailabilityRetry")</button>
+                                        }
+                                        else if (_availability is { IsAvailable: false })
+                                        { <p class="font-semibold text-error">@PublicText.Get("VehicleUnavailableForDates")</p> }
+                                        else if (_availability is not null)
+                                        {
+                                            <p class="font-semibold text-success">@AvailabilityText</p>
+                                            <p class="mt-2">@PublicText.Get("VehicleAvailabilityRequestHelp")</p>
+                                        }
+                                        else
+                                        { <p>@PublicText.Get("VehicleAvailabilitySelectDates")</p> }
+                                    </div>
+                                    @if (ReservationLocationCharges.RequiresAssessment(_selection.PickupPlaceCode, _selection.ReturnPlaceCode))
+                                    {
+                                        <p id="reservation-location-charge" class="reservation-notice mt-5" role="status">@PublicText.Get("ReservationLocationChargeNotice")</p>
+                                    }
+                                    <div id="rental-rules" class="reservation-rules">
+                                        <p>@PublicText.Get("ReservationPlacesHelp")</p>
+                                        <p class="font-semibold">@PublicText.Get(_business.Settings.MinimumRentalDays == 1 ? "Mínimo de renta: {0} día." : "Mínimo de renta: {0} días.", _business.Settings.MinimumRentalDays)@(_selection.Period == "hour" ? PublicText.Get(" ({0} horas)", _business.Settings.MinimumRentalDays * 24) : "")</p>
+                                        <p class="mt-2">@PublicText.Get(_selection.Period == "day" ? "La renta se calcula por días completos según las fechas seleccionadas." : "La tarifa por hora se calcula sobre días completos de 24 horas.")</p>
+                                    </div>
+                                    @if (!HasRate)
+                                    { <p class="mt-4 text-sm text-error" role="status">@PublicText.Get("No hay una tarifa disponible para esta moneda y modalidad. Selecciona otra opción o contacta a la rentadora.")</p> }
+                                    <button type="submit" disabled="@(_busy || !HasRate || !HasAvailableUnits)" class="btn-primary mt-6 w-full sm:w-auto" aria-describedby="rental-rules vehicle-availability"><LoadingSpinner Visible="_busy" />@PublicText.Get(_busy ? "Calculando…" : "Ver resumen")<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></button>
+                                </fieldset>
+                            </form>
+                        }
+                        else if (_step == 2 && _quote is not null)
+                        {
+                            <h2 id="reservation-section" class="panel-heading">@PublicText.Get("Los detalles de tu viaje")</h2>
+                            <dl class="reservation-review">
+                                <div><dt>@PublicText.Get("Vehículo")</dt><dd>@_quote.VehicleName</dd></div>
+                                <div><dt>@PublicText.Get("Retiro")</dt><dd>@PublicText.Get(_quote.PickupLocationName)<span class="whitespace-pre-line">@_quote.PickupLocationAddress</span><span>@DateText(_quote.PickupAt)</span></dd></div>
+                                <div><dt>@PublicText.Get("Devolución")</dt><dd>@PublicText.Get(_quote.ReturnLocationName)<span class="whitespace-pre-line">@_quote.ReturnLocationAddress</span><span>@DateText(_quote.ReturnAt)</span></dd></div>
+                                <div><dt>@PublicText.Get("Duración")</dt><dd>@UnitsText(_quote)</dd></div>
+                                @if (_quote.MinimumRentalDays is { } minimumDays)
+                                { <div><dt>@PublicText.Get("Mínimo de renta")</dt><dd>@PublicText.Get(minimumDays == 1 ? "{0} día" : "{0} días", minimumDays)</dd></div> }
+                                <div><dt>@PublicText.Get("Tarifa")</dt><dd>@CatalogDisplay.Price(_quote.UnitPrice, _quote.Currency) @CatalogDisplay.Period(_quote.Period)</dd></div>
+                                <div><dt>@PublicText.Get("Total de renta")</dt><dd>@CatalogDisplay.Price(_quote.Total, _quote.Currency)</dd></div>
+                                <div><dt>@PublicText.Get("RentalDepositRequired")</dt><dd>@(_quote.DepositUsd is { } deposit ? CatalogDisplay.Price(deposit, "USD") : PublicText.Get("RentalDepositToConfirm"))</dd></div>
+                                <ReservationPaymentTotal Quote="_quote" />
+                            </dl>
+                            <p class="reservation-rules">@PublicText.Get("El total utiliza la tarifa registrada del vehículo. La rentadora coordinará contigo la disponibilidad y las condiciones.")</p>
+                            <div class="reservation-actions"><button class="btn-secondary" type="button" @onclick="() => GoToStep(1)">@PublicText.Get("Editar viaje")</button><button class="btn-primary" type="button" @onclick="() => GoToStep(3)">@PublicText.Get("Continuar con mis datos")</button></div>
+                        }
+                        else if (_step == 3)
+                        {
+                            <h2 id="reservation-section" class="panel-heading">@PublicText.Get("Datos personales")</h2>
+                            <p class="mb-6 text-sm text-muted">@PublicText.Get("Solo el WhatsApp es obligatorio. Los demás datos son opcionales.")</p>
+                            <EditForm EditContext="_customerContext" id="reservation-customer" FormName="reservation-customer" OnValidSubmit="SaveAsync" OnInvalidSubmit="InvalidCustomer">
+                                <DataAnnotationsValidator />
+                                <fieldset disabled="@_busy"><legend class="sr-only">@PublicText.Get("Datos del cliente")</legend>
+                                    <div class="reservation-customer-phone">
+                                        <label class="field-label" for="customer-phone">@PublicText.Get("WhatsApp") <span aria-hidden="true">*</span></label>
+                                        <PhoneInput id="customer-phone" aria-required="true" aria-describedby="customer-phone-error" name="phone" @bind-Value="_customer.MobilePhone" />
+                                        <LocalizedValidationMessages Id="customer-phone-error" For="() => _customer.MobilePhone" />
+                                    </div>
+                                    <fieldset class="reservation-optional-fields">
+                                        <legend>@PublicText.Get("Datos opcionales")</legend>
+                                        <div class="reservation-fields">
+                                            <div><label class="field-label" for="customer-first">@PublicText.Get("CustomerFirstName")</label><InputText id="customer-first" aria-describedby="customer-first-error" name="givenName" autocomplete="given-name" class="field" maxlength="100" @bind-Value="_customer.FirstName" /><LocalizedValidationMessages Id="customer-first-error" For="() => _customer.FirstName" /></div>
+                                            <div><label class="field-label" for="customer-last">@PublicText.Get("Apellidos")</label><InputText id="customer-last" aria-describedby="customer-last-error" name="familyName" autocomplete="family-name" class="field" maxlength="100" @bind-Value="_customer.LastName" /><LocalizedValidationMessages Id="customer-last-error" For="() => _customer.LastName" /></div>
+                                            <div class="sm:col-span-2"><label class="field-label" for="customer-email">@PublicText.Get("Correo electrónico")</label><InputText id="customer-email" aria-describedby="customer-email-error" name="email" autocomplete="email" type="email" spellcheck="false" class="field" maxlength="254" @bind-Value="_customer.Email" /><LocalizedValidationMessages Id="customer-email-error" For="() => _customer.Email" /></div>
+                                            <div class="sm:col-span-2"><label class="field-label" for="customer-address">@PublicText.Get("Dirección de residencia")</label><InputText id="customer-address" aria-describedby="customer-address-error" name="address" autocomplete="street-address" class="field" maxlength="500" @bind-Value="_customer.Address" /><LocalizedValidationMessages Id="customer-address-error" For="() => _customer.Address" /></div>
+                                            <div class="sm:col-span-2"><label class="field-label" for="customer-city">@PublicText.Get("Ciudad")</label><InputText id="customer-city" aria-describedby="customer-city-error" name="city" autocomplete="address-level2" class="field" maxlength="120" @bind-Value="_customer.City" /><LocalizedValidationMessages Id="customer-city-error" For="() => _customer.City" /></div>
+                                            <div class="sm:col-span-2"><label class="field-label" for="customer-notes">@PublicText.Get("Notas adicionales (opcional)")</label><InputTextArea id="customer-notes" aria-describedby="customer-notes-error" name="notes" rows="3" class="field" maxlength="2000" placeholder="@PublicText.Get("Información de vuelo o solicitudes para tu viaje…")" @bind-Value="_customer.Notes" /><LocalizedValidationMessages Id="customer-notes-error" For="() => _customer.Notes" /></div>
+                                        </div>
+                                    </fieldset>
+                                    <div class="mt-6 lg:hidden"><ReservationSummary Vehicle="_vehicle" Settings="_business.Settings" Quote="_quote" Currency="@_selection.Currency" Period="@_selection.Period" InsuranceIncluded="_business.Settings.InsuranceIncluded" Compact="true" HeadingId="reservation-mobile-summary" /></div>
+                                    <p id="reservation-save-note" class="reservation-rules">@PublicText.Get("Al guardar, registraremos la reserva y tus datos de contacto. Después se abrirá WhatsApp Web con el número y el resumen de tu reserva para que envíes el mensaje.")</p>
+                                    <div class="reservation-actions"><button class="btn-secondary" type="button" @onclick="ShowSummaryAsync">@PublicText.Get("Volver al resumen")</button><button class="btn-primary" type="submit" disabled="@(!HasConfiguration || _busy)" aria-describedby="reservation-save-note"><LoadingSpinner Visible="_busy" />@PublicText.Get(_busy ? "Guardando…" : "Guardar reserva")</button></div>
+                                </fieldset>
+                            </EditForm>
+                        }
+                    </section>
+                    <div class="@(_step == 3 ? "hidden lg:block" : "")"><ReservationSummary Vehicle="_vehicle" Settings="_business.Settings" Quote="@(_step > 1 ? _quote : null)" Currency="@_selection.Currency" Period="@_selection.Period" InsuranceIncluded="_business.Settings.InsuranceIncluded" /></div>
+                </div>
+            }
+        }
+        <span class="sr-only" role="status" aria-live="polite">@(_busy ? PublicText.Get("Procesando tu reserva. Espera un momento.") : "")</span>
+    </div>
+</div>

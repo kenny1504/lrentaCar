@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Puerto Salvador Allende y malecón — Explorar | L Rent A Car</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans", "sans-serif"],
+            "headline": ["Archivo", "sans-serif"],
+            "body": ["Public Sans", "sans-serif"],
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+    }
+    .font-headline {
+      font-family: 'Archivo', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .carousel-transition {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-zinc-900 antialiased flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="bg-zinc-950 text-white w-full sticky top-0 z-50">
+<div class="flex justify-between items-center w-full max-w-[1280px] mx-auto px-6 py-3.5">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2.5 text-xl font-headline font-bold tracking-tight text-white hover:opacity-90 transition-opacity duration-150" href="#">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-zinc-950 font-headline font-bold text-lg leading-none">L</span>
+<span>L Rent A Car</span>
+</a>
+<!-- Desktop Navigation -->
+<nav class="hidden md:flex items-center gap-7 text-sm font-medium">
+<a class="text-zinc-300 hover:text-primary transition-colors duration-150" href="#">Inicio</a>
+<a class="text-zinc-300 hover:text-primary transition-colors duration-150" href="#">Catálogo</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1" href="#">EXPLORAR</a>
+<a class="text-zinc-300 hover:text-primary transition-colors duration-150" href="#">Ubicaciones</a>
+<a class="text-zinc-300 hover:text-primary transition-colors duration-150" href="#">Contacto</a>
+</nav>
+<!-- Language Selector & Mobile Menu Button -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 text-xs font-semibold tracking-wide">
+<button class="text-primary px-1.5 py-0.5 rounded" type="button">ES</button>
+<span class="text-zinc-600">/</span>
+<button class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded transition-colors duration-150" type="button">EN</button>
+</div>
+<button aria-label="Abrir menú" class="md:hidden text-zinc-300 hover:text-primary p-1" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden md:hidden bg-zinc-900 px-6 py-4 space-y-3 text-sm font-medium" id="mobile-menu">
+<a class="block text-zinc-300 hover:text-primary" href="#">Inicio</a>
+<a class="block text-zinc-300 hover:text-primary" href="#">Catálogo</a>
+<a class="block text-primary font-bold" href="#">EXPLORAR</a>
+<a class="block text-zinc-300 hover:text-primary" href="#">Ubicaciones</a>
+<a class="block text-zinc-300 hover:text-primary" href="#">Contacto</a>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 bg-white">
+<article class="max-w-[1280px] mx-auto px-6 py-8 md:py-10">
+<!-- 1. Compact Editorial Header -->
+<div class="mb-5">
+<a class="inline-flex items-center gap-2 text-sm font-medium text-zinc-600 hover:text-zinc-950 transition-colors duration-150 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" href="#">
+<span class="material-symbols-outlined text-base transition-transform duration-150 group-hover:-translate-x-0.5">arrow_back</span>
+<span>Volver a Explorar</span>
+</a>
+</div>
+<header class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-end mb-8">
+<div class="lg:col-span-7">
+<div class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-zinc-600 mb-2">
+<span class="material-symbols-outlined text-sm text-zinc-500">location_on</span>
+<span>Managua</span>
+</div>
+<h1 class="font-headline text-3xl sm:text-4xl md:text-5xl font-bold text-zinc-950 tracking-tight leading-[1.08]">
+          Puerto Salvador Allende y malecón
+        </h1>
+</div>
+<div class="lg:col-span-5">
+<p class="text-base md:text-lg text-zinc-600 leading-relaxed">
+          Un paseo junto al Xolotlán para descubrir el paisaje de la capital, su gastronomía y los colores del atardecer.
+        </p>
+</div>
+</header>
+<!-- 2. Cinematic Interactive Photographic Carousel -->
+<section aria-label="Galería fotográfica de Puerto Salvador Allende" class="mb-12" id="photo-carousel">
+<div class="relative w-full aspect-[16/9] md:aspect-[21/9] rounded-xl overflow-hidden bg-zinc-900 group">
+<img alt="Paseo costero de Puerto Salvador Allende frente al Lago Xolotlán, Managua." class="w-full h-full object-cover carousel-transition transition-opacity duration-300" id="carousel-main-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTLnLZztY61ZF0YXZ0A4HM9rwoXFvVYK_Dw9PgyvqnmC1dNA0M0IWceDT-0kr7ardWTIatEWiA_2rp-ti8s649vX5M57_BbDk7bheBYkoP83UyF3UPjkNCqF2OXlOxk0zR8ZOSb5nEwo1qcsC-lxXunxU-CkW_ITHC2K9RkXe-RnfLRdlhm7BeQVOkQG4j-KW7c2zabMEyg_725umRY_rryB5Jvjq4ebBFelLN8Y_puGkwmdExfirppkFSr8BUbak"/>
+<!-- Subtle bottom gradient for controls readability -->
+<div class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+<!-- Previous / Next Circular Overlay Controls -->
+<button aria-label="Fotografía anterior" class="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-zinc-950/75 text-white hover:bg-primary hover:text-zinc-950 flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="carousel-prev" type="button">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+<button aria-label="Siguiente fotografía" class="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-zinc-950/75 text-white hover:bg-primary hover:text-zinc-950 flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="carousel-next" type="button">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+<!-- Bottom Bar: Counter & Fullscreen Action -->
+<div class="absolute inset-x-4 bottom-4 flex items-center justify-between">
+<span class="inline-flex items-center px-2.5 py-1 rounded bg-zinc-950/80 text-white text-xs font-semibold tracking-wide" id="carousel-counter">
+            1 / 3
+          </span>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-zinc-950/80 hover:bg-zinc-950 text-white text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="carousel-fullscreen-btn" type="button">
+<span class="material-symbols-outlined text-sm">open_in_full</span>
+<span>Ver fotografía completa</span>
+</button>
+</div>
+</div>
+<!-- Thumbnails + Active Photo Metadata -->
+<div class="mt-4 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+<!-- 3 Thumbnails -->
+<div aria-label="Miniaturas de la galería" class="lg:col-span-5 grid grid-cols-3 gap-3" role="tablist">
+<button aria-label="Ver fotografía 1" aria-selected="true" class="carousel-thumb relative aspect-[16/10] rounded-lg overflow-hidden border-2 border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" data-index="0" role="tab" type="button">
+<img alt="Miniatura 1: Paseo costero de Puerto Salvador Allende" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTLnLZztY61ZF0YXZ0A4HM9rwoXFvVYK_Dw9PgyvqnmC1dNA0M0IWceDT-0kr7ardWTIatEWiA_2rp-ti8s649vX5M57_BbDk7bheBYkoP83UyF3UPjkNCqF2OXlOxk0zR8ZOSb5nEwo1qcsC-lxXunxU-CkW_ITHC2K9RkXe-RnfLRdlhm7BeQVOkQG4j-KW7c2zabMEyg_725umRY_rryB5Jvjq4ebBFelLN8Y_puGkwmdExfirppkFSr8BUbak"/>
+</button>
+<button aria-label="Ver fotografía 2" aria-selected="false" class="carousel-thumb relative aspect-[16/10] rounded-lg overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" data-index="1" role="tab" type="button">
+<img alt="Miniatura 2: Terrazas y restaurantes frente al Lago Xolotlán" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBR00Qj9QV9cssL4Kedy6BQQAw7LyxMc5Naba58Ji5bXUjrII4A2pwxAP5HJ29JFP0RQnGg-A6NFRydN5QsdEiegEURN6lYzFgVwO0dVLxIFmXfthOAeJJniLtT7zmdR-AMMp59YrzjZcLBw592PBHm17FBxzqD8tOTi4qN9TG6HPRKbB2hSCjhSL3MMAV3S4XLET47ZK_N9tFoyTbmS_3Z4QPCLT7-ggad6lOP54fHk_MV_RgL97bDfdfdRvx5CCY"/>
+</button>
+<button aria-label="Ver fotografía 3" aria-selected="false" class="carousel-thumb relative aspect-[16/10] rounded-lg overflow-hidden border-2 border-transparent opacity-70 hover:opacity-100 transition-opacity duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" data-index="2" role="tab" type="button">
+<img alt="Miniatura 3: Muelle de embarque en Puerto Salvador Allende" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPZRODT8WdsYbnGoQ2pzXUyiwd-wlIBl-4JnzxWpTIXAgBh9nDl4upAUkshHka81cmtWWyOoGjoetUIT2EgM0ysOD-fyOfNBJF4tmkTZypY2CiEO678s2PNVnqQowmaQct6rQQmFQ_AUDxhRmYFNh3EfdlYs3Nn0NqmLnGAK-bPAg1CW1otuy9uT7nlB23hlxU_D8kfx2uxpMXj5qNvrNTUJg4jwm9wvKuBG6sc0OHiLdF1u8gBCOYQ1WtdzbMiDk"/>
+</button>
+</div>
+<!-- Active Photo Caption & Attribution -->
+<div class="lg:col-span-7 flex flex-col justify-center text-sm text-zinc-600 lg:pl-2">
+<p class="font-medium text-zinc-900 mb-1" id="carousel-caption">
+            Paseo costero de Puerto Salvador Allende frente al Lago Xolotlán, Managua.
+          </p>
+<p class="text-xs text-zinc-500" id="carousel-meta">
+            Autor: Archivo L Rent A Car · Licencia: Uso editorial · Fuente: Colección Nicaragua
+          </p>
+</div>
+</div>
+</section>
+<!-- 3. Two-Column Editorial Section -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+<!-- Left Column: Readable Article Prose -->
+<div class="lg:col-span-7 space-y-5 text-base md:text-[17px] text-zinc-700 leading-relaxed">
+<h2 class="font-headline text-2xl md:text-3xl font-bold text-zinc-950 tracking-tight mb-2">
+          Conoce el lugar
+        </h2>
+<p>
+          Ubicado en la costa sur del Lago Xolotlán, Puerto Salvador Allende se ha consolidado como uno de los principales puntos de encuentro urbano y recreativo de Managua. Su trazado amplio y peatonal invita a recorrer la orilla del lago con calma, lejos del ritmo acelerado de las avenidas principales de la capital.
+        </p>
+<p>
+          El complejo integra áreas verdes, plazas abiertas y muelles desde donde es posible apreciar la extensión del lago y, en días despejados, la silueta característica del volcán Momotombo en el horizonte. Durante la tarde, la brisa lacustre suaviza la temperatura y convierte el malecón en un espacio ideal para caminar en familia o con amigos.
+        </p>
+<p>
+          A lo largo del recorrido conviven restaurantes de cocina nacional e internacional, cafeterías y quioscos de comida tradicional, lo que permite adaptar la visita tanto a una caminata breve al caer el sol como a una velada completa frente al agua.
+        </p>
+</div>
+<!-- Right Column: Compact Dark #151515 "Qué hacer" Panel -->
+<aside class="lg:col-span-5 bg-[#151515] text-white rounded-xl p-6 md:p-8">
+<div class="flex items-center gap-3 mb-6">
+<span class="w-1.5 h-6 bg-primary rounded-full"></span>
+<h2 class="font-headline text-2xl font-bold tracking-tight text-white">
+            Qué hacer
+          </h2>
+</div>
+<ol class="space-y-4">
+<li class="flex items-start gap-3.5 pb-4 border-b border-zinc-800">
+<span class="font-headline font-bold text-lg text-primary leading-none mt-0.5">01</span>
+<span class="text-sm md:text-base text-zinc-200 leading-snug">Caminar por el malecón y observar el lago</span>
+</li>
+<li class="flex items-start gap-3.5 pb-4 border-b border-zinc-800">
+<span class="font-headline font-bold text-lg text-primary leading-none mt-0.5">02</span>
+<span class="text-sm md:text-base text-zinc-200 leading-snug">Fotografiar el paisaje al atardecer</span>
+</li>
+<li class="flex items-start gap-3.5 pb-4 border-b border-zinc-800">
+<span class="font-headline font-bold text-lg text-primary leading-none mt-0.5">03</span>
+<span class="text-sm md:text-base text-zinc-200 leading-snug">Probar la gastronomía del sector</span>
+</li>
+<li class="flex items-start gap-3.5">
+<span class="font-headline font-bold text-lg text-primary leading-none mt-0.5">04</span>
+<span class="text-sm md:text-base text-zinc-200 leading-snug">Consultar paseos en embarcación con operadores locales</span>
+</li>
+</ol>
+</aside>
+</section>
+</article>
+</main>
+<!-- Lightbox Modal for "Ver fotografía completa" -->
+<div aria-hidden="true" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4" id="photo-lightbox" role="dialog">
+<button aria-label="Cerrar vista completa" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-zinc-900 text-white hover:bg-primary hover:text-zinc-950 flex items-center justify-center transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="lightbox-close" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+<img alt="" class="max-w-full max-h-[88vh] object-contain rounded-lg" id="lightbox-img" src=""/>
+</div>
+<!-- Compact Dark Footer -->
+<footer class="bg-zinc-950 text-zinc-400 w-full">
+<div class="flex flex-col md:flex-row justify-between items-center w-full max-w-[1280px] mx-auto px-6 py-5 gap-4 text-sm">
+<div class="flex items-center gap-3">
+<span class="font-headline font-bold text-base text-white">L Rent A Car</span>
+<span class="text-zinc-600">·</span>
+<span>Nicaragua</span>
+</div>
+<nav class="flex flex-wrap justify-center items-center gap-6">
+<a class="hover:text-white transition-colors duration-150" href="#">Inicio</a>
+<a class="hover:text-white transition-colors duration-150" href="#">Catálogo</a>
+<a class="text-primary font-medium" href="#">Explorar</a>
+<a class="hover:text-white transition-colors duration-150" href="#">Ubicaciones</a>
+<a class="hover:text-white transition-colors duration-150" href="#">Contacto</a>
+</nav>
+<p class="text-xs text-zinc-500">
+        © 2026 L Rent A Car. Todos los derechos reservados.
+      </p>
+</div>
+</footer>
+<script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    const slides = [
+      {
+        src: "https://lh3.googleusercontent.com/aida-public/AB6AXuBTLnLZztY61ZF0YXZ0A4HM9rwoXFvVYK_Dw9PgyvqnmC1dNA0M0IWceDT-0kr7ardWTIatEWiA_2rp-ti8s649vX5M57_BbDk7bheBYkoP83UyF3UPjkNCqF2OXlOxk0zR8ZOSb5nEwo1qcsC-lxXunxU-CkW_ITHC2K9RkXe-RnfLRdlhm7BeQVOkQG4j-KW7c2zabMEyg_725umRY_rryB5Jvjq4ebBFelLN8Y_puGkwmdExfirppkFSr8BUbak",
+        caption: "Paseo costero de Puerto Salvador Allende frente al Lago Xolotlán, Managua.",
+        meta: "Autor: Archivo L Rent A Car · Licencia: Uso editorial · Fuente: Colección Nicaragua"
+      },
+      {
+        src: "https://lh3.googleusercontent.com/aida-public/AB6AXuBR00Qj9QV9cssL4Kedy6BQQAw7LyxMc5Naba58Ji5bXUjrII4A2pwxAP5HJ29JFP0RQnGg-A6NFRydN5QsdEiegEURN6lYzFgVwO0dVLxIFmXfthOAeJJniLtT7zmdR-AMMp59YrzjZcLBw592PBHm17FBxzqD8tOTi4qN9TG6HPRKbB2hSCjhSL3MMAV3S4XLET47ZK_N9tFoyTbmS_3Z4QPCLT7-ggad6lOP54fHk_MV_RgL97bDfdfdRvx5CCY",
+        caption: "Terrazas y restaurantes con vista al Lago Xolotlán al caer la tarde.",
+        meta: "Autor: Archivo L Rent A Car · Licencia: Uso editorial · Fuente: Colección Nicaragua"
+      },
+      {
+        src: "https://lh3.googleusercontent.com/aida-public/AB6AXuCPZRODT8WdsYbnGoQ2pzXUyiwd-wlIBl-4JnzxWpTIXAgBh9nDl4upAUkshHka81cmtWWyOoGjoetUIT2EgM0ysOD-fyOfNBJF4tmkTZypY2CiEO678s2PNVnqQowmaQct6rQQmFQ_AUDxhRmYFNh3EfdlYs3Nn0NqmLnGAK-bPAg1CW1otuy9uT7nlB23hlxU_D8kfx2uxpMXj5qNvrNTUJg4jwm9wvKuBG6sc0OHiLdF1u8gBCOYQ1WtdzbMiDk",
+        caption: "Muelle de embarque para recorridos lacustres en Puerto Salvador Allende.",
+        meta: "Autor: Archivo L Rent A Car · Licencia: Uso editorial · Fuente: Colección Nicaragua"
+      }
+    ];
+
+    let currentIndex = 0;
+    const mainImg = document.getElementById('carousel-main-img');
+    const counterEl = document.getElementById('carousel-counter');
+    const captionEl = document.getElementById('carousel-caption');
+    const metaEl = document.getElementById('carousel-meta');
+    const thumbs = document.querySelectorAll('.carousel-thumb');
+    const prevBtn = document.getElementById('carousel-prev');
+    const nextBtn = document.getElementById('carousel-next');
+    const fullscreenBtn = document.getElementById('carousel-fullscreen-btn');
+    const lightbox = document.getElementById('photo-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    function updateSlide(index) {
+      currentIndex = (index + slides.length) % slides.length;
+      const slide = slides[currentIndex];
+      mainImg.src = slide.src;
+      mainImg.alt = slide.caption;
+      counterEl.textContent = `${currentIndex + 1} / ${slides.length}`;
+      captionEl.textContent = slide.caption;
+      metaEl.textContent = slide.meta;
+
+      thumbs.forEach((thumb, i) => {
+        const isSelected = i === currentIndex;
+        thumb.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        if (isSelected) {
+          thumb.classList.add('border-primary', 'opacity-100');
+          thumb.classList.remove('border-transparent', 'opacity-70');
+        } else {
+          thumb.classList.remove('border-primary', 'opacity-100');
+          thumb.classList.add('border-transparent', 'opacity-70');
+        }
+      });
+    }
+
+    prevBtn.addEventListener('click', () => updateSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => updateSlide(currentIndex + 1));
+
+    thumbs.forEach((thumb) => {
+      thumb.addEventListener('click', () => {
+        const idx = parseInt(thumb.getAttribute('data-index'), 10);
+        updateSlide(idx);
+      });
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) {
+        lightbox.classList.add('hidden');
+        lightbox.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        updateSlide(currentIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        updateSlide(currentIndex + 1);
+      }
+    });
+
+    fullscreenBtn.addEventListener('click', () => {
+      lightboxImg.src = slides[currentIndex].src;
+      lightboxImg.alt = slides[currentIndex].caption;
+      lightbox.classList.remove('hidden');
+      lightbox.setAttribute('aria-hidden', 'false');
+    });
+
+    lightboxClose.addEventListener('click', () => {
+      lightbox.classList.add('hidden');
+      lightbox.setAttribute('aria-hidden', 'true');
+    });
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.add('hidden');
+        lightbox.setAttribute('aria-hidden', 'true');
+      }
+    });
+  </script>
+</body></html>

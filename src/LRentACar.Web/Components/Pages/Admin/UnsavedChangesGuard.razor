@@ -1,23 +1,38 @@
-@implements IDisposable
+@implements IAsyncDisposable
 @inject NavigationManager Navigation
+@inject IJSRuntime JS
 
-<NavigationLock ConfirmExternalNavigation="@_dirty" OnBeforeInternalNavigation="BeforeNavigation" />
-@if (_blocked)
-{
-    <div role="alert" class="mb-5 rounded-lg border border-amber-200 bg-amber-50 p-4">
-        <p class="text-sm text-amber-950">Tienes cambios sin guardar. ¿Deseas salir y descartarlos?</p>
-        <div class="mt-3 flex flex-wrap gap-3">
-            <button type="button" class="btn-secondary" @onclick="KeepEditing">Seguir editando</button>
-            <button type="button" class="btn-dark" @onclick="LeaveWithoutSaving">Salir sin guardar</button>
-        </div>
-    </div>
-}
+<span @ref="_anchor" hidden aria-hidden="true"></span>
+@if (HandlesNavigation)
+{<NavigationLock ConfirmExternalNavigation="@HasChanges" OnBeforeInternalNavigation="BeforeNavigation" />}
+<ConfirmationDialog IsOpen="_blocked" Title="¿Descartar los cambios sin guardar?" Message="Los cambios pendientes de este formulario se perderán. Puedes seguir editando para conservarlos." ConfirmText="Descartar cambios" CancelText="Seguir editando" OnConfirm="DiscardAsync" OnCancel="KeepEditing" ReturnFocus="ReturnFocus" />
 
 @code {
     [CascadingParameter] public EditContext? EditContext { get; set; }
+    [Parameter] public EventCallback<bool> OnDirtyChanged { get; set; }
+    [Parameter] public ElementReference? ReturnFocus { get; set; }
+    [Parameter] public Func<string, bool>? KeepsChanges { get; set; }
+    [Parameter] public bool HandlesNavigation { get; set; } = true;
+    [Parameter] public bool AdditionalChanges { get; set; }
+    public bool HasChanges => !_discarding && (_dirty || AdditionalChanges);
     private EditContext? _observed;
-    private bool _dirty, _blocked;
-    private string? _pendingTarget;
+    private bool _dirty, _blocked, _discarding;
+    private Func<Task>? _pendingAction;
+    private ElementReference _anchor;
+    private IJSObjectReference? _module, _controller;
+    private DotNetObjectReference<UnsavedChangesGuard>? _reference;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!HandlesNavigation) return;
+        if (_controller is null)
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/unsaved-changes.js");
+            _reference = DotNetObjectReference.Create(this);
+            _controller = await _module.InvokeAsync<IJSObjectReference>("create", _anchor, _reference);
+        }
+        await _controller.InvokeVoidAsync("sync", _blocked);
+    }
 
     protected override void OnParametersSet()
     {
@@ -25,44 +40,94 @@
         if (_observed is not null) _observed.OnFieldChanged -= FieldChanged;
         _observed = EditContext;
         if (_observed is not null) _observed.OnFieldChanged += FieldChanged;
-        _dirty = _blocked = false;
+        _dirty = _blocked = _discarding = false;
+        _pendingAction = null;
     }
 
     private void FieldChanged(object? sender, FieldChangedEventArgs args)
     {
+        _discarding = false;
+        if (_dirty) return;
         _dirty = true;
+        _ = OnDirtyChanged.InvokeAsync(true);
         StateHasChanged();
     }
 
     private Task BeforeNavigation(LocationChangingContext context)
     {
-        if (_dirty)
+        if (HasChanges && !AdditionalChanges && KeepsChanges?.Invoke(context.TargetLocation) == true) { Reset(); return Task.CompletedTask; }
+        var current = new Uri(Navigation.Uri);
+        var targetUri = Navigation.ToAbsoluteUri(context.TargetLocation);
+        if (Uri.Compare(current, targetUri, UriComponents.SchemeAndServer | UriComponents.PathAndQuery, UriFormat.SafeUnescaped, StringComparison.OrdinalIgnoreCase) == 0)
+            return Task.CompletedTask;
+        if (HasChanges)
         {
             context.PreventNavigation();
-            _pendingTarget = context.TargetLocation;
+            if (_blocked) return Task.CompletedTask;
+            var target = context.TargetLocation;
+            _pendingAction = () => { Navigation.NavigateTo(target, forceLoad: true); return Task.CompletedTask; };
             _blocked = true;
             StateHasChanged();
         }
         return Task.CompletedTask;
     }
 
-    public void Reset()
+    [JSInvokable]
+    public Task RequestBrowserNavigation(string target) => InvokeAsync(() =>
     {
+        if (_blocked || !Uri.TryCreate(target, UriKind.Absolute, out var destination) ||
+            (destination.Scheme != Uri.UriSchemeHttp && destination.Scheme != Uri.UriSchemeHttps)) return;
+        if (HasChanges && !AdditionalChanges && KeepsChanges?.Invoke(target) == true) { Reset(); Navigation.NavigateTo(destination.AbsoluteUri, forceLoad: true); return; }
+        if (!HasChanges) { Navigation.NavigateTo(destination.AbsoluteUri, forceLoad: true); return; }
+        _pendingAction = () => { Navigation.NavigateTo(destination.AbsoluteUri, forceLoad: true); return Task.CompletedTask; };
+        _blocked = true;
+        StateHasChanged();
+    });
+
+    public void Reset() => ResetChanges(false);
+
+    private void ResetChanges(bool discarding)
+    {
+        _discarding = discarding;
         _dirty = _blocked = false;
-        _pendingTarget = null;
+        _pendingAction = null;
+        _observed?.MarkAsUnmodified();
+        _ = OnDirtyChanged.InvokeAsync(false);
         StateHasChanged();
     }
 
-    private void KeepEditing() => _blocked = false;
-    private void LeaveWithoutSaving()
+    public Task RunWhenCleanAsync(Action action) => RunWhenCleanAsync(() => { action(); return Task.CompletedTask; });
+
+    public Task RunWhenCleanAsync(Func<Task> action)
     {
-        var target = _pendingTarget;
-        Reset();
-        if (target is not null) Navigation.NavigateTo(target);
+        if (!_dirty) return action();
+        _pendingAction = action;
+        _blocked = true;
+        StateHasChanged();
+        return Task.CompletedTask;
     }
 
-    public void Dispose()
+    private void KeepEditing() { _blocked = false; _pendingAction = null; }
+    private async Task DiscardAsync()
+    {
+        var action = _pendingAction;
+        ResetChanges(true);
+        if (action is not null) await action();
+    }
+
+    public async ValueTask DisposeAsync()
     {
         if (_observed is not null) _observed.OnFieldChanged -= FieldChanged;
+        try
+        {
+            if (_controller is not null)
+            {
+                await _controller.InvokeVoidAsync("dispose");
+                await _controller.DisposeAsync();
+            }
+            if (_module is not null) await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+        finally { _reference?.Dispose(); }
     }
 }

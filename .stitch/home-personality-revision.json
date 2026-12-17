@@ -1,0 +1,78 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "L Rent A Car · Showroom · Aprobado",
+                "theme": {
+                  "bodyFont": "PUBLIC_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#f4e500",
+                  "labelFont": "PUBLIC_SANS",
+                  "overrideNeutralColor": "#4f5963",
+                  "overridePrimaryColor": "#f4e500",
+                  "overrideSecondaryColor": "#151515",
+                  "roundness": "ROUND_EIGHT"
+                }
+              },
+              "name": "assets/5541116542023207994",
+              "version": "1"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "HatterAgent",
+            "height": "6428",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/e859a54cff7849ce8a72672e85b35705:download",
+              "mimeType": "text/html",
+              "name": "projects/10043224681305327462/files/e859a54cff7849ce8a72672e85b35705"
+            },
+            "id": "22e21c42b7404f33a26d38a1e03d86b3",
+            "name": "projects/10043224681305327462/screens/22e21c42b7404f33a26d38a1e03d86b3",
+            "prompt": "Redesign ONLY this Home screen ({{DATA:SCREEN:SCREEN_5}}) with a distinctive automotive editorial composition using the approved #151515 black, #F4E500 yellow, and #FFFFFF white palette, and typography: Barlow Condensed for the hero headline and giant \"13\", Archivo for section headings, and Public Sans for UI controls and body text.\n\n1. HEADER: Keep the existing compact 65px dark header unchanged (L Rent A Car logo, Inicio, Catálogo, EXPLORAR, Contacto, ES/EN, WhatsApp).\n\n2. HERO (Open Automotive Stage):\n- Full-width dark atmosphere (#151515) with the existing Managua Palacio Nacional photo faintly blended behind on the right.\n- On the right: the original authentic red Toyota cutout large and prominent, completely open with NO enclosing rectangle, border, card, or caption strip.\n- On the left: original L Rent A Car logo, concise heading \"Tu auto ideal te espera aquí.\" in bold Barlow Condensed, short subtitle \"Alquila y conduce con libertad. Tu viaje, a tu ritmo.\", and two CTAs (\"Explorar la flota\" in #F4E500, \"Ver condiciones\" secondary). NO repeated three-benefit icon row.\n- Keep the useful floating catalogue filter dock touching/under the hero edge (\"¿Cómo quieres moverte?\", Categoría, Moneda USD/NIO, Período Por día/Por hora, and \"Ver vehículos\" CTA).\n\n3. FLEET DISCOVERY (\"Una opción para cada viaje.\"):\n- FOUR sculpted raised white cards with soft layered shadows and a deliberate visual podium under authentic car images, generous car scale, small real category capsule, vehicle name, confirmed passenger/transmission facts, and a confident dark (#151515) full-width \"Ver vehículo\" button. No flat thin-border cards, no fake prices, stock, or reviews.\n- Exact 4 vehicles:\n  1) Sedán — Suzuki Alto (5 pasajeros · Mecánica)\n  2) Compacto — Suzuki Swift (5 pasajeros · Mecánica)\n  3) 4x4 — Toyota Hilux (5 pasajeros · Mecánica)\n  4) Microbús — Chevrolet N400 (not Hiace) (8 pasajeros · Mecánica)\n\n4. EXPRESSIVE BRAND STORY SECTION (Replace the entire Christmas-logo + numbered-conditions block):\n- Left: Oversized typographic \"13\" in giant Barlow Condensed with \"años\" subordinate, using crisp black (#151515) and yellow (#F4E500) contrast. No giant logo tile or seasonal artwork.\n- Right: Short headline \"13 años acompañando tus viajes.\", one short authentic story paragraph about L Rent A Car in Nicaragua (no claims about customers, awards, guarantees, dates, or 24/7), and smaller supporting social links (Instagram @l.rent.a.car.nic, Facebook L Rent A Car Nic, TikTok @l.rent.a.car.nic).\n- Directly below: A compact horizontal rental-terms strip with Mínimo según vehículo, Depósito en USD por vehículo (por separado), Seguro incluido (según configuración), and one \"Consultar condiciones →\" link.\n\n5. DESTINATIONS, CONTACT & FOOTER:\n- Keep the three authentic editorial guide destinations (Granada, San Juan del Sur, Ometepe) with \"Explorar Nicaragua →\", reducing repeated explanatory paragraphs and page weight.\n- Keep the compact \"Estamos en Managua.\" (\"Oficina Principal · Managua, Nicaragua\", \"Ir a Contacto →\") band and the existing dark footer (\"Tu próximo viaje empieza aquí.\").",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/5dd9b6deb04b4f518f522c288e714bd7:download",
+              "name": "projects/10043224681305327462/files/5dd9b6deb04b4f518f522c288e714bd7"
+            },
+            "theme": {
+              "bodyFont": "PUBLIC_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#f4e500",
+              "labelFont": "PUBLIC_SANS",
+              "overrideNeutralColor": "#4f5963",
+              "overridePrimaryColor": "#f4e500",
+              "overrideSecondaryColor": "#151515",
+              "roundness": "ROUND_EIGHT"
+            },
+            "title": "L Rent A Car — Inicio (Editorial Automotriz · 13 Años)",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "He rediseñado la página de inicio en **L Rent A Car — Inicio (Editorial Automotriz · 13 Años)** (`L Rent A Car — Inicio (Editorial Automotriz · 13 Años)`) manteniendo el encabezado compacto de 65px, la paleta aprobada (`#151515`, `#F4E500`, `#FFFFFF`) y la combinación tipográfica (**Barlow Condensed** para el hero y el «13» monumental, **Archivo** para encabezados de sección y **Public Sans** para controles y lectura):\n\n- **Hero con escenario automotriz abierto**: Se eliminó el marco/tarjeta del vehículo y la franja de pie de foto; el recorte del Toyota rojo se integra directamente sobre la atmósfera oscura (`#151515`) con el Palacio Nacional suavemente fundido al fondo. A la izquierda se mantiene el titular **«Tu auto ideal te espera aquí.»**, los dos CTA principales y el dock flotante de filtros (`¿Cómo quieres moverte?`), sin la fila repetida de tres beneficios.\n- **Flota destacada («Una opción para cada viaje.»)**: Cuatro tarjetas blancas esculpidas con sombras suaves en capas, podio visual para cada vehículo, cápsula de categoría, datos confirmados de pasajeros y transmisión, y botón oscuro de ancho completo **«Ver vehículo»** para **Suzuki Alto**, **Suzuki Swift**, **Toyota Hilux** y **Chevrolet N400** (reemplazando a Hiace).\n- **Historia de marca («13 años»)**: Se reemplazó el bloque anterior por un «13» tipográfico de gran escala con «años» subordinado en contraste negro/amarillo, acompañado por el titular **«13 años acompañando tus viajes.»**, un relato breve y auténtico de L Rent A Car en Nicaragua y los enlaces a redes sociales como apoyo. Debajo se ubica una franja horizontal compacta con las condiciones (`Mínimo según vehículo`, `Depósito en USD por vehículo`, `Seguro incluido` y `Consultar condiciones →`).\n- **Destinos, contacto y cierre**: Se conservan los tres destinos de la guía (**Granada**, **San Juan del Sur** y **Ometepe**) con menor carga de texto, la banda de **«Estamos en Managua.»** y el pie de página oscuro.\n\n### Sugerencias de adaptación responsiva (móvil 390px)\n- Apilar el hero en una columna colocando el titular y los CTA arriba y el vehículo abierto debajo, manteniendo el dock de filtros inmediatamente accesible.\n- Mostrar las 4 tarjetas de flota en columna única (o carrusel horizontal con *snap*) conservando el podio y el botón oscuro de ancho completo.\n- En la sección de **13 años**, centrar o alinear a la izquierda el «13 años» sobre el relato y apilar la franja de condiciones en una lista compacta de 1 columna antes de los destinos."
+    },
+    {
+      "suggestion": "Crear la versión móvil (390px) de este inicio"
+    },
+    {
+      "suggestion": "Ajustar el tamaño o contraste del «13 años»"
+    },
+    {
+      "suggestion": "Refinar las tarjetas de flota o destinos"
+    }
+  ],
+  "projectId": "10043224681305327462",
+  "sessionId": "18169290002556275055"
+}

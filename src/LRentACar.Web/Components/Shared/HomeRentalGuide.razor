@@ -1,0 +1,44 @@
+<section class="home-story-band" aria-labelledby="home-story-title">
+    <div class="content-shell home-section">
+        <div class="home-story-grid">
+            <div class="home-story-anniversary" aria-hidden="true">
+                <span class="home-story-number">@YearsInBusiness</span>
+                <span class="home-story-years">@HomeText.Get(YearsInBusiness == 1 ? "StoryYear" : "StoryYears")</span>
+            </div>
+            <div class="home-story-copy">
+                <h2 id="home-story-title">@HomeText.Get(YearsInBusiness == 1 ? "StoryTitleSingular" : "StoryTitle", YearsInBusiness)</h2>
+                <p class="home-story-description">@HomeText.Get("StoryDescription")</p>
+                @if (Content.SocialLinks.Count > 0)
+                {
+                    <nav class="home-story-profiles" aria-label="@HomeText.Get("SocialProfiles")">
+                        @foreach (var profile in Content.SocialLinks)
+                        {
+                            <a href="@profile.Url" target="_blank" rel="noopener noreferrer"><span>@profile.Platform</span><ArrowIcon /></a>
+                        }
+                    </nav>
+                }
+            </div>
+        </div>
+        <div id="condiciones" class="home-story-terms" aria-labelledby="home-terms-title">
+            <h3 id="home-terms-title" class="sr-only">@HomeText.Get("TermsTitle")</h3>
+            <dl>
+                <div><dt>@HomeText.Get(MinimumRentalDays == 1 ? "MinimumTitleSingular" : "MinimumTitle", MinimumRentalDays)</dt><dd>@HomeText.Get("MinimumDescription")</dd></div>
+                <div><dt>@HomeText.Get("DepositBenefit")</dt><dd>@HomeText.Get("DepositDescription")</dd></div>
+                <div>
+                    <dt>@HomeText.Get(Content.Settings.InsuranceIncluded ? "InsuranceTitle" : "InsuranceConfirmTitle")</dt>
+                    <dd>@HomeText.Get(Content.Settings.InsuranceIncluded ? "InsuranceDescription" : "InsuranceConfirmDescription")</dd>
+                </div>
+            </dl>
+            <a href="@(WhatsAppUrl ?? "/contacto")" class="home-story-contact" target="@(WhatsAppUrl is null ? null : "_blank")" rel="@(WhatsAppUrl is null ? null : "noopener noreferrer")">@HomeText.Get("ConsultConditions") <ArrowIcon /></a>
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public BusinessContent Content { get; set; } = default!;
+    [Parameter] public IReadOnlyList<Vehicle> Vehicles { get; set; } = [];
+
+    private int MinimumRentalDays => Content.Settings.MinimumRentalDays;
+    private int YearsInBusiness => Content.Settings.CurrentYearsInBusiness;
+    private string? WhatsAppUrl => CatalogDisplay.WhatsApp(Content.Settings);
+}

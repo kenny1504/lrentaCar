@@ -1,7 +1,7 @@
-﻿<Router AppAssembly="typeof(Program).Assembly" NotFoundPage="typeof(Pages.NotFound)">
+<Router AppAssembly="typeof(Program).Assembly" NotFoundPage="typeof(Pages.NotFound)">
     <Found Context="routeData">
         <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)">
-            <NotAuthorized><p class="p-8">Inicia sesión para administrar el catálogo. <a class="underline" href="/admin/iniciar-sesion">Entrar</a></p></NotAuthorized>
+            <NotAuthorized><p class="p-8">@PublicText.Get("Inicia sesión para administrar el catálogo.") <a class="underline" href="/admin/iniciar-sesion">@PublicText.Get("Entrar")</a></p></NotAuthorized>
         </AuthorizeRouteView>
         <FocusOnNavigate RouteData="routeData" Selector="h1" />
     </Found>

@@ -1,0 +1,28 @@
+{
+  "projectId": "10043224681305327462",
+  "designSystem": {
+    "displayName": "L Rent A Car · Asfalto y luz · Propuesta no aprobada",
+    "theme": {
+      "colorMode": "LIGHT",
+      "colorVariant": "FIDELITY",
+      "customColor": "#f4e500",
+      "overridePrimaryColor": "#f4e500",
+      "overrideSecondaryColor": "#151515",
+      "overrideNeutralColor": "#4f5963",
+      "headlineFont": "BARLOW_CONDENSED",
+      "bodyFont": "PUBLIC_SANS",
+      "labelFont": "PUBLIC_SANS",
+      "roundness": "ROUND_EIGHT",
+      "spacing": {"base":"4px","control-min":"44px","content-max":"1280px","gutter-mobile":"20px","gutter-desktop":"48px","section-mobile":"40px","section-desktop":"72px"},
+      "typography": {
+        "display-lg":{"fontFamily":"Barlow Condensed","fontSize":"72px","fontWeight":"700","lineHeight":"0.98","letterSpacing":"-0.02em"},
+        "display-mobile":{"fontFamily":"Barlow Condensed","fontSize":"48px","fontWeight":"700","lineHeight":"1.02"},
+        "headline-lg":{"fontFamily":"Barlow Condensed","fontSize":"40px","fontWeight":"700","lineHeight":"1.1"},
+        "headline-md":{"fontFamily":"Barlow Condensed","fontSize":"28px","fontWeight":"600","lineHeight":"1.15"},
+        "body-md":{"fontFamily":"Public Sans","fontSize":"16px","fontWeight":"400","lineHeight":"1.5"},
+        "label-md":{"fontFamily":"Public Sans","fontSize":"14px","fontWeight":"600","lineHeight":"1.4"}
+      },
+      "designMd": "PROVISIONAL ART DIRECTION FOR USER REVIEW, NOT APPROVED IMPLEMENTATION. L Rent A Car is a real Nicaraguan rental catalogue, not a booking/payment system. Preserve its existing brand name, original logo and black/yellow identity. Signature: precise automotive editorial design, strong condensed headlines, light operational surfaces and restrained angular graphic accents. Public Sans body and Barlow Condensed headings. Exact white #ffffff on content, soft neutral #f3f5f6 on secondary areas, ink #151515 on text and public hero, brand yellow #f4e500 exclusively on key actions/selection. Never use yellow text on white. State colors: success #166534, error #b91c1c, warning #92400e, info #075985. Every status needs text, not color alone. Public hero may use a very subtle charcoal tonal gradient and a single fine route-line motif, never neon glow. No purple, no glassmorphism, no fake metrics, no nested cards, no pill clusters. Use eight-pixel corner geometry for controls and twelve for meaningful photo frames; compact rows and divider-led forms in admin. Modals only restrained shadow; other surfaces rely on spacing and fine rules. Existing public vehicle photos are promotional posters with embedded branding: retain complete images with object-contain, never crop their text and never fabricate replacement fleet photos. If an actual image is unavailable in the design tool, show an honest neutral media area with 'Fotografía original del vehículo' rather than inventing a car. Existing original logo must remain in production; never propose a new logo. Mobile is a deliberate layout: accessible menu, two-column filter fields when possible, single-column vehicle results, compact context and ample touch areas. All input states normal/hover/focus/invalid/disabled/loading must be clear. Preserve visible price currency, period, optional minimum and minimum total. A quote is not a confirmed reservation. Do not add booking calendars, payment, insurance claims, guarantees, testimonials, addresses, private customer information or unimplemented dashboard charts. WCAG 2.2 AA target, visible keyboard focus, reduced motion, dialogs within dvh with safe areas. Screens are proposals only."
+    }
+  }
+}

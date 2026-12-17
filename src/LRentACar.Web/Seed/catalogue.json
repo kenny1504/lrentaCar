@@ -29,7 +29,8 @@
           "altText": "Suzuki Alto en la fotografía del catálogo de L Rent A Car"
         }
       ],
-      "minimumRentalDays": 3
+      "minimumRentalDays": 2,
+      "depositUsd": 100.00
     },
     {
       "id": "7209f6d1-88bf-4cfb-9b4b-000000000002",
@@ -58,7 +59,8 @@
           "altText": "Suzuki Swift en la fotografía del catálogo de L Rent A Car"
         }
       ],
-      "minimumRentalDays": 3
+      "minimumRentalDays": 2,
+      "depositUsd": 100.00
     },
     {
       "id": "7209f6d1-88bf-4cfb-9b4b-000000000003",
@@ -87,7 +89,8 @@
           "altText": "Suzuki Baleno en la fotografía del catálogo de L Rent A Car"
         }
       ],
-      "minimumRentalDays": 3
+      "minimumRentalDays": 2,
+      "depositUsd": 100.00
     },
     {
       "id": "7209f6d1-88bf-4cfb-9b4b-000000000004",
@@ -116,7 +119,8 @@
           "altText": "Chevrolet Spark en la fotografía del catálogo de L Rent A Car"
         }
       ],
-      "minimumRentalDays": 3
+      "minimumRentalDays": 2,
+      "depositUsd": 100.00
     },
     {
       "id": "7209f6d1-88bf-4cfb-9b4b-000000000005",
@@ -145,7 +149,9 @@
           "altText": "Chevrolet Tracker en la fotografía del catálogo de L Rent A Car"
         }
       ],
-      "minimumRentalDays": 3
+      "minimumRentalDays": 2,
+      "depositUsd": null,
+      "depositPending": true
     },
     {
       "id": "7209f6d1-88bf-4cfb-9b4b-000000000006",
@@ -174,7 +180,9 @@
           "altText": "Toyota Hilux en la fotografía del catálogo de L Rent A Car"
         }
       ],
-      "minimumRentalDays": 3
+      "minimumRentalDays": 2,
+      "depositUsd": null,
+      "depositPending": true
     },
     {
       "id": "7209f6d1-88bf-4cfb-9b4b-000000000007",
@@ -203,7 +211,8 @@
           "altText": "Toyota Corolla en la fotografía del catálogo de L Rent A Car"
         }
       ],
-      "minimumRentalDays": 3
+      "minimumRentalDays": 2,
+      "depositUsd": 100.00
     },
     {
       "id": "7209f6d1-88bf-4cfb-9b4b-000000000008",
@@ -232,7 +241,8 @@
           "altText": "Hyundai Elantra en la fotografía del catálogo de L Rent A Car"
         }
       ],
-      "minimumRentalDays": 3
+      "minimumRentalDays": 2,
+      "depositUsd": 100.00
     },
     {
       "id": "7209f6d1-88bf-4cfb-9b4b-000000000009",
@@ -261,7 +271,9 @@
           "altText": "Chevrolet N400 en la fotografía del catálogo de L Rent A Car"
         }
       ],
-      "minimumRentalDays": 3
+      "minimumRentalDays": 2,
+      "depositUsd": null,
+      "depositPending": true
     }
   ]
 }

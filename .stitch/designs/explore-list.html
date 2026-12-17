@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Explorar Nicaragua — L Rent A Car</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: "Public Sans", sans-serif;
+    }
+    .font-archivo {
+      font-family: "Archivo", sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-background-dark antialiased selection:bg-primary selection:text-background-dark flex flex-col min-h-screen">
+<!-- Dark Header -->
+<header class="bg-background-dark text-white sticky top-0 z-40">
+<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+<a class="text-xl font-archivo font-bold tracking-tight text-white hover:text-primary transition-colors duration-150" href="#">
+        L Rent A Car
+      </a>
+<!-- Desktop Navigation -->
+<nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8 text-sm font-medium">
+<a class="text-white/80 hover:text-primary transition-colors duration-150" href="#">Inicio</a>
+<a class="text-white/80 hover:text-primary transition-colors duration-150" href="#">Catálogo</a>
+<a aria-current="page" class="text-primary font-bold border-b-2 border-primary pb-1" href="#">EXPLORAR</a>
+<a class="text-white/80 hover:text-primary transition-colors duration-150" href="#">Ubicaciones</a>
+<a class="text-white/80 hover:text-primary transition-colors duration-150" href="#">Contacto</a>
+</nav>
+<!-- Language Selector & Mobile Menu Button -->
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5 text-xs font-semibold tracking-wide">
+<button class="text-primary underline underline-offset-4" type="button">ES</button>
+<span class="text-white/40">/</span>
+<button class="text-white/70 hover:text-white transition-colors" type="button">EN</button>
+</div>
+<button aria-label="Abrir menú" class="md:hidden text-white hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary rounded p-1" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation -->
+<nav aria-label="Navegación móvil" class="hidden md:hidden bg-background-dark border-t border-white/10 px-6 py-4 space-y-3 text-sm font-medium" id="mobile-menu">
+<a class="block text-white/80 hover:text-primary py-1" href="#">Inicio</a>
+<a class="block text-white/80 hover:text-primary py-1" href="#">Catálogo</a>
+<a aria-current="page" class="block text-primary font-bold py-1" href="#">EXPLORAR</a>
+<a class="block text-white/80 hover:text-primary py-1" href="#">Ubicaciones</a>
+<a class="block text-white/80 hover:text-primary py-1" href="#">Contacto</a>
+</nav>
+</header>
+<!-- Main Content -->
+<main class="flex-1 bg-white">
+<div class="max-w-7xl mx-auto px-6 py-12 md:py-16">
+<!-- 1. Page Header -->
+<section class="max-w-3xl mb-10">
+<h1 class="font-archivo text-4xl md:text-5xl font-bold tracking-tight text-background-dark mb-4">
+          Explorar Nicaragua
+        </h1>
+<p class="text-lg text-neutral-600 leading-relaxed">
+          Descubre Managua y otros destinos para tu próximo viaje.
+        </p>
+</section>
+<!-- 2. Accessible Search Strip -->
+<section aria-label="Filtrar destinos" class="mb-12">
+<form class="bg-white border border-neutral-200 rounded-xl p-4 md:p-5 flex flex-col md:flex-row items-stretch md:items-end gap-4" id="filter-form">
+<div class="flex-1">
+<label class="block text-xs font-semibold text-neutral-700 mb-1.5" for="search-place">
+              Buscar lugar
+            </label>
+<input class="w-full rounded-lg border-neutral-300 text-sm text-background-dark placeholder:text-neutral-400 focus:border-background-dark focus:ring-background-dark" id="search-place" placeholder="Ej. Granada, Ometepe, Tiscapa..." type="search"/>
+</div>
+<div class="w-full md:w-56">
+<label class="block text-xs font-semibold text-neutral-700 mb-1.5" for="filter-region">
+              Región
+            </label>
+<select class="w-full rounded-lg border-neutral-300 text-sm text-background-dark focus:border-background-dark focus:ring-background-dark" id="filter-region">
+<option value="Todas">Todas</option>
+<option value="Managua">Managua</option>
+<option value="Granada">Granada</option>
+<option value="León">León</option>
+<option value="Rivas">Rivas</option>
+<option value="Masaya">Masaya</option>
+</select>
+</div>
+<button class="bg-primary text-background-dark font-semibold text-sm px-6 py-2.5 rounded-lg hover:opacity-90 active:opacity-80 transition-opacity focus:outline-none focus:ring-2 focus:ring-background-dark focus:ring-offset-2" type="submit">
+            Buscar
+          </button>
+</form>
+</section>
+<!-- 3. Photo-First Editorial Grid -->
+<section aria-label="Guía de destinos">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12" id="destinations-grid">
+<!-- Card 1: Puerto Salvador Allende -->
+<article class="destination-card group flex flex-col" data-region="Managua" data-title="puerto salvador allende">
+<a class="block overflow-hidden rounded-xl bg-background-light mb-4 aspect-[16/10]" href="#">
+<img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" data-alt="A bright daytime editorial travel photograph of Puerto Salvador Allende along Lake Managua in Nicaragua, showing the lakeside boardwalk, palm trees, calm blue water, and distant volcanic silhouette under clear tropical skies. Clean natural lighting, authentic tourism photography, crisp architectural and landscape detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDibYnfCCkGN_dgZsKluJ7eDtxDWXASsvMxxXmuhjHlugr6qMCCDrDQOFlSRZajTrE_or3PsjaB-8Wjka_ZWEet5uwEyVjG_FAe85e9rUK8vSWMZGFCZsV0epq1XqBqB6WVqAlNss2S6PAgRwK490WK7Dmf5MB0qnyxw7jSlEXruHAxOmrAGIJ-E7HuXBPVqKSMDCnWsWOIw37uIapfLNoVEByRu--JArU45z5ug2Rl9t0XUkqMMWLlU_zKoyldXp0"/>
+</a>
+<span class="text-xs font-medium text-neutral-500 mb-1">Managua</span>
+<h2 class="font-archivo text-xl font-bold text-background-dark mb-2">
+<a class="hover:underline underline-offset-4" href="#">Puerto Salvador Allende</a>
+</h2>
+<p class="text-sm text-neutral-600 leading-relaxed line-clamp-2 mb-3">
+              Paseo turístico frente al lago Xolotlán con restaurantes, miradores y espacios abiertos para caminar al atardecer.
+            </p>
+<a class="mt-auto inline-flex items-center text-sm font-semibold text-background-dark hover:underline underline-offset-4" href="#">
+              Leer artículo →
+            </a>
+</article>
+<!-- Card 2: Loma de Tiscapa -->
+<article class="destination-card group flex flex-col" data-region="Managua" data-title="loma de tiscapa">
+<a class="block overflow-hidden rounded-xl bg-background-light mb-4 aspect-[16/10]" href="#">
+<img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" data-alt="An authentic editorial travel photograph of Loma de Tiscapa Historical Park in Managua, Nicaragua, featuring the deep crater lagoon surrounded by lush green tropical trees and a panoramic view of the city skyline in soft morning sunlight. Natural colors, high clarity, documentary travel style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHumVxCj2gJxOfHHliFkHgANfI0zo-h_GuqZ3TD1VwK7Woc5Rt-SobDIGeagHoXqZ3nnwWe5Hry1vJRmaBwkHmwYY8nouyRrpIScIkto1WuBMfPtEQxn2vxN2k6IBTJBK0L2U4_jo30MqqxCPRbdK-D0uS7hj2-XYwNT0sE4WMlwpRyC80_FEN3thCU-J4BjW00Nn-K9PlAp4Rls4cmTFnq4gWzE3T63NiNHDUBkXyOIl6KgSS_gLfqwL9eaYWy4c"/>
+</a>
+<span class="text-xs font-medium text-neutral-500 mb-1">Managua</span>
+<h2 class="font-archivo text-xl font-bold text-background-dark mb-2">
+<a class="hover:underline underline-offset-4" href="#">Loma de Tiscapa</a>
+</h2>
+<p class="text-sm text-neutral-600 leading-relaxed line-clamp-2 mb-3">
+              Parque histórico nacional con vistas panorámicas de la capital, senderos arbolados y la laguna cratérica de Tiscapa.
+            </p>
+<a class="mt-auto inline-flex items-center text-sm font-semibold text-background-dark hover:underline underline-offset-4" href="#">
+              Leer artículo →
+            </a>
+</article>
+<!-- Card 3: Centro histórico de Managua -->
+<article class="destination-card group flex flex-col" data-region="Managua" data-title="centro histórico de managua">
+<a class="block overflow-hidden rounded-xl bg-background-light mb-4 aspect-[16/10]" href="#">
+<img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" data-alt="An editorial travel photograph of the historic center of Managua, Nicaragua, highlighting the Plaza de la Revolución, the neoclassical facade of the Old Cathedral, and the National Palace of Culture under warm afternoon sunlight. Crisp architectural photography with natural sky tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX3ypLeeXKbiGsWbcGDwOx10WdwupfgjwWO8IUIuRfjQrdkY2122_S8EEQZeGUvP2Wq-55bt0jb00PvacmRlCg8izd5wAE1wI6JkuP7xB0QXa7KEzr52p20OXzTb3wpXL2rcZZSC5uZalqdALlr4iGSPCa__B_83u5E4QyKyyOwk29MDgz8giKN8o37qR_ofYN93jf5BS5DB4sD1YWujArPjvhyUP6acN9h_fbB_5hZHNZXyRBDdKIBNn-o_7I_70"/>
+</a>
+<span class="text-xs font-medium text-neutral-500 mb-1">Managua</span>
+<h2 class="font-archivo text-xl font-bold text-background-dark mb-2">
+<a class="hover:underline underline-offset-4" href="#">Centro histórico de Managua</a>
+</h2>
+<p class="text-sm text-neutral-600 leading-relaxed line-clamp-2 mb-3">
+              Recorrido por la Plaza de la Revolución, el Palacio Nacional de la Cultura y la Antigua Catedral de Santiago.
+            </p>
+<a class="mt-auto inline-flex items-center text-sm font-semibold text-background-dark hover:underline underline-offset-4" href="#">
+              Leer artículo →
+            </a>
+</article>
+<!-- Card 4: Granada -->
+<article class="destination-card group flex flex-col" data-region="Granada" data-title="granada">
+<a class="block overflow-hidden rounded-xl bg-background-light mb-4 aspect-[16/10]" href="#">
+<img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" data-alt="A vibrant yet natural editorial travel photograph of colonial Granada, Nicaragua, showcasing colorful Spanish-style facades, cobblestone streets, and the yellow bell tower of Granada Cathedral against a clear blue sky. Warm daylight, authentic Central American travel photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg2JAgWjukzrKddvvqEide25JkxBsydygWdSb8GDPP0cwPUyNlsMMUsF-ghgjsrI39iq10TbjybfzblbTgE8A47U7UE0q3Z7wJYZIzzinaFCE0ZP4byAkM7GsGWix6YCvmuaLJ2CMS5Qab8BEhksKMpNRWtHl47AEaDH98QHNBpzQWWAF3usQywiaOuVLb8qbCRmKb7RUxhXTpZBnLvmpFnYP7EdejwA8MpWspnqO0WlHIRjJ0fUI7a1iAjrs5GiY"/>
+</a>
+<span class="text-xs font-medium text-neutral-500 mb-1">Granada</span>
+<h2 class="font-archivo text-xl font-bold text-background-dark mb-2">
+<a class="hover:underline underline-offset-4" href="#">Granada</a>
+</h2>
+<p class="text-sm text-neutral-600 leading-relaxed line-clamp-2 mb-3">
+              Arquitectura colonial preservada, calles empedradas y plazas tranquilas a orillas del Gran Lago de Nicaragua.
+            </p>
+<a class="mt-auto inline-flex items-center text-sm font-semibold text-background-dark hover:underline underline-offset-4" href="#">
+              Leer artículo →
+            </a>
+</article>
+<!-- Card 5: Isletas de Granada -->
+<article class="destination-card group flex flex-col" data-region="Granada" data-title="isletas de granada">
+<a class="block overflow-hidden rounded-xl bg-background-light mb-4 aspect-[16/10]" href="#">
+<img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" data-alt="An editorial travel photograph of Las Isletas de Granada on Lake Nicaragua, showing small lush green volcanic islands, calm reflective water, and the Mombacho Volcano rising in the misty background. Serene natural lighting, authentic landscape photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfx59nJDW6kQj55hE-Qzu6dsox_y0sMvJsrlgri1GpmY23w18Xo3TszBMCq0j7bPxXxACA-UxVjkcTKu_OwJaQSmp0pcQkrbLPMy6w6snc-C1pkd8u7KUwccQybnLfQcRKktCoRBfqb3nDtd38sLHotxIGgPUPwfh24SxB4QQoMD8FqI9OjL2g36aJoLh7lNwBwg0LIxjyYDlOmMZ7Jvl0Dv9z-brkYNqqu14I7bw5OGnYA5wruUsn3IsVWfiYEqs"/>
+</a>
+<span class="text-xs font-medium text-neutral-500 mb-1">Granada</span>
+<h2 class="font-archivo text-xl font-bold text-background-dark mb-2">
+<a class="hover:underline underline-offset-4" href="#">Isletas de Granada</a>
+</h2>
+<p class="text-sm text-neutral-600 leading-relaxed line-clamp-2 mb-3">
+              Archipiélago de más de trescientas pequeñas islas volcánicas rodeadas de vegetación tropical y aguas serenas.
+            </p>
+<a class="mt-auto inline-flex items-center text-sm font-semibold text-background-dark hover:underline underline-offset-4" href="#">
+              Leer artículo →
+            </a>
+</article>
+<!-- Card 6: León -->
+<article class="destination-card group flex flex-col" data-region="León" data-title="león">
+<a class="block overflow-hidden rounded-xl bg-background-light mb-4 aspect-[16/10]" href="#">
+<img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" data-alt="An editorial travel photograph of León, Nicaragua, featuring the whitewashed domes and rooftop of the Cathedral of León with distant volcanic peaks on the horizon under bright golden-hour sunlight. Crisp architectural detail, authentic travel journalism style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0NK3XkKsy47P-SmF35RKDAxlnuZb6pCuG_kW-BsFhfwMzTnYvjtzDwtnLintZDHvgYZVJmQnLe0thkd9fwaXsmbDdZSKgwWLN7WvFD2BHZukNLMLCL2zZgk3tVQlXh-GDxhda2HZP_89MCzasa-l6FV4v5a32NlxNp6yz94ftN0RKoKvFzlmxBGubDifioWmnq8fypelWdfrkxTVi4fnngeEouAH7IbZLTQygIGwBDbcP38GllR3Y46vdvUr7mYM"/>
+</a>
+<span class="text-xs font-medium text-neutral-500 mb-1">León</span>
+<h2 class="font-archivo text-xl font-bold text-background-dark mb-2">
+<a class="hover:underline underline-offset-4" href="#">León</a>
+</h2>
+<p class="text-sm text-neutral-600 leading-relaxed line-clamp-2 mb-3">
+              Ciudad universitaria de gran riqueza cultural, conocida por su catedral blanca, museos de arte y cercanía a volcanes.
+            </p>
+<a class="mt-auto inline-flex items-center text-sm font-semibold text-background-dark hover:underline underline-offset-4" href="#">
+              Leer artículo →
+            </a>
+</article>
+<!-- Card 7: Ometepe -->
+<article class="destination-card group flex flex-col" data-region="Rivas" data-title="ometepe">
+<a class="block overflow-hidden rounded-xl bg-background-light mb-4 aspect-[16/10]" href="#">
+<img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" data-alt="An authentic editorial travel photograph of Ometepe Island in Lake Nicaragua, highlighting the symmetrical cone of Concepción Volcano rising above green tropical forests and the lakeside shoreline. Soft natural daylight, clean landscape composition." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTFLPLqD_A9iPLUyf8TIAqp4t9np2KIkl9QBEDuB2P_dnBMORhOlgYrSWhw8J0gRnZ1Vn1QP6BIq0K9pCztjva6OCuDk9Zd6Ng7hUW6YFvpnxStJh8OrXzVfM1EUlkCIDf9uDzl4VSwhF_8Q0gcN_gQs8ouJnktuXJHyc7A6CVzfy9u1VC7EktEpoL8xjPRC2fRnTgK1ab0L2GZA5kUNBSFREAqkSZJ1pWSfm-tPgPgjP1wvSHJLCFhgjq1sH5wxw"/>
+</a>
+<span class="text-xs font-medium text-neutral-500 mb-1">Rivas</span>
+<h2 class="font-archivo text-xl font-bold text-background-dark mb-2">
+<a class="hover:underline underline-offset-4" href="#">Ometepe</a>
+</h2>
+<p class="text-sm text-neutral-600 leading-relaxed line-clamp-2 mb-3">
+              Isla formada por los volcanes Concepción y Maderas, ideal para explorar reservas naturales, ojos de agua y petroglifos.
+            </p>
+<a class="mt-auto inline-flex items-center text-sm font-semibold text-background-dark hover:underline underline-offset-4" href="#">
+              Leer artículo →
+            </a>
+</article>
+<!-- Card 8: Laguna de Apoyo -->
+<article class="destination-card group flex flex-col" data-region="Masaya" data-title="laguna de apoyo">
+<a class="block overflow-hidden rounded-xl bg-background-light mb-4 aspect-[16/10]" href="#">
+<img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" data-alt="An editorial travel photograph of Laguna de Apoyo Nature Reserve in Masaya, Nicaragua, showing the deep blue crater lake framed by steep forested volcanic slopes from a scenic overlook. Clear natural daylight, tranquil atmosphere, authentic eco-tourism photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_KLzqisimjlyn_6S3W8424ckDvqM3k0GxFhebA0AfOMyKhUggJ0MOm8jvDuXuQrZJmdFjzlKcO3bRVKFO1dUuHksOn9XzuJjkHI4XiMqpxNCM81aP2e5pNTHakZxzDqUJojSO4tNRxcI6rkmFaiW_cQhlfRDsCL5cfI6wXZ4FjixXBrWDKyAfA11abqWJl6MsR2P0L023x0nC3NonTYUOeCipKVCrlTTo5475eDyR6JH578VQbzLOVtYOo1CTXus"/>
+</a>
+<span class="text-xs font-medium text-neutral-500 mb-1">Masaya</span>
+<h2 class="font-archivo text-xl font-bold text-background-dark mb-2">
+<a class="hover:underline underline-offset-4" href="#">Laguna de Apoyo</a>
+</h2>
+<p class="text-sm text-neutral-600 leading-relaxed line-clamp-2 mb-3">
+              Reserva natural de origen volcánico con aguas tibias y cristalinas rodeadas de bosque seco tropical.
+            </p>
+<a class="mt-auto inline-flex items-center text-sm font-semibold text-background-dark hover:underline underline-offset-4" href="#">
+              Leer artículo →
+            </a>
+</article>
+<!-- Card 9: San Juan del Sur -->
+<article class="destination-card group flex flex-col" data-region="Rivas" data-title="san juan del sur">
+<a class="block overflow-hidden rounded-xl bg-background-light mb-4 aspect-[16/10]" href="#">
+<img class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" data-alt="An editorial travel photograph of San Juan del Sur bay on the Pacific coast of Nicaragua, capturing the crescent-shaped sandy beach, gentle ocean waves, and green coastal hills in warm late-afternoon light. Authentic coastal travel photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwS9irqx3RzKBmX8GnNWpmc-IytooIsiNUz0wtoQw2gor7NjNyCjF6IvFLgMnV4D18EtzI2OZ_hxP3hZ94kKjk5vCslZvcrmMU2mDYIpNe4f6KfFkjAINBW9oFl75quxblxz3pdU1a-cuf92NiMaOQBYWNMjA0aQtmJm3MftUFvP8_DBk6oicuAru5iA4Yh16DNhBp1Q82gYSznYW9U7959E24N1GfT4J5SznnjMf8_35Rwpui1UBfoQSnp1PpC_Q"/>
+</a>
+<span class="text-xs font-medium text-neutral-500 mb-1">Rivas</span>
+<h2 class="font-archivo text-xl font-bold text-background-dark mb-2">
+<a class="hover:underline underline-offset-4" href="#">San Juan del Sur</a>
+</h2>
+<p class="text-sm text-neutral-600 leading-relaxed line-clamp-2 mb-3">
+              Bahía costera en el Pacífico sur con playas cercanas para surf, miradores elevados y ambiente relajado frente al mar.
+            </p>
+<a class="mt-auto inline-flex items-center text-sm font-semibold text-background-dark hover:underline underline-offset-4" href="#">
+              Leer artículo →
+            </a>
+</article>
+</div>
+<!-- Empty State -->
+<div class="hidden py-16 text-center border border-neutral-200 rounded-xl bg-background-light mt-4" id="empty-state">
+<p class="text-base font-semibold text-background-dark mb-1">No se encontraron destinos</p>
+<p class="text-sm text-neutral-600">Intenta con otro término de búsqueda o selecciona todas las regiones.</p>
+</div>
+</section>
+</div>
+</main>
+<!-- Compact Dark Footer -->
+<footer class="bg-background-dark text-white">
+<div class="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3 text-sm">
+<span class="font-archivo font-bold text-white">L Rent A Car</span>
+<span class="text-white/40">·</span>
+<span class="text-white/70">Nicaragua</span>
+</div>
+<nav aria-label="Navegación del pie de página" class="flex flex-wrap items-center justify-center gap-6 text-sm text-white/75">
+<a class="hover:text-primary transition-colors duration-150" href="#">Inicio</a>
+<a class="hover:text-primary transition-colors duration-150" href="#">Catálogo</a>
+<a class="text-primary font-medium" href="#">Explorar</a>
+<a class="hover:text-primary transition-colors duration-150" href="#">Ubicaciones</a>
+<a class="hover:text-primary transition-colors duration-150" href="#">Contacto</a>
+</nav>
+</div>
+</footer>
+<script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+
+    const filterForm = document.getElementById('filter-form');
+    const searchInput = document.getElementById('search-place');
+    const regionSelect = document.getElementById('filter-region');
+    const cards = document.querySelectorAll('.destination-card');
+    const emptyState = document.getElementById('empty-state');
+
+    function filterDestinations() {
+      const query = searchInput.value.trim().toLowerCase();
+      const region = regionSelect.value;
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const title = card.dataset.title || '';
+        const cardRegion = card.dataset.region || '';
+        const matchesQuery = !query || title.includes(query) || cardRegion.toLowerCase().includes(query);
+        const matchesRegion = region === 'Todas' || cardRegion === region;
+
+        if (matchesQuery && matchesRegion) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+    }
+
+    filterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      filterDestinations();
+    });
+    regionSelect.addEventListener('change', filterDestinations);
+    searchInput.addEventListener('input', filterDestinations);
+  </script>
+</body></html>

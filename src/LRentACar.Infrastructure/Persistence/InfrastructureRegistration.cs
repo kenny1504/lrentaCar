@@ -44,6 +44,15 @@ public static class InfrastructureRegistration
         services.AddScoped<RentalCatalogService>();
         services.AddScoped<ICatalogService>(provider => provider.GetRequiredService<RentalCatalogService>());
         services.AddScoped<IAdminCatalogService>(provider => provider.GetRequiredService<RentalCatalogService>());
+        services.AddScoped<IReservationService, ReservationService>();
+        services.AddScoped<IVehicleAvailabilityService, VehicleAvailabilityService>();
+        services.AddScoped<IAdminReservationService, AdminReservationService>();
+        services.AddScoped<ICustomerService, CustomerService>();
+        services.AddScoped<IAdminRentalService, AdminRentalService>();
+        services.AddScoped<ExploreService>();
+        services.AddScoped<ExploreSeedImporter>();
+        services.AddScoped<IExploreService>(provider => provider.GetRequiredService<ExploreService>());
+        services.AddScoped<IAdminExploreService>(provider => provider.GetRequiredService<ExploreService>());
         return services;
     }
 }

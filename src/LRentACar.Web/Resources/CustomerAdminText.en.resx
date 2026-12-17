@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Customers" xml:space="preserve"><value>Customers</value></data>
+  <data name="Administration" xml:space="preserve"><value>Administration</value></data>
+  <data name="ListIntro" xml:space="preserve"><value>Reusable customer files for confirmed reservations and rentals.</value></data>
+  <data name="NewCustomer" xml:space="preserve"><value>New customer</value></data>
+  <data name="EditCustomer" xml:space="preserve"><value>Edit customer</value></data>
+  <data name="EditorIntro" xml:space="preserve"><value>Complete customer details and documents to register a rental.</value></data>
+  <data name="SearchLabel" xml:space="preserve"><value>Search customers</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Name, identity document, WhatsApp or licence…</value></data>
+  <data name="Search" xml:space="preserve"><value>Search</value></data>
+  <data name="ClearSearch" xml:space="preserve"><value>Clear search</value></data>
+  <data name="SearchTooLong" xml:space="preserve"><value>Search supports up to 120 characters.</value></data>
+  <data name="LoadingList" xml:space="preserve"><value>Loading customers…</value></data>
+  <data name="LoadListError" xml:space="preserve"><value>Customers could not be loaded. Try again.</value></data>
+  <data name="LoadingDetail" xml:space="preserve"><value>Loading the customer file…</value></data>
+  <data name="LoadDetailError" xml:space="preserve"><value>The customer file could not be loaded. Try again.</value></data>
+  <data name="NoCustomers" xml:space="preserve"><value>No customers have been registered yet</value></data>
+  <data name="NoCustomersHelp" xml:space="preserve"><value>Register the first customer to prepare their file and create a rental.</value></data>
+  <data name="NoResults" xml:space="preserve"><value>No customers found</value></data>
+  <data name="NoResultsHelp" xml:space="preserve"><value>Try another name, identity document, phone or licence number.</value></data>
+  <data name="Customer" xml:space="preserve"><value>Customer</value></data>
+  <data name="WhatsApp" xml:space="preserve"><value>WhatsApp</value></data>
+  <data name="IdentityDocument" xml:space="preserve"><value>Identity document</value></data>
+  <data name="License" xml:space="preserve"><value>Driving licence</value></data>
+  <data name="City" xml:space="preserve"><value>City</value></data>
+  <data name="Actions" xml:space="preserve"><value>Actions</value></data>
+  <data name="EditFile" xml:space="preserve"><value>Edit file</value></data>
+  <data name="EditFileFor" xml:space="preserve"><value>Edit {0}'s file</value></data>
+  <data name="ListCaption" xml:space="preserve"><value>Registered customers and their identification details.</value></data>
+  <data name="Showing" xml:space="preserve"><value>Showing {0}–{1} of {2} customers</value></data>
+  <data name="Pagination" xml:space="preserve"><value>Customer pagination</value></data>
+  <data name="Previous" xml:space="preserve"><value>Previous</value></data>
+  <data name="Next" xml:space="preserve"><value>Next</value></data>
+  <data name="PageOf" xml:space="preserve"><value>Page {0} of {1}</value></data>
+  <data name="BackToCustomers" xml:space="preserve"><value>Back to customers</value></data>
+  <data name="SaveCustomer" xml:space="preserve"><value>Save customer</value></data>
+  <data name="Saving" xml:space="preserve"><value>Saving…</value></data>
+  <data name="Saved" xml:space="preserve"><value>Customer saved. You can now complete their documents or continue with the rental.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>The customer could not be saved. Try again.</value></data>
+  <data name="InvalidForm" xml:space="preserve"><value>Review the highlighted fields before saving.</value></data>
+  <data name="NotFound" xml:space="preserve"><value>This customer does not exist.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
+  <data name="Unspecified" xml:space="preserve"><value>Not specified</value></data>
+  <data name="IdentityContact" xml:space="preserve"><value>Identity and contact</value></data>
+  <data name="BasicHelp" xml:space="preserve"><value>First name, last name and WhatsApp are enough to save the customer. Contracting also requires identification, an address, a city, a driving licence valid through the return date and its front photo.</value></data>
+  <data name="FirstName" xml:space="preserve"><value>First name *</value></data>
+  <data name="LastName" xml:space="preserve"><value>Last name *</value></data>
+  <data name="Email" xml:space="preserve"><value>Email address</value></data>
+  <data name="BirthDate" xml:space="preserve"><value>Date of birth</value></data>
+  <data name="IdentityType" xml:space="preserve"><value>Document type</value></data>
+  <data name="NationalId" xml:space="preserve"><value>National ID</value></data>
+  <data name="Passport" xml:space="preserve"><value>Passport</value></data>
+  <data name="IdentityNumber" xml:space="preserve"><value>Document number</value></data>
+  <data name="Residence" xml:space="preserve"><value>Home address</value></data>
+  <data name="Address" xml:space="preserve"><value>Address</value></data>
+  <data name="AddressHelp" xml:space="preserve"><value>Complete the address and city before registering a rental.</value></data>
+  <data name="DrivingLicense" xml:space="preserve"><value>Driving licence</value></data>
+  <data name="LicenseNumber" xml:space="preserve"><value>Licence number</value></data>
+  <data name="LicenseCountry" xml:space="preserve"><value>Issuing country</value></data>
+  <data name="LicenseExpiry" xml:space="preserve"><value>Expiry date</value></data>
+  <data name="LicenseHelp" xml:space="preserve"><value>The driving licence must remain valid until the vehicle is returned.</value></data>
+  <data name="EmergencyContact" xml:space="preserve"><value>Emergency contact</value></data>
+  <data name="EmergencyName" xml:space="preserve"><value>Contact name</value></data>
+  <data name="EmergencyPhone" xml:space="preserve"><value>Contact phone</value></data>
+  <data name="Notes" xml:space="preserve"><value>Administrative notes</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>Unsaved changes</value></data>
+  <data name="FileStatus" xml:space="preserve"><value>Customer file status</value></data>
+  <data name="FileHelp" xml:space="preserve"><value>This customer can be linked to several rentals. Each rental keeps the details and documents used at that time.</value></data>
+  <data name="FilePending" xml:space="preserve"><value>Incomplete file</value></data>
+  <data name="FileReady" xml:space="preserve"><value>Details prepared</value></data>
+  <data name="ReadyHelp" xml:space="preserve"><value>Review the details and licence expiry date before continuing.</value></data>
+  <data name="ContractRequirements" xml:space="preserve"><value>Rental requirements</value></data>
+  <data name="RequirementIdentity" xml:space="preserve"><value>National ID or passport and home address.</value></data>
+  <data name="RequirementLicense" xml:space="preserve"><value>Driving licence number, issuing country and expiry date.</value></data>
+  <data name="RequirementPhoto" xml:space="preserve"><value>Photograph of the front of the driving licence.</value></data>
+  <data name="PrivateDocuments" xml:space="preserve"><value>Private documents</value></data>
+  <data name="PrivateAccess" xml:space="preserve"><value>Administration access only</value></data>
+  <data name="DocumentsHelp" xml:space="preserve"><value>JPEG or PNG, up to 8 MiB per file. Uploads are saved immediately as new versions.</value></data>
+  <data name="SaveBeforeDocuments" xml:space="preserve"><value>Save the customer before attaching documents.</value></data>
+  <data name="IdentityFront" xml:space="preserve"><value>Identity document: front</value></data>
+  <data name="IdentityBack" xml:space="preserve"><value>Identity document: back</value></data>
+  <data name="LicenseFront" xml:space="preserve"><value>Driving licence: front</value></data>
+  <data name="LicenseBack" xml:space="preserve"><value>Driving licence: back</value></data>
+  <data name="NoDocument" xml:space="preserve"><value>No file attached</value></data>
+  <data name="UploadedAt" xml:space="preserve"><value>Uploaded on {0}</value></data>
+  <data name="ChooseDocument" xml:space="preserve"><value>Choose a photograph for {0}</value></data>
+  <data name="UploadHint" xml:space="preserve"><value>Choose a photograph to upload it.</value></data>
+  <data name="Uploading" xml:space="preserve"><value>Uploading photograph…</value></data>
+  <data name="Uploaded" xml:space="preserve"><value>Document saved.</value></data>
+  <data name="UploadError" xml:space="preserve"><value>The document could not be uploaded. Choose it again to retry.</value></data>
+  <data name="InvalidFile" xml:space="preserve"><value>Choose a JPEG or PNG photograph up to 8 MiB.</value></data>
+  <data name="Download" xml:space="preserve"><value>Download</value></data>
+  <data name="DownloadFor" xml:space="preserve"><value>Download {0}</value></data>
+  <data name="VersionHistory" xml:space="preserve"><value>Previous versions ({0})</value></data>
+  <data name="ContinueRental" xml:space="preserve"><value>Return to rental</value></data>
+  <data name="NewRental" xml:space="preserve"><value>New rental</value></data>
+  <data name="SaveBeforeContinue" xml:space="preserve"><value>Save your changes before returning to the rental.</value></data>
+  <data name="SourceReservation" xml:space="preserve"><value>Initial details copied from request {0}. Review and complete the customer file.</value></data>
+  <data name="RentalHistory" xml:space="preserve"><value>Rental history</value></data>
+  <data name="NoRentals" xml:space="preserve"><value>This customer has no rentals yet.</value></data>
+  <data name="RentalNumber" xml:space="preserve"><value>Rental</value></data>
+  <data name="Vehicle" xml:space="preserve"><value>Vehicle</value></data>
+  <data name="RentalDates" xml:space="preserve"><value>Dates</value></data>
+  <data name="Status" xml:space="preserve"><value>Status</value></data>
+  <data name="RentalTotal" xml:space="preserve"><value>Rental total</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="ViewRental" xml:space="preserve"><value>View rental</value></data>
+  <data name="ViewRentalFor" xml:space="preserve"><value>View rental {0}</value></data>
+  <data name="InvalidDate" xml:space="preserve"><value>Enter a valid date.</value></data>
+  <data name="PendingDocument" xml:space="preserve"><value>Pending save: {0}</value></data>
+  <data name="DeferredUploadHint" xml:space="preserve"><value>Choose a photograph to attach when saving the customer.</value></data>
+  <data name="RemovePendingDocument" xml:space="preserve"><value>Remove</value></data>
+  <data name="RemovePendingDocumentFor" xml:space="preserve"><value>Remove pending photograph for {0}</value></data>
+  <data name="PendingUploadError" xml:space="preserve"><value>The document could not be uploaded. The file is still pending; save again to retry or remove it to choose another.</value></data>
+  <data name="ModalIntro" xml:space="preserve"><value>Complete the customer file without leaving the rental.</value></data>
+  <data name="SaveAndSelect" xml:space="preserve"><value>Save and select</value></data>
+  <data name="CustomerSelected" xml:space="preserve"><value>Customer saved and selected.</value></data>
+  <data name="ModalSavedHelp" xml:space="preserve"><value>The customer details are already saved. You can retry pending documents without creating a duplicate.</value></data>
+  <data name="ModalDocumentsHelp" xml:space="preserve"><value>Selected documents will upload when you save. A front photo of the licence is required to confirm the rental.</value></data>
+  <data name="CloseCustomer" xml:space="preserve"><value>Close customer registration</value></data>
+  <data name="ModalSelectionHelp" xml:space="preserve"><value>Saving will select this customer for the current rental.</value></data>
+</root>

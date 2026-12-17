@@ -1,0 +1,35 @@
+@if (HasPendingLocationCharge)
+{
+    <div>
+        <dt>@PublicText.Get("ReservationLocationCharge")</dt>
+        <dd>@PublicText.Get("ReservationLocationChargePending")</dd>
+    </div>
+}
+<div class="@Class">
+    <dt>@PublicText.Get(HasPendingLocationCharge ? "ReservationTotalBeforeLocationCharge" : "Total a pagar")</dt>
+    <dd>
+        @if (Quote.PaymentTotals.TotalUsd is { } totalUsd)
+        {
+            @CatalogDisplay.Price(totalUsd, "USD")
+        }
+        else if (Quote.DepositUsd is { } deposit)
+        {
+            @CatalogDisplay.Price(Quote.Total, Quote.Currency)<wbr /><text> + </text>@CatalogDisplay.Price(deposit, "USD")
+        }
+        else
+        {
+            @PublicText.Get("RentalDepositToConfirm")
+        }
+        @if (HasPendingLocationCharge)
+        {
+            <span class="mt-2 block text-sm font-normal text-muted">@PublicText.Get("ReservationLocationChargeTotalHelp")</span>
+        }
+    </dd>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public ReservationQuote Quote { get; set; } = default!;
+    [Parameter] public string Class { get; set; } = "reservation-total";
+    [Parameter] public bool IncludeLocationChargeDisclosure { get; set; } = true;
+    private bool HasPendingLocationCharge => IncludeLocationChargeDisclosure && ReservationLocationCharges.RequiresAssessment(Quote);
+}

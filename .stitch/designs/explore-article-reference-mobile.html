@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Granada y su centro histórico — L Rent A Car</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+    }
+    .font-archivo {
+      font-family: 'Archivo', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-neutral-100 text-neutral-900 font-display antialiased selection:bg-primary selection:text-neutral-900">
+<!-- Mobile 390px Companion Container -->
+<div class="w-full max-w-[390px] mx-auto bg-white min-h-screen flex flex-col shadow-sm">
+<!-- 1. Compact Dark Mobile Header -->
+<header class="bg-neutral-950 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40">
+<a class="flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" href="#">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded bg-primary text-neutral-950 font-archivo font-extrabold text-base leading-none">L</span>
+<span class="font-archivo font-bold text-lg tracking-tight text-white">L Rent A Car</span>
+</a>
+<div class="flex items-center gap-2">
+<button aria-label="Cambiar idioma" class="px-2.5 py-1.5 text-xs font-semibold tracking-wide text-neutral-200 hover:text-primary transition-colors rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="lang-toggle" type="button">
+          ES / EN
+        </button>
+<button aria-expanded="false" aria-label="Abrir menú" class="w-11 h-11 flex items-center justify-center rounded-lg text-white hover:bg-neutral-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="menu-toggle" type="button">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</div>
+</header>
+<!-- Mobile Navigation Drawer -->
+<nav aria-label="Navegación principal" class="hidden bg-neutral-900 text-white px-4 py-4 space-y-1 border-t border-neutral-800" id="mobile-menu">
+<a class="block px-3 py-2.5 rounded-lg text-sm font-medium text-neutral-200 hover:bg-neutral-800 hover:text-primary transition-colors" href="#">Inicio</a>
+<a class="block px-3 py-2.5 rounded-lg text-sm font-medium text-neutral-200 hover:bg-neutral-800 hover:text-primary transition-colors" href="#">Flota</a>
+<a class="block px-3 py-2.5 rounded-lg text-sm font-bold text-primary bg-neutral-800/60" href="#">Explorar</a>
+<a class="block px-3 py-2.5 rounded-lg text-sm font-medium text-neutral-200 hover:bg-neutral-800 hover:text-primary transition-colors" href="#">Contacto</a>
+</nav>
+<main class="flex-1">
+<!-- 2. Editorial Light Opening -->
+<section class="px-4 pt-5 pb-6 bg-white">
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 hover:text-neutral-900 transition-colors py-1 mb-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" href="#">
+<span aria-hidden="true">←</span>
+<span>Volver a Explorar</span>
+</a>
+<div class="flex items-center gap-1.5 text-neutral-600 text-sm font-medium mb-2">
+<span aria-hidden="true" class="material-symbols-outlined text-lg text-neutral-700">location_on</span>
+<span>Granada</span>
+</div>
+<h1 class="font-archivo font-bold text-[32px] leading-[1.12] tracking-tight text-neutral-950 mb-3">
+          Granada y su centro histórico
+        </h1>
+<p class="text-[17px] leading-relaxed text-neutral-600">
+          Calles de color, iglesias y patios tradicionales para recorrer una de las ciudades patrimoniales más conocidas de Nicaragua.
+        </p>
+</section>
+<!-- 3. Hero Photo Gallery -->
+<section aria-label="Galería fotográfica de Granada" class="px-4 pb-8 bg-white">
+<!-- 16:10 Landscape Frame -->
+<div class="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-neutral-200">
+<img alt="Catedral de Granada frente al Parque Colón" class="w-full h-full object-cover transition-opacity duration-300" data-alt="Authentic daytime travel photograph of Granada Cathedral in Nicaragua facing Parque Colon, featuring its iconic bright yellow and white neoclassical facade under a clear tropical blue sky, palm trees framing the plaza, and colonial streetscape in crisp natural sunlight, clean editorial photography style." id="gallery-main-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZWdzTwxgaL9sLazKxSzdjfxsJcfnUPC2DFsQMLzfucrnFvak0qA0w-lGA4FJpmK1lPnRGQyG9p8t098Tu_yVFLvQxsYqdlM35jQFyP6s7I1qbF49xGiDnf2Ud-PIgp9Px9lTT0amVYOaMk1eJPHSd3sUZ8UP3X5HVBf_5V_0Z1RA17tP1CXTv4b-EMqDGMzmiN-wbTwEmhP_Mx9_AdUZTfyXNMR-GoNjI4Aa_j6bUouBTPWINY_3H5q33NjLSdYY"/>
+<!-- Previous / Next 44px Circular Buttons -->
+<button aria-label="Fotografía anterior" class="absolute left-2.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-neutral-950/70 text-white flex items-center justify-center hover:bg-neutral-950 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="gallery-prev" type="button">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+<button aria-label="Fotografía siguiente" class="absolute right-2.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-neutral-950/70 text-white flex items-center justify-center hover:bg-neutral-950 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="gallery-next" type="button">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+<!-- Bottom Counter & Fullscreen Button -->
+<div class="absolute inset-x-0 bottom-0 p-2.5 bg-gradient-to-t from-neutral-950/80 via-neutral-950/30 to-transparent flex items-center justify-between">
+<span class="px-2.5 py-1 rounded-full bg-neutral-950/75 text-white text-xs font-semibold tracking-wide" id="gallery-counter">
+              1 / 3
+            </span>
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/95 text-neutral-950 text-xs font-semibold hover:bg-white transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="gallery-fullscreen" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-sm">open_in_full</span>
+<span>Ver fotografía completa</span>
+</button>
+</div>
+</div>
+<!-- Horizontally Scrollable Strip of 3 Thumbnails (112x80px) -->
+<div aria-label="Miniaturas de la galería" class="mt-3 flex gap-2.5 overflow-x-auto no-scrollbar pb-1" role="tablist">
+<button aria-label="Ver fotografía 1" aria-selected="true" class="gallery-thumb shrink-0 w-[112px] h-[80px] rounded-lg overflow-hidden ring-2 ring-neutral-950 focus:outline-none focus-visible:ring-primary transition-all" data-index="0" type="button">
+<img alt="Miniatura 1: Catedral de Granada" class="w-full h-full object-cover" data-alt="Authentic daytime travel photograph of Granada Cathedral in Nicaragua facing Parque Colon, featuring its iconic bright yellow and white neoclassical facade under a clear tropical blue sky, palm trees framing the plaza, and colonial streetscape in crisp natural sunlight, clean editorial photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGRL7p7evoqov5fq_78p_27P1WqBp8H05yX4hvRoV7kmaB1-3OU_HV6rYZ7PJhYRrO7MuxJWHWwkCZBMhSX8Rc4cGvVDib0FrowQGbcyx8UVIVp27h5jvUW2WT19ZSakRczCws8JKyinNxpOAtMezaENmWB0bNiP1AbOjoHShLzJuTsvyKjhmIMJaN2cDbjlmHNiMrZs2mvAHHf_Dy9dhHjCJ7AQq5JZxZmkGi9tldXRnlJ29xMinIuMEh_OfKp3A"/>
+</button>
+<button aria-label="Ver fotografía 2" aria-selected="false" class="gallery-thumb shrink-0 w-[112px] h-[80px] rounded-lg overflow-hidden opacity-70 hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all" data-index="1" type="button">
+<img alt="Miniatura 2: Calle La Calzada" class="w-full h-full object-cover" data-alt="Authentic street-level photograph of Calle La Calzada in Granada Nicaragua, showing colorful colonial facades in terracotta, ochre, and cobalt blue, cobblestone pedestrian walkway, outdoor cafe seating, and warm late afternoon sunlight, clean editorial travel photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDN7G8HjJ9PhnbYvzr-JvSq774migpwnd61e7JUhTRE2gk1hLpfRs9tw1wOCed0N--SHK02Uc-7lyi8fORrdFeUyvDKaQvna5jYWk4aBcO-oxIpcX0AFmvOFhbsoDn4Gb6U3_5EPThrR11rpS3qvwI-h6Q35F4UhER94WkwOB-fqLcrUTf7tGHhTeZwbRGscb0n8_zYhresyP-IWDsVfQ3rtSNGDiJYY9F5mx-In1Kdj-lEOefJGxq1LCbpMNfVoTc"/>
+</button>
+<button aria-label="Ver fotografía 3" aria-selected="false" class="gallery-thumb shrink-0 w-[112px] h-[80px] rounded-lg overflow-hidden opacity-70 hover:opacity-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all" data-index="2" type="button">
+<img alt="Miniatura 3: Costa del Lago Cocibolca" class="w-full h-full object-cover" data-alt="Authentic landscape photograph of Lake Cocibolca shoreline in Granada Nicaragua with gentle waves, distant volcanic silhouette of Mombacho Volcano on the horizon, and lush green lakeside trees under soft morning light, natural editorial travel photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB69bwHrnqFoiTMuRli_MgodYffTFyLm3S9Xn2NrkqThKzKqk7qs_JHDM6SJXHrnKO-0TZASaZ25th4uD0m6-06jq_l5BuZewxNO2hzZ8Ud_E3dFu6k3Sgtj81bRxNm6v_WSRW-mwEOklFhfu6-0pV9-XYqhatUpdfHXJzUR2pjszyVqrGa0dy5UoImcdRvjcgU0Kvr0ARq8yJOWa3uXTexaGYBFRdO2bpbyrmy_ihCyKvLwoofMNCZFgr3ojfjais"/>
+</button>
+</div>
+<!-- Active Caption & Metadata -->
+<div class="mt-3 pt-3 border-t border-neutral-200">
+<p class="text-sm font-medium text-neutral-900" id="gallery-caption">
+            Catedral de Granada y el entorno del Parque Colón en el centro histórico.
+          </p>
+<p class="text-xs text-neutral-500 mt-1" id="gallery-meta">
+            Foto: Archivo editorial · Licencia CC BY-SA 4.0 · Fuente: Wikimedia Commons
+          </p>
+</div>
+</section>
+<!-- 4. Main Reading -->
+<section class="px-4 py-7 bg-background-light border-t border-neutral-200">
+<h2 class="font-archivo font-bold text-2xl text-neutral-950 mb-4">
+          Conoce el lugar
+        </h2>
+<div class="space-y-4 text-[15px] leading-relaxed text-neutral-700">
+<p>
+            El corazón de Granada se articula alrededor del Parque Colón, un punto de encuentro sombreado por árboles antiguos y rodeado de edificios históricos. Frente a la plaza se levanta la Catedral de Granada, reconocible por su fachada amarilla y blanca y sus cúpulas visibles desde distintos puntos de la ciudad.
+          </p>
+<p>
+            A pocos pasos comienza La Calzada, un corredor peatonal que conecta el centro con la costa del Lago Cocibolca. A lo largo del recorrido conviven fachadas coloniales restauradas, espacios culturales, cafés y patios interiores que reflejan la arquitectura tradicional de la ciudad.
+          </p>
+<p>
+            Quienes visitan el centro histórico pueden complementar la caminata con museos locales y vistas panorámicas desde torres o miradores habilitados. Se recomienda verificar horarios de acceso y disponibilidad de cada recinto antes de organizar la visita.
+          </p>
+</div>
+</section>
+<!-- 5. "Qué hacer" (4 Restrained Numbered Activity Tiles) -->
+<section class="px-4 py-7 bg-white border-t border-neutral-200">
+<h2 class="font-archivo font-bold text-2xl text-neutral-950 mb-4">
+          Qué hacer
+        </h2>
+<div class="space-y-3">
+<div class="flex items-start gap-3.5 p-4 rounded-xl bg-background-light border border-neutral-200">
+<span class="font-archivo font-bold text-sm text-neutral-500 pt-0.5">01</span>
+<p class="text-[15px] font-medium text-neutral-900 leading-snug">
+              Caminar por el Parque Colón y su entorno
+            </p>
+</div>
+<div class="flex items-start gap-3.5 p-4 rounded-xl bg-background-light border border-neutral-200">
+<span class="font-archivo font-bold text-sm text-neutral-500 pt-0.5">02</span>
+<p class="text-[15px] font-medium text-neutral-900 leading-snug">
+              Recorrer La Calzada
+            </p>
+</div>
+<div class="flex items-start gap-3.5 p-4 rounded-xl bg-background-light border border-neutral-200">
+<span class="font-archivo font-bold text-sm text-neutral-500 pt-0.5">03</span>
+<p class="text-[15px] font-medium text-neutral-900 leading-snug">
+              Conocer espacios culturales
+            </p>
+</div>
+<div class="flex items-start gap-3.5 p-4 rounded-xl bg-background-light border border-neutral-200">
+<span class="font-archivo font-bold text-sm text-neutral-500 pt-0.5">04</span>
+<p class="text-[15px] font-medium text-neutral-900 leading-snug">
+              Contemplar la ciudad desde miradores autorizados
+            </p>
+</div>
+</div>
+</section>
+<!-- 6. Utility & Action Panels Stacked Below -->
+<section class="px-4 py-7 bg-background-light border-t border-neutral-200 space-y-4">
+<!-- Light Utility Panel -->
+<div class="p-5 rounded-xl bg-white border border-neutral-200">
+<p class="text-xs font-semibold uppercase tracking-wider text-neutral-500 mb-1">
+            Planea tu visita
+          </p>
+<h3 class="font-archivo font-bold text-lg text-neutral-950 mb-1.5">
+            Granada
+          </h3>
+<p class="text-sm text-neutral-600 leading-relaxed mb-4">
+            Consulta la información del lugar antes de organizar tu recorrido.
+          </p>
+<a class="inline-flex items-center gap-1.5 text-sm font-semibold text-neutral-950 hover:text-neutral-700 underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" href="#">
+<span>Fuente de información ↗</span>
+</a>
+</div>
+<!-- Dark Action Panel (#151515 -> neutral-950) -->
+<div class="p-5 rounded-xl bg-neutral-950 text-white">
+<h2 class="font-archivo font-bold text-xl text-white mb-2">
+            Elige el auto para tu viaje
+          </h2>
+<p class="text-sm text-neutral-300 leading-relaxed mb-5">
+            Explora nuestra flota y consulta las tarifas y condiciones de renta.
+          </p>
+<div class="flex flex-col gap-2.5">
+<a class="w-full min-h-[44px] px-4 py-3 rounded-lg bg-primary text-neutral-950 font-semibold text-sm text-center hover:opacity-90 transition-opacity flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white" href="#">
+              Ver vehículos
+            </a>
+<a class="w-full min-h-[44px] px-4 py-3 rounded-lg bg-neutral-800 text-white font-semibold text-sm text-center hover:bg-neutral-700 transition-colors flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#">
+              Cotizar por WhatsApp
+            </a>
+</div>
+</div>
+</section>
+</main>
+<!-- 7. Shared Dark Closing CTA / Footer -->
+<footer class="bg-neutral-950 text-white px-4 pt-8 pb-6 border-t border-neutral-800">
+<div class="pb-6 mb-6 border-b border-neutral-800">
+<p class="font-archivo font-bold text-2xl text-white leading-tight mb-2">
+          Tu próximo viaje empieza aquí.
+        </p>
+<p class="text-sm text-neutral-400">
+          Renta de vehículos en Nicaragua con atención directa y transparente.
+        </p>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center justify-center w-6 h-6 rounded bg-primary text-neutral-950 font-archivo font-extrabold text-xs leading-none">L</span>
+<span class="font-archivo font-bold text-base text-white">L Rent A Car</span>
+</div>
+<nav aria-label="Enlaces del pie de página" class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-neutral-400">
+<a class="hover:text-primary transition-colors" href="#">Inicio</a>
+<a class="hover:text-primary transition-colors" href="#">Flota</a>
+<a class="hover:text-primary transition-colors" href="#">Contacto</a>
+<a class="hover:text-primary transition-colors" href="#">Términos y Condiciones</a>
+</nav>
+<p class="text-xs text-neutral-500">
+          © 2026 L Rent A Car. Todos los derechos reservados.
+        </p>
+</div>
+</footer>
+</div>
+<script>
+    (function () {
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (menuToggle && mobileMenu) {
+        menuToggle.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden');
+          menuToggle.setAttribute('aria-expanded', String(isHidden));
+        });
+      }
+
+      const slides = [
+        {
+          caption: 'Catedral de Granada y el entorno del Parque Colón en el centro histórico.',
+          meta: 'Foto: Archivo editorial · Licencia CC BY-SA 4.0 · Fuente: Wikimedia Commons'
+        },
+        {
+          caption: 'Calle La Calzada, corredor peatonal con fachadas coloniales hacia el lago.',
+          meta: 'Foto: Archivo editorial · Licencia CC BY 2.0 · Fuente: Wikimedia Commons'
+        },
+        {
+          caption: 'Costa del Lago Cocibolca con vista al horizonte del volcán Mombacho.',
+          meta: 'Foto: Archivo editorial · Licencia CC BY-SA 4.0 · Fuente: Wikimedia Commons'
+        }
+      ];
+
+      let currentIndex = 0;
+      const counterEl = document.getElementById('gallery-counter');
+      const captionEl = document.getElementById('gallery-caption');
+      const metaEl = document.getElementById('gallery-meta');
+      const thumbs = document.querySelectorAll('.gallery-thumb');
+      const prevBtn = document.getElementById('gallery-prev');
+      const nextBtn = document.getElementById('gallery-next');
+
+      function updateGallery(index) {
+        currentIndex = (index + slides.length) % slides.length;
+        if (counterEl) counterEl.textContent = `${currentIndex + 1} / ${slides.length}`;
+        if (captionEl) captionEl.textContent = slides[currentIndex].caption;
+        if (metaEl) metaEl.textContent = slides[currentIndex].meta;
+
+        thumbs.forEach((thumb, i) => {
+          const active = i === currentIndex;
+          thumb.setAttribute('aria-selected', String(active));
+          thumb.classList.toggle('ring-2', active);
+          thumb.classList.toggle('ring-neutral-950', active);
+          thumb.classList.toggle('opacity-70', !active);
+        });
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', () => updateGallery(currentIndex - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => updateGallery(currentIndex + 1));
+      thumbs.forEach((thumb) => {
+        thumb.addEventListener('click', () => {
+          const idx = Number(thumb.getAttribute('data-index'));
+          updateGallery(idx);
+        });
+      });
+    })();
+  </script>
+</body></html>

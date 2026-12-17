@@ -1,0 +1,29 @@
+@layer components {
+  .phone-input { @apply min-w-0; }
+  .phone-input-row { @apply flex min-w-0 items-stretch gap-2; }
+  .phone-country-button { @apply inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-control border border-muted/65 bg-soft px-3 text-base font-semibold text-ink hover:border-ink disabled:text-muted; font-variant-numeric: tabular-nums; }
+  .phone-country-button img, .phone-country-option img { @apply shrink-0 rounded-xs border border-line object-cover; width: 24px; height: 18px; }
+  .phone-national { @apply w-0 min-w-0 flex-1; }
+  .phone-input-hint { @apply mt-2 text-xs leading-relaxed text-muted; }
+  .phone-country-dialog { @apply fixed m-auto w-[calc(100%-2rem)] max-w-md overflow-hidden rounded-media border border-line bg-white p-0 text-ink shadow-dialog; max-height: min(38rem, calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom))); }
+  .phone-country-dialog[open] { display: flex; flex-direction: column; }
+  .phone-country-dialog::backdrop { background: color-mix(in srgb, var(--color-ink) 45%, transparent); }
+  .phone-country-header { @apply flex shrink-0 items-center justify-between gap-3 border-b border-line px-5 py-3; }
+  .phone-country-header h2 { @apply min-w-0 text-xl leading-tight font-bold; }
+  .phone-country-close { @apply inline-flex size-11 shrink-0 items-center justify-center rounded-control text-muted hover:bg-soft hover:text-ink; }
+  .phone-country-search { @apply shrink-0 px-5 pt-4 pb-3; }
+  .phone-country-list { @apply min-h-0 overflow-y-auto overscroll-contain px-3 pb-3; scrollbar-gutter: stable; }
+  .phone-country-list ul { @apply m-0 list-none space-y-1 p-0; }
+  .phone-country-option { @apply flex min-h-12 w-full items-center gap-3 rounded-control border border-transparent px-3 py-3 text-left text-base text-ink hover:bg-soft; }
+  .phone-country-option[aria-pressed=true] { @apply border-ink/20 bg-brand/15 font-semibold; }
+  .phone-country-name { @apply min-w-0 flex-1; overflow-wrap: anywhere; }
+  .phone-country-code { @apply shrink-0 text-sm text-muted; font-variant-numeric: tabular-nums; }
+  .phone-country-check { @apply shrink-0; }
+  .phone-country-empty { @apply mx-2 my-3 rounded-control bg-soft p-5 text-sm leading-relaxed text-muted; }
+  .phone-country-dialog :focus-visible { outline-offset: 2px; }
+  @media (max-width: 359px) {
+    .phone-country-button { @apply gap-1.5 px-2; }
+    .phone-country-dialog { width: calc(100% - 1rem); }
+    .phone-country-option { @apply gap-2 px-2; }
+  }
+}

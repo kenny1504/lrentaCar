@@ -1,0 +1,39 @@
+<section class="content-shell home-section home-fleet" aria-labelledby="home-fleet-title">
+    <div class="home-section-heading">
+        <div><h2 id="home-fleet-title">@PublicText.Get("Una opción para cada viaje.")</h2><p>@PublicText.Get("Renta de vehículos para tus viajes de placer y negocios en Nicaragua.")</p></div>
+        <a href="/vehiculos" class="home-text-link">@HomeText.Get("ViewAllFleet") <ArrowIcon /></a>
+    </div>
+    @if (FeaturedVehicles.Count > 0)
+    {
+        <div class="home-fleet-grid">
+            @foreach (var vehicle in FeaturedVehicles)
+            {
+                var category = Categories.FirstOrDefault(item => item.Id == vehicle.CategoryId);
+                <article class="home-fleet-card" data-scroll-reveal @key="vehicle.Id">
+                    <a class="home-fleet-media" href="@($"/vehiculos/{vehicle.Slug}")" tabindex="-1" aria-hidden="true"><HomeVehicleImage Vehicle="vehicle" /></a>
+                    <div class="home-fleet-copy">
+                        @if (category is not null) { <p class="home-fleet-category">@PublicText.Category(category.Name)</p> }
+                        <h3><a href="@($"/vehiculos/{vehicle.Slug}")">@vehicle.Name</a></h3>
+                        <div class="home-fleet-facts">
+                            @if (vehicle.Seats is { } seats) { <span>@PublicText.Get(seats == 1 ? "{0} pasajero" : "{0} pasajeros", seats)</span> }
+                            @if (!string.IsNullOrWhiteSpace(vehicle.Transmission)) { <span>@PublicText.Transmission(vehicle.Transmission)</span> }
+                        </div>
+                        <a class="home-fleet-link" href="@($"/vehiculos/{vehicle.Slug}")">@PublicText.Get("Ver vehículo") <ArrowIcon /></a>
+                    </div>
+                </article>
+            }
+        </div>
+    }
+    else
+    { <p class="home-fleet-empty">@HomeText.Get("FleetEmpty")</p> }
+</section>
+
+@code {
+    [Parameter] public IReadOnlyList<Vehicle> Vehicles { get; set; } = [];
+    [Parameter] public IReadOnlyList<Category> Categories { get; set; } = [];
+    private static readonly string[] PreferredSlugs = ["suzuki-alto", "suzuki-swift", "toyota-hilux", "chevrolet-n400"];
+    private IReadOnlyList<Vehicle> FeaturedVehicles => Vehicles
+        .Where(vehicle => vehicle.IsPublished && !string.IsNullOrWhiteSpace(vehicle.Slug) && CatalogPhotos.Cover(vehicle) is not null)
+        .OrderBy(vehicle => Array.IndexOf(PreferredSlugs, vehicle.Slug) is var index && index >= 0 ? index : PreferredSlugs.Length)
+        .ThenBy(vehicle => vehicle.SortOrder).Take(4).ToArray();
+}

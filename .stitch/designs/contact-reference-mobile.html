@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contacto — L Rent A Car</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #f8f8f5;
+      color: #151515;
+    }
+    .font-archivo {
+      font-family: 'Archivo', sans-serif;
+    }
+    .dot-pattern {
+      background-image: radial-gradient(rgba(21, 21, 21, 0.055) 0.7px, transparent 0.7px);
+      background-size: 20px 20px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light text-[#151515] antialiased selection:bg-primary selection:text-[#151515]">
+<div class="max-w-[390px] mx-auto min-h-screen bg-white shadow-sm flex flex-col">
+<header class="sticky top-0 z-40 bg-[#151515] text-white px-4 py-3 flex items-center justify-between">
+<a class="flex items-center gap-2 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg pr-2" href="#inicio">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-[#151515] font-archivo font-extrabold text-lg tracking-tight">L</span>
+<span class="font-archivo font-bold text-lg tracking-tight text-white">L Rent A Car</span>
+</a>
+<div class="flex items-center gap-2">
+<div aria-label="Selector de idioma" class="flex items-center bg-white/10 rounded-lg p-0.5" role="group">
+<button class="min-w-[36px] min-h-[36px] px-2 text-xs font-semibold rounded-md bg-primary text-[#151515] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" type="button">ES</button>
+<button class="min-w-[36px] min-h-[36px] px-2 text-xs font-medium rounded-md text-white/80 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" type="button">EN</button>
+</div>
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menú" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="menu-toggle" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="menu">menu</span>
+</button>
+</div>
+</header>
+<nav aria-label="Navegación principal" class="hidden bg-[#151515] text-white px-4 pb-4 border-t border-white/10" id="mobile-menu">
+<ul class="flex flex-col gap-1 pt-2">
+<li>
+<a class="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium text-white/80 hover:text-primary hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#inicio">Inicio</a>
+</li>
+<li>
+<a class="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-medium text-white/80 hover:text-primary hover:bg-white/5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#flota">Flota</a>
+</li>
+<li>
+<a class="flex items-center min-h-[44px] px-3 rounded-lg text-sm font-bold text-primary bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#contacto">Contacto</a>
+</li>
+</ul>
+</nav>
+<main class="flex-1 dot-pattern">
+<section class="px-4 pt-7 pb-6 bg-white border-b border-[#dde2e5]">
+<h1 class="font-archivo font-bold text-[28px] leading-[1.15] tracking-tight text-[#151515]">
+          Conversemos sobre tu próximo viaje.
+        </h1>
+<p class="mt-3 text-[15px] leading-relaxed text-[#4f5963]">
+          Consulta por el vehículo que necesitas, las tarifas y las condiciones de renta.
+        </p>
+<div class="mt-5">
+<a class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg border border-[#151515] bg-white text-[#151515] text-sm font-semibold hover:bg-[#f3f5f6] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" href="#flota">
+<span>Explorar el catálogo</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</section>
+<section class="px-4 py-6 space-y-5">
+<div class="bg-white rounded-2xl border border-[#dde2e5] p-5">
+<span class="inline-block text-xs font-semibold tracking-wide text-[#4f5963] uppercase">Canales directos</span>
+<h2 class="mt-1 font-archivo font-bold text-xl text-[#151515]">Conversemos sobre tu consulta.</h2>
+<a class="mt-4 w-full min-h-[48px] inline-flex items-center justify-center gap-2.5 px-4 py-3 rounded-lg bg-primary text-[#151515] font-semibold text-sm hover:opacity-95 active:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] focus-visible:ring-offset-2" href="#whatsapp">
+<span class="material-symbols-outlined text-[20px]" data-icon="chat">chat</span>
+<span>Consultar por WhatsApp</span>
+</a>
+<div class="mt-5 divide-y divide-[#dde2e5]">
+<div class="py-3 flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-[#4f5963] mt-0.5" data-icon="call">call</span>
+<div>
+<p class="text-xs font-medium text-[#4f5963]">Teléfono</p>
+<p class="text-sm font-semibold text-[#151515] mt-0.5">Teléfono configurado</p>
+</div>
+</div>
+<div class="py-3 flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-[#4f5963] mt-0.5" data-icon="mail">mail</span>
+<div>
+<p class="text-xs font-medium text-[#4f5963]">Correo electrónico</p>
+<p class="text-sm font-semibold text-[#151515] mt-0.5">Correo configurado</p>
+</div>
+</div>
+<div class="py-3 flex items-start gap-3">
+<span class="material-symbols-outlined text-[20px] text-[#4f5963] mt-0.5" data-icon="schedule">schedule</span>
+<div>
+<p class="text-xs font-medium text-[#4f5963]">Horario de atención</p>
+<p class="text-sm font-semibold text-[#151515] mt-0.5">Horario configurado</p>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-[#dde2e5] flex items-center justify-between">
+<span class="text-xs font-medium text-[#4f5963]">Redes sociales</span>
+<div class="flex items-center gap-2">
+<a aria-label="Facebook" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg border border-[#dde2e5] bg-[#f3f5f6] text-[#151515] hover:border-[#151515] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#facebook">
+<span class="material-symbols-outlined text-[20px]" data-icon="public">public</span>
+</a>
+<a aria-label="Instagram" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg border border-[#dde2e5] bg-[#f3f5f6] text-[#151515] hover:border-[#151515] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#instagram">
+<span class="material-symbols-outlined text-[20px]" data-icon="photo_camera">photo_camera</span>
+</a>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-2xl border border-[#dde2e5] p-5">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px] text-[#151515]" data-icon="location_on">location_on</span>
+<h2 class="font-archivo font-bold text-lg text-[#151515]">Ubicación configurada</h2>
+</div>
+<div class="mt-3 rounded-xl overflow-hidden border border-[#dde2e5] bg-[#f3f5f6] relative h-44">
+<img alt="Mapa de ubicación" class="w-full h-full object-cover" data-location="Managua, Nicaragua" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWCMwiArrE2aNuq4NGevFeLQLqQ0O1LwZkQLwIz-6ISUHfZzZuwOOPBjz2zkiXZKBhdx1NBfb9dLpnvCnQTiGJtMoGEfoDqO62FdL9UeQG72oe1DQsoc8mcF9YpxZ47JsYWWXQxd6L-0HXP8x6XkXiDA5R9uzT3FigWnCBBtqbwKUcWhDvimunROQsWZdry6fBUf4lx46LiV8RgSLf4xudoYdvgIeEn4HxZvjmDK9k35sxKu4guuGDeOIOwahIegM"/>
+</div>
+<a class="mt-4 w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-[#dde2e5] bg-[#f3f5f6] text-[#151515] text-sm font-semibold hover:bg-[#e9ecef] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#mapa">
+<span class="material-symbols-outlined text-[18px]" data-icon="map">map</span>
+<span>Ver en el mapa</span>
+</a>
+</div>
+<div class="bg-white rounded-2xl border border-[#dde2e5] p-5">
+<h2 class="font-archivo font-bold text-xl text-[#151515]">Solicita tu cotización</h2>
+<p class="mt-1.5 text-sm leading-relaxed text-[#4f5963]">
+            Cuéntanos qué vehículo buscas y las fechas de tu viaje. Prepara tu consulta para compartirla con el negocio.
+          </p>
+<hr class="my-4 border-[#dde2e5]"/>
+<form class="space-y-4" id="quote-form" novalidate="">
+<div>
+<label class="block text-xs font-semibold text-[#151515] mb-1.5" for="nombre">Nombre completo</label>
+<input class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#dde2e5] bg-white text-sm text-[#151515] placeholder:text-[#4f5963]/70 focus:border-[#151515] focus:ring-2 focus:ring-primary/50 focus:outline-none" id="nombre" name="nombre" placeholder="Ej. Carlos Mendoza" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-[#151515] mb-1.5" for="telefono">Teléfono o WhatsApp</label>
+<input class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#dde2e5] bg-white text-sm text-[#151515] placeholder:text-[#4f5963]/70 focus:border-[#151515] focus:ring-2 focus:ring-primary/50 focus:outline-none" id="telefono" name="telefono" placeholder="Ej. +505 8888 0000" required="" type="tel"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-[#151515] mb-1.5" for="vehiculo">Vehículo de interés</label>
+<select class="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-2 focus:ring-primary/50 focus:outline-none" id="vehiculo" name="vehiculo">
+<option value="">Selecciona una opción</option>
+<option value="alto">Suzuki Alto</option>
+<option value="swift">Suzuki Swift</option>
+<option value="baleno">Suzuki Baleno</option>
+<option value="otro">Otro vehículo de la flota</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-semibold text-[#151515] mb-1.5" for="fecha-inicio">Fecha de retiro</label>
+<input class="w-full min-h-[44px] px-2.5 py-2 rounded-lg border border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-2 focus:ring-primary/50 focus:outline-none" id="fecha-inicio" name="fecha-inicio" type="date"/>
+</div>
+<div>
+<label class="block text-xs font-semibold text-[#151515] mb-1.5" for="fecha-fin">Fecha de entrega</label>
+<input class="w-full min-h-[44px] px-2.5 py-2 rounded-lg border border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-2 focus:ring-primary/50 focus:outline-none" id="fecha-fin" name="fecha-fin" type="date"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-[#151515] mb-1.5" for="detalles">Detalles del recorrido o consulta</label>
+<textarea class="w-full px-3 py-2.5 rounded-lg border border-[#dde2e5] bg-white text-sm text-[#151515] placeholder:text-[#4f5963]/70 focus:border-[#151515] focus:ring-2 focus:ring-primary/50 focus:outline-none" id="detalles" name="detalles" placeholder="Indica destino, horario aproximado o cualquier duda adicional..." rows="3"></textarea>
+</div>
+<p class="text-xs text-[#4f5963] flex items-start gap-1.5">
+<span class="material-symbols-outlined text-[16px] shrink-0 mt-0.5" data-icon="info">info</span>
+<span>La consulta no confirma disponibilidad ni una reserva.</span>
+</p>
+<button class="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-[#151515] text-white font-semibold text-sm hover:bg-[#151515]/90 active:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2" type="submit">
+<span>Preparar consulta</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="send">send</span>
+</button>
+</form>
+<div class="hidden mt-4 p-3 rounded-lg bg-[#f3f5f6] border border-[#dde2e5] text-xs text-[#151515]" id="quote-feedback" role="status">
+            Consulta preparada. Ya puedes enviarla por WhatsApp o correo con tus datos listos.
+          </div>
+</div>
+</section>
+<hr class="border-[#dde2e5]"/>
+<section class="px-4 py-8 bg-white">
+<span class="text-xs font-semibold text-[#4f5963]">13 años acompañando tus viajes</span>
+<h2 class="mt-1 font-archivo font-bold text-2xl text-[#151515]">Conoce L Rent A Car</h2>
+<p class="mt-2 text-sm leading-relaxed text-[#4f5963]">
+          Atención cercana, vehículos listos para carretera y procesos claros desde el primer contacto.
+        </p>
+<div class="mt-5 space-y-3">
+<div class="p-4 rounded-2xl border border-[#dde2e5] bg-[#f3f5f6] flex items-start gap-3.5">
+<span class="material-symbols-outlined text-[22px] text-[#151515] shrink-0 mt-0.5" data-icon="directions_car">directions_car</span>
+<div>
+<h3 class="font-archivo font-bold text-base text-[#151515]">Consulta la flota</h3>
+<p class="mt-1 text-xs leading-relaxed text-[#4f5963]">Revisa modelos disponibles, capacidad y tarifas por día o semana.</p>
+</div>
+</div>
+<div class="p-4 rounded-2xl border border-[#dde2e5] bg-[#f3f5f6] flex items-start gap-3.5">
+<span class="material-symbols-outlined text-[22px] text-[#151515] shrink-0 mt-0.5" data-icon="handshake">handshake</span>
+<div>
+<h3 class="font-archivo font-bold text-base text-[#151515]">Trato directo</h3>
+<p class="mt-1 text-xs leading-relaxed text-[#4f5963]">Comunicación directa con el negocio para resolver dudas sin intermediarios.</p>
+</div>
+</div>
+<div class="p-4 rounded-2xl border border-[#dde2e5] bg-[#f3f5f6] flex items-start gap-3.5">
+<span class="material-symbols-outlined text-[22px] text-[#151515] shrink-0 mt-0.5" data-icon="explore">explore</span>
+<div>
+<h3 class="font-archivo font-bold text-base text-[#151515]">Explora Nicaragua</h3>
+<p class="mt-1 text-xs leading-relaxed text-[#4f5963]">Vehículos confiables para moverte por ciudad, playas y rutas del país.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="relative bg-[#151515] text-white overflow-hidden">
+<img alt="Vehículo en carretera al atardecer" class="absolute inset-0 w-full h-full object-cover opacity-35" data-alt="A moody, atmospheric editorial photograph of a modern compact rental car parked along a scenic paved road in Nicaragua at dusk. Soft golden-hour light reflects off the clean bodywork while distant volcanic silhouettes fade into a deep charcoal sky. The composition uses natural contrast, crisp automotive details, and a restrained dark-mode showroom aesthetic with subtle warm yellow highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhPsL4eyOatq-5UqvuoZ11gOUMHPaHSaE-H8Au1021Flt_f53d444Lo0MmvZUCfo1I4CNY0nizD6Qd9CIZdYeGzpdwb3wtqCTiA-1lzu0u9AIzPn9TxFTnrwBVU9QNLHzsEXpKXgrw6SU3J1QtvYisDxQHQ3Mg70teL6OdFP26cFmsT9ozcAcPckMXHg1dL4HiWjItRNJTqrzFAX6hvBRc7vW_XjvB1Q3TwLNZC55NWOez7KhBnGU1uKgMMQy_PcU"/>
+<div class="relative z-10 px-4 py-10">
+<h2 class="font-archivo font-bold text-2xl leading-tight text-white">
+            Tu próximo viaje <span class="text-primary">empieza aquí.</span>
+</h2>
+<div class="mt-5">
+<a class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded-lg bg-primary text-[#151515] text-sm font-semibold hover:opacity-95 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515]" href="#flota">
+<span>Consultar vehículos</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-[#151515] text-white border-t border-white/10 px-4 py-6">
+<div class="flex flex-col gap-4">
+<span class="font-archivo font-bold text-base text-white">L Rent A Car</span>
+<nav aria-label="Enlaces del pie de página" class="flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/75">
+<a class="min-h-[44px] inline-flex items-center hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" href="#inicio">Inicio</a>
+<a class="min-h-[44px] inline-flex items-center hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" href="#flota">Flota</a>
+<a class="min-h-[44px] inline-flex items-center text-white font-medium hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" href="#contacto">Contacto</a>
+<a class="min-h-[44px] inline-flex items-center hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" href="#terminos">Términos y Condiciones</a>
+</nav>
+<p class="text-xs text-white/60">© 2026 L Rent A Car. Todos los derechos reservados.</p>
+</div>
+</footer>
+</div>
+<script>
+    const menuBtn = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isOpen));
+      });
+    }
+
+    const quoteForm = document.getElementById('quote-form');
+    const quoteFeedback = document.getElementById('quote-feedback');
+    if (quoteForm && quoteFeedback) {
+      quoteForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        quoteFeedback.classList.remove('hidden');
+      });
+    }
+  </script>
+</body></html>

@@ -1,0 +1,6 @@
+{
+  "deviceType": "DESKTOP",
+  "designSystem": "assets/5541116542023207994",
+  "projectId": "10043224681305327462",
+  "prompt": "Design one complete desktop business settings administration screen for L Rent A Car in Spanish, using approved project design system and same compact light sidebar shell as fleet. Main title Negocio, short intro and Guardar cambios action. Two-column grouped forms: business identity Name/Tagline/About, Contact Phone/WhatsApp/Email/Hours, original logo preview placeholder and upload with notice that upload immediately saves the logo and current settings; right sidebar groups USD/NIO checkboxes and Day/Hour rental checkboxes, at least one active in each, prices are independent and preserved when disabled. Save bar with pending state and validation summary. Use neutral labels/placeholders without invented contact details, real logo is supplied by implementation. Clear hierarchy and restrained surfaces, accessible 44px controls. One complete operational screen, not collage."
+}

@@ -1,0 +1,65 @@
+/* Footer composition follows the user-selected EC reference with L Rent A Car content. */
+@layer components {
+  .public-footer { @apply relative isolate overflow-hidden bg-ink text-white; font-family: var(--font-catalog-body, var(--font-sans)); }
+  .public-footer-backdrop { @apply pointer-events-none absolute inset-0 -z-10; }
+  .public-footer-backdrop img { @apply h-full w-full object-cover; object-position: 60% 48%; opacity: .45; }
+  .public-footer-backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(21 21 21 / .78), rgb(21 21 21 / .5)), linear-gradient(0deg, var(--color-ink), rgb(21 21 21 / .35) 65%); }
+  .public-footer > .public-footer-shell { @apply relative; padding-inline: 24px; }
+  .public-footer-cta { @apply flex min-w-0 flex-wrap items-center justify-between gap-6 border-b border-white/15 py-10; }
+  .public-footer-cta > div { @apply min-w-0; }
+  .public-footer-cta h2 { @apply m-0 break-words text-[48px] font-bold leading-[1.06] tracking-[-.025em]; font-family: var(--font-catalog-heading, var(--font-sans)); }
+  .public-footer-cta h2 span { @apply text-brand; }
+  .public-footer-cta p { @apply mt-5 max-w-[540px] text-base font-medium leading-relaxed text-white/85; }
+  .public-footer .public-footer-cta-link { @apply min-h-14 rounded-full px-7 py-4 text-sm font-semibold; }
+  .public-footer-columns { @apply grid min-w-0 items-start gap-x-8 gap-y-8 py-10; grid-template-columns: minmax(0,1.3fr) minmax(0,1fr) minmax(0,.9fr) minmax(0,.8fr) minmax(0,1.3fr); }
+  .public-footer-brand { @apply min-w-0; }
+  .public-footer-logo { @apply inline-flex rounded-control; }
+  .public-footer-logo img { width: 172px; height: 78px; object-fit: contain; object-position: left center; }
+  .public-footer-brand > p { @apply mt-4 max-w-xs break-words text-sm leading-relaxed text-white/80; }
+  .public-footer-socials { @apply mt-6 flex flex-wrap gap-3; }
+  .public-footer-socials a { @apply inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/25 text-white hover:border-brand hover:text-brand; }
+  .public-footer-socials svg { @apply size-5; }
+  .public-footer-links { @apply min-w-0; }
+  .public-footer-links h3 { @apply mb-4 text-xs font-bold leading-5 tracking-[.06em] text-brand; font-family: var(--font-catalog-heading, var(--font-sans)); text-transform: uppercase; }
+  .public-footer-links a { @apply flex min-h-11 min-w-0 items-center gap-2.5 py-2 text-sm font-medium leading-5 text-white/85 hover:text-white hover:underline hover:underline-offset-4; overflow-wrap: anywhere; }
+  .public-footer-links svg { @apply mt-0.5 size-4 shrink-0 text-brand; }
+  .public-footer-contact { @apply min-w-0 self-start rounded-media border border-white/15 bg-ink/65 p-6; }
+  .public-footer-contact h3 { @apply text-lg font-bold leading-6; font-family: var(--font-catalog-heading, var(--font-sans)); }
+  .public-footer-contact > p { @apply mb-5 mt-2 text-xs leading-5 text-white/75; }
+  .public-footer-contact-value { @apply mb-3 flex min-h-11 min-w-0 items-center gap-3 text-[13px] font-semibold leading-5 hover:underline hover:underline-offset-4; }
+  .public-footer-contact-value > span:last-child { @apply min-w-0; overflow-wrap: anywhere; }
+  .public-footer-contact-icon { @apply inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-brand text-ink; }
+  .public-footer-contact-icon.is-neutral { @apply bg-white/10 text-white; }
+  .public-footer-contact-icon svg { @apply size-5; }
+  .public-footer-contact-link { @apply flex min-h-11 items-center justify-between gap-3 text-[13px] font-semibold text-white hover:text-brand; }
+  .public-footer-contact-link svg { @apply shrink-0; }
+  .public-footer-contact .public-footer-hours { @apply mb-0 mt-4 whitespace-pre-line border-t border-white/15 pt-4 text-xs leading-5 text-white/75; }
+  .public-footer-bottom { @apply flex min-w-0 flex-wrap items-center justify-between gap-4 border-t border-white/15 py-6 text-xs leading-5 text-white/70; }
+  .public-footer-bottom p { @apply min-w-0 break-words; }
+  .public-footer-bottom a { @apply inline-flex min-h-11 items-center rounded-control text-white/70 hover:text-white hover:underline hover:underline-offset-4; }
+}
+@media (max-width: 1199px) {
+  .public-footer-columns { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px 24px; }
+  .public-footer-brand { grid-column: 1 / 3; }
+  .public-footer-contact { grid-column: 3; grid-row: 1; padding: 20px; }
+}
+@media (max-width: 767px) {
+  .public-footer > .public-footer-shell { padding-inline: 20px; }
+  .public-footer-backdrop { display: none; }
+  .public-footer-cta { padding-block: 32px; gap: 20px; }
+  .public-footer-cta h2 { font-size: 28px; line-height: 1.15; }
+  .public-footer-cta p { margin-top: 12px; font-size: 14px; }
+  .public-footer .public-footer-cta-link { min-height: 48px; padding: 12px 20px; }
+  .public-footer-columns { grid-template-columns: minmax(0,1fr); gap: 24px; padding-block: 28px; }
+  .public-footer-brand, .public-footer-contact { grid-column: auto; grid-row: auto; }
+  .public-footer-logo img { width: 140px; height: 64px; }
+  .public-footer-brand > p { max-width: none; margin-top: 12px; }
+  .public-footer-socials { margin-top: 16px; }
+  .public-footer-links { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 24px; }
+  .public-footer-links h3 { width: 100%; margin-bottom: 4px; }
+  .public-footer-links a { max-width: 100%; }
+  .public-footer-contact { border: 0; border-top: 1px solid rgb(255 255 255 / .15); border-radius: 0; background: transparent; padding: 24px 0 0; }
+  .public-footer-contact > p { margin-bottom: 12px; }
+  .public-footer-contact-value { margin-bottom: 4px; }
+  .public-footer-bottom { align-items: center; gap: 8px 20px; padding-top: 16px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+}

@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Rentals" xml:space="preserve">
+    <value>Contrataciones</value>
+  </data>
+  <data name="NewRental" xml:space="preserve">
+    <value>Nueva contratación</value>
+  </data>
+  <data name="ConvertReservation" xml:space="preserve">
+    <value>Contratar esta reserva</value>
+  </data>
+  <data name="RentalIntro" xml:space="preserve">
+    <value>Servicios confirmados y su historial de clientes y vehículos.</value>
+  </data>
+  <data name="NewRentalIntro" xml:space="preserve">
+    <value>Revisa los datos del cliente, el resumen y la disponibilidad antes de confirmar el servicio.</value>
+  </data>
+  <data name="FromReservation" xml:space="preserve">
+    <value>Desde la solicitud {0}</value>
+  </data>
+  <data name="SourceSnapshot" xml:space="preserve">
+    <value>Se conservan las fechas, la tarifa y las condiciones registradas en la solicitud.</value>
+  </data>
+  <data name="ManualRental" xml:space="preserve">
+    <value>Registro manual</value>
+  </data>
+  <data name="Client" xml:space="preserve">
+    <value>Cliente</value>
+  </data>
+  <data name="ChooseCustomer" xml:space="preserve">
+    <value>Selecciona un cliente…</value>
+  </data>
+  <data name="CustomerSearch" xml:space="preserve">
+    <value>Buscar cliente por nombre, cédula o teléfono</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="CustomerHelp" xml:space="preserve">
+    <value>Selecciona un cliente del catálogo. Su expediente debe incluir identidad, dirección, licencia vigente y su fotografía para contratar.</value>
+  </data>
+  <data name="ReservationCustomerHelp" xml:space="preserve">
+    <value>Los datos del cliente de la reserva ya están cargados. Completa su expediente con estos datos o selecciona un cliente existente. Para contratar se requieren identificación, dirección, licencia vigente y su fotografía.</value>
+  </data>
+  <data name="CompleteReservationCustomer" xml:space="preserve">
+    <value>Completar expediente con estos datos</value>
+  </data>
+  <data name="ReservationCustomerRequired" xml:space="preserve">
+    <value>Completa el expediente con los datos de la reserva o selecciona un cliente existente antes de contratar.</value>
+  </data>
+  <data name="NewCustomer" xml:space="preserve">
+    <value>Registrar cliente</value>
+  </data>
+  <data name="EditCustomer" xml:space="preserve">
+    <value>Completar expediente</value>
+  </data>
+  <data name="CustomerRequired" xml:space="preserve">
+    <value>Selecciona un cliente para contratar.</value>
+  </data>
+  <data name="CustomerNoResults" xml:space="preserve">
+    <value>No se encontraron clientes. Registra uno o ajusta la búsqueda.</value>
+  </data>
+  <data name="Vehicle" xml:space="preserve">
+    <value>Vehículo</value>
+  </data>
+  <data name="ChooseVehicle" xml:space="preserve">
+    <value>Selecciona un vehículo…</value>
+  </data>
+  <data name="Trip" xml:space="preserve">
+    <value>Servicio y fechas</value>
+  </data>
+  <data name="PickupDate" xml:space="preserve">
+    <value>Fecha de retiro</value>
+  </data>
+  <data name="ReturnDate" xml:space="preserve">
+    <value>Fecha de devolución</value>
+  </data>
+  <data name="PickupPlace" xml:space="preserve">
+    <value>Lugar de retiro</value>
+  </data>
+  <data name="ReturnPlace" xml:space="preserve">
+    <value>Lugar de devolución</value>
+  </data>
+  <data name="PickupAddress" xml:space="preserve">
+    <value>Indicaciones de retiro (opcional)</value>
+  </data>
+  <data name="ReturnAddress" xml:space="preserve">
+    <value>Indicaciones de devolución (opcional)</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>Moneda</value>
+  </data>
+  <data name="Period" xml:space="preserve">
+    <value>Modalidad</value>
+  </data>
+  <data name="Day" xml:space="preserve">
+    <value>Por día</value>
+  </data>
+  <data name="Hour" xml:space="preserve">
+    <value>Por hora</value>
+  </data>
+  <data name="ReviewQuote" xml:space="preserve">
+    <value>Revisar tarifa y disponibilidad</value>
+  </data>
+  <data name="ReviewHelp" xml:space="preserve">
+    <value>Completa el servicio y revisa la tarifa y la disponibilidad. Después podrás confirmar con el expediente del cliente completo.</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Resumen del servicio</value>
+  </data>
+  <data name="Rate" xml:space="preserve">
+    <value>Tarifa</value>
+  </data>
+  <data name="Units" xml:space="preserve">
+    <value>Unidades de renta</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total de renta</value>
+  </data>
+  <data name="Deposit" xml:space="preserve">
+    <value>Depósito (USD)</value>
+  </data>
+  <data name="Insurance" xml:space="preserve">
+    <value>Seguro</value>
+  </data>
+  <data name="Included" xml:space="preserve">
+    <value>Incluido</value>
+  </data>
+  <data name="NotIncluded" xml:space="preserve">
+    <value>No incluido</value>
+  </data>
+  <data name="Unspecified" xml:space="preserve">
+    <value>Por confirmar</value>
+  </data>
+  <data name="ConfirmRental" xml:space="preserve">
+    <value>Confirmar contratación</value>
+  </data>
+  <data name="ConfirmTitle" xml:space="preserve">
+    <value>¿Confirmar esta contratación?</value>
+  </data>
+  <data name="ConfirmMessage" xml:space="preserve">
+    <value>Se registrará el servicio confirmado y se comprobará que el vehículo no tenga otra contratación en estas fechas. La solicitud de origen quedará contratada.</value>
+  </data>
+  <data name="ConfirmManualMessage" xml:space="preserve">
+    <value>Se registrará el servicio confirmado y se comprobará que el vehículo no tenga otra contratación en estas fechas.</value>
+  </data>
+  <data name="Confirming" xml:space="preserve">
+    <value>Confirmando…</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Cargando información…</value>
+  </data>
+  <data name="LoadError" xml:space="preserve">
+    <value>No se pudo cargar la información. Vuelve a intentarlo.</value>
+  </data>
+  <data name="SaveError" xml:space="preserve">
+    <value>No se pudo registrar el servicio. Vuelve a intentarlo.</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Volver a intentar</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Volver a contrataciones</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Notas del servicio (opcional)</value>
+  </data>
+  <data name="Empty" xml:space="preserve">
+    <value>Aún no hay contrataciones</value>
+  </data>
+  <data name="EmptyHelp" xml:space="preserve">
+    <value>Convierte una solicitud revisada o registra directamente un servicio.</value>
+  </data>
+  <data name="SearchLabel" xml:space="preserve">
+    <value>Buscar contrataciones</value>
+  </data>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>Número, cliente o vehículo…</value>
+  </data>
+  <data name="AllStatuses" xml:space="preserve">
+    <value>Todos los estados</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="Confirmed" xml:space="preserve">
+    <value>Confirmada</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Completada</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Cancelada</value>
+  </data>
+  <data name="UnknownStatus" xml:space="preserve">
+    <value>Estado no reconocido</value>
+  </data>
+  <data name="Detail" xml:space="preserve">
+    <value>Ver servicio</value>
+  </data>
+  <data name="RentalHeading" xml:space="preserve">
+    <value>Contratación {0}</value>
+  </data>
+  <data name="NoResults" xml:space="preserve">
+    <value>No hay contrataciones con estos filtros.</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Limpiar filtros</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Solicitud de origen</value>
+  </data>
+  <data name="CustomerSnapshot" xml:space="preserve">
+    <value>Datos del cliente al contratar</value>
+  </data>
+  <data name="SnapshotHelp" xml:space="preserve">
+    <value>Este expediente conserva los datos con los que se confirmó el servicio. Editar el catálogo de clientes no modifica este historial.</value>
+  </data>
+  <data name="Identity" xml:space="preserve">
+    <value>Identificación</value>
+  </data>
+  <data name="Licence" xml:space="preserve">
+    <value>Licencia de conducir</value>
+  </data>
+  <data name="LicenceExpiry" xml:space="preserve">
+    <value>Vencimiento de licencia</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Dirección</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>WhatsApp</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Correo electrónico</value>
+  </data>
+  <data name="Documents" xml:space="preserve">
+    <value>Documentos al contratar</value>
+  </data>
+  <data name="ViewDocument" xml:space="preserve">
+    <value>Ver documento privado</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>Marcar completada</value>
+  </data>
+  <data name="CancelRental" xml:space="preserve">
+    <value>Cancelar contratación</value>
+  </data>
+  <data name="CompleteTitle" xml:space="preserve">
+    <value>¿Completar este servicio?</value>
+  </data>
+  <data name="CompleteMessage" xml:space="preserve">
+    <value>El servicio quedará completado y conservará su expediente e importes.</value>
+  </data>
+  <data name="CancelTitle" xml:space="preserve">
+    <value>¿Cancelar esta contratación?</value>
+  </data>
+  <data name="CancelMessage" xml:space="preserve">
+    <value>Se cancelará el servicio y se liberarán estas fechas del vehículo. El historial se conserva.</value>
+  </data>
+  <data name="StatusUpdated" xml:space="preserve">
+    <value>Estado actualizado.</value>
+  </data>
+  <data name="StatusError" xml:space="preserve">
+    <value>No se pudo actualizar el estado. Vuelve a intentarlo.</value>
+  </data>
+  <data name="NotFound" xml:space="preserve">
+    <value>No se encontró esta contratación.</value>
+  </data>
+  <data name="ReservationUnavailable" xml:space="preserve">
+    <value>La solicitud ya no admite contratación. Vuelve a su detalle para consultar su estado.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Siguiente</value>
+  </data>
+  <data name="PageOf" xml:space="preserve">
+    <value>Página {0} de {1}</value>
+  </data>
+  <data name="Showing" xml:space="preserve">
+    <value>Contrataciones: {0}</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="SaveFirst" xml:space="preserve">
+    <value>Guarda el expediente del cliente antes de confirmar.</value>
+  </data>
+  <data name="ClientDirectory" xml:space="preserve">
+    <value>Clientes</value>
+  </data>
+  <data name="InvalidDate" xml:space="preserve">
+    <value>Introduce una fecha válida.</value>
+  </data>
+  <data name="LicenseFront" xml:space="preserve">
+    <value>Licencia · frente</value>
+  </data>
+  <data name="LicenseBack" xml:space="preserve">
+    <value>Licencia · reverso</value>
+  </data>
+  <data name="IdentityFront" xml:space="preserve">
+    <value>Identificación · frente</value>
+  </data>
+  <data name="IdentityBack" xml:space="preserve">
+    <value>Identificación · reverso</value>
+  </data>
+  <data name="BirthDate" xml:space="preserve">
+    <value>Fecha de nacimiento</value>
+  </data>
+  <data name="EmergencyContact" xml:space="preserve">
+    <value>Contacto de emergencia</value>
+  </data>
+  <data name="NationalId" xml:space="preserve">
+    <value>Cédula</value>
+  </data>
+  <data name="Passport" xml:space="preserve">
+    <value>Pasaporte</value>
+  </data>
+  <data name="ServiceTotal" xml:space="preserve">
+    <value>Total del servicio</value>
+  </data>
+  <data name="AdditionalChargesTotal" xml:space="preserve">
+    <value>Total de recargos</value>
+  </data>
+  <data name="ConfirmAdditionalChargesTitle" xml:space="preserve">
+    <value>¿Guardar los recargos del servicio?</value>
+  </data>
+  <data name="ConfirmAdditionalChargesMessage" xml:space="preserve">
+    <value>Se actualizarán los recargos y el total del servicio será {0}. El depósito se mantiene aparte. Confirma que los conceptos e importes estén acordados con el cliente.</value>
+  </data>
+  <data name="AddAdditionalCharge" xml:space="preserve">
+    <value>Agregar recargo</value>
+  </data>
+  <data name="AdditionalChargesSaveError" xml:space="preserve">
+    <value>No se pudieron guardar los recargos. Vuelve a intentarlo.</value>
+  </data>
+  <data name="AdditionalChargesSaved" xml:space="preserve">
+    <value>Recargos y total del servicio actualizados.</value>
+  </data>
+  <data name="SaveChargesBeforeStatus" xml:space="preserve">
+    <value>Guarda o descarta los cambios de recargos antes de cambiar el estado del servicio.</value>
+  </data>
+  <data name="AdditionalChargesHelp" xml:space="preserve">
+    <value>Agrega los conceptos acordados con el cliente: entrega, pérdida de objetos u otros cargos. Son opcionales, se registran en {0} y se suman una sola vez al servicio.</value>
+  </data>
+  <data name="InvalidAdditionalChargeAmount" xml:space="preserve">
+    <value>Introduce un importe válido para el recargo.</value>
+  </data>
+  <data name="AdditionalChargesAfterContractHelp" xml:space="preserve">
+    <value>Puedes agregar o ajustar recargos después de contratar, incluso al devolver el vehículo. Los cambios conservan la renta original y el depósito.</value>
+  </data>
+  <data name="AdditionalChargeDescription" xml:space="preserve">
+    <value>Concepto del recargo</value>
+  </data>
+  <data name="AdditionalCharges" xml:space="preserve">
+    <value>Recargos adicionales</value>
+  </data>
+  <data name="SaveAdditionalCharges" xml:space="preserve">
+    <value>Guardar recargos</value>
+  </data>
+  <data name="RemoveAdditionalChargeNumber" xml:space="preserve">
+    <value>Quitar recargo {0}</value>
+  </data>
+  <data name="ReviewAdditionalCharges" xml:space="preserve">
+    <value>Revisa los conceptos e importes de los recargos antes de continuar.</value>
+  </data>
+  <data name="RemoveAdditionalCharge" xml:space="preserve">
+    <value>Quitar recargo</value>
+  </data>
+  <data name="DiscardChargeChanges" xml:space="preserve">
+    <value>Descartar cambios de recargos</value>
+  </data>
+  <data name="AdditionalChargeAmount" xml:space="preserve">
+    <value>Importe ({0})</value>
+  </data>
+  <data name="NoAdditionalCharges" xml:space="preserve">
+    <value>Sin recargos adicionales.</value>
+  </data>
+  <data name="ReviewAndSaveCharges" xml:space="preserve">
+    <value>Revisar y guardar recargos</value>
+  </data>
+  <data name="ViewCustomerFile" xml:space="preserve"><value>Ver expediente</value></data>
+  <data name="CustomerReadyHelp" xml:space="preserve"><value>El expediente está completo y la licencia está vigente hasta la devolución. Puedes continuar con la contratación.</value></data>
+  <data name="SummaryPendingCharges" xml:space="preserve"><value>El resumen conserva la renta y el depósito. Completa los recargos pendientes para incluirlos en el total y revisar el servicio.</value></data>
+  <data name="ChangeCurrencyTitle" xml:space="preserve"><value>¿Cambiar la moneda de la contratación?</value></data>
+  <data name="ChangeCurrencyMessage" xml:space="preserve"><value>Los importes de los recargos en {0} se borrarán para introducirlos de nuevo en {1}. Los conceptos se conservarán. No se realizará ninguna conversión automática.</value></data>
+  <data name="ChangeCurrencyConfirm" xml:space="preserve"><value>Cambiar moneda y borrar importes</value></data>
+  <data name="AdditionalChargesPreview" xml:space="preserve"><value>Vista previa con los recargos pendientes. Guarda los cambios para aplicarlos al servicio.</value></data>
+  <data name="ChargesPreviewUnavailable" xml:space="preserve"><value>Revisa los recargos pendientes. El resumen conserva los importes guardados.</value></data>
+  <data name="AdditionalChargesCompactHelp" xml:space="preserve"><value>Opcionales, en {0}. Se suman una sola vez al servicio.</value></data>
+  <data name="ChargeConcept" xml:space="preserve"><value>Concepto</value></data>
+  <data name="ChargeActions" xml:space="preserve"><value>Acciones</value></data>
+  <data name="EditAdditionalCharge" xml:space="preserve"><value>Editar recargo</value></data>
+  <data name="EditChargeNumber" xml:space="preserve"><value>Editar recargo {0}</value></data>
+  <data name="EditCharge" xml:space="preserve"><value>Editar</value></data>
+  <data name="DeleteCharge" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="SaveCharge" xml:space="preserve"><value>Guardar recargo</value></data>
+  <data name="ChargeAmountPending" xml:space="preserve"><value>Importe pendiente</value></data>
+  <data name="ChargeConceptPending" xml:space="preserve"><value>Concepto pendiente</value></data>
+  <data name="ChargesSubtotalPending" xml:space="preserve"><value>Completa los importes pendientes</value></data>
+  <data name="ChargeTableCaption" xml:space="preserve"><value>Recargos del servicio en {0}</value></data>
+  <data name="DeleteChargeTitle" xml:space="preserve"><value>¿Eliminar este recargo?</value></data>
+  <data name="DeleteChargeMessage" xml:space="preserve"><value>Se quitará «{0}» de la lista. El cambio se aplicará al guardar el servicio.</value></data>
+  <data name="DiscardChargeDraftTitle" xml:space="preserve"><value>¿Descartar los cambios de este recargo?</value></data>
+  <data name="DiscardChargeDraftMessage" xml:space="preserve"><value>La lista conservará su información anterior. Los cambios del modal no se han agregado al servicio.</value></data>
+  <data name="KeepEditingCharge" xml:space="preserve"><value>Seguir editando</value></data>
+  <data name="DiscardChargeDraft" xml:space="preserve"><value>Descartar cambios</value></data>
+  <data name="CloseChargeDialog" xml:space="preserve"><value>Cerrar editor de recargo</value></data>
+  <data name="ChargeAdded" xml:space="preserve"><value>Recargo agregado a la lista.</value></data>
+  <data name="ChargeUpdated" xml:space="preserve"><value>Recargo actualizado en la lista.</value></data>
+  <data name="ChargeRemoved" xml:space="preserve"><value>Recargo eliminado de la lista.</value></data>
+  <data name="ChargeLimitHelp" xml:space="preserve"><value>Puedes registrar hasta {0} recargos.</value></data>
+  <data name="QuoteNotReviewed" xml:space="preserve"><value>Revisa la tarifa para ver el desglose de renta, recargos y depósito.</value></data>
+  <data name="ChargesNeedReview" xml:space="preserve"><value>Los recargos cambiaron. Revisa los importes antes de confirmar la contratación.</value></data>
+</root>

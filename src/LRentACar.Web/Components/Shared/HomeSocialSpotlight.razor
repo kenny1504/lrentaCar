@@ -1,0 +1,39 @@
+@if (Content.SocialLinks.Count > 0)
+{
+    <section class="home-social-band" aria-labelledby="home-social-title">
+        <div class="content-shell home-section">
+            <div class="home-section-heading"><h2 id="home-social-title">@PublicText.Get("Así se vive L Rent A Car.")</h2></div>
+            <div class="home-social-grid">
+                <a href="@FeaturedProfile.Url" target="_blank" rel="noopener noreferrer" class="home-social-image" aria-label="@PublicText.Get("Conoce L Rent A Car en {0}", FeaturedProfile.Platform)">
+                    <img src="@FeaturedImage" alt="@PublicText.Get("Imagen de marca de L Rent A Car publicada en sus redes sociales")" width="720" height="720" loading="lazy" />
+                    <span>@PublicText.Get("Conoce L Rent A Car en {0}", FeaturedProfile.Platform) <ArrowIcon /></span>
+                </a>
+                <div class="home-social-copy">
+                    <h3>@PublicText.Get("Conoce más de nosotros en nuestras redes.")</h3>
+                    <p>@(string.IsNullOrWhiteSpace(Content.Settings.Description) ? PublicText.Get("Alquila y conduce con libertad. Tu viaje, a tu ritmo.") : BusinessText.Description(Content.Settings))</p>
+                    <p class="home-social-intro">@PublicText.Get("Conoce nuestros vehículos y encuentra inspiración para tu próximo viaje.")</p>
+                    <div class="home-social-links">
+                        @foreach (var profile in Content.SocialLinks)
+                        {
+                            <a href="@profile.Url" target="_blank" rel="noopener noreferrer"><span><strong>@profile.Platform</strong><span>@ProfileName(profile)</span></span><ArrowIcon /></a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+@code {
+    [Parameter, EditorRequired] public BusinessContent Content { get; set; } = default!;
+    // Public profile artwork verified 2026-12-14 and stored without altering the business logo.
+    private const string FacebookArtwork = "https://biossoft-mereb-crm.s3.amazonaws.com/a16457f1dbf941d9a51a1c6abc5bfcb0.jpg";
+    private SocialLink FeaturedProfile => Content.SocialLinks.FirstOrDefault(IsVerifiedFacebook) ?? Content.SocialLinks[0];
+    private string FeaturedImage => IsVerifiedFacebook(FeaturedProfile) ? FacebookArtwork : string.IsNullOrWhiteSpace(Content.Settings.LogoPath) ? "/images/logo.png" : Content.Settings.LogoPath;
+    private static bool IsVerifiedFacebook(SocialLink profile) => Uri.TryCreate(profile.Url, UriKind.Absolute, out var uri)
+        && (uri.Host.Equals("www.facebook.com", StringComparison.OrdinalIgnoreCase) || uri.Host.Equals("facebook.com", StringComparison.OrdinalIgnoreCase))
+        && uri.AbsolutePath.Trim('/').Equals("lrentacarnicaragua", StringComparison.OrdinalIgnoreCase);
+    private static string ProfileName(SocialLink profile) => Uri.TryCreate(profile.Url, UriKind.Absolute, out var uri)
+        && (uri.Host.EndsWith("instagram.com", StringComparison.OrdinalIgnoreCase) || uri.Host.EndsWith("tiktok.com", StringComparison.OrdinalIgnoreCase))
+        ? "@" + uri.AbsolutePath.Trim('/').TrimStart('@') : "L Rent A Car Nic";
+}

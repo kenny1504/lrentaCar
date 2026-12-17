@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PublicDirectoryRejected" xml:space="preserve"><value>La carpeta de documentos debe estar fuera de wwwroot para conservar su acceso privado.</value></data>
+  <data name="InvalidKind" xml:space="preserve"><value>Selecciona un tipo de documento válido.</value></data>
+  <data name="InvalidFormat" xml:space="preserve"><value>Utiliza fotografías JPG o PNG para los documentos del cliente.</value></data>
+  <data name="FileTooLarge" xml:space="preserve"><value>Cada documento debe contener una fotografía de hasta 8 MB.</value></data>
+  <data name="CustomerMissing" xml:space="preserve"><value>Guarda el cliente antes de cargar sus documentos.</value></data>
+  <data name="InvalidContent" xml:space="preserve"><value>El contenido o tamaño del archivo no coincide con una fotografía JPG o PNG válida.</value></data>
+  <data name="MetadataSaveFailed" xml:space="preserve"><value>No se pudo vincular el documento con el cliente. El archivo quedó conservado en la carpeta privada. Revisa la base de datos antes de volver a cargarlo.</value></data>
+  <data name="InvalidStoredDocument" xml:space="preserve"><value>No se pudo verificar el documento privado guardado. Revisa el almacenamiento antes de intentar nuevamente.</value></data>
+  <data name="StorageFailed" xml:space="preserve"><value>No se pudo acceder a la carpeta privada de documentos. Revisa el espacio y los permisos de lectura y escritura del proceso e intenta nuevamente.</value></data>
+</root>

@@ -1,0 +1,209 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<div class="rental-charges-editor">
+    <div class="rental-charges-toolbar">
+        <h2 id="@HeadingId" class="panel-heading">@RentalAdminText.Get("AdditionalCharges")</h2>
+        <button @ref="_addButton" class="btn-secondary" type="button" disabled="@(Charges.Count >= RentalAdditionalCharges.MaximumCount)" @onclick="Add">@RentalAdminText.Get("AddAdditionalCharge")</button>
+    </div>
+    <p id="@(IdPrefix + "-help")" class="mt-2 text-sm text-muted">@RentalAdminText.Get("AdditionalChargesCompactHelp", Currency)</p>
+    @if (Charges.Count == 0)
+    { <p class="rental-charges-empty">@RentalAdminText.Get("NoAdditionalCharges")</p> }
+    else
+    {
+        <div class="rental-charges-scroll" role="region" aria-label="@RentalAdminText.Get("ChargeTableCaption", Currency)" tabindex="@(Charges.Count > 5 ? "0" : null)">
+            <table class="rental-charges-table">
+                <caption class="sr-only">@RentalAdminText.Get("ChargeTableCaption", Currency)</caption>
+                <thead><tr><th scope="col">@RentalAdminText.Get("ChargeConcept")</th><th scope="col">@RentalAdminText.Get("AdditionalChargeAmount", Currency)</th><th scope="col">@RentalAdminText.Get("ChargeActions")</th></tr></thead>
+                <tbody>
+                    @foreach (var charge in Charges)
+                    {
+                        var rowId = $"{IdPrefix}-{charge.Id:N}";
+                        <tr @key="charge.Id">
+                            <th scope="row"><span class="whitespace-pre-line">@(string.IsNullOrWhiteSpace(charge.Description) ? RentalAdminText.Get("ChargeConceptPending") : charge.Description)</span>
+                                @if (charge.Error is not null)
+                                { <p id="@(rowId + "-error")" class="mt-1 text-xs font-normal text-error" role="alert">@charge.Error</p> }
+                            </th>
+                            <td class="rental-charge-amount">@AmountText(charge)</td>
+                            <td><div class="rental-charge-actions"><button @ref="_editButtons[charge.Id]" class="admin-row-action" type="button" aria-label="@RentalAdminText.Get("EditChargeNumber", Charges.IndexOf(charge) + 1)" aria-describedby="@(charge.Error is not null ? rowId + "-error" : null)" @onclick="() => Edit(charge)">@RentalAdminText.Get("EditCharge")</button><button class="admin-row-action admin-delete-action" type="button" aria-label="@RentalAdminText.Get("RemoveAdditionalChargeNumber", Charges.IndexOf(charge) + 1)" @onclick="() => RequestDelete(charge)">@RentalAdminText.Get("DeleteCharge")</button></div></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="rental-charges-subtotal"><span>@RentalAdminText.Get("AdditionalChargesTotal")</span><strong>@SubtotalText</strong></div>
+    }
+    @if (Charges.Count >= RentalAdditionalCharges.MaximumCount)
+    { <p class="mt-2 text-sm text-muted">@RentalAdminText.Get("ChargeLimitHelp", RentalAdditionalCharges.MaximumCount)</p> }
+    <p class="sr-only" role="status" aria-live="polite">@_announcement</p>
+</div>
+
+<dialog @ref="_dialog" class="rental-charge-dialog" aria-labelledby="@(IdPrefix + "-dialog-title")" aria-describedby="@(IdPrefix + "-dialog-help")">
+    <div class="rental-charge-dialog-layout">
+        <header class="rental-charge-dialog-header">
+            <h2 id="@(IdPrefix + "-dialog-title")" class="panel-heading" tabindex="-1" data-charge-title>@RentalAdminText.Get(_editing is null ? "AddAdditionalCharge" : "EditAdditionalCharge")</h2>
+            <button class="admin-icon-button" type="button" aria-label="@RentalAdminText.Get("CloseChargeDialog")" @onclick="RequestCloseAsync"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        </header>
+        <div class="rental-charge-dialog-body">
+            <p id="@(IdPrefix + "-dialog-help")" class="mb-5 text-sm text-muted">@RentalAdminText.Get("AdditionalChargesCompactHelp", Currency)</p>
+            @* Disassociate controls from the containing rental EditForm; this dialog saves through C#. *@
+            <div><label class="field-label" for="@(IdPrefix + "-draft-description")">@RentalAdminText.Get("AdditionalChargeDescription")</label><textarea @ref="_descriptionElement" id="@(IdPrefix + "-draft-description")" name="charge-description" form="" class="field" rows="2" maxlength="500" autocomplete="off" aria-required="true" aria-invalid="@(_descriptionError is not null ? "true" : null)" aria-describedby="@(IdPrefix + "-description-error")" @bind="_draft.Description" @bind:event="oninput" @bind:after="DraftChangedAsync"></textarea>
+                <p id="@(IdPrefix + "-description-error")" class="mt-1 text-sm text-error" role="alert">@_descriptionError</p>
+            </div>
+            <div class="mt-4"><label class="field-label" for="@(IdPrefix + "-draft-amount")">@RentalAdminText.Get("AdditionalChargeAmount", Currency)</label><input @ref="_amountElement" id="@(IdPrefix + "-draft-amount")" name="charge-amount" form="" class="field" type="number" min="0.01" max="9999999999999999.99" step="0.01" inputmode="decimal" autocomplete="off" aria-required="true" aria-invalid="@(_amountError is not null ? "true" : null)" aria-describedby="@(IdPrefix + "-amount-error")" data-charge-amount @bind="_draft.Amount" @bind:event="oninput" @bind:after="DraftChangedAsync" />
+                <p id="@(IdPrefix + "-amount-error")" class="mt-1 text-sm text-error" role="alert">@_amountError</p>
+            </div>
+            @if (_saveError is not null) {<p class="admin-note mt-4 text-error" role="alert">@_saveError</p>}
+            @if (_discardPrompt)
+            {<div class="admin-note mt-5" role="alert"><p class="font-semibold">@RentalAdminText.Get("DiscardChargeDraftTitle")</p><p class="mt-2 text-sm">@RentalAdminText.Get("DiscardChargeDraftMessage")</p></div>}
+        </div>
+        <footer class="rental-charge-dialog-footer">
+            @if (_discardPrompt)
+            {<button @ref="_keepEditingButton" class="btn-secondary" type="button" @onclick="KeepEditing">@RentalAdminText.Get("KeepEditingCharge")</button><button class="btn-dark" type="button" @onclick="CloseAsync">@RentalAdminText.Get("DiscardChargeDraft")</button>}
+            else
+            {<button class="btn-secondary" type="button" @onclick="RequestCloseAsync">@RentalAdminText.Get("Cancel")</button><button class="btn-primary" type="button" @onclick="SaveDraftAsync">@RentalAdminText.Get(_editing is null ? "AddAdditionalCharge" : "SaveCharge")</button>}
+        </footer>
+    </div>
+</dialog>
+<ConfirmationDialog IsOpen="@(_deleting is not null)" Title="@RentalAdminText.Get("DeleteChargeTitle")" Message="@RentalAdminText.Get("DeleteChargeMessage", _deleting?.Description ?? string.Empty)" ConfirmText="@RentalAdminText.Get("DeleteCharge")" CancelText="@RentalAdminText.Get("Cancel")" OnConfirm="DeleteAsync" OnCancel="() => _deleting = null" ReturnFocus="_returnFocus" />
+
+@code {
+    [Parameter, EditorRequired] public List<RentalChargeInput> Charges { get; set; } = [];
+    [Parameter, EditorRequired] public string Currency { get; set; } = "USD";
+    [Parameter] public string IdPrefix { get; set; } = "rental-charges";
+    [Parameter] public string HeadingId { get; set; } = "rental-charges-heading";
+    [Parameter] public EventCallback Changed { get; set; }
+    [Parameter] public EventCallback<bool> PendingChanged { get; set; }
+    public bool HasPendingChanges => _dialogOpen && (_draft.Description != _originalDescription || _draft.Amount != _originalAmount);
+    private readonly Dictionary<Guid, ElementReference> _editButtons = [];
+    private RentalChargeInput _draft = new();
+    private RentalChargeInput? _editing, _deleting;
+    private string _originalDescription = string.Empty, _originalAmount = string.Empty, _announcement = string.Empty;
+    private string? _descriptionError, _amountError, _saveError;
+    private bool _dialogOpen, _discardPrompt, _focusDescription, _focusAmount, _focusDiscardPrompt;
+    private Guid? _focusCharge;
+    private ElementReference _dialog, _addButton, _descriptionElement, _amountElement, _keepEditingButton;
+    private ElementReference? _returnFocus;
+    private IJSObjectReference? _module, _controller;
+    private DotNetObjectReference<RentalAdditionalChargesEditor>? _reference;
+    private string SubtotalText
+    {
+        get
+        {
+            try { return CatalogDisplay.Price(RentalAdditionalCharges.Total(RentalAdditionalCharges.Validate(Charges.Select(charge => charge.ToCharge()).ToArray())), Currency); }
+            catch (CatalogValidationException) { return RentalAdminText.Get("ChargesSubtotalPending"); }
+        }
+    }
+    private string AmountText(RentalChargeInput charge)
+    {
+        try { var value = RentalAdditionalCharges.Validate([charge.ToCharge()])[0]; return CatalogDisplay.Price(value.Amount, Currency); }
+        catch (CatalogValidationException) { return RentalAdminText.Get("ChargeAmountPending"); }
+    }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_controller is null && _dialogOpen)
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/rental-charge-dialog.js");
+            _reference = DotNetObjectReference.Create(this);
+            _controller = await _module.InvokeAsync<IJSObjectReference>("create", _dialog, _reference);
+        }
+        if (_controller is not null) await _controller.InvokeVoidAsync("sync", _dialogOpen, _returnFocus);
+        if (_focusDiscardPrompt) { _focusDiscardPrompt = false; await _keepEditingButton.FocusAsync(); }
+        else if (_focusDescription) { _focusDescription = false; await _descriptionElement.FocusAsync(); }
+        else if (_focusAmount) { _focusAmount = false; await _amountElement.FocusAsync(); }
+        if (_focusCharge is { } id && _editButtons.TryGetValue(id, out var element))
+        { _focusCharge = null; await element.FocusAsync(); }
+    }
+    public IReadOnlyList<RentalAdditionalCharge> GetValidatedCharges()
+    {
+        var values = new List<RentalAdditionalCharge>();
+        foreach (var charge in Charges)
+        {
+            charge.Error = null;
+            try { values.AddRange(RentalAdditionalCharges.Validate([charge.ToCharge()])); }
+            catch (CatalogValidationException exception) { charge.Error = exception.Message; }
+        }
+        if (Charges.FirstOrDefault(charge => charge.Error is not null) is { } invalid)
+        { _focusCharge = invalid.Id; StateHasChanged(); throw new CatalogValidationException(RentalAdminText.Get("ReviewAdditionalCharges")); }
+        return RentalAdditionalCharges.Validate(values);
+    }
+    private void Add()
+    {
+        if (Charges.Count >= RentalAdditionalCharges.MaximumCount) return;
+        Open(null, _addButton);
+    }
+    private void Edit(RentalChargeInput charge) => Open(charge, _editButtons.GetValueOrDefault(charge.Id));
+    private void Open(RentalChargeInput? charge, ElementReference returnFocus)
+    {
+        _editing = charge; _returnFocus = returnFocus;
+        _draft = new RentalChargeInput { Description = charge?.Description ?? string.Empty, Amount = charge?.Amount ?? string.Empty };
+        _originalDescription = _draft.Description; _originalAmount = _draft.Amount;
+        _descriptionError = _amountError = _saveError = null; _discardPrompt = false; _dialogOpen = true;
+    }
+    private async Task DraftChangedAsync()
+    { _descriptionError = _amountError = _saveError = null; _discardPrompt = false; await PendingChanged.InvokeAsync(HasPendingChanges); }
+    [JSInvokable] public Task RequestClose() => InvokeAsync(async () => { await RequestCloseAsync(); StateHasChanged(); });
+    [JSInvokable] public Task RequestSave() => InvokeAsync(async () => { await SaveDraftAsync(); StateHasChanged(); });
+    private Task RequestCloseAsync()
+    {
+        if (HasPendingChanges) { _discardPrompt = _focusDiscardPrompt = true; return Task.CompletedTask; }
+        return CloseAsync();
+    }
+    private void KeepEditing() { _discardPrompt = false; _focusDescription = true; }
+    private async Task CloseAsync()
+    { _dialogOpen = _discardPrompt = false; await PendingChanged.InvokeAsync(false); }
+    private async Task SaveDraftAsync()
+    {
+        if (!_dialogOpen || _discardPrompt) return;
+        _descriptionError = _amountError = _saveError = null;
+        try { RentalAdditionalCharges.Validate([new RentalAdditionalCharge(_draft.Description, 1m)]); }
+        catch (CatalogValidationException exception) { _descriptionError = exception.Message; }
+        try { RentalAdditionalCharges.Validate([new RentalChargeInput { Description = "validation", Amount = _draft.Amount }.ToCharge()]); }
+        catch (CatalogValidationException exception) { _amountError = exception.Message; }
+        if (_descriptionError is not null || _amountError is not null)
+        { _focusDescription = _descriptionError is not null; _focusAmount = !_focusDescription; return; }
+        try
+        {
+            var value = RentalAdditionalCharges.Validate([_draft.ToCharge()])[0];
+            if (_editing is null && Charges.Count >= RentalAdditionalCharges.MaximumCount)
+                throw new CatalogValidationException(RentalAdminText.Get("ChargeLimitHelp", RentalAdditionalCharges.MaximumCount));
+            var validCharges = new List<RentalAdditionalCharge> { value };
+            foreach (var other in Charges.Where(charge => charge != _editing))
+            {
+                try { validCharges.AddRange(RentalAdditionalCharges.Validate([other.ToCharge()])); }
+                catch (CatalogValidationException) { /* Missing amounts after a currency change are corrected one at a time. */ }
+            }
+            RentalAdditionalCharges.Validate(validCharges);
+            var saved = RentalChargeInput.FromCharge(value);
+            var target = _editing;
+            var changed = target is null || target.Description != saved.Description || target.Amount != saved.Amount;
+            if (target is null) Charges.Add(saved);
+            else { target.Description = saved.Description; target.Amount = saved.Amount; target.Error = null; }
+            _announcement = RentalAdminText.Get(_editing is null ? "ChargeAdded" : "ChargeUpdated");
+            await CloseAsync();
+            if (changed) await Changed.InvokeAsync();
+        }
+        catch (CatalogValidationException exception) { _saveError = exception.Message; }
+    }
+    private void RequestDelete(RentalChargeInput charge)
+    { _deleting = charge; _returnFocus = _editButtons.GetValueOrDefault(charge.Id); }
+    private async Task DeleteAsync()
+    {
+        if (_deleting is not { } charge) return;
+        var index = Charges.IndexOf(charge);
+        Charges.Remove(charge); _editButtons.Remove(charge.Id); _deleting = null;
+        _returnFocus = Charges.Count == 0 ? _addButton : _editButtons.GetValueOrDefault(Charges[Math.Min(index, Charges.Count - 1)].Id);
+        _announcement = RentalAdminText.Get("ChargeRemoved");
+        await Changed.InvokeAsync();
+    }
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_controller is not null) { await _controller.InvokeVoidAsync("dispose"); await _controller.DisposeAsync(); }
+            if (_module is not null) await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+        finally { _reference?.Dispose(); }
+    }
+}

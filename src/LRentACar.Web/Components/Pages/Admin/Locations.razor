@@ -7,35 +7,42 @@
 @inject IAdminCatalogService AdminCatalog
 
 <PageTitle>Ubicaciones · Administración</PageTitle>
-<div class="page-actions"><div><h1 class="page-heading">Ubicaciones</h1><p class="page-intro">Comparte dónde pueden encontrarte tus clientes.</p></div><button type="button" class="btn-primary w-full sm:w-auto" @onclick="NewLocation">Agregar ubicación</button></div>
+<p class="admin-eyebrow">Administración</p>
+<div class="page-actions"><div><h1 class="page-heading">Ubicaciones</h1><p class="page-intro">Comparte dónde pueden encontrarte tus clientes.</p></div><button type="button" class="btn-primary w-full sm:w-auto" @onclick="NewRecordAsync" disabled="@_busy"><span aria-hidden="true">＋</span>Agregar ubicación</button></div>
 <AdminFeedback Message="@_message" IsError="@_isError" Revision="_feedbackRevision" />
-<div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(320px,1fr)]">
+<div class="admin-records">
     <section class="admin-panel overflow-hidden p-0" aria-label="Ubicaciones registradas">
-        @if(_locations is null){<div class="p-5"><LoadingSkeleton Kind="list" Count="3" Label="Cargando ubicaciones…" /></div>}
-        else if(_locations.Count == 0){<div class="empty-state rounded-none bg-white p-7"><span class="mb-4 text-gray-300 [&>svg]:size-12" aria-hidden="true"><AdminIcon Name="location" /></span><h2>Agrega tu primera ubicación</h2><p class="mt-3 text-sm leading-relaxed text-muted">Registra la dirección y un enlace del mapa para que tus clientes puedan llegar.</p></div>}
+        <div class="admin-list-heading"><h2>Ubicaciones registradas</h2>@if(_locations is not null){<span class="admin-list-count">@_locations.Count</span>}</div>
+        @if(_loadError is not null){<div class="p-4"><AdminLoadError Message="@_loadError" OnRetry="ReloadAsync" /></div>}
+        else if(_locations is null){<div class="p-5"><LoadingSkeleton Kind="list" Count="3" Label="Cargando ubicaciones…" /></div>}
+        else if(_locations.Count == 0){<div class="admin-entity-empty"><AdminIcon Name="location" /><h2>Agrega tu primera ubicación</h2><p>Registra la dirección y un enlace del mapa para que tus clientes puedan llegar.</p></div>}
         else
         {
             <ul class="divide-y divide-line">
-                @foreach(var location in _locations)
+                @foreach(var record in _locations)
                 {
-                    <li class="record-row p-5 sm:p-6" @key="location.Id">
-                        <div class="flex items-start gap-3"><span class="mt-1 text-muted"><AdminIcon Name="location" /></span><div class="min-w-0 flex-1"><h2 class="break-words text-lg font-semibold">@location.Name</h2>@if(location.IsPrimary){<span class="mt-1 inline-block text-sm font-medium text-muted">Ubicación principal</span>}<p class="mt-3 whitespace-pre-line break-words text-sm text-muted">@location.Address</p>@if(!string.IsNullOrWhiteSpace(location.Phone)){<p class="mt-2 text-sm text-muted">@location.Phone</p>}</div></div>
-                        <div class="-mx-3 mt-4 flex flex-wrap gap-1"><button type="button" class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-semibold hover:bg-soft" @onclick="() => EditLocation(location)">Editar</button><button @ref="_deleteButtons[location.Id]" type="button" class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-red-700 hover:bg-red-50" @onclick="() => OpenDelete(location.Id)">Eliminar</button></div>
+                    <li class="admin-record @(_editing && _model.Id == record.Id ? "is-editing" : "")" @key="record.Id">
+                        <div class="admin-record-name"><h3>@record.Name</h3>@if(record.IsPrimary){<span class="admin-badge">Principal</span>}@if(_editing && _model.Id == record.Id){<span class="admin-badge">Editando</span>}</div>
+                    <p class="admin-record-meta whitespace-pre-line">@record.Address</p>@if(!string.IsNullOrWhiteSpace(record.Phone)){<p class="admin-record-meta">@record.Phone</p>}
+                        <div class="admin-record-actions"><button type="button" class="admin-text-action admin-row-action" @onclick="() => EditRecordAsync(record)" disabled="@_busy">Editar</button><button @ref="_deleteButtons[record.Id]" type="button" class="admin-delete-action admin-row-action" @onclick="() => OpenDelete(record.Id)" disabled="@_busy">Eliminar</button></div>
                     </li>
                 }
             </ul>
         }
     </section>
-    <section class="admin-panel p-5 sm:p-6" aria-labelledby="location-editor-title">
-        <h2 id="location-editor-title" class="panel-heading border-b border-line pb-4">@(_editing ? "Editar ubicación" : "Nueva ubicación")</h2>
-        <EditForm Model="_model" OnValidSubmit="SaveAsync" FormName="location-editor"><UnsavedChangesGuard /><DataAnnotationsValidator /><ValidationSummary class="mb-4 text-sm text-red-700" /><div class="space-y-4">
-            <div><label class="field-label" for="location-name">Nombre</label><InputText id="location-name" class="field" @bind-Value="_model.Name" maxlength="120" placeholder="Oficina principal…" /><ValidationMessage For="() => _model.Name" /></div>
-            <div><label class="field-label" for="location-address">Dirección</label><InputTextArea id="location-address" class="field min-h-24" @bind-Value="_model.Address" maxlength="500" rows="3" autocomplete="street-address" /><ValidationMessage For="() => _model.Address" /></div>
-            <div><label class="field-label" for="location-map">Enlace del mapa</label><InputText id="location-map" class="field" @bind-Value="_model.MapUrl" type="url" maxlength="2048" placeholder="https://maps.google.com/…" /><ValidationMessage For="() => _model.MapUrl" /></div>
-            <div><label class="field-label" for="location-phone">Teléfono de esta ubicación</label><InputText id="location-phone" class="field" @bind-Value="_model.Phone" type="tel" maxlength="40" autocomplete="tel" /><ValidationMessage For="() => _model.Phone" /></div>
-            <label class="option-tile text-sm"><InputCheckbox @bind-Value="_model.IsPrimary" class="h-5 w-5 accent-brand" />Ubicación principal</label>
-            <div class="flex flex-wrap gap-3 pt-2"><button type="submit" class="btn-primary" disabled="@_busy" aria-busy="@_busy"><LoadingSpinner Visible="_busy" />@(_busy ? "Guardando…" : "Guardar ubicación")</button>@if(_editing){<button type="button" class="btn-secondary" @onclick="NewLocation">Cancelar edición</button>}</div>
-        </div></EditForm>
+    <section class="admin-panel admin-records-editor" aria-labelledby="location-editor-title">
+        <div class="admin-editor-heading"><h2 @ref="_editorHeading" id="location-editor-title" tabindex="-1" class="panel-heading">@(_editing ? "Editar ubicación" : "Nueva ubicación")</h2>@if(_formDirty){<span class="admin-badge admin-badge-draft">Sin guardar</span>}</div>
+        <EditForm Model="_model" OnValidSubmit="SaveAsync" OnInvalidSubmit="InvalidSubmit" FormName="location-editor" id="location-editor">
+            <UnsavedChangesGuard @ref="_changesGuard" OnDirtyChanged="DirtyChanged" ReturnFocus="_editorHeading" /><AdminValidationFocus @ref="_validationFocus" FormId="location-editor" /><DataAnnotationsValidator /><ValidationSummary />
+            <fieldset disabled="@_busy" class="min-w-0 space-y-4 pt-5">
+                <div><label class="field-label" for="location-name">Nombre</label><InputText id="location-name" aria-describedby="location-name-error" name="location-name" class="field" @bind-Value="_model.Name" maxlength="120" placeholder="Oficina principal…" autocomplete="off" /><div id="location-name-error"><ValidationMessage For="() => _model.Name" /></div></div>
+                <div><label class="field-label" for="location-address">Dirección</label><InputTextArea id="location-address" aria-describedby="location-address-error" name="location-address" class="field min-h-24" @bind-Value="_model.Address" maxlength="500" rows="3" autocomplete="street-address" /><div id="location-address-error"><ValidationMessage For="() => _model.Address" /></div></div>
+                <div><label class="field-label" for="location-map">Enlace del mapa</label><InputText id="location-map" aria-describedby="location-map-error" name="location-map" class="field" @bind-Value="_model.MapUrl" type="url" maxlength="2048" placeholder="https://maps.google.com/…" autocomplete="off" spellcheck="false" /><div id="location-map-error"><ValidationMessage For="() => _model.MapUrl" /></div></div>
+                <div><label class="field-label" for="location-phone">Teléfono de esta ubicación</label><PhoneInput id="location-phone" aria-describedby="location-phone-error" name="location-phone" @bind-Value="_model.Phone" /><div id="location-phone-error"><ValidationMessage For="() => _model.Phone" /></div></div>
+                <label class="option-tile text-sm"><InputCheckbox name="location-primary" @bind-Value="_model.IsPrimary" class="h-5 w-5 accent-brand" />Ubicación principal</label>
+                <div class="admin-editor-actions"><button type="submit" class="btn-primary" disabled="@_busy" aria-busy="@_busy"><LoadingSpinner Visible="_busy" />@(_busy ? "Guardando…" : "Guardar ubicación")</button>@if(_editing || _formDirty){<button type="button" class="btn-secondary" @onclick="NewRecordAsync" disabled="@_busy">Cancelar edición</button>}</div>
+            </fieldset>
+        </EditForm>
     </section>
 </div>
 
@@ -44,25 +51,44 @@
 @code {
     private IReadOnlyList<Location>? _locations;
     private Location _model = new();
+    private UnsavedChangesGuard? _changesGuard;
+    private AdminValidationFocus? _validationFocus;
+    private ElementReference _editorHeading;
     private Guid? _pendingDelete;
     private ElementReference? _deleteReturnFocus;
     private readonly Dictionary<Guid, ElementReference> _deleteButtons = [];
     private long _feedbackRevision;
-    private string? _message;
-    private bool _editing, _busy, _isError;
+    private string? _message, _loadError;
+    private bool _editing, _busy, _isError, _focusEditor, _formDirty;
     protected override async Task OnInitializedAsync() => await ReloadAsync();
-    private async Task ReloadAsync() => _locations = (await Catalog.GetBusinessContentAsync()).Locations;
-    private void NewLocation() { _model = new Location(); _editing = false; _pendingDelete = null; }
-    private void EditLocation(Location source)
+    protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        _model = new Location { Id = source.Id, Name = source.Name, Address = source.Address, Phone = source.Phone, MapUrl = source.MapUrl, IsPrimary = source.IsPrimary };
-        _editing = true; _pendingDelete = null;
+        if (!_focusEditor) return;
+        _focusEditor = false;
+        await _editorHeading.FocusAsync();
     }
+    private async Task ReloadAsync()
+    {
+        _loadError = null;
+        try { _locations = (await Catalog.GetBusinessContentAsync()).Locations; }
+        catch (CatalogValidationException ex) { _loadError = ex.Message; }
+    }
+    private void SetModel(Location model, bool editing, bool focus = true)
+    {
+        _model = model; _editing = editing; _pendingDelete = null; _formDirty = false; _focusEditor = focus;
+        _changesGuard?.Reset();
+    }
+    private Task NewRecordAsync() => _busy ? Task.CompletedTask : ChangeEditorAsync(() => SetModel(new Location(), false));
+    private Task EditRecordAsync(Location source) => _busy ? Task.CompletedTask : ChangeEditorAsync(() => SetModel(new Location { Id = source.Id, Name = source.Name, Address = source.Address, Phone = source.Phone, MapUrl = source.MapUrl, IsPrimary = source.IsPrimary }, true));
+    private Task ChangeEditorAsync(Action change) => _changesGuard?.RunWhenCleanAsync(change) ?? RunChangeAsync(change);
+    private static Task RunChangeAsync(Action change) { change(); return Task.CompletedTask; }
+    private void DirtyChanged(bool dirty) => _formDirty = dirty;
+    private void InvalidSubmit(EditContext context) { Feedback("Revisa los campos señalados antes de guardar.", true); _validationFocus?.Request(); }
     private async Task SaveAsync()
     {
         if(_busy) return;
         _busy = true;
-        try { await AdminCatalog.SaveLocationAsync(_model); await ReloadAsync(); NewLocation(); Feedback("Ubicación guardada."); }
+        try { await AdminCatalog.SaveLocationAsync(_model); await ReloadAsync(); SetModel(new Location(), false); Feedback("Ubicación guardada."); }
         catch(CatalogValidationException ex) { Feedback(ex.Message, true); }
         finally { _busy = false; }
     }
@@ -70,11 +96,10 @@
     {
         if(!_pendingDelete.HasValue || _busy) return;
         _busy = true;
-        try { var id = _pendingDelete.Value; await AdminCatalog.DeleteLocationAsync(id); await ReloadAsync(); if(_model.Id == id) NewLocation(); _pendingDelete = null; Feedback("Ubicación eliminada."); }
+        try { var id = _pendingDelete.Value; await AdminCatalog.DeleteLocationAsync(id); await ReloadAsync(); if(_model.Id == id) SetModel(new Location(), false); _pendingDelete = null; Feedback("Ubicación eliminada."); }
         catch(CatalogValidationException ex) { _pendingDelete = null; Feedback(ex.Message, true); }
         finally { _busy = false; }
     }
-    private void OpenDelete(Guid id) { _pendingDelete = id; _deleteReturnFocus = _deleteButtons.GetValueOrDefault(id); }
+    private void OpenDelete(Guid id) { if(_busy) return; _pendingDelete = id; _deleteReturnFocus = _deleteButtons.GetValueOrDefault(id); }
     private void Feedback(string message, bool error = false) { _message = message; _isError = error; _feedbackRevision++; }
 }
-

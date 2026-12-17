@@ -1,0 +1,78 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "L Rent A Car · Showroom · Aprobado",
+                "theme": {
+                  "bodyFont": "PUBLIC_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#f4e500",
+                  "labelFont": "PUBLIC_SANS",
+                  "overrideNeutralColor": "#4f5963",
+                  "overridePrimaryColor": "#f4e500",
+                  "overrideSecondaryColor": "#151515",
+                  "roundness": "ROUND_EIGHT"
+                }
+              },
+              "name": "assets/5541116542023207994",
+              "version": "1"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "HatterAgent",
+            "height": "3552",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/f873ff25e20f4b628bc71833ae29fb86:download",
+              "mimeType": "text/html",
+              "name": "projects/10043224681305327462/files/f873ff25e20f4b628bc71833ae29fb86"
+            },
+            "id": "5dde6dcd68ea4bb0bc1004698c1f17a8",
+            "name": "projects/10043224681305327462/screens/5dde6dcd68ea4bb0bc1004698c1f17a8",
+            "prompt": "Adapt this screen to the newly selected enterprise/KAYAK-style composition at 1440px desktop width, preserving the exact brand palette (ink #151515, brand yellow #f4e500, white #ffffff, soft #f3f5f6, secondary #4f5963, line #dde2e5, Public Sans font) and all verified original assets (logo, red Toyota cutout, Granada background https://lrentacarni2023.web.app/granada.png, and exact vehicle photos).\n\n1. HEADER & COMPACT HERO (~300px tall):\n- Compact dark navigation (#151515) with the original L Rent A Car logo on the left and links 'Catálogo', 'Ubicaciones', 'Contacto' on the right (no extra links).\n- Compact dark hero (~300px) with the original red Toyota cutout on the right overlapping the authentic Granada background fading softly into the dark reading area.\n- Headline 'Nicaragua, a tu ritmo.' at 44px in one line, with supporting copy 'Encuentra el vehículo que va contigo. Explora nuestra flota y consulta tu tarifa.'\n- Enclosed white structured search workspace (padding 16px, border-radius 12px) inside/anchoring the hero:\n  * Top scope row: 'Moneda' (USD / NIO) and 'Tarifa' (Por día / Por hora) selectors.\n  * Next row: visibly labelled 'Marca o modelo' search input and yellow (#f4e500) 'Buscar vehículos' button.\n\n2. UTILITY STRIP:\n- Directly below the hero, a restrained 3-cell utility strip describing: 'Tarifas por día y hora', 'USD y NIO', and 'Mínimo por vehículo'. Clean, minimal, no icons or fake claims.\n\n3. CATALOGUE LAYOUT (max-width 1280px, gap 32px):\n- Left Sidebar (~272px wide): White panel with heading 'Filtros', a real category select ('Categoría' / 'Todas las categorías'), 'Presupuesto' inline double-ended range slider with exact minimum and maximum numeric inputs, yellow (#f4e500) 'Aplicar filtros' button, and a 'Limpiar' clear link.\n- Right Results Area:\n  * Results header: 'Nuestra flota', result count '9 vehículos', and native 'Ordenar' select ('Destacados').\n  * TWO vertical photo-led cards per row (2x2 grid for the first 4 vehicles: Suzuki Alto, Suzuki Swift, Suzuki Baleno, Chevrolet Spark).\n  * Each card: padding 24px, border-radius 12px, white background, fine #dde2e5 border. Category and vehicle name (18px) ABOVE the original full-car photo in a calm 16:9 media stage. Below photo: concise specs (passengers, transmission), fine divider, and at the bottom: price (22px) on the left with active currency+period (e.g. US$35.00 por día), secondary registered currency (C$1,281.85 por día), minimum days & total minimum (Mínimo 3 días · Total mínimo US$105.00 / C$3,845.55), and a yellow (#f4e500) 'Ver vehículo' button.\n  * Preserve exact original vehicle photo URLs from the current screen (https://biossoft-mereb-crm.s3.amazonaws.com/021e94fb4b6344d1a51a7fb7e287d68e.png, 12eea22e352e40bb81a30b9edd8ee3ec.png, e15af27e517849f187445db76ad812e7.png, 915a891a1df542278d1d6a4fc54d44cc.png).\n\n4. COMPACT FOOTER:\n- Dark #151515 footer with original logo, 'Nicaragua', and links 'Catálogo', 'Ubicaciones', 'Contacto'.\n\nOMIT all unsupported features: no dates, pickup/dropoff locations, booking, availability, free cancellation, verified-inspection claims, airport delivery, 24/7, corporate accounts, or discount badges. Keep all UI text in Spanish.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/f6f59a4b4b0e460c89b3b9620987e1a7:download",
+              "name": "projects/10043224681305327462/files/f6f59a4b4b0e460c89b3b9620987e1a7"
+            },
+            "theme": {
+              "bodyFont": "PUBLIC_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#f4e500",
+              "labelFont": "PUBLIC_SANS",
+              "overrideNeutralColor": "#4f5963",
+              "overridePrimaryColor": "#f4e500",
+              "overrideSecondaryColor": "#151515",
+              "roundness": "ROUND_EIGHT"
+            },
+            "title": "L Rent A Car — Inicio y Catálogo (Composición Estructurada)",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "He adaptado la pantalla **L Rent A Car — Inicio y Catálogo (Composición Estructurada)** (`L Rent A Car — Inicio y Catálogo (Composición Estructurada)`) a la composición estructurada aprobada, manteniendo la paleta oficial (`#151515`, `#f4e500`, `#ffffff`, `#f3f5f6`, `#4f5963`, `#dde2e5`), la tipografía **Public Sans** y los activos originales:\n\n1. **Encabezado y hero compacto**:\n   - Navegación oscura con el logotipo original de **L Rent A Car** y los enlaces `Catálogo`, `Ubicaciones` y `Contacto`.\n   - Hero oscuro compacto con el titular **«Nicaragua, a tu ritmo.»** en una línea, el texto de apoyo, el Toyota rojo y la fotografía de **Granada**.\n   - Espacio de búsqueda en tarjeta blanca (`padding: 16px`, `radius: 12px`) con fila de alcance (`Moneda: USD` / `Tarifa: Por día`), campo `Marca o modelo` y botón amarillo `Buscar vehículos`.\n\n2. **Franja informativa de 3 celdas**:\n   - Debajo del hero se muestra la franja sobria con `Tarifas por día y hora`, `USD y NIO` y `Mínimo por vehículo`.\n\n3. **Catálogo con barra lateral de filtros y cuadrícula de 2 columnas**:\n   - **Panel izquierdo (`Filtros`)**: selector de `Categoría`, control deslizante doble de `Presupuesto` con campos numéricos (`Mínimo (US$)` / `Máximo (US$)`), botón `Aplicar filtros` y enlace `Limpiar`.\n   - **Resultados (`Nuestra flota · 9 vehículos`)**: selector `Ordenar: Destacados` y tarjetas verticales de 2 columnas (`padding: 24px`, `radius: 12px`) con categoría y nombre arriba, fotografía en formato `16:9`, especificaciones, divisor, tarifa principal y secundaria abajo a la izquierda, mínimo de renta y botón amarillo `Ver vehículo`.\n\n4. **Pie de página compacto**:\n   - Logotipo original, `Nicaragua` y enlaces `Catálogo`, `Ubicaciones` y `Contacto`."
+    },
+    {
+      "suggestion": "Crear la versión móvil de esta composición"
+    },
+    {
+      "suggestion": "Ajustar algún detalle de la barra de filtros o tarjetas"
+    },
+    {
+      "suggestion": "Continuar con otra pantalla del catálogo"
+    }
+  ],
+  "projectId": "10043224681305327462",
+  "sessionId": "10155988376586997070"
+}

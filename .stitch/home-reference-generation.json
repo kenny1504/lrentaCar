@@ -1,0 +1,75 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "L Rent A Car · Showroom · Aprobado",
+                "theme": {
+                  "bodyFont": "PUBLIC_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#f4e500",
+                  "labelFont": "PUBLIC_SANS",
+                  "overrideNeutralColor": "#4f5963",
+                  "overridePrimaryColor": "#f4e500",
+                  "overrideSecondaryColor": "#151515",
+                  "roundness": "ROUND_EIGHT"
+                }
+              },
+              "name": "assets/5541116542023207994",
+              "version": "1"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "HatterAgent",
+            "height": "7030",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/37b3f52cd3c44d9e9a891613a9a8f516:download",
+              "mimeType": "text/html",
+              "name": "projects/10043224681305327462/files/37b3f52cd3c44d9e9a891613a9a8f516"
+            },
+            "id": "17aab9c69e5a4881ae39032c67e6bab6",
+            "name": "projects/10043224681305327462/screens/17aab9c69e5a4881ae39032c67e6bab6",
+            "prompt": "Redesign the L Rent A Car desktop home page (1440px) faithful to the requested commercial composition, using the approved Showroom design system (Archivo headlines, Public Sans body, #151515 dark, #F4E500 yellow, #FFFFFF, #F3F5F6 neutral). Use the original L Rent A Car logo and original red Toyota cutout. No fake prices, ratings, statistics, or availability claims.\n\nStructure:\n1. Compact 65px top navigation: original L Rent A Car logo, links Inicio (active), Catálogo, EXPLORAR, Contacto, language selector (ES / EN), and WhatsApp button.\n2. Balanced split hero (dark #151515):\n   - Left: small location label 'L Rent A Car · Nicaragua', exact headline 'Tu auto ideal te espera aquí.' emphasizing the final word 'aquí.' in #F4E500, short body 'Alquila y conduce con libertad. Tu viaje, a tu ritmo.', primary yellow CTA 'Explorar la flota' and secondary outline CTA 'Ver condiciones'. Below a fine divider rule, three short benefits: 'Seguro incluido', 'Depósito por vehículo', 'Asesoría personalizada'.\n   - Right: large framed media containing the original red Toyota car floating against the Managua Palacio Nacional backdrop, with a bottom strip 'Tu próxima ruta empieza aquí.' and a catalogue arrow.\n3. White catalogue-entry bar overlapping the bottom edge of the hero: heading '¿Cómo quieres moverte?', category dropdown ('Todas las categorías'), rental currency dropdown ('USD / NIO'), billing period dropdown ('Por día / Por hora'), and yellow 'Ver vehículos' button.\n4. 'Una opción para cada viaje.' section: heading, short sentence about pleasure and business travel, and catalogue link. Four equal discovery cards for the real fleet: Suzuki Alto (Sedán), Suzuki Swift (Compacto), Toyota Hilux (4x4), and Toyota Hiace (Microbús), each with authentic vehicle photo, category label, vehicle name, and 'Ver vehículo' link. No prices or fake badges.\n5. Trust and conditions 5/7 split module:\n   - Left (5 cols): existing public brand artwork/photo with social profile links (Instagram @l.rent.a.car.nic, Facebook L Rent A Car Nic, TikTok @l.rent.a.car.nic).\n   - Right (7 cols): 'Todo claro, antes de salir.' heading and 3 numbered conditions with short detail: 01 Mínimo según vehículo (al menos 2 días), 02 Depósito en USD por vehículo (configurado individualmente y separado de la renta), 03 Seguro incluido según configuración del negocio. CTA 'Consultar condiciones'.\n6. 'Nicaragua te espera.' section: heading and 'Explorar Nicaragua' link, three equal editorial destination cards (Granada, San Juan del Sur, Ometepe) with authentic guide images, region label, title, short description, photo credit area, and route link.\n7. Configured location/contact band: office address ('Oficina Principal · Managua, Nicaragua') and contact CTA.\n8. Existing dark commercial footer with final CTA 'Tu próximo viaje empieza aquí.', original logo, navigable sections, and registered social links.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/d7fbe1b68a6140caba2a2130ef2ad7f1:download",
+              "name": "projects/10043224681305327462/files/d7fbe1b68a6140caba2a2130ef2ad7f1"
+            },
+            "theme": {
+              "bodyFont": "PUBLIC_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#f4e500",
+              "labelFont": "PUBLIC_SANS",
+              "overrideNeutralColor": "#4f5963",
+              "overridePrimaryColor": "#f4e500",
+              "overrideSecondaryColor": "#151515",
+              "roundness": "ROUND_EIGHT"
+            },
+            "title": "L Rent A Car — Inicio (Showroom Comercial)",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "He rediseñado la página de inicio comercial de **L Rent A Car** (`L Rent A Car — Inicio (Showroom Comercial)`) a **1440px** siguiendo la composición solicitada y manteniendo el sistema de diseño **Showroom** aprobado (`Archivo` para titulares, `Public Sans` para cuerpo/UI, `#151515`, `#F4E500`, `#FFFFFF` y `#F3F5F6`):\n\n1. **Navegación superior compacta (65px)**: Logotipo original de L Rent A Car, enlaces `Inicio`, `Catálogo`, `EXPLORAR`, `Contacto`, selector de idioma (`ES / EN`) y botón de `WhatsApp`.\n2. **Hero dividido equilibrado**:\n   - **Izquierda**: Etiqueta `L Rent A Car · Nicaragua`, titular **«Tu auto ideal te espera aquí.»** con énfasis en `aquí.`, subtítulo *«Alquila y conduce con libertad. Tu viaje, a tu ritmo.»*, botones **Explorar la flota** y **Ver condiciones**, y la franja inferior con los tres beneficios (`Seguro incluido`, `Depósito por vehículo`, `Asesoría personalizada`).\n   - **Derecha**: Marco amplio con el recorte original del Toyota rojo sobre el fondo del Palacio Nacional de Managua y la tira inferior **«Tu próxima ruta empieza aquí.»**.\n3. **Barra flotante de entrada al catálogo**: Superpuesta al borde inferior del hero con **«¿Cómo quieres moverte?»**, selectores de categoría (`Todas las categorías`), moneda (`USD / NIO`), modalidad (`Por día / Por hora`) y el botón **Ver vehículos**.\n4. **Descubrimiento de flota («Una opción para cada viaje.»)**: Cuatro tarjetas iguales con los vehículos reales (**Suzuki Alto**, **Suzuki Swift**, **Toyota Hilux**, **Toyota Hiace**), su categoría y enlace **Ver vehículo**, sin precios ni etiquetas inventadas.\n5. **Módulo de confianza y condiciones (5/7)**: Arte de marca y enlaces oficiales a **Instagram**, **Facebook** y **TikTok** a la izquierda; **«Todo claro, antes de salir.»** a la derecha con las tres condiciones numeradas (`01 Mínimo según vehículo`, `02 Depósito en USD por vehículo`, `03 Seguro incluido`) y el botón **Consultar condiciones**.\n6. **Guía de destinos («Nicaragua te espera.»)**: Tres tarjetas editoriales iguales (**Granada**, **San Juan del Sur**, **Ometepe**) con región, descripción, espacio para crédito fotográfico y enlace de ruta.\n7. **Banda de ubicación y pie de página comercial**: Banda de contacto (`Oficina Principal · Managua, Nicaragua`) y el pie de página oscuro con **«Tu próximo viaje empieza aquí.»**, logotipo original, secciones navegables y redes sociales.\n\n¿Deseas ajustar algún detalle de esta versión o generar su vista móvil de 390px?"
+    },
+    {
+      "suggestion": "Crear la versión móvil (390px)"
+    },
+    {
+      "suggestion": "Ajustar algún texto o proporción"
+    }
+  ],
+  "projectId": "10043224681305327462",
+  "sessionId": "8104372994142793659"
+}

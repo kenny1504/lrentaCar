@@ -1,0 +1,258 @@
+<?xml version='1.0' encoding='utf-8'?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Reservations" xml:space="preserve">
+    <value>Reservas</value>
+  </data>
+  <data name="Administration" xml:space="preserve">
+    <value>Administración</value>
+  </data>
+  <data name="ListIntro" xml:space="preserve">
+    <value>Solicitudes pendientes, revisadas y convertidas en contrataciones.</value>
+  </data>
+  <data name="SearchLabel" xml:space="preserve">
+    <value>Buscar reservas</value>
+  </data>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>Número, cliente, WhatsApp o vehículo</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="ClearSearch" xml:space="preserve">
+    <value>Limpiar búsqueda</value>
+  </data>
+  <data name="SearchTooLong" xml:space="preserve">
+    <value>La búsqueda admite hasta {0} caracteres.</value>
+  </data>
+  <data name="LoadingList" xml:space="preserve">
+    <value>Cargando reservas…</value>
+  </data>
+  <data name="LoadingDetail" xml:space="preserve">
+    <value>Cargando los datos de la reserva…</value>
+  </data>
+  <data name="LoadListError" xml:space="preserve">
+    <value>No se pudieron cargar las reservas. Vuelve a intentarlo.</value>
+  </data>
+  <data name="LoadDetailError" xml:space="preserve">
+    <value>No se pudo cargar esta reserva. Vuelve a intentarlo.</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Volver a intentar</value>
+  </data>
+  <data name="LoadError" xml:space="preserve">
+    <value>No se pudo cargar la información</value>
+  </data>
+  <data name="Reservation" xml:space="preserve">
+    <value>Reserva</value>
+  </data>
+  <data name="ReservationHeading" xml:space="preserve">
+    <value>Reserva {0}</value>
+  </data>
+  <data name="Client" xml:space="preserve">
+    <value>Cliente</value>
+  </data>
+  <data name="Vehicle" xml:space="preserve">
+    <value>Vehículo</value>
+  </data>
+  <data name="RentalDates" xml:space="preserve">
+    <value>Fechas de renta</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total de renta</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Estado</value>
+  </data>
+  <data name="Actions" xml:space="preserve">
+    <value>Acciones</value>
+  </data>
+  <data name="Registered" xml:space="preserve">
+    <value>Registrada</value>
+  </data>
+  <data name="ViewDetail" xml:space="preserve">
+    <value>Ver detalle</value>
+  </data>
+  <data name="ViewDetailFor" xml:space="preserve">
+    <value>Ver detalle de la reserva {0}</value>
+  </data>
+  <data name="ListCaption" xml:space="preserve">
+    <value>Reservas guardadas, de la más reciente a la más antigua.</value>
+  </data>
+  <data name="Created" xml:space="preserve">
+    <value>Registrada el</value>
+  </data>
+  <data name="CreatedInManagua" xml:space="preserve">
+    <value>Registrada el {0} (hora de Managua)</value>
+  </data>
+  <data name="Pickup" xml:space="preserve">
+    <value>Retiro</value>
+  </data>
+  <data name="Return" xml:space="preserve">
+    <value>Devolución</value>
+  </data>
+  <data name="Unspecified" xml:space="preserve">
+    <value>Sin especificar</value>
+  </data>
+  <data name="UnnamedCustomer" xml:space="preserve">
+    <value>Nombre no indicado</value>
+  </data>
+  <data name="EmptyHeading" xml:space="preserve">
+    <value>Todavía no hay reservas</value>
+  </data>
+  <data name="EmptyText" xml:space="preserve">
+    <value>Las solicitudes guardadas desde el sitio aparecerán aquí.</value>
+  </data>
+  <data name="NoResultsHeading" xml:space="preserve">
+    <value>No se encontraron reservas</value>
+  </data>
+  <data name="NoResultsText" xml:space="preserve">
+    <value>Prueba otro número, cliente, WhatsApp o vehículo.</value>
+  </data>
+  <data name="Showing" xml:space="preserve">
+    <value>Mostrando {0}–{1} de {2}</value>
+  </data>
+  <data name="Pagination" xml:space="preserve">
+    <value>Páginas de reservas</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Anterior</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Siguiente</value>
+  </data>
+  <data name="PageOf" xml:space="preserve">
+    <value>Página {0} de {1}</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Volver a reservas</value>
+  </data>
+  <data name="NotFoundHeading" xml:space="preserve">
+    <value>No se encontró esta reserva</value>
+  </data>
+  <data name="NotFoundText" xml:space="preserve">
+    <value>Revisa el número o vuelve al listado para buscarla.</value>
+  </data>
+  <data name="FirstName" xml:space="preserve">
+    <value>Nombre</value>
+  </data>
+  <data name="LastName" xml:space="preserve">
+    <value>Apellidos</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Correo electrónico</value>
+  </data>
+  <data name="WhatsApp" xml:space="preserve">
+    <value>WhatsApp</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Dirección de residencia</value>
+  </data>
+  <data name="City" xml:space="preserve">
+    <value>Ciudad</value>
+  </data>
+  <data name="Trip" xml:space="preserve">
+    <value>Vehículo y viaje</value>
+  </data>
+  <data name="PickupPlace" xml:space="preserve">
+    <value>Lugar de retiro</value>
+  </data>
+  <data name="ReturnPlace" xml:space="preserve">
+    <value>Lugar de devolución</value>
+  </data>
+  <data name="PickupDate" xml:space="preserve">
+    <value>Fecha de retiro</value>
+  </data>
+  <data name="ReturnDate" xml:space="preserve">
+    <value>Fecha de devolución</value>
+  </data>
+  <data name="Days" xml:space="preserve">
+    <value>Días de renta</value>
+  </data>
+  <data name="Hours" xml:space="preserve">
+    <value>Horas de renta</value>
+  </data>
+  <data name="Minimum" xml:space="preserve">
+    <value>Mínimo registrado</value>
+  </data>
+  <data name="MinimumDays" xml:space="preserve">
+    <value>{0} días</value>
+  </data>
+  <data name="Amounts" xml:space="preserve">
+    <value>Importes registrados</value>
+  </data>
+  <data name="DailyRate" xml:space="preserve">
+    <value>Tarifa por día</value>
+  </data>
+  <data name="HourlyRate" xml:space="preserve">
+    <value>Tarifa por hora</value>
+  </data>
+  <data name="Deposit" xml:space="preserve">
+    <value>Depósito requerido</value>
+  </data>
+  <data name="DepositNote" xml:space="preserve">
+    <value>Se informa por separado del total de renta.</value>
+  </data>
+  <data name="Insurance" xml:space="preserve">
+    <value>Seguro</value>
+  </data>
+  <data name="InsuranceIncluded" xml:space="preserve">
+    <value>Incluido en la tarifa</value>
+  </data>
+  <data name="InsuranceNotIncluded" xml:space="preserve">
+    <value>No incluido en la tarifa</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Notas adicionales</value>
+  </data>
+  <data name="SnapshotNote" xml:space="preserve">
+    <value>Los datos corresponden al registro guardado.</value>
+  </data>
+  <data name="Reviewed" xml:space="preserve">
+    <value>Revisada</value>
+  </data>
+  <data name="Contracted" xml:space="preserve">
+    <value>Contratada</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Cancelada</value>
+  </data>
+  <data name="UnknownStatus" xml:space="preserve">
+    <value>Estado no reconocido</value>
+  </data>
+  <data name="AllStatuses" xml:space="preserve">
+    <value>Todos los estados</value>
+  </data>
+  <data name="ReviewError" xml:space="preserve">
+    <value>No se pudo marcar la solicitud como revisada. Vuelve a intentarlo.</value>
+  </data>
+  <data name="RetryReview" xml:space="preserve">
+    <value>Marcar como revisada</value>
+  </data>
+  <data name="ReviewedAt" xml:space="preserve">
+    <value>Revisada el {0}</value>
+  </data>
+  <data name="CancelRequest" xml:space="preserve">
+    <value>Cancelar solicitud</value>
+  </data>
+  <data name="CancelTitle" xml:space="preserve">
+    <value>¿Cancelar esta solicitud?</value>
+  </data>
+  <data name="CancelMessage" xml:space="preserve">
+    <value>La solicitud quedará cancelada y se conservarán sus datos. No se podrá convertir en contratación.</value>
+  </data>
+  <data name="CancelError" xml:space="preserve">
+    <value>No se pudo cancelar la solicitud. Vuelve a intentarlo.</value>
+  </data>
+  <data name="OpenRental" xml:space="preserve">
+    <value>Ver contratación</value>
+  </data>
+  <data name="RequestHelp" xml:space="preserve">
+    <value>Abrir el detalle marca únicamente las solicitudes registradas como revisadas. La contratación se confirma por separado.</value>
+  </data>
+</root>

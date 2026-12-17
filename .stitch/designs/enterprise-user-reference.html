@@ -1,0 +1,935 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1 Rent A Car Nicaragua — Renta de Autos Empresarial</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-yellow': '#FACC15',
+        'brand-yellow-hover': '#EAB308',
+        'brand-yellow-soft': '#FEF9C3',
+        'on-brand-yellow': '#091426',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#115E59',
+        'light-primary': '#091426',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E293B',
+        'light-on-primary-container': '#E2E8F0',
+        'light-secondary': '#5B5E67',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DFE2ED',
+        'light-on-secondary-container': '#1E293B',
+        'light-tertiary': '#1E1200',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#35260C',
+        'light-on-tertiary-container': '#FACC15',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#0F172A',
+        'light-surface': '#F5F7FA',
+        'light-surface-dim': '#DCD9DB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#E1E2E9',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#CBD5E1',
+        'light-inverse-surface': '#0F172A',
+        'light-inverse-on-surface': '#F8FAFC',
+        'light-inverse-primary': '#BCC7DE',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#BCC7DE',
+        'dark-on-primary': '#263143',
+        'dark-primary-container': '#1E293B',
+        'dark-on-primary-container': '#E2E8F0',
+        'dark-secondary': '#C3C6D1',
+        'dark-on-secondary': '#2C3038',
+        'dark-secondary-container': '#454952',
+        'dark-on-secondary-container': '#E2E8F0',
+        'dark-tertiary': '#DDC39D',
+        'dark-on-tertiary': '#3E2E13',
+        'dark-tertiary-container': '#35260C',
+        'dark-on-tertiary-container': '#FACC15',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-surface-dim': '#0B1120',
+        'dark-surface-bright': '#1E293B',
+        'dark-surface-container-lowest': '#090E1A',
+        'dark-surface-container-low': '#1E293B',
+        'dark-surface-container': '#263143',
+        'dark-surface-container-high': '#334155',
+        'dark-surface-container-highest': '#475569',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-variant': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+        'dark-inverse-surface': '#F8FAFC',
+        'dark-inverse-on-surface': '#0F172A',
+        'dark-inverse-primary': '#545F73',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Recursive"', 'sans-serif'],
+        'label': ['"Recursive"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Recursive:wght@400;500;600&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Corporate Navigation -->
+    <header class="bg-light-primary text-light-on-primary border-b border-light-primary-container sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-yellow rounded">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded bg-brand-yellow text-on-brand-yellow font-headline text-title-lg">1</span>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary leading-none">Rent A Car</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-brand-yellow leading-none mt-0.5">Nicaragua</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#flota" data-design-text-token="label-lg" class="font-label text-label-lg text-brand-yellow">Catálogo</a>
+          <a href="#ubicaciones" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">Ubicaciones</a>
+          <a href="#empresas" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">Empresas</a>
+          <a href="#contacto" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary-container hover:text-light-on-primary transition-colors duration-state-change">Contacto</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="currency-toggle-nav" type="button" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded border border-light-outline text-light-on-primary hover:bg-light-primary-container font-mono text-mono-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">payments</span>
+            <span id="currency-nav-label" data-design-text-token="mono-md">USD</span>
+          </button>
+          <a href="#contacto" class="hidden sm:inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded bg-light-primary-container hover:bg-light-outline text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">support_agent</span>
+            <span data-design-text-token="label-md">Asistencia 24/7</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero & KAYAK-style Search Workspace -->
+    <section id="top" class="relative bg-light-primary text-light-on-primary overflow-hidden">
+      <div class="absolute inset-0">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrD5ZhUSoSGzkDsDRDbVxIoXUXpsjXQqJUGBZChl7KgzMHeI-pNDIxY8FKGTTh6c9h2GiBo-GY-G0sj2KLapvPfINfykoD5db6feZafRyvpc07CZeGzmdkAu0Rp-5AFYCZTeQhaNSsHduNsSKyf9w-rClL57SELafwNVytG2PK8BC0A64gWpiF9MJ2OdXIMCCZgMk8AmWLFMYKehzyg1JRGnXbcEBd-_60UpAS3MPmCtl3l1zYQHoxiqvUOCmFAqTw" alt="Toyota Corolla en Granada, Nicaragua al atardecer" class="w-full h-full object-cover object-right opacity-85">
+        <div class="absolute inset-0 bg-gradient-to-r from-light-primary via-light-primary/90 to-light-primary/30"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-page-margin pt-gutter-xl pb-section">
+        <div class="max-w-2xl flex flex-col gap-gutter-sm mb-gutter-xl">
+          <span class="inline-flex items-center gap-gutter-xs w-fit px-3 py-1 rounded-full bg-light-primary-container border border-light-outline text-brand-yellow font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-md">Managua (MGA) · Granada · San Juan del Sur</span>
+          </span>
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-primary text-balance">
+            Nicaragua, a tu ritmo.
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary-container text-pretty max-w-prose">
+            Compara nuestra flota verificada en segundos. Tarifas claras en dólares o córdobas, sin cargos ocultos al recoger tu vehículo.
+          </p>
+        </div>
+
+        <!-- KAYAK-style Structured Search Bar -->
+        <div class="bg-light-surface-container-lowest text-light-on-surface rounded-md border border-light-outline-variant shadow-lg p-gutter-md flex flex-col gap-gutter-md">
+          <!-- Top Search Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" data-trip-mode="same" class="trip-mode-btn inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">
+                <span data-design-text-token="label-md">Entrega en el mismo punto</span>
+              </button>
+              <button type="button" data-trip-mode="other" class="trip-mode-btn inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-light-on-surface-variant font-label text-label-md">
+                <span data-design-text-token="label-md">Otra sucursal</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+              <label class="inline-flex items-center gap-gutter-xs text-body-sm text-light-on-surface-variant">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Moneda</span>
+                <select id="currency-select" class="rounded border border-light-outline-variant bg-light-surface-container-low py-1 pl-2.5 pr-7 text-label-md font-label text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="USD" selected>USD ($)</option>
+                  <option value="NIO">NIO (C$)</option>
+                </select>
+              </label>
+              <label class="inline-flex items-center gap-gutter-xs text-body-sm text-light-on-surface-variant">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Tarifa</span>
+                <select id="rate-select" class="rounded border border-light-outline-variant bg-light-surface-container-low py-1 pl-2.5 pr-7 text-label-md font-label text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="day" selected>Por día</option>
+                  <option value="min3">Total mínimo (3 días)</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <!-- Search Inputs Row -->
+          <form id="search-form" class="grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-end">
+            <div class="md:col-span-3">
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Lugar de recogida</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-light-on-surface-variant absolute left-3 text-title-lg">location_on</span>
+                  <select id="pickup-location" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low pl-10 pr-8 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                    <option value="MGA">Managua — Aeropuerto (MGA)</option>
+                    <option value="GRA">Granada — Centro Colonial</option>
+                    <option value="MNG">Managua — Galerías Santo Domingo</option>
+                    <option value="SJS">San Juan del Sur — Oficina Central</option>
+                  </select>
+                </div>
+              </label>
+            </div>
+
+            <div class="md:col-span-3">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Fechas (mínimo 3 días)</span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-light-on-surface-variant absolute left-3 text-title-lg">calendar_today</span>
+                  <input type="text" value="jue. 17/12 12:00 – dom. 20/12 12:00" readonly class="w-full rounded border border-light-outline-variant bg-light-surface-container-low pl-10 pr-3 py-2.5 text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                </div>
+              </label>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Categoría</span>
+                <select id="search-category" class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                  <option value="all">Todas</option>
+                  <option value="Sedán">Sedán</option>
+                  <option value="Compacto">Compacto</option>
+                  <option value="SUV">SUV</option>
+                  <option value="4x4">4x4</option>
+                  <option value="Microbús">Microbús</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="md:col-span-2">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Marca o modelo</span>
+                <input id="search-query" type="search" placeholder="Ej. Corolla, Hilux..." class="w-full rounded border border-light-outline-variant bg-light-surface-container-low px-3 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+              </label>
+            </div>
+
+            <div class="md:col-span-2">
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2.5 rounded bg-brand-yellow hover:bg-brand-yellow-hover text-on-brand-yellow font-label text-label-lg transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+                <span data-design-text-token="label-lg">Buscar</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- KAYAK-style Value Proposition Strip -->
+    <section aria-label="Ventajas del servicio" class="bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-lg grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+        <div class="flex items-start gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-container text-light-primary shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+          </span>
+          <div>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Precios transparentes</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Consulta el precio por día y el total mínimo de 3 días por adelantado, sin sorpresas.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-success-container text-on-success-container shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">verified_user</span>
+          </span>
+          <div>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Reserva con flexibilidad</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Cancelación gratuita hasta 24 horas antes y vehículos con inspección certificada.</p>
+          </div>
+        </div>
+
+        <div class="flex items-start gap-gutter-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded bg-brand-yellow-soft text-on-brand-yellow shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">airport_shuttle</span>
+          </span>
+          <div>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Entrega en aeropuerto y hoteles</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-0.5">Recepción directa en Aeropuerto MGA, Managua y Granada con asistencia vial 24/7.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Comparison Catalog: Left Filters + 2-Column Clean Vehicle Grid -->
+    <main id="flota" class="flex-1 max-w-7xl w-full mx-auto px-page-margin py-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Filter Sidebar -->
+        <aside aria-label="Filtros de flota" class="lg:col-span-3 bg-light-surface-container-lowest rounded-md border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-gutter-sm">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Filtros</h2>
+            <button id="reset-filters-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="text-label-md font-label text-light-primary hover:underline">
+              <span data-design-text-token="label-md">Limpiar todo</span>
+            </button>
+          </div>
+
+          <!-- Filter: Categoría -->
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Tipo de vehículo</h3>
+            <div class="flex flex-col gap-gutter-xs" id="filter-category-list">
+              <label class="flex items-center justify-between py-1 cursor-pointer">
+                <span class="flex items-center gap-gutter-sm">
+                  <input type="radio" name="catFilter" value="all" checked class="text-light-primary focus:ring-light-primary border-light-outline">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Todos los modelos</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant tabular-nums">9</span>
+              </label>
+              <label class="flex items-center justify-between py-1 cursor-pointer">
+                <span class="flex items-center gap-gutter-sm">
+                  <input type="radio" name="catFilter" value="Sedán" class="text-light-primary focus:ring-light-primary border-light-outline">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Sedán</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant tabular-nums">3</span>
+              </label>
+              <label class="flex items-center justify-between py-1 cursor-pointer">
+                <span class="flex items-center gap-gutter-sm">
+                  <input type="radio" name="catFilter" value="Compacto" class="text-light-primary focus:ring-light-primary border-light-outline">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Compacto</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant tabular-nums">3</span>
+              </label>
+              <label class="flex items-center justify-between py-1 cursor-pointer">
+                <span class="flex items-center gap-gutter-sm">
+                  <input type="radio" name="catFilter" value="SUV" class="text-light-primary focus:ring-light-primary border-light-outline">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">SUV</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant tabular-nums">1</span>
+              </label>
+              <label class="flex items-center justify-between py-1 cursor-pointer">
+                <span class="flex items-center gap-gutter-sm">
+                  <input type="radio" name="catFilter" value="4x4" class="text-light-primary focus:ring-light-primary border-light-outline">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">4x4 Pickup</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant tabular-nums">1</span>
+              </label>
+              <label class="flex items-center justify-between py-1 cursor-pointer">
+                <span class="flex items-center gap-gutter-sm">
+                  <input type="radio" name="catFilter" value="Microbús" class="text-light-primary focus:ring-light-primary border-light-outline">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Microbús (8 pas.)</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant tabular-nums">1</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Filter: Transmisión -->
+          <div class="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Transmisión</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <label class="flex items-center justify-between py-1 cursor-pointer">
+                <span class="flex items-center gap-gutter-sm">
+                  <input type="radio" name="transFilter" value="all" checked class="text-light-primary focus:ring-light-primary border-light-outline">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Cualquiera</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant tabular-nums">9</span>
+              </label>
+              <label class="flex items-center justify-between py-1 cursor-pointer">
+                <span class="flex items-center gap-gutter-sm">
+                  <input type="radio" name="transFilter" value="Automática" class="text-light-primary focus:ring-light-primary border-light-outline">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Automática</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant tabular-nums">4</span>
+              </label>
+              <label class="flex items-center justify-between py-1 cursor-pointer">
+                <span class="flex items-center gap-gutter-sm">
+                  <input type="radio" name="transFilter" value="Mecánica" class="text-light-primary focus:ring-light-primary border-light-outline">
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Mecánica</span>
+                </span>
+                <span data-design-text-token="body-sm" class="font-mono text-body-sm text-light-on-surface-variant tabular-nums">5</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Filter: Presupuesto por día -->
+          <div class="flex flex-col gap-gutter-sm border-t border-light-outline-variant pt-gutter-md">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Presupuesto diario</h3>
+            <div class="flex flex-col gap-gutter-xs">
+              <label class="flex items-center gap-gutter-sm py-1 cursor-pointer">
+                <input type="radio" name="priceFilter" value="all" checked class="text-light-primary focus:ring-light-primary border-light-outline">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Sin límite</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm py-1 cursor-pointer">
+                <input type="radio" name="priceFilter" value="45" class="text-light-primary focus:ring-light-primary border-light-outline">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Hasta US$ 45 / día</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm py-1 cursor-pointer">
+                <input type="radio" name="priceFilter" value="60" class="text-light-primary focus:ring-light-primary border-light-outline">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Hasta US$ 60 / día</span>
+              </label>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Results Area -->
+        <section aria-label="Resultados de flota" class="lg:col-span-9 flex flex-col gap-gutter-lg">
+          <!-- Results Header & Quick Chips -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Nuestra flota disponible</h2>
+                <p id="results-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant tabular-nums">
+                  9 vehículos · Tarifas en USD · por día
+                </p>
+              </div>
+
+              <label class="inline-flex items-center gap-gutter-sm">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Ordenar por</span>
+                <select id="sort-select" class="rounded border border-light-outline-variant bg-light-surface-container-lowest py-2 pl-3 pr-8 text-body-md font-label text-light-on-surface focus:border-light-primary focus:ring-light-primary">
+                  <option value="featured" selected>Destacados</option>
+                  <option value="price-asc">Menor precio</option>
+                  <option value="price-desc">Mayor precio</option>
+                  <option value="seats-desc">Mayor capacidad</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Quick Category Chips -->
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="group" aria-label="Filtros rápidos">
+              <button type="button" data-quick-cat="all" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="quick-chip inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Todos (9)</span>
+              </button>
+              <button type="button" data-quick-cat="Sedán" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="quick-chip inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Sedán</span>
+              </button>
+              <button type="button" data-quick-cat="Compacto" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="quick-chip inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Compacto</span>
+              </button>
+              <button type="button" data-quick-cat="SUV" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="quick-chip inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">SUV</span>
+              </button>
+              <button type="button" data-quick-cat="4x4" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="quick-chip inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">4x4</span>
+              </button>
+              <button type="button" data-quick-cat="Microbús" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="quick-chip inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Microbús</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2-Column Clean Vehicle Comparison Grid -->
+          <div id="fleet-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Populated cleanly via inline script using the exact 9 vehicles -->
+          </div>
+
+          <!-- Empty State (hidden when results exist) -->
+          <div id="empty-state" hidden class="rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-display-lg text-light-on-surface-variant" aria-hidden="true">directions_car</span>
+            <div>
+              <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">No hay vehículos con esos filtros</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-1">Prueba ajustando la categoría, transmisión o presupuesto diario.</p>
+            </div>
+            <button id="empty-reset-btn" type="button" class="inline-flex items-center justify-center px-gutter-md py-2 rounded bg-brand-yellow hover:bg-brand-yellow-hover text-on-brand-yellow font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Mostrar toda la flota</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Corporate Footer -->
+    <footer id="contacto" class="bg-light-primary text-light-on-primary border-t border-light-primary-container mt-section">
+      <div class="max-w-7xl mx-auto px-page-margin py-gutter-xl grid grid-cols-1 md:grid-cols-4 gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-brand-yellow text-on-brand-yellow font-headline text-title-md">1</span>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-primary">1 Rent A Car Nicaragua</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">
+            Flota ejecutiva, turística y 4x4 con cobertura en todo el territorio nacional.
+          </p>
+        </div>
+
+        <div id="ubicaciones" class="flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary mb-1">Sucursales</h3>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Aeropuerto Internacional MGA</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Granada — Centro Histórico</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Managua — Galerías</span>
+        </div>
+
+        <div id="empresas" class="flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary mb-1">Servicios</h3>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Cuentas corporativas</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Renta semanal y mensual</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">Asistencia vial 24/7</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-primary mb-1">Contacto</h3>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">reservas@1rentacar.com.ni</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">+505 2255-0100 · WhatsApp 24/7</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary-container">© 2026 1 Rent A Car Nicaragua</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="4e4060a65f990f84===../../images/car_suzuki_alto.jpg|||3bc9930af816d793===../../images/car_suzuki_swift.jpg|||7a328db2e2e8336f===../../images/car_suzuki_baleno.jpg|||0657d06d134b0083===../../images/car_chevrolet_spark.jpg|||6b6720275dfff042===../../images/car_chevrolet_tracker.jpg|||0fc302b6bc5ee4c4===../../images/car_toyota_hilux.jpg|||e67f4cde53553d5e===../../images/car_toyota_corolla.jpg|||511b2100af2926db===../../images/car_hyundai_elantra.jpg|||45f68dabbaf3380f===../../images/car_chevrolet_n400.jpg">
+    const FLEET = [
+      {
+        id: "suzuki-alto",
+        name: "Suzuki Alto",
+        category: "Sedán",
+        usdDay: 35.00,
+        nioDay: 1281.85,
+        seats: 5,
+        transmission: "Mecánica",
+        luggage: 2,
+        image: "https://lh3.googleusercontent.com/aida/ALJJyrDfNV78XrInom0xVJI94_gyyIZ5n2cgalL6gxtau94gqzjstJhMUBO1Kic0eIhG9_7NL8Uhq4Ar5f2XSUnR3MZFlKDq2A8OMxVaPVa6ny9FKcLjdzhnRleaq2XrXCBX-OQTOiun5n6qqoo9Kx92P5AHHsXdYRIucaIDLapm746-p4sQ3t_6b7VWUny55R8iPSRDCEMCPzexbIFfk85RmHo49cqohV2e-DPyAeTbHBEd63tYnz-kGaUa7Wc",
+        badge: "Mejor precio",
+        badgeType: "brand",
+        featuredOrder: 1
+      },
+      {
+        id: "suzuki-swift",
+        name: "Suzuki Swift",
+        category: "Compacto",
+        usdDay: 40.00,
+        nioDay: 1464.97,
+        seats: 5,
+        transmission: "Mecánica",
+        luggage: 2,
+        image: "https://lh3.googleusercontent.com/aida/ALJJyrA6LoC8oxBFsN2bhlnPpxIvqJ2u2fPq1DQL9A-nFObnuC2PLDlgt0oSQp7PvHazxYLrb8a03b9qxnbZlXig5B4e2ZXrRqTpNOuO_EJ4pKFb43ZvQZcodk_UZYKqphMrSZGgm_sJ83CzeViW2iHgCTO1rHXem7k92D3BrcuG4gVrsJR5TugvKNNcVuTvuxV7BdTdgG6ZqbHNFXenAmYDMP2srGji9siA_-CSgn4I_yeBhlsvocc14YqDmZo1",
+        badge: "Cancelación gratis",
+        badgeType: "success",
+        featuredOrder: 2
+      },
+      {
+        id: "suzuki-baleno",
+        name: "Suzuki Baleno",
+        category: "Compacto",
+        usdDay: 45.00,
+        nioDay: 1648.09,
+        seats: 5,
+        transmission: "Mecánica",
+        luggage: 3,
+        image: "https://lh3.googleusercontent.com/aida/ALJJyrA0rnJX-TVzUnOxvhTU_VQsg7VoDgos2pBG5JdOc6-wDVRJvcSf5tt8xOnL1JzRsJ0UtcA2zBBAHWBw7JacdilllxJFLkeDLj4lnp8IdNm7h_o9X1JmesKuI5eadvhoMWjHs9NlMYDs8dszl3tXTCyQj4aAkh93vzSS2ZPMoDAUCg1vRgDxWg_18_ZGn-wc3tBn5KMGfireX9uygkEkcXveJ11tVjB16D5aUo517ZmqpVCNqKbv6YyncVf6DA",
+        badge: "Cancelación gratis",
+        badgeType: "success",
+        featuredOrder: 3
+      },
+      {
+        id: "chevrolet-spark",
+        name: "Chevrolet Spark",
+        category: "Compacto",
+        usdDay: 35.00,
+        nioDay: 1281.85,
+        seats: 5,
+        transmission: "Automática",
+        luggage: 2,
+        image: "https://lh3.googleusercontent.com/aida/ALJJyrC6z0xCgTKD7I_qJk7Dus-DdG8whsPzFdhTUWc4tBkeLdF2t4S2Wj7OiILB32VQsDg7Bk2hViBaExJA34oVLX9RAwJdNoDQlkL0xlsRHRqZxJB_vAI6TCCFk1AXEoXIRdhbVSk32Es6IfjTWuUoDiOkBZLhnGGEYU_6mgzYpVBifQePjMTNbwEUnBJmdK3DhFpo9RlLJuG8ufnUBqHLiuUSWxFBgo_YR_ffGXoEGY68DT5r9oMJCB1WfFD6fl0",
+        badge: "Automático económico",
+        badgeType: "brand",
+        featuredOrder: 4
+      },
+      {
+        id: "chevrolet-tracker",
+        name: "Chevrolet Tracker",
+        category: "SUV",
+        usdDay: 55.00,
+        nioDay: 2014.34,
+        seats: 6,
+        transmission: "Automática",
+        luggage: 4,
+        image: "https://lh3.googleusercontent.com/aida/ALJJyrAAgz98ex_OYPWi1AZv7lQ6sgdsgHMdl3bJrYAlbzWuPqwLjXipao90Rry4afes6kYdugiTElhGd1GQHNMblSeA6QkoSzlwKTk5vFMSIfeLDgfGpKBrQ6PCTHI_3E54pLmFjNb7wg4BQ5XdrM6Po4n1EwUmnXohTby-9qH_AYDdgKwJZSCs-BzLpZwPI2yrH1vy2t3xOCd4dUxhc-24ZZM4l3q51tzSXWb7Ss6ZyXhKCbtnlVR0Li7A4huc3CZxEcQ",
+        badge: "Más solicitado",
+        badgeType: "brand",
+        featuredOrder: 5
+      },
+      {
+        id: "toyota-hilux",
+        name: "Toyota Hilux",
+        category: "4x4",
+        usdDay: 75.00,
+        nioDay: 2746.82,
+        seats: 6,
+        transmission: "Mecánica",
+        luggage: 5,
+        image: "https://lh3.googleusercontent.com/aida/ALJJyrCsdhdaQxARZY80TGStiG6igRMw26zrxgaVSvp4BbarVmXTLTmGe-xjQgeOQgysOjjmh0qALt1rFMA7UTFG4C2i1BVKEeoJenjaBJD5U7tv5JUlIIxqZKdKZcYqEDARt-ZYLoCztjEl7uudAyzq2J9eiD5rQtnO8Cc5aUBU90Qzf2zNqZ4FATRdoTJdjXEsNLTjTyQEfBqaFVfYrns_o_sJWurJ-Idhy6n-oO9_qPghg7xOhpvdl6M0GWGP",
+        badge: "Todo terreno 4x4",
+        badgeType: "success",
+        featuredOrder: 6
+      },
+      {
+        id: "toyota-corolla",
+        name: "Toyota Corolla",
+        category: "Sedán",
+        usdDay: 45.00,
+        nioDay: 1648.09,
+        seats: 5,
+        transmission: "Automática",
+        luggage: 3,
+        image: "https://lh3.googleusercontent.com/aida/ALJJyrBta1tB5q_-m04yfQoDrbojYilgM3RAA9kZy9NJSTrH5iPJO-eRPUE84-oX8tCqzQEriKedpplqGcp4GMVtiB2P0pACTNVaU_KggOnLBP6saHI5NdICSQhDzyK2oOXegNVcZHOQsuKkMHnHjcTvFtXMonJhwmVUcJ4pu0gg622cw8p_o1aTejSNLOCpAwnuZn2Cju94Uzqd2XY7DaUsAZIUa9MQxHkvRMp2wNYPprilUuRV8yHqEd5pKwZU5I8",
+        badge: "Ejecutivo",
+        badgeType: "success",
+        featuredOrder: 7
+      },
+      {
+        id: "hyundai-elantra",
+        name: "Hyundai Elantra",
+        category: "Sedán",
+        usdDay: 45.00,
+        nioDay: 1648.09,
+        seats: 5,
+        transmission: "Automática",
+        luggage: 3,
+        image: "https://lh3.googleusercontent.com/aida/ALJJyrBO6PhWXLiU47GFTWVKcUBMk7bsgVFMEbS1nAna86_AtXibpj6W-BsBwBBKBhbOpBraRWlCZCqsnmMfosLez3al4ECO2KJLRCSFsJ3zg5ZbsGWK7SUXqosV9WnGjU-4owT_SvQpoSsoPnnyHZUItkxBZQpiUTwfPwxVXpp0IzmkIdaf7Y_qX_YTd79m6W-VggRlXhfGfy_0bDRcMWU2cUwQt1_ywX8223rC3AA4ExUtr09tgvKos6nQnTtHr-wx",
+        badge: "Cancelación gratis",
+        badgeType: "success",
+        featuredOrder: 8
+      },
+      {
+        id: "chevrolet-n400",
+        name: "Chevrolet N400",
+        category: "Microbús",
+        usdDay: 60.00,
+        nioDay: 2197.46,
+        seats: 8,
+        transmission: "Mecánica",
+        luggage: 5,
+        image: "https://lh3.googleusercontent.com/aida/ALJJyrCJc7Y89oPuV83zrULAYEbudwrNmdaYUaL7oW0tcV4PVR8vgYN1at8sCqX1j9Ve_bnRIBrF6DGbPwxUCAeCuL4kd1UPSAx07AU3uafjzBVtX_OAS0VUXRui4Fmq7PUw8ywa6hNJ5p6r-boGd60ByniXdZacP1pQR-CEaxr-BC9u9KjxWGdPVt7BheFRGZM8BFBmnQqsPPS9rAhPdEqO7nG-dVdmJ2FXOOnc7eTr7s-v4fGsABZTxiKAKEhZS6M",
+        badge: "Ideal para grupos",
+        badgeType: "brand",
+        featuredOrder: 9
+      }
+    ];
+
+    const state = {
+      currency: "USD",
+      rateMode: "day",
+      category: "all",
+      transmission: "all",
+      maxPriceUsd: "all",
+      query: "",
+      sort: "featured"
+    };
+
+    const fleetGrid = document.getElementById("fleet-grid");
+    const emptyState = document.getElementById("empty-state");
+    const resultsSubtitle = document.getElementById("results-subtitle");
+    const currencySelect = document.getElementById("currency-select");
+    const currencyNavLabel = document.getElementById("currency-nav-label");
+    const rateSelect = document.getElementById("rate-select");
+    const sortSelect = document.getElementById("sort-select");
+    const searchCategory = document.getElementById("search-category");
+    const searchQuery = document.getElementById("search-query");
+
+    function formatMoney(amount, currency) {
+      if (currency === "USD") {
+        return `US$ ${amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+      }
+      return `C$ ${amount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function renderFleet() {
+      let items = FLEET.filter((car) => {
+        if (state.category !== "all" && car.category !== state.category) return false;
+        if (state.transmission !== "all" && car.transmission !== state.transmission) return false;
+        if (state.maxPriceUsd !== "all" && car.usdDay > Number(state.maxPriceUsd)) return false;
+        if (state.query.trim()) {
+          const q = state.query.trim().toLowerCase();
+          if (!car.name.toLowerCase().includes(q) && !car.category.toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === "price-asc") items.sort((a, b) => a.usdDay - b.usdDay);
+      else if (state.sort === "price-desc") items.sort((a, b) => b.usdDay - a.usdDay);
+      else if (state.sort === "seats-desc") items.sort((a, b) => b.seats - a.seats);
+      else items.sort((a, b) => a.featuredOrder - b.featuredOrder);
+
+      const unitLabel = state.rateMode === "day" ? "por día" : "total 3 días";
+      resultsSubtitle.textContent = `${items.length} ${items.length === 1 ? "vehículo" : "vehículos"} · Tarifas en ${state.currency} · ${unitLabel}`;
+
+      if (items.length === 0) {
+        fleetGrid.innerHTML = "";
+        emptyState.hidden = false;
+        return;
+      }
+
+      emptyState.hidden = true;
+      fleetGrid.innerHTML = items.map((car) => {
+        const multiplier = state.rateMode === "day" ? 1 : 3;
+        const primaryAmount = state.currency === "USD" ? car.usdDay * multiplier : car.nioDay * multiplier;
+        const secondaryAmount = state.currency === "USD" ? car.nioDay * multiplier : car.usdDay * multiplier;
+        const secondaryCurrency = state.currency === "USD" ? "NIO" : "USD";
+        const min3Usd = formatMoney(car.usdDay * 3, "USD");
+        const badgeClasses = car.badgeType === "success"
+          ? "bg-success-container text-on-success-container"
+          : "bg-brand-yellow-soft text-on-brand-yellow";
+
+        return `
+          <article
+            data-component-id="card-action"
+            data-component-type="card"
+            data-component-variant="action"
+            class="h-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col justify-between gap-gutter-md hover:border-light-primary transition-colors duration-state-change ease-state-change"
+          >
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div class="flex flex-col gap-0.5">
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">${car.category}</span>
+                  <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">${car.name}</h3>
+                </div>
+                <span data-design-text-token="label-md" class="inline-flex items-center px-2.5 py-1 rounded-full font-label text-label-md shrink-0 ${badgeClasses}">
+                  ${car.badge}
+                </span>
+              </header>
+
+              <div class="rounded bg-light-surface-container-low overflow-hidden aspect-video flex items-center justify-center">
+                <img
+                  src="${car.image}"
+                  alt="${car.name} — ${car.category}"
+                  class="w-full h-full object-cover"
+                >
+              </div>
+
+              <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-gutter-xs text-light-on-surface-variant">
+                <span class="inline-flex items-center gap-1 font-body text-body-sm">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">group</span>
+                  <span data-design-text-token="body-sm">${car.seats} pasajeros</span>
+                </span>
+                <span class="inline-flex items-center gap-1 font-body text-body-sm">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">settings</span>
+                  <span data-design-text-token="body-sm">${car.transmission}</span>
+                </span>
+                <span class="inline-flex items-center gap-1 font-body text-body-sm">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">luggage</span>
+                  <span data-design-text-token="body-sm">${car.luggage} maletas</span>
+                </span>
+                <span class="inline-flex items-center gap-1 font-body text-body-sm">
+                  <span class="material-symbols-outlined text-body-lg" aria-hidden="true">ac_unit</span>
+                  <span data-design-text-token="body-sm">A/C</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="flex items-end justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+              <div class="tabular-nums flex flex-col">
+                <div class="flex items-baseline gap-1">
+                  <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">${formatMoney(primaryAmount, state.currency)}</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">/ ${state.rateMode === "day" ? "día" : "3 días"}</span>
+                </div>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+                  ${formatMoney(secondaryAmount, secondaryCurrency)} · Mín. 3 días (${min3Usd})
+                </span>
+              </div>
+
+              <button
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                type="button"
+                class="inline-flex items-center justify-center gap-1 px-gutter-md py-2.5 rounded bg-brand-yellow hover:bg-brand-yellow-hover text-on-brand-yellow font-label text-label-lg shrink-0 transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+              >
+                <span data-design-text-token="label-lg">Ver oferta</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function syncQuickChips() {
+      document.querySelectorAll(".quick-chip").forEach((btn) => {
+        const active = btn.dataset.quickCat === state.category;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.className = active
+          ? "quick-chip inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full border border-light-primary bg-light-primary text-light-on-primary font-label text-label-md transition-colors duration-state-change"
+          : "quick-chip inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-light-on-surface font-label text-label-md transition-colors duration-state-change";
+      });
+    }
+
+    function resetAllFilters() {
+      state.category = "all";
+      state.transmission = "all";
+      state.maxPriceUsd = "all";
+      state.query = "";
+      state.sort = "featured";
+      document.querySelector('input[name="catFilter"][value="all"]').checked = true;
+      document.querySelector('input[name="transFilter"][value="all"]').checked = true;
+      document.querySelector('input[name="priceFilter"][value="all"]').checked = true;
+      searchCategory.value = "all";
+      searchQuery.value = "";
+      sortSelect.value = "featured";
+      syncQuickChips();
+      renderFleet();
+    }
+
+    document.querySelectorAll('input[name="catFilter"]').forEach((el) => {
+      el.addEventListener("change", (e) => {
+        state.category = e.target.value;
+        searchCategory.value = state.category;
+        syncQuickChips();
+        renderFleet();
+      });
+    });
+
+    document.querySelectorAll('input[name="transFilter"]').forEach((el) => {
+      el.addEventListener("change", (e) => {
+        state.transmission = e.target.value;
+        renderFleet();
+      });
+    });
+
+    document.querySelectorAll('input[name="priceFilter"]').forEach((el) => {
+      el.addEventListener("change", (e) => {
+        state.maxPriceUsd = e.target.value;
+        renderFleet();
+      });
+    });
+
+    document.querySelectorAll(".quick-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.category = btn.dataset.quickCat;
+        const radio = document.querySelector(`input[name="catFilter"][value="${state.category}"]`);
+        if (radio) radio.checked = true;
+        searchCategory.value = state.category;
+        syncQuickChips();
+        renderFleet();
+      });
+    });
+
+    document.querySelectorAll(".trip-mode-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".trip-mode-btn").forEach((b) => {
+          b.className = "trip-mode-btn inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container text-light-on-surface-variant font-label text-label-md";
+        });
+        btn.className = "trip-mode-btn inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-md";
+      });
+    });
+
+    currencySelect.addEventListener("change", (e) => {
+      state.currency = e.target.value;
+      currencyNavLabel.textContent = state.currency;
+      renderFleet();
+    });
+
+    document.getElementById("currency-toggle-nav").addEventListener("click", () => {
+      state.currency = state.currency === "USD" ? "NIO" : "USD";
+      currencySelect.value = state.currency;
+      currencyNavLabel.textContent = state.currency;
+      renderFleet();
+    });
+
+    rateSelect.addEventListener("change", (e) => {
+      state.rateMode = e.target.value;
+      renderFleet();
+    });
+
+    sortSelect.addEventListener("change", (e) => {
+      state.sort = e.target.value;
+      renderFleet();
+    });
+
+    document.getElementById("search-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.category = searchCategory.value;
+      state.query = searchQuery.value;
+      const radio = document.querySelector(`input[name="catFilter"][value="${state.category}"]`);
+      if (radio) radio.checked = true;
+      syncQuickChips();
+      renderFleet();
+    });
+
+    searchQuery.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      renderFleet();
+    });
+
+    document.getElementById("reset-filters-btn").addEventListener("click", resetAllFilters);
+    document.getElementById("empty-reset-btn").addEventListener("click", resetAllFilters);
+
+    renderFleet();
+  </script>
+
+
+</body></html>

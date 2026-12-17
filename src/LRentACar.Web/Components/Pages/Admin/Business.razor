@@ -6,49 +6,101 @@
 @inject ICatalogService Catalog
 @inject IAdminCatalogService AdminCatalog
 @inject ImageStorageService ImageStorage
+@inject NavigationManager Navigation
 
 <PageTitle>Negocio · Administración</PageTitle>
-<div class="page-actions"><div><h1 class="page-heading">Negocio</h1><p class="page-intro">Tu identidad, contacto y opciones de renta.</p></div><button type="submit" form="business-form" class="btn-primary w-full sm:w-auto" disabled="@(_busy || _settings is null)" aria-busy="@_busy"><LoadingSpinner Visible="_busy" />@(_busy ? "Guardando…" : "Guardar cambios")</button></div>
+<p class="admin-eyebrow">Administración</p>
+<div class="page-actions"><div><h1 class="page-heading">Negocio</h1><p class="page-intro">Tu identidad, contacto y opciones de renta.</p></div><button type="submit" form="business-form" class="btn-primary admin-header-save" disabled="@(_busy || _settings is null)" aria-busy="@_busy"><LoadingSpinner Visible="_busy" />@(_busy ? "Guardando…" : "Guardar cambios")</button></div>
 <AdminFeedback Message="@_message" IsError="@_isError" Revision="_feedbackRevision" />
 @if(_settings is null)
-{<LoadingSkeleton Kind="form" Count="2" Label="Cargando configuración…" />}
+{
+    @if(_loadError is not null){<AdminLoadError Message="@_loadError" OnRetry="LoadAsync" />}
+    else{<LoadingSkeleton Kind="form" Count="2" Label="Cargando configuración…" />}
+}
 else
 {
     <EditForm Model="_settings" OnValidSubmit="SaveAsync" OnInvalidSubmit="InvalidSubmit" FormName="business-settings" id="business-form">
-        <UnsavedChangesGuard @ref="_changesGuard" />
+        <UnsavedChangesGuard @ref="_changesGuard" OnDirtyChanged="DirtyChanged" />
+        <AdminValidationFocus @ref="_validationFocus" FormId="business-form" />
         <DataAnnotationsValidator />
-        <div class="grid items-start gap-6 xl:grid-cols-[minmax(0,1.5fr)_minmax(320px,1fr)]">
+        <ValidationSummary />
+        @if(_formDirty){<div class="admin-pending" role="status"><span class="font-semibold">Cambios sin guardar</span><span>Guarda antes de salir de esta pantalla.</span></div>}
+        <nav class="admin-form-jump" aria-label="Secciones del negocio"><a href="@SectionHref("business-information")">Identidad</a><a href="@SectionHref("business-contact")">Contacto</a><a href="@SectionHref("business-logo-section")">Logotipo</a><a href="@SectionHref("business-currencies")">Opciones del catálogo</a><a href="@SectionHref("business-rental-policy")">@PublicText.Get("BusinessRentalPolicy")</a></nav>
+        <fieldset disabled="@_busy" class="min-w-0">
+        <div class="admin-form-grid">
             <div class="min-w-0 space-y-6">
-                <section class="admin-panel p-5 sm:p-6"><h2 class="panel-heading border-b border-line pb-4">Información del negocio</h2><div class="space-y-4">
-                    <div><label class="field-label" for="business-name">Nombre comercial</label><InputText id="business-name" class="field" @bind-Value="_settings.Name" maxlength="120" autocomplete="organization" /><ValidationMessage For="() => _settings.Name" /></div>
-                    <div><label class="field-label" for="business-tagline">Mensaje principal</label><InputText id="business-tagline" class="field" @bind-Value="_settings.Tagline" maxlength="220" /><ValidationMessage For="() => _settings.Tagline" /></div>
-                    <div><label class="field-label" for="business-description">Acerca de la rentadora</label><InputTextArea id="business-description" class="field min-h-32" @bind-Value="_settings.Description" maxlength="6000" rows="5" /><ValidationMessage For="() => _settings.Description" /></div>
+                <section class="admin-panel admin-form-section" aria-labelledby="business-information"><div class="admin-section-header"><h2 id="business-information" class="panel-heading">Identidad del negocio</h2><p>Información visible en el catálogo público.</p></div><div class="space-y-4">
+                    <div><label class="field-label" for="business-name">Nombre comercial</label><InputText id="business-name" aria-describedby="business-name-error" name="business-name" class="field" @bind-Value="_settings.Name" maxlength="120" autocomplete="organization" /><div id="business-name-error"><ValidationMessage For="() => _settings.Name" /></div></div>
+                    <div>
+                        <label class="field-label" for="business-years">@PublicText.Get("BusinessYearsLabel")</label>
+                        <InputNumber TValue="int" id="business-years" name="business-years" class="field" ParsingErrorMessage="@PublicText.Get("RentalNumberInvalid")" @bind-Value="_settings.YearsInBusiness" min="0" max="1000" step="1" inputmode="numeric" autocomplete="off" required aria-describedby="business-years-help business-years-error" />
+                        <div id="business-years-error"><ValidationMessage For="() => _settings.YearsInBusiness" /></div>
+                        <p id="business-years-help" class="mt-3 text-sm leading-relaxed text-muted">@PublicText.Get("BusinessYearsHelp", _settings.YearsInBusinessReferenceYear)</p>
+                    </div>
+                    <div><label class="field-label" for="business-tagline">Mensaje principal</label><InputText id="business-tagline" aria-describedby="business-tagline-error business-copy-help business-copy-language-help" name="business-tagline" class="field" @bind-Value="_settings.Tagline" maxlength="220" /><div id="business-tagline-error"><ValidationMessage For="() => _settings.Tagline" /></div></div>
+                    <div><label class="field-label" for="business-description">Acerca de la rentadora</label><InputTextArea id="business-description" aria-describedby="business-description-error business-copy-help business-copy-language-help" name="business-description" class="field min-h-32" @bind-Value="_settings.Description" maxlength="6000" rows="5" /><div id="business-description-error"><ValidationMessage For="() => _settings.Description" /></div></div>
+                    <p id="business-copy-help" class="text-sm leading-relaxed text-muted">@BusinessText.Get("TemplateHelp")</p>
+                    <p id="business-copy-language-help" class="text-sm leading-relaxed text-muted">@BusinessText.Get("LanguageHelp")</p>
                 </div></section>
-                <section class="admin-panel p-5 sm:p-6"><h2 class="panel-heading border-b border-line pb-4">Contacto</h2><div class="grid gap-4 sm:grid-cols-2">
-                    <div><label class="field-label" for="business-phone">Teléfono</label><InputText id="business-phone" class="field" @bind-Value="_settings.Phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+505…" /><ValidationMessage For="() => _settings.Phone" /></div>
-                    <div><label class="field-label" for="business-whatsapp">WhatsApp</label><InputText id="business-whatsapp" class="field" @bind-Value="_settings.WhatsAppNumber" type="tel" maxlength="40" autocomplete="tel" placeholder="+505…" /><p class="mt-2 text-sm text-muted">Incluye el código de país. Se usa para recibir cotizaciones.</p><ValidationMessage For="() => _settings.WhatsAppNumber" /></div>
-                    <div class="sm:col-span-2"><label class="field-label" for="business-email">Correo electrónico</label><InputText id="business-email" class="field" @bind-Value="_settings.Email" type="email" maxlength="254" autocomplete="email" spellcheck="false" /><ValidationMessage For="() => _settings.Email" /></div>
-                    <div class="sm:col-span-2"><label class="field-label" for="business-hours">Horarios de atención</label><InputTextArea id="business-hours" class="field" @bind-Value="_settings.OpeningHours" maxlength="500" rows="3" /><ValidationMessage For="() => _settings.OpeningHours" /></div>
+                <section class="admin-panel admin-form-section" aria-labelledby="business-contact"><div class="admin-section-header"><h2 id="business-contact" class="panel-heading">Contacto</h2><p>Canales de atención y horarios de tu rentadora.</p></div><div class="grid gap-4 sm:grid-cols-2">
+                    <div><label class="field-label" for="business-phone">Teléfono</label><PhoneInput id="business-phone" aria-describedby="business-phone-error" name="business-phone" @bind-Value="_settings.Phone" /><div id="business-phone-error"><ValidationMessage For="() => _settings.Phone" /></div></div>
+                    <div><label class="field-label" for="business-whatsapp">WhatsApp</label><PhoneInput id="business-whatsapp" aria-describedby="business-whatsapp-error" name="business-whatsapp" @bind-Value="_settings.WhatsAppNumber" /><div id="business-whatsapp-error"><ValidationMessage For="() => _settings.WhatsAppNumber" /></div></div>
+                    <div class="sm:col-span-2"><label class="field-label" for="business-email">Correo electrónico</label><InputText id="business-email" aria-describedby="business-email-error" name="business-email" class="field" @bind-Value="_settings.Email" type="email" maxlength="254" autocomplete="email" spellcheck="false" /><div id="business-email-error"><ValidationMessage For="() => _settings.Email" /></div></div>
+                    <div class="sm:col-span-2"><label class="field-label" for="business-hours">Horarios de atención</label><InputTextArea id="business-hours" aria-describedby="business-hours-error" name="business-hours" class="field" @bind-Value="_settings.OpeningHours" maxlength="500" rows="3" /><div id="business-hours-error"><ValidationMessage For="() => _settings.OpeningHours" /></div></div>
                 </div></section>
-                <section class="admin-panel p-5 sm:p-6"><h2 class="panel-heading border-b border-line pb-4">Logotipo</h2>@if(!string.IsNullOrWhiteSpace(_settings.LogoPath)){<img src="@_settings.LogoPath" alt="Logotipo actual del negocio" width="200" height="100" class="mb-4 h-24 max-w-full rounded-lg bg-ink p-3 object-contain" />}<label class="field-label" for="business-logo">Cargar logotipo</label><InputFile id="business-logo" OnChange="UploadLogoAsync" accept="image/jpeg,image/png,image/webp" disabled="@_busy" class="field max-w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-ink file:px-3 file:py-2 file:text-white" />@if(_logoUploading){<p class="mt-4 text-sm text-muted"><LoadingSpinner Label="Subiendo logotipo…" /></p>}<p class="mt-3 text-sm text-muted">JPG, PNG o WebP. Hasta @(ImageStorage.MaximumFileSizeBytes / 1024 / 1024) MB. La carga guarda el nuevo logotipo.</p></section>
+                <section class="admin-panel admin-form-section" aria-labelledby="business-logo-section"><div class="admin-section-header"><h2 id="business-logo-section" class="panel-heading">Logotipo</h2><p>Tu marca en el encabezado y pie del sitio.</p></div><img src="@(string.IsNullOrWhiteSpace(_settings.LogoPath) ? "/images/logo.png" : _settings.LogoPath)" alt="Logotipo actual del negocio" width="200" height="100" class="mb-5 h-28 w-56 max-w-full rounded-lg bg-ink p-3 object-contain" /><div class="admin-upload"><label class="admin-upload-title" for="business-logo"><AdminIcon Name="upload" />Cargar logotipo</label><InputFile id="business-logo" name="business-logo" OnChange="UploadLogoAsync" accept="image/jpeg,image/png,image/webp" disabled="@_busy" class="field max-w-full text-sm file:mr-3 file:rounded-md file:border-0 file:bg-ink file:px-3 file:py-2 file:text-white" /></div>@if(_logoUploading){<p class="mt-4 text-sm text-muted" role="status"><LoadingSpinner Label="Subiendo logotipo…" /></p>}<p class="mt-3 text-sm text-muted">JPG, PNG o WebP. Hasta @(ImageStorage.MaximumFileSizeBytes / 1024 / 1024) MB.</p><p class="admin-note mt-4">Al cargar, se guardan al instante el logotipo y los cambios actuales de este formulario.</p></section>
             </div>
             <div class="min-w-0 space-y-6">
-                <section class="admin-panel p-5 sm:p-6"><h2 class="panel-heading mb-3">Monedas</h2><p class="mb-5 text-sm text-muted">Activa las monedas que utilizarás en el catálogo. Mantén al menos una habilitada.</p><div class="space-y-3"><label class="option-tile"><InputCheckbox @bind-Value="_settings.UsdEnabled" class="h-5 w-5 accent-brand" /><span><strong class="block text-sm">USD</strong><span class="text-sm text-muted">Dólares estadounidenses</span></span></label><label class="option-tile"><InputCheckbox @bind-Value="_settings.NioEnabled" class="h-5 w-5 accent-brand" /><span><strong class="block text-sm">NIO</strong><span class="text-sm text-muted">Córdobas</span></span></label></div><ValidationMessage For="() => _settings.UsdEnabled" /></section>
+                <section class="admin-panel admin-form-section" aria-labelledby="business-currencies"><h2 id="business-currencies" class="panel-heading mb-3">Monedas</h2><p class="mb-5 text-sm text-muted">Activa las monedas que utilizarás en el catálogo. Mantén al menos una habilitada.</p><div class="space-y-3"><label class="option-tile"><InputCheckbox name="business-usd" @bind-Value="_settings.UsdEnabled" class="h-5 w-5 accent-brand" /><span><strong class="block text-sm">USD</strong><span class="text-sm text-muted">Dólares estadounidenses</span></span></label><label class="option-tile"><InputCheckbox name="business-nio" @bind-Value="_settings.NioEnabled" class="h-5 w-5 accent-brand" /><span><strong class="block text-sm">NIO</strong><span class="text-sm text-muted">Córdobas</span></span></label></div><ValidationMessage For="() => _settings.UsdEnabled" /></section>
                 <section class="admin-panel p-5 sm:p-6"><h2 class="panel-heading mb-3">Modalidades de renta</h2><p class="mb-5 text-sm text-muted">Elige cómo deseas ofrecer tus vehículos. Mantén al menos una modalidad.</p><div class="space-y-3"><label class="option-tile"><InputCheckbox @bind-Value="_settings.DailyRentalEnabled" class="h-5 w-5 accent-brand" /><span class="text-sm font-semibold">Renta por día</span></label><label class="option-tile"><InputCheckbox @bind-Value="_settings.HourlyRentalEnabled" class="h-5 w-5 accent-brand" /><span class="text-sm font-semibold">Renta por hora</span></label></div><ValidationMessage For="() => _settings.DailyRentalEnabled" /></section>
+                <section class="admin-panel admin-form-section" aria-labelledby="business-rental-policy">
+                    <h2 id="business-rental-policy" class="panel-heading mb-3">@PublicText.Get("BusinessRentalPolicy")</h2>
+                    <label class="field-label" for="business-minimum-days">@PublicText.Get("RentalMinimumDaysLabel")</label>
+                    <InputNumber TValue="int" id="business-minimum-days" name="business-minimum-days" class="field" ParsingErrorMessage="@PublicText.Get("RentalNumberInvalid")" @bind-Value="_settings.MinimumRentalDays" min="1" max="365" step="1" inputmode="numeric" autocomplete="off" required aria-describedby="business-minimum-days-help business-minimum-days-error" />
+                    <div id="business-minimum-days-error"><ValidationMessage For="() => _settings.MinimumRentalDays" /></div>
+                    <p id="business-minimum-days-help" class="mt-3 text-sm leading-relaxed text-muted">@PublicText.Get("RentalMinimumDaysHelp")</p>
+                </section>
+                <section class="admin-panel admin-form-section" aria-labelledby="business-insurance">
+                    <h2 id="business-insurance" class="panel-heading mb-3">@PublicText.Get("RentalInsurance")</h2>
+                    <label class="option-tile" for="business-insurance-included">
+                        <InputCheckbox id="business-insurance-included" name="business-insurance-included" @bind-Value="_settings.InsuranceIncluded" class="h-5 w-5 accent-brand" aria-describedby="business-insurance-help" />
+                        <span class="text-sm font-semibold">@PublicText.Get("RentalInsuranceAdminLabel")</span>
+                    </label>
+                    <p id="business-insurance-help" class="mt-3 text-sm leading-relaxed text-muted">@PublicText.Get("RentalInsuranceAdminHelp")</p>
+                </section>
                 <p class="px-1 text-sm leading-relaxed text-muted">Al desactivar una moneda o modalidad, sus tarifas dejan de mostrarse y filtrarse en el catálogo. Los importes guardados se conservan. Cada precio se registra de forma independiente, sin conversiones automáticas.</p>
             </div>
         </div>
+        </fieldset>
+        <div class="admin-form-footer"><p>@(_formDirty ? "Tienes cambios sin guardar." : "Los cambios se aplican al catálogo al guardar.")</p><button type="submit" class="btn-primary" disabled="@_busy" aria-busy="@_busy"><LoadingSpinner Visible="_busy" />@(_busy ? "Guardando…" : "Guardar cambios")</button></div>
     </EditForm>
 }
 
 @code {
+    private string SectionHref(string id) => $"{Navigation.Uri.Split('#')[0]}#{id}";
     private BusinessSettings? _settings;
     private UnsavedChangesGuard? _changesGuard;
-    private string? _message;
+    private AdminValidationFocus? _validationFocus;
+    private string? _message, _loadError;
     private long _feedbackRevision;
-    private bool _busy, _isError, _logoUploading;
-    protected override async Task OnInitializedAsync() => _settings = (await Catalog.GetBusinessContentAsync()).Settings;
-    private void InvalidSubmit(EditContext context) => Feedback("Revisa los campos señalados y mantén al menos una moneda y modalidad activas.", true);
+    private bool _busy, _isError, _logoUploading, _formDirty;
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+    private async Task LoadAsync()
+    {
+        _loadError = null;
+        try
+        {
+            _settings = (await Catalog.GetBusinessContentAsync()).Settings;
+            var currentYear = BusinessCalendar.CurrentYear;
+            _settings.YearsInBusiness = _settings.GetYearsInBusiness(currentYear);
+            _settings.YearsInBusinessReferenceYear = currentYear;
+            _settings.Tagline = BusinessText.NormalizeTemplate(_settings.Tagline);
+            _settings.Description = BusinessText.NormalizeTemplate(_settings.Description);
+        }
+        catch(CatalogValidationException ex) { _loadError = ex.Message; }
+    }
+    private void DirtyChanged(bool dirty) => _formDirty = dirty;
+    private void InvalidSubmit(EditContext context) { Feedback("Revisa los campos señalados y mantén al menos una moneda y modalidad activas.", true); _validationFocus?.Request(); }
     private async Task SaveAsync()
     {
         if(_settings is null || _busy) return;

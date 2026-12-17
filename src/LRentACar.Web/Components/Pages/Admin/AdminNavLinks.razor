@@ -1,12 +1,16 @@
 @inject NavigationManager Navigation
 
-<NavLink href="/admin" Match="NavLinkMatch.All" class="@VehicleLinkClass"><AdminIcon Name="car" />Vehículos</NavLink>
-<NavLink href="/admin/negocio" class="admin-nav flex min-h-12 items-center gap-3 rounded-lg px-3 py-3 text-base [&:not(.active)]:text-white/80 [&:not(.active):hover]:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"><AdminIcon Name="business" />Negocio</NavLink>
-<NavLink href="/admin/ubicaciones" class="admin-nav flex min-h-12 items-center gap-3 rounded-lg px-3 py-3 text-base [&:not(.active)]:text-white/80 [&:not(.active):hover]:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"><AdminIcon Name="location" />Ubicaciones</NavLink>
-<NavLink href="/admin/redes" class="admin-nav flex min-h-12 items-center gap-3 rounded-lg px-3 py-3 text-base [&:not(.active)]:text-white/80 [&:not(.active):hover]:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"><AdminIcon Name="social" />Redes sociales</NavLink>
-<NavLink href="/admin/categorias" class="admin-nav flex min-h-12 items-center gap-3 rounded-lg px-3 py-3 text-base [&:not(.active)]:text-white/80 [&:not(.active):hover]:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"><AdminIcon Name="layers" />Categorías</NavLink>
+<NavLink href="/admin" Match="NavLinkMatch.All" class="@VehicleLinkClass"><AdminIcon Name="car" />@PublicText.Get("Vehículos")</NavLink>
+<NavLink href="/admin/reservas" class="admin-nav-link"><AdminIcon Name="calendar" />@ReservationAdminText.Get("Reservations")</NavLink>
+<NavLink href="@RentalAdminText.Url("/admin/contrataciones")" class="admin-nav-link"><AdminIcon Name="business" />@RentalAdminText.Get("Rentals")</NavLink>
+<NavLink href="@RentalAdminText.Url("/admin/clientes")" class="admin-nav-link"><AdminIcon Name="customers" />@RentalAdminText.Get("ClientDirectory")</NavLink>
+<NavLink href="/admin/explorar" class="admin-nav-link"><AdminIcon Name="location" />@ExploreText.Get("Explorar")</NavLink>
+<NavLink href="/admin/negocio" class="admin-nav-link"><AdminIcon Name="business" />@PublicText.Get("Negocio")</NavLink>
+<NavLink href="/admin/ubicaciones" class="admin-nav-link"><AdminIcon Name="location" />@PublicText.Get("Ubicaciones")</NavLink>
+<NavLink href="/admin/redes" class="admin-nav-link"><AdminIcon Name="social" />@PublicText.Get("Redes sociales")</NavLink>
+<NavLink href="/admin/categorias" class="admin-nav-link"><AdminIcon Name="layers" />@PublicText.Get("Categorías")</NavLink>
 
 @code {
-    private string VehicleLinkClass => "admin-nav flex min-h-12 items-center gap-3 rounded-lg px-3 py-3 text-base [&:not(.active)]:text-white/80 [&:not(.active):hover]:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" +
+    private string VehicleLinkClass => "admin-nav-link" +
         (Navigation.ToBaseRelativePath(Navigation.Uri).StartsWith("admin/vehiculos", StringComparison.OrdinalIgnoreCase) ? " active" : string.Empty);
 }

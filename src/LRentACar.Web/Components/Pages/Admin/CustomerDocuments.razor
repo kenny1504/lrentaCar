@@ -1,0 +1,190 @@
+@inject ICustomerDocumentService DocumentsService
+@inject ILogger<CustomerDocuments> Logger
+
+<section class="admin-panel admin-form-section p-5 sm:p-6" aria-labelledby="customer-documents-title" aria-busy="@_busy">
+    <div class="admin-section-header"><h2 id="customer-documents-title" class="panel-heading">@CustomerAdminText.Get("PrivateDocuments")</h2><p>@CustomerAdminText.Get("PrivateAccess")</p></div>
+    <p id="customer-document-help" class="mb-4 text-sm leading-relaxed text-muted">@CustomerAdminText.Get(DeferUploads ? "ModalDocumentsHelp" : "DocumentsHelp")</p>
+    @if (CustomerId == Guid.Empty && !DeferUploads)
+    {
+        <p class="admin-note">@CustomerAdminText.Get("SaveBeforeDocuments")</p>
+    }
+    else if (_loadError is not null)
+    {
+        <AdminLoadError Message="@_loadError" OnRetry="LoadAsync" />
+    }
+    else if (_documents is null)
+    {
+        <LoadingSkeleton Kind="list" Count="2" Label="@CustomerAdminText.Get("LoadingDetail")" />
+    }
+    else
+    {
+        <div class="customer-document-list">
+            @foreach (var kind in Enum.GetValues<CustomerDocumentKind>())
+            {
+                var versions = _documents.Where(d => d.Kind == kind).OrderByDescending(d => d.UploadedAtUtc).ToArray();
+                var latest = versions.FirstOrDefault();
+                var pending = _pending.GetValueOrDefault(kind);
+                var inputId = "customer-upload-" + kind;
+                <div class="customer-document-row" @key="kind">
+                    <div class="min-w-0"><h3 class="text-sm font-semibold">@CustomerAdminText.Get(kind.ToString())</h3><p class="mt-1 text-xs leading-relaxed text-muted">@(latest is null ? CustomerAdminText.Get("NoDocument") : CustomerAdminText.Get("UploadedAt", UploadedDate(latest.UploadedAtUtc)))</p>
+                        @if (pending is not null) {<p id="@(inputId + "-pending")" class="mt-1 break-words text-xs leading-relaxed text-muted" role="status">@CustomerAdminText.Get("PendingDocument", pending.Name)</p>}
+                    </div>
+                    <div class="customer-document-actions">
+                        <label class="sr-only" for="@inputId">@CustomerAdminText.Get("ChooseDocument", CustomerAdminText.Get(kind.ToString()))</label>
+                        <InputFile @ref="_fileInputs[kind]" @key="(kind, InputRevision(kind))" id="@inputId" name="@inputId" class="customer-file-input" accept="image/jpeg,image/png" disabled="@(_busy || pending is not null || !RendererInfo.IsInteractive)" OnChange="args => UploadAsync(kind, args)" aria-describedby="@(inputId + "-hint customer-document-help" + (pending is null ? "" : " " + inputId + "-pending"))" />
+                        <span id="@(inputId + "-hint")" class="sr-only">@CustomerAdminText.Get(DeferUploads ? "DeferredUploadHint" : "UploadHint")</span>
+                        @if (pending is not null) {<button type="button" class="btn-secondary" disabled="@_busy" aria-label="@CustomerAdminText.Get("RemovePendingDocumentFor", CustomerAdminText.Get(kind.ToString()))" @onclick="() => RemovePendingAsync(kind)">@CustomerAdminText.Get("RemovePendingDocument")</button>}
+                        @if (latest is not null) {<a class="btn-secondary" href="@DocumentUrl(latest.Id)" download aria-label="@CustomerAdminText.Get("DownloadFor", CustomerAdminText.Get(kind.ToString()))">@CustomerAdminText.Get("Download")</a>}
+                    </div>
+                    @if (versions.Length > 1)
+                    {
+                        <details class="customer-document-versions"><summary>@CustomerAdminText.Get("VersionHistory", versions.Length - 1)</summary><ul>@foreach(var version in versions.Skip(1)){<li><a class="admin-text-action admin-row-action" href="@DocumentUrl(version.Id)" download>@CustomerAdminText.Get("UploadedAt", UploadedDate(version.UploadedAtUtc))</a></li>}</ul></details>
+                    }
+                </div>
+            }
+        </div>
+    }
+    @if (_busy) {<p class="mt-4 flex items-center gap-2 text-sm text-muted" role="status"><LoadingSpinner Visible="true" />@CustomerAdminText.Get("Uploading")</p>}
+    @if (_message is not null) {<p @ref="_messageElement" tabindex="-1" class="mt-4 text-sm @(_error ? "text-error" : "text-success")" role="@(_error ? "alert" : "status")">@_message</p>}
+</section>
+
+@code {
+    [Parameter] public Guid CustomerId { get; set; }
+    [Parameter] public bool DeferUploads { get; set; }
+    [Parameter] public EventCallback<IReadOnlyList<CustomerDocumentInfo>> OnDocumentsChanged { get; set; }
+    [Parameter] public EventCallback OnPendingChanged { get; set; }
+    public bool HasPending => _pending.Count > 0;
+    public bool IsBusy => _busy;
+    public bool HasDocument(CustomerDocumentKind kind) => _pending.ContainsKey(kind) || (_documents?.Any(document => document.Kind == kind) ?? false);
+    private readonly Dictionary<CustomerDocumentKind, IBrowserFile> _pending = [];
+    private readonly Dictionary<CustomerDocumentKind, int> _inputRevisions = [];
+    private readonly Dictionary<CustomerDocumentKind, InputFile> _fileInputs = [];
+    private CustomerDocumentKind? _focusInput;
+    private IReadOnlyList<CustomerDocumentInfo>? _documents;
+    private Guid _loadedId;
+    private string? _loadError, _message;
+    private bool _busy, _error, _focusMessage;
+    private ElementReference _messageElement;
+    protected override async Task OnParametersSetAsync()
+    {
+        if (CustomerId == Guid.Empty) { _documents = []; _loadedId = CustomerId; return; }
+        if (CustomerId != _loadedId || _documents is null) await LoadAsync();
+    }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusInput is { } kind && _fileInputs.TryGetValue(kind, out var input) && input.Element is { } element)
+        {
+            _focusInput = null;
+            await element.FocusAsync();
+        }
+        if (!_focusMessage || _message is null) return;
+        _focusMessage = false;
+        await _messageElement.FocusAsync();
+    }
+    private async Task LoadAsync()
+    {
+        _loadError = null;
+        try
+        {
+            _documents = await DocumentsService.ListAsync(CustomerId);
+            _loadedId = CustomerId;
+            await OnDocumentsChanged.InvokeAsync(_documents);
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError("Customer documents could not be loaded ({ExceptionType}).", ex.GetType().Name);
+            _loadError = CustomerAdminText.Get("LoadDetailError");
+        }
+    }
+    private async Task UploadAsync(CustomerDocumentKind kind, InputFileChangeEventArgs args)
+    {
+        if (_busy || (!DeferUploads && CustomerId == Guid.Empty) || _pending.ContainsKey(kind)) return;
+        _message = null; _error = false;
+        var file = args.File;
+        if (file.Size <= 0 || file.Size > DocumentsService.MaximumFileSizeBytes || file.ContentType is not ("image/jpeg" or "image/png"))
+        {
+            _message = CustomerAdminText.Get("InvalidFile"); _error = true; _focusMessage = true; ResetInput(kind); return;
+        }
+        if (DeferUploads)
+        {
+            _pending[kind] = file;
+            await OnPendingChanged.InvokeAsync();
+            return;
+        }
+        _busy = true;
+        try
+        {
+            await using var stream = file.OpenReadStream(DocumentsService.MaximumFileSizeBytes);
+            var document = await DocumentsService.UploadAsync(CustomerId, kind, stream, file.ContentType, file.Size);
+            _documents = (_documents ?? []).Append(document).ToArray();
+            await OnDocumentsChanged.InvokeAsync(_documents);
+            _message = CustomerAdminText.Get("Uploaded");
+        }
+        catch (CatalogValidationException ex) { _message = ex.Message; _error = true; }
+        catch (Exception ex)
+        {
+            Logger.LogError("Customer document upload failed ({ExceptionType}).", ex.GetType().Name);
+            _message = CustomerAdminText.Get("UploadError"); _error = true;
+        }
+        finally { _busy = false; _focusMessage = true; ResetInput(kind); }
+    }
+    public async Task<bool> SavePendingAsync(Guid customerId)
+    {
+        if (_busy) return false;
+        if (!HasPending) return true;
+        if (customerId == Guid.Empty)
+        {
+            _message = CustomerAdminText.Get("SaveBeforeDocuments"); _error = true; _focusMessage = true;
+            await InvokeAsync(StateHasChanged);
+            return false;
+        }
+        _loadedId = customerId;
+        _documents ??= [];
+        _busy = true; _message = null; _error = false;
+        var changed = false;
+        try
+        {
+            await OnPendingChanged.InvokeAsync();
+            await InvokeAsync(StateHasChanged);
+            foreach (var (kind, file) in _pending.ToArray())
+            {
+                try
+                {
+                    await using var stream = file.OpenReadStream(DocumentsService.MaximumFileSizeBytes);
+                    var document = await DocumentsService.UploadAsync(customerId, kind, stream, file.ContentType, file.Size);
+                    _documents = (_documents ?? []).Append(document).ToArray();
+                    _pending.Remove(kind);
+                    ResetInput(kind);
+                    changed = true;
+                }
+                catch (CatalogValidationException ex) { _message = ex.Message; _error = true; }
+                catch (Exception ex)
+                {
+                    Logger.LogError("Pending customer document upload failed ({ExceptionType}).", ex.GetType().Name);
+                    _message = CustomerAdminText.Get("PendingUploadError"); _error = true;
+                }
+            }
+            if (changed) await OnDocumentsChanged.InvokeAsync(_documents!);
+            if (!_error) _message = CustomerAdminText.Get("Uploaded");
+            return !_error;
+        }
+        finally
+        {
+            _busy = false; _focusMessage = true;
+            await OnPendingChanged.InvokeAsync();
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+    private async Task RemovePendingAsync(CustomerDocumentKind kind)
+    {
+        if (_busy || !_pending.Remove(kind)) return;
+        ResetInput(kind);
+        _message = null; _error = false;
+        _focusInput = kind;
+        await OnPendingChanged.InvokeAsync();
+    }
+    private int InputRevision(CustomerDocumentKind kind) => _inputRevisions.GetValueOrDefault(kind);
+    private void ResetInput(CustomerDocumentKind kind) => _inputRevisions[kind] = InputRevision(kind) + 1;
+    private static string DocumentUrl(Guid id) => $"/admin/clientes/documentos/{id:D}";
+    private static string UploadedDate(DateTimeOffset value) => TimeZoneInfo.ConvertTime(value, TimeZoneInfo.FindSystemTimeZoneById("America/Managua")).ToString("g", CultureInfo.CurrentCulture);
+}

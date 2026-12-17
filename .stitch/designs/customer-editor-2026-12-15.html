@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nuevo cliente — Administración | L Rent A Car</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"],
+            "heading": ["Archivo", "Public Sans", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+    }
+    .font-archivo {
+      font-family: 'Archivo', 'Public Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-neutral-900 antialiased min-h-screen flex">
+<!-- Left Admin Sidebar -->
+<aside class="w-64 shrink-0 bg-neutral-100 border-r border-neutral-200 flex flex-col justify-between min-h-screen sticky top-0 h-screen">
+<div>
+<!-- Brand Header -->
+<div class="px-5 py-5 border-b border-neutral-200 flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-neutral-950 flex items-center justify-center shrink-0">
+<span class="font-archivo font-bold text-primary text-lg tracking-tight">L</span>
+</div>
+<div class="leading-tight">
+<div class="font-archivo font-bold text-neutral-950 text-sm tracking-tight">L Rent A Car</div>
+<div class="text-xs text-neutral-500 font-medium">Administración</div>
+</div>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Navegación administrativa" class="px-3 py-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-700 hover:bg-neutral-200/70 hover:text-neutral-950 transition-colors" href="#">
+<span class="material-symbols-outlined text-neutral-500">calendar_month</span>
+<span>Reservas</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-700 hover:bg-neutral-200/70 hover:text-neutral-950 transition-colors" href="#">
+<span class="material-symbols-outlined text-neutral-500">assignment</span>
+<span>Contrataciones</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold bg-primary text-neutral-950" href="#">
+<span class="material-symbols-outlined text-neutral-950">group</span>
+<span>Clientes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-700 hover:bg-neutral-200/70 hover:text-neutral-950 transition-colors" href="#">
+<span class="material-symbols-outlined text-neutral-500">directions_car</span>
+<span>Vehículos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-700 hover:bg-neutral-200/70 hover:text-neutral-950 transition-colors" href="#">
+<span class="material-symbols-outlined text-neutral-500">storefront</span>
+<span>Negocio</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-700 hover:bg-neutral-200/70 hover:text-neutral-950 transition-colors" href="#">
+<span class="material-symbols-outlined text-neutral-500">explore</span>
+<span>Explorar</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-700 hover:bg-neutral-200/70 hover:text-neutral-950 transition-colors" href="#">
+<span class="material-symbols-outlined text-neutral-500">location_on</span>
+<span>Ubicaciones</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-700 hover:bg-neutral-200/70 hover:text-neutral-950 transition-colors" href="#">
+<span class="material-symbols-outlined text-neutral-500">share</span>
+<span>Redes sociales</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-700 hover:bg-neutral-200/70 hover:text-neutral-950 transition-colors" href="#">
+<span class="material-symbols-outlined text-neutral-500">category</span>
+<span>Categorías</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Links -->
+<div class="px-3 py-4 border-t border-neutral-200 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-700 hover:bg-neutral-200/70 hover:text-neutral-950 transition-colors" href="#">
+<span class="material-symbols-outlined text-neutral-500">open_in_new</span>
+<span>Ver catálogo</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-neutral-700 hover:bg-neutral-200/70 hover:text-neutral-950 transition-colors" href="#">
+<span class="material-symbols-outlined text-neutral-500">logout</span>
+<span>Cerrar sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 min-w-0 bg-white">
+<div class="max-w-6xl mx-auto px-8 py-6">
+<!-- Breadcrumb -->
+<div class="mb-4">
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 hover:text-neutral-950 focus:outline-none focus:ring-2 focus:ring-primary rounded px-1 -ml-1 py-0.5 transition-colors" href="#">
+<span aria-hidden="true">←</span>
+<span>Volver a clientes</span>
+</a>
+</div>
+<!-- Header Row -->
+<header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-neutral-200">
+<div>
+<h1 class="font-archivo font-bold text-2xl text-neutral-950 tracking-tight">Nuevo cliente</h1>
+<p class="text-sm text-neutral-600 mt-1">Completa el expediente para contratar una renta</p>
+</div>
+<div class="shrink-0">
+<button class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-primary text-neutral-950 font-semibold text-sm hover:brightness-95 active:opacity-90 focus:outline-none focus:ring-2 focus:ring-neutral-950 focus:ring-offset-2 transition" form="client-form" type="submit">
+<span>Guardar cliente</span>
+</button>
+</div>
+</header>
+<!-- Two-Column Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6">
+<!-- Left Wide Column: Grouped Form -->
+<form class="lg:col-span-8 divide-y divide-neutral-200" id="client-form" novalidate="">
+<!-- 1. Identidad y contacto -->
+<section class="pb-7">
+<h2 class="text-base font-semibold text-neutral-950 mb-4">Identidad y contacto</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+<div class="sm:col-span-2">
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="full-name">
+                  Nombre completo <span aria-hidden="true" class="text-red-700">*</span>
+</label>
+<input autocomplete="off" class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="full-name" name="fullName" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="doc-type">
+                  Tipo de documento <span aria-hidden="true" class="text-red-700">*</span>
+</label>
+<select class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 bg-white focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="doc-type" name="documentType" required="">
+<option disabled="" selected="" value="">Seleccionar</option>
+<option value="cedula">Cédula</option>
+<option value="pasaporte">Pasaporte</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="doc-number">
+                  Número de documento <span aria-hidden="true" class="text-red-700">*</span>
+</label>
+<input autocomplete="off" class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="doc-number" name="documentNumber" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="birth-date">
+                  Fecha de nacimiento
+                </label>
+<input class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="birth-date" name="birthDate" type="date"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="nationality">
+                  Nacionalidad
+                </label>
+<input autocomplete="off" class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="nationality" name="nationality" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="whatsapp-number">
+                  WhatsApp <span aria-hidden="true" class="text-red-700">*</span>
+</label>
+<div class="flex gap-2">
+<select aria-label="Código de país" class="w-28 shrink-0 rounded-lg border-neutral-300 text-sm text-neutral-950 px-2.5 py-2 bg-white focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="whatsapp-prefix" name="whatsappPrefix">
+<option selected="" value="+505">+505</option>
+<option value="+506">+506</option>
+<option value="+503">+503</option>
+<option value="+504">+504</option>
+<option value="+502">+502</option>
+<option value="+507">+507</option>
+<option value="+1">+1</option>
+</select>
+<input autocomplete="off" class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="whatsapp-number" name="whatsappNumber" required="" type="tel"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="email">
+                  Correo electrónico
+                </label>
+<input autocomplete="off" class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="email" name="email" type="email"/>
+</div>
+</div>
+</section>
+<!-- 2. Domicilio -->
+<section class="py-7">
+<h2 class="text-base font-semibold text-neutral-950 mb-4">Domicilio</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="country">
+                  País de residencia
+                </label>
+<input autocomplete="off" class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="country" name="country" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="city">
+                  Ciudad
+                </label>
+<input autocomplete="off" class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="city" name="city" type="text"/>
+</div>
+<div class="sm:col-span-2">
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="address">
+                  Dirección
+                </label>
+<input autocomplete="off" class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="address" name="address" type="text"/>
+</div>
+</div>
+</section>
+<!-- 3. Licencia de conducir -->
+<section class="py-7">
+<h2 class="text-base font-semibold text-neutral-950 mb-4">Licencia de conducir</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="license-number">
+                  Número <span aria-hidden="true" class="text-red-700">*</span>
+</label>
+<input autocomplete="off" class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="license-number" name="licenseNumber" required="" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="license-country">
+                  País emisor
+                </label>
+<input autocomplete="off" class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="license-country" name="licenseCountry" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="license-category">
+                  Categoría
+                </label>
+<input autocomplete="off" class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="license-category" name="licenseCategory" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="license-expiry">
+                  Vencimiento
+                </label>
+<input class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="license-expiry" name="licenseExpiry" type="date"/>
+</div>
+</div>
+</section>
+<!-- 4. Contacto de emergencia -->
+<section class="py-7">
+<h2 class="text-base font-semibold text-neutral-950 mb-4">Contacto de emergencia</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-4">
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="emergency-name">
+                  Nombre
+                </label>
+<input autocomplete="off" class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="emergency-name" name="emergencyName" type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="emergency-phone">
+                  Teléfono
+                </label>
+<input autocomplete="off" class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="emergency-phone" name="emergencyPhone" type="tel"/>
+</div>
+</div>
+</section>
+<!-- 5. Notas -->
+<section class="py-7">
+<h2 class="text-base font-semibold text-neutral-950 mb-4">Notas</h2>
+<div>
+<label class="block text-sm font-medium text-neutral-800 mb-1.5" for="notes">
+                Notas
+              </label>
+<textarea class="w-full rounded-lg border-neutral-300 text-sm text-neutral-950 px-3 py-2 focus:border-neutral-950 focus:ring-2 focus:ring-primary focus:outline-none" id="notes" name="notes" rows="3"></textarea>
+</div>
+</section>
+<!-- 6. Documentos privados -->
+<section class="py-7">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+<h2 class="text-base font-semibold text-neutral-950">Documentos privados</h2>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neutral-100 border border-neutral-200 text-xs font-medium text-neutral-700">
+<span class="material-symbols-outlined text-neutral-600" style="font-size: 14px;">lock</span>
+<span>Acceso exclusivo de administración</span>
+</span>
+</div>
+<div class="space-y-3">
+<!-- Row 1: Documento de identidad (Normal / Empty state) -->
+<div class="rounded-lg border border-neutral-200 bg-neutral-50/60 p-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-neutral-400">
+<span class="material-symbols-outlined">badge</span>
+</div>
+<div>
+<div class="text-sm font-medium text-neutral-950">Documento de identidad</div>
+<div class="text-xs text-neutral-500 mt-0.5">Sin archivo adjunto · JPEG o PNG · Máximo 10 MB</div>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-300 bg-white text-xs font-medium text-neutral-800 hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-primary" onclick="simulateUpload(this)" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">upload_file</span>
+<span>Subir archivo</span>
+</button>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-neutral-200 bg-neutral-100 text-xs font-medium text-neutral-400 cursor-not-allowed" disabled="" type="button">
+<span>Ver</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Row 2: Licencia de conducir (Demonstrating clean state indicators: uploading + error example) -->
+<div class="rounded-lg border border-neutral-200 bg-neutral-50/60 p-4">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div class="flex items-start gap-3">
+<div class="w-10 h-10 rounded-lg bg-white border border-neutral-200 flex items-center justify-center shrink-0 text-neutral-400">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<div>
+<div class="text-sm font-medium text-neutral-950">Licencia de conducir</div>
+<div class="text-xs text-neutral-500 mt-0.5">Sin archivo adjunto · JPEG o PNG · Máximo 10 MB</div>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-neutral-300 bg-white text-xs font-medium text-neutral-800 hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-primary" onclick="simulateUpload(this)" type="button">
+<span class="material-symbols-outlined" style="font-size: 16px;">upload_file</span>
+<span>Subir archivo</span>
+</button>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-neutral-200 bg-neutral-100 text-xs font-medium text-neutral-400 cursor-not-allowed" disabled="" type="button">
+<span>Ver</span>
+</button>
+</div>
+</div>
+<!-- Subtle State Indicators Reference (Uploading & Error) -->
+<div class="mt-3 pt-3 border-t border-neutral-200/80 space-y-2">
+<!-- Uploading progress indicator -->
+<div class="flex items-center justify-between gap-3 text-xs text-neutral-700">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-neutral-500 animate-spin" style="font-size: 14px;">progress_activity</span>
+<span>Subiendo archivo...</span>
+</div>
+<span class="font-medium tabular-nums">65%</span>
+</div>
+<div class="w-full h-1.5 bg-neutral-200 rounded-full overflow-hidden">
+<div class="h-full bg-neutral-900 rounded-full" style="width: 65%;"></div>
+</div>
+<!-- Error state indicator -->
+<div class="flex items-center gap-2 text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg px-2.5 py-1.5" role="alert">
+<span class="material-symbols-outlined text-red-700 shrink-0" style="font-size: 16px;">error</span>
+<span>El archivo supera el límite de 10 MB o no es JPEG/PNG.</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Reachable Actions -->
+<div class="pt-6 pb-4 flex items-center justify-end gap-3">
+<a class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-neutral-300 bg-white text-sm font-medium text-neutral-800 hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-primary transition" href="#">
+              Cancelar
+            </a>
+<button class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-primary text-neutral-950 font-semibold text-sm hover:brightness-95 active:opacity-90 focus:outline-none focus:ring-2 focus:ring-neutral-950 focus:ring-offset-2 transition" type="submit">
+              Guardar cliente
+            </button>
+</div>
+</form>
+<!-- Right Narrow Summary Rail -->
+<aside class="lg:col-span-4">
+<div class="sticky top-6 rounded-xl border border-neutral-200 bg-neutral-50/70 p-5 space-y-4">
+<div class="flex items-center justify-between gap-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Estado del expediente</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-700"></span>
+<span>Expediente pendiente</span>
+</span>
+</div>
+<p class="text-sm text-neutral-700 leading-relaxed">
+              El perfil del cliente se reutiliza en futuras rentas para agilizar la contratación.
+            </p>
+<div class="pt-3 border-t border-neutral-200 space-y-2 text-xs text-neutral-600">
+<div class="flex items-center justify-between">
+<span>Documento de identidad</span>
+<span class="font-medium text-neutral-800">Pendiente</span>
+</div>
+<div class="flex items-center justify-between">
+<span>Licencia de conducir</span>
+<span class="font-medium text-neutral-800">Pendiente</span>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<script>
+    function simulateUpload(button) {
+      const originalText = button.innerHTML;
+      button.disabled = true;
+      button.innerHTML = '<span class="material-symbols-outlined animate-spin" style="font-size: 16px;">progress_activity</span><span>Subiendo...</span>';
+      setTimeout(() => {
+        button.disabled = false;
+        button.innerHTML = originalText;
+      }, 1200);
+    }
+  </script>
+</body></html>

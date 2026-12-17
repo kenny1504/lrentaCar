@@ -1,0 +1,8 @@
+<div class="admin-load-error" role="alert">
+    <span class="admin-load-error-icon" aria-hidden="true">!</span>
+    <div><h2>@PublicText.Get("No se pudo cargar la información")</h2><p>@Message</p><button type="button" class="btn-secondary mt-4" @onclick="OnRetry">@PublicText.Get("Volver a intentar")</button></div>
+</div>
+@code {
+    [Parameter, EditorRequired] public string Message { get; set; } = string.Empty;
+    [Parameter] public EventCallback OnRetry { get; set; }
+}

@@ -54,9 +54,9 @@ public static class VehiclePricing
             _ => vehicle.DailyUsd
         };
 
-    public static decimal? GetMinimumTotal(Vehicle vehicle, string currency = "USD", string period = "day")
+    public static decimal? GetMinimumTotal(Vehicle vehicle, BusinessSettings settings, string currency = "USD", string period = "day")
     {
-        if (vehicle.MinimumRentalDays is not { } days) return null;
+        var days = settings.MinimumRentalDays;
         var units = period.Equals("hour", StringComparison.OrdinalIgnoreCase) ? days * 24 : days;
         return GetPrice(vehicle, currency, period) is { } price ? decimal.Round(price * units, 2, MidpointRounding.AwayFromZero) : null;
     }

@@ -1,0 +1,61 @@
+@{
+    var photo = Place.Photos.OrderBy(item => item.SortOrder).FirstOrDefault(item => !string.IsNullOrWhiteSpace(item.Path));
+    var href = $"/explorar/{Place.Slug}";
+}
+<article class="explore-place @(Featured ? "explore-featured" : null)" data-scroll-reveal>
+    @if (photo is not null)
+    {
+        <a href="@href" class="explore-place-image" tabindex="-1" aria-hidden="true">
+            <img src="@photo.Path" alt="" width="@(Featured ? 1200 : 800)" height="@(Featured ? 900 : 500)" loading="@(Featured ? "eager" : "lazy")" fetchpriority="@(Featured ? "high" : "auto")" />
+        </a>
+    }
+    <div class="explore-place-content">
+        <div class="explore-place-meta">
+            @if (Featured)
+            {
+                <span class="explore-featured-label">@ExploreText.Get("Destino destacado")</span>
+            }
+            <p class="explore-region">@ExploreText.Region(Place)</p>
+        </div>
+        @if (Featured)
+        {
+            <h2><a href="@href">@ExploreText.Title(Place)</a></h2>
+        }
+        else
+        {
+            <h3><a href="@href">@ExploreText.Title(Place)</a></h3>
+        }
+        <p class="explore-place-summary">@ExploreText.Summary(Place)</p>
+        @if (photo is not null)
+        {
+            var credit = ExploreText.Credit(photo);
+            <p class="explore-place-credit">
+                @if (!string.IsNullOrWhiteSpace(photo.SourceUrl))
+                {
+                    <a href="@photo.SourceUrl" target="_blank" rel="noopener noreferrer">@(string.IsNullOrWhiteSpace(credit) ? ExploreText.Get("Fotografía original") : credit)</a>
+                }
+                else if (!string.IsNullOrWhiteSpace(credit))
+                {
+                    <span>@credit</span>
+                }
+                @if (!string.IsNullOrWhiteSpace(photo.License))
+                {
+                    @if (ExploreText.LicenseUrl(photo) is { } licenseUrl)
+                    {
+                        <a href="@licenseUrl" target="_blank" rel="noopener noreferrer">@photo.License</a>
+                    }
+                    else
+                    {
+                        <span>@photo.License</span>
+                    }
+                }
+            </p>
+        }
+        <a href="@href" class="explore-read-link" aria-label="@(ExploreText.Get("Leer artículo") + ": " + ExploreText.Title(Place))">@ExploreText.Get("Leer artículo") <ArrowIcon /></a>
+    </div>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public ExplorePlace Place { get; set; } = default!;
+    [Parameter] public bool Featured { get; set; }
+}

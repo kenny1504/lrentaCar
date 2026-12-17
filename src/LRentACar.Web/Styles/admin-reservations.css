@@ -1,0 +1,56 @@
+@layer components {
+  .reservation-admin-language .language-toggle, .admin-workspace .language-toggle { @apply border-muted/50 bg-white text-ink hover:border-ink hover:bg-soft; }
+  .reservation-admin-search { @apply mb-6 flex flex-wrap items-end gap-3; }
+  .reservation-admin-search > div { @apply w-full min-w-0 max-w-xl; }
+  .reservation-admin-search > button { @apply min-h-12; }
+  .admin-panel.reservation-admin-results { @apply overflow-hidden p-0; }
+  .reservation-admin-table { @apply hidden w-full border-collapse text-left text-sm xl:table; table-layout: fixed; }
+  .reservation-admin-table th { @apply border-b border-line bg-soft px-3 py-4 text-xs font-semibold leading-relaxed text-muted; }
+  .reservation-admin-table td { @apply border-b border-line px-3 py-5 align-top leading-relaxed; overflow-wrap: anywhere; }
+  .reservation-admin-table th:first-child { width: 14%; }
+  .reservation-admin-table th:nth-child(2) { width: 17%; }
+  .reservation-admin-table th:nth-child(3) { width: 13%; }
+  .reservation-admin-table th:nth-child(4) { width: 18%; }
+  .reservation-admin-table th:nth-child(5) { width: 13%; }
+  .reservation-admin-table th:nth-child(6) { width: 12%; }
+  .reservation-admin-table th:last-child { width: 13%; }
+  .reservation-admin-table td:first-child, .reservation-admin-table th:first-child { @apply pl-5; }
+  .reservation-admin-table td:last-child, .reservation-admin-table th:last-child { @apply pr-5; }
+  .reservation-admin-table tbody tr:last-child td { @apply border-b-0; }
+  .reservation-admin-meta { @apply mt-1 block text-xs font-normal leading-relaxed text-muted; overflow-wrap: anywhere; }
+  .reservation-admin-date { @apply block text-xs tabular-nums; }
+  .reservation-admin-date + .reservation-admin-date { @apply mt-2; }
+  .reservation-admin-date > span { @apply block text-muted; }
+  .reservation-admin-amount { @apply font-semibold tabular-nums; }
+  .reservation-admin-status { @apply min-w-0 whitespace-normal bg-soft text-ink; overflow-wrap: anywhere; }
+  .reservation-admin-cards { @apply divide-y divide-line xl:hidden; }
+  .reservation-admin-cards > li { @apply p-5; }
+  .reservation-admin-card-heading { @apply flex flex-wrap items-center justify-between gap-3 text-sm; overflow-wrap: anywhere; }
+  .reservation-admin-card-customer { @apply mt-4 break-words text-sm font-semibold; }
+  .reservation-admin-card-customer > span { @apply mt-1 block font-normal text-muted; }
+  .reservation-admin-card-vehicle { @apply mt-4 text-sm font-semibold; overflow-wrap: anywhere; }
+  .reservation-admin-card-dates { @apply mt-3 grid grid-cols-2 gap-3 text-xs; }
+  .reservation-admin-card-dates dt { @apply text-muted; }
+  .reservation-admin-card-dates dd { @apply mt-1 tabular-nums; }
+  .reservation-admin-card-footer { @apply mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-2 text-sm tabular-nums; }
+  .reservation-admin-pagination { @apply flex flex-wrap items-center justify-between gap-4 border-t border-line bg-soft/50 px-5 py-4 text-xs text-muted; }
+  .reservation-admin-pagination nav { @apply flex min-w-0 flex-wrap items-center gap-2; }
+  .reservation-admin-pagination .btn-secondary { @apply min-h-11 px-3 text-xs; }
+  .reservation-admin-pagination [aria-disabled=true] { @apply cursor-default border-line bg-soft text-muted; }
+  .reservation-admin-page-count { @apply px-1 tabular-nums; }
+  .reservation-admin-detail-toolbar { @apply mb-5 flex flex-wrap items-center justify-between gap-3; }
+  .reservation-admin-detail-heading { @apply mb-7 flex flex-wrap items-start justify-between gap-4 border-b border-line pb-6; }
+  .reservation-admin-detail-heading > div { @apply min-w-0; }
+  .reservation-admin-detail-heading p { @apply mt-3 text-xs leading-relaxed text-muted; }
+  .reservation-admin-detail-grid { @apply grid items-start gap-x-10 gap-y-8 xl:grid-cols-2; }
+  .reservation-admin-section { @apply min-w-0; }
+  .reservation-admin-section h2 { @apply mb-0 border-b border-line pb-4 text-base font-semibold; }
+  .reservation-admin-data > div { @apply grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-4 border-b border-line py-4 text-sm; }
+  .reservation-admin-data dt { @apply min-w-0 text-muted; }
+  .reservation-admin-data dd { @apply min-w-0 text-right leading-relaxed tabular-nums; overflow-wrap: anywhere; }
+  .reservation-admin-data .reservation-admin-meta { @apply text-xs; }
+  .reservation-admin-data .reservation-admin-total { @apply bg-soft px-3 text-base font-semibold; }
+  .reservation-admin-total dt { @apply text-ink; }
+  .reservation-admin-notes { @apply whitespace-pre-wrap border-b border-line py-4 text-sm leading-relaxed; overflow-wrap: anywhere; }
+  .reservation-admin-snapshot-note { @apply mt-8 text-xs leading-relaxed text-muted; }
+}

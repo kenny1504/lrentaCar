@@ -1,19 +1,20 @@
-@if (IsOpen)
-{
-    <div class="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto overscroll-contain bg-black/50 p-4" role="presentation">
-        <section role="alertdialog" aria-modal="true" aria-labelledby="@(_id + "-title")" aria-describedby="@(_id + "-description")" class="motion-pop my-auto w-full max-w-md rounded-xl border border-line bg-white p-6 shadow-2xl sm:p-8">
-            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-lg bg-brand text-ink" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v9m0 4v.01" /></svg>
-            </div>
-            <h2 id="@(_id + "-title")" class="break-words font-display text-3xl font-semibold text-ink">@Title</h2>
-            <p id="@(_id + "-description")" class="mt-3 break-words text-base leading-relaxed text-gray-600">@Message</p>
-            <div class="mt-7 flex flex-wrap justify-end gap-3">
-                <button @ref="_cancelButton" type="button" class="btn-secondary min-w-28" aria-disabled="@IsBusy" @onclick="CancelAsync" @onfocus="() => _focusedConfirm = false" @onkeydown="HandleKeyAsync" @onkeydown:preventDefault @onkeydown:stopPropagation>@CancelText</button>
-                <button @ref="_confirmButton" type="button" class="btn-dark min-w-28" aria-disabled="@IsBusy" @onclick="ConfirmAsync" @onfocus="() => _focusedConfirm = true" @onkeydown="HandleKeyAsync" @onkeydown:preventDefault @onkeydown:stopPropagation><LoadingSpinner Visible="IsBusy" />@(IsBusy ? "Procesando…" : ConfirmText)</button>
-            </div>
-        </section>
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<dialog @ref="_dialog" class="confirmation-dialog" role="alertdialog" aria-modal="true" aria-labelledby="@(_id + "-title")" aria-describedby="@(_id + "-description")" aria-busy="@IsBusy">
+    <div class="confirmation-dialog-content">
+        <div class="mb-5 flex size-12 items-center justify-center rounded-xl bg-brand text-ink" aria-hidden="true">
+            <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v9m0 4v.01" /></svg>
+        </div>
+        <h2 id="@(_id + "-title")" class="break-words font-display text-3xl leading-tight font-semibold text-ink">@PublicText.Get(Title)</h2>
+        <p id="@(_id + "-description")" class="mt-3 break-words text-base leading-relaxed text-muted">@PublicText.Get(Message)</p>
+        <div class="mt-7 flex flex-wrap justify-end gap-3">
+            <button type="button" class="btn-secondary min-w-28" data-dialog-cancel aria-disabled="@IsBusy" @onclick="CancelAsync">@PublicText.Get(CancelText)</button>
+            <button type="button" class="btn-dark min-w-28" aria-disabled="@IsBusy" @onclick="ConfirmAsync"><LoadingSpinner Visible="IsBusy" />@(PublicText.Get(IsBusy ? "Procesando…" : ConfirmText))</button>
+        </div>
+        <span class="sr-only" role="status" aria-live="polite">@(IsBusy ? PublicText.Get("Procesando la acción. Espera un momento.") : "")</span>
     </div>
-}
+</dialog>
 
 @code {
     [Parameter] public bool IsOpen { get; set; }
@@ -26,51 +27,39 @@
     [Parameter] public EventCallback OnCancel { get; set; }
     [Parameter] public ElementReference? ReturnFocus { get; set; }
     private readonly string _id = "confirm-" + Guid.NewGuid().ToString("N");
-    private ElementReference _cancelButton, _confirmButton;
-    private bool _wasOpen, _focusOnOpen, _restoreFocus, _focusedConfirm;
-
-    protected override void OnParametersSet()
-    {
-        if (IsOpen && !_wasOpen) { _focusOnOpen = true; _focusedConfirm = false; }
-        if (!IsOpen && _wasOpen) _restoreFocus = true;
-        _wasOpen = IsOpen;
-    }
+    private ElementReference _dialog;
+    private IJSObjectReference? _module, _controller;
+    private DotNetObjectReference<ConfirmationDialog>? _reference;
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (_focusOnOpen && IsOpen)
+        if (_controller is null)
         {
-            _focusOnOpen = false;
-            await FocusSafelyAsync(_cancelButton);
+            if (!IsOpen) return;
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/confirmation-dialog.js");
+            _reference = DotNetObjectReference.Create(this);
+            _controller = await _module.InvokeAsync<IJSObjectReference>("create", _dialog, _reference);
         }
-        if (_restoreFocus)
-        {
-            _restoreFocus = false;
-            if (ReturnFocus.HasValue) await FocusSafelyAsync(ReturnFocus.Value);
-        }
+        await _controller.InvokeVoidAsync("sync", IsOpen, IsBusy, ReturnFocus);
     }
 
-    private async Task HandleKeyAsync(KeyboardEventArgs args)
-    {
-        if (args.Key == "Tab")
-        {
-            _focusedConfirm = !_focusedConfirm;
-            await FocusSafelyAsync(_focusedConfirm ? _confirmButton : _cancelButton);
-        }
-        else if (args.Key == "Escape") await CancelAsync();
-        else if (args.Key is "Enter" or " " or "Spacebar")
-        {
-            if (_focusedConfirm) await ConfirmAsync();
-            else await CancelAsync();
-        }
-    }
-
+    [JSInvokable]
+    public Task OnBrowserCancel() => InvokeAsync(CancelAsync);
     private Task CancelAsync() => IsBusy ? Task.CompletedTask : OnCancel.InvokeAsync();
     private Task ConfirmAsync() => IsBusy ? Task.CompletedTask : OnConfirm.InvokeAsync();
-    private static async Task FocusSafelyAsync(ElementReference element)
+
+    public async ValueTask DisposeAsync()
     {
-        try { await element.FocusAsync(preventScroll: true); }
-        catch (InvalidOperationException) { }
-        catch (Microsoft.JSInterop.JSException) { }
+        try
+        {
+            if (_controller is not null)
+            {
+                await _controller.InvokeVoidAsync("dispose");
+                await _controller.DisposeAsync();
+            }
+            if (_module is not null) await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+        finally { _reference?.Dispose(); }
     }
 }

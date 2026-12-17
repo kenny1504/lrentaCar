@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_standard" name="shell-type"/>
+<title>L Rent A Car — Catálogo de vehículos</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#ffffff",
+            "surface-container-low": "#f5f6f7",
+            "surface-container-high": "#e5e7eb",
+            "on-surface": "#151515",
+            "on-surface-variant": "#525252",
+            "primary": "#f4e500",
+            "on-primary": "#151515",
+            "ink": "#151515"
+          },
+          fontFamily: {
+            "body": ["Public Sans", "sans-serif"],
+            "display": ["Public Sans", "sans-serif"],
+            "headline": ["Barlow Condensed", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        margin: 0;
+        padding: 0;
+        scroll-behavior: smooth;
+      }
+      body {
+        overscroll-behavior: none;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Subtle fine dot/grain texture for white showroom surface */
+    .showroom-texture {
+      background-color: #ffffff;
+      background-image: radial-gradient(rgba(21, 21, 21, 0.055) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Tactile vehicle card hover/press lift */
+    .vehicle-card {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease;
+    }
+    .vehicle-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px -12px rgba(21, 21, 21, 0.12), 0 4px 12px -4px rgba(21, 21, 21, 0.06);
+      border-color: rgba(21, 21, 21, 0.16);
+    }
+    .vehicle-card:active {
+      transform: translateY(-1px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vehicle-card {
+        transition: none;
+      }
+      .vehicle-card:hover,
+      .vehicle-card:active {
+        transform: none;
+      }
+    }
+
+    /* Dual-handle range slider */
+    .dual-range-wrap {
+      position: relative;
+      height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    .dual-range-track {
+      position: relative;
+      width: 100%;
+      height: 4px;
+      border-radius: 9999px;
+      background-color: #e5e7eb;
+    }
+    .dual-range-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      border-radius: 9999px;
+      background-color: #f4e500;
+    }
+    .dual-range-input {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 44px;
+      margin: 0;
+      background: transparent;
+      pointer-events: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .dual-range-input:focus {
+      outline: none;
+    }
+    .dual-range-input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      pointer-events: auto;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: transparent;
+      cursor: grab;
+      border: 0;
+      box-shadow: none;
+    }
+    .dual-range-input::-webkit-slider-thumb:active {
+      cursor: grabbing;
+    }
+    .dual-range-input::-moz-range-thumb {
+      pointer-events: auto;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: transparent;
+      cursor: grab;
+      border: 0;
+      box-shadow: none;
+    }
+    .dual-range-thumb-visual {
+      position: absolute;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background-color: #151515;
+      border: 2.5px solid #f4e500;
+      box-shadow: 0 2px 6px rgba(21, 21, 21, 0.25);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+    .dual-range-input:focus-visible + .dual-range-thumb-visual,
+    .dual-range-thumb-visual.is-focused {
+      box-shadow: 0 0 0 4px rgba(244, 229, 0, 0.45), 0 2px 6px rgba(21, 21, 21, 0.25);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- 1. DARK HEADER (#151515) -->
+<header class="fixed top-0 w-full z-50 bg-[#151515]/95 backdrop-blur-md border-b border-white/10">
+<div class="h-16 max-w-[1440px] mx-auto px-6 sm:px-8 flex items-center justify-between">
+<a class="flex items-center shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary rounded" data-path="catálogo" href="#">
+<img alt="L Rent A Car" class="h-10 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBonvdRiCyNL3Aqup5eC3VG57Z3J27etgfGnDJBZwzsA-GLlxB9lQK1BxAVSMNga6_cHkYNfUHc5J5R-yMig4JiJiZoQfVc-S24SxM7rJ42uvfbxIstp0QWIwLSZH2C3zAEmbMC9qkYVOcemz9OpVkVmQtVWXX7f2JKlX4xSWbXvyz_FPCqMTiHYFIv78nLOSz976NUyLAQrWff6yKYKXr6-K064e3RCI14unEz_fe2yJLU_o7Kfmj2OCua9UsAs9E"/>
+</a>
+<nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8">
+<a aria-current="page" class="text-sm font-semibold text-white border-b-2 border-primary pb-0.5 transition-colors" data-path="catálogo" href="#catalogo">Catálogo</a>
+<a class="text-sm font-medium text-white/75 hover:text-white transition-colors" data-path="ubicaciones" href="#">Ubicaciones</a>
+<a class="text-sm font-medium text-white/75 hover:text-white transition-colors" data-path="contacto" href="#">Contacto</a>
+</nav>
+<div class="flex items-center">
+<a class="bg-primary text-on-primary text-sm font-semibold px-5 py-2.5 rounded-lg hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors" data-path="contacto" href="#">Contactar</a>
+</div>
+</div>
+</header>
+<main class="w-full pt-16 bg-surface">
+<!-- 1. LOCKED DARK CHARCOAL HERO (#151515) -->
+<section class="relative w-full bg-[#151515] text-white overflow-hidden">
+<!-- Restrained yellow ambient radial gradient behind the car on the right -->
+<div aria-hidden="true" class="absolute inset-0 pointer-events-none" style="background: radial-gradient(circle at 74% 52%, rgba(244, 229, 0, 0.14) 0%, rgba(244, 229, 0, 0.04) 28%, rgba(21, 21, 21, 0) 60%);"></div>
+<div class="relative max-w-[1440px] mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center py-12 lg:py-16">
+<!-- Left Column -->
+<div class="lg:col-span-5 flex flex-col items-start z-10">
+<h1 class="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.06] text-white mb-5">
+            Tu próximo viaje empieza aquí.
+          </h1>
+<p class="text-base sm:text-lg text-white/75 max-w-md leading-relaxed mb-8">
+            Encuentra el vehículo que va contigo. Explora nuestra flota y consulta tu tarifa.
+          </p>
+<a class="inline-flex items-center gap-2.5 bg-primary text-on-primary font-semibold text-sm px-6 py-3.5 rounded-lg hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors" href="#catalogo">
+<span>Explorar vehículos</span>
+<span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+</a>
+</div>
+<!-- Right Column: Isolated red Toyota car cutout blending seamlessly -->
+<div class="lg:col-span-7 flex items-center justify-center lg:justify-end">
+<img alt="Vehículo sedán Toyota rojo de L Rent A Car" class="w-full max-w-[780px] h-auto object-contain select-none" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbrwz41caGyAscBJceCfEU2mFWiGXCX2mpMkkxytcJ_vKV7JMoUmB6we37DmHiMCvc2iNcGgOYVyW8fUx_RX7-euBiV7BJpJq-Qvh0FHSH7taJYD7ZCADmMJPRmsUl3pUg1TQTie_9g_O5qq_6P1k3CXHXOsD1JNQeXaTsfHHaNUoV43s45V9tIc_Lv5djz2DE1QdD51gCHga8PW7DbEwiTo6CPCf1HaLZgsvkVOR4NN4CljvxpgnF5kieUPRWpxM" style="mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 68%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 88% 85% at 50% 50%, #000 68%, transparent 100%);"/>
+</div>
+</div>
+</section>
+<!-- 2. MODERN AUTOMOTIVE SHOWROOM CATALOGUE -->
+<section class="w-full showroom-texture border-t border-black/5" id="catalogo">
+<div class="max-w-[1440px] mx-auto px-6 sm:px-8 py-12 lg:py-14">
+<!-- Catalogue Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-black/10">
+<div>
+<h2 class="font-headline text-3xl sm:text-4xl font-bold tracking-tight text-on-surface">
+              Encuentra tu vehículo
+            </h2>
+<p class="text-sm sm:text-base text-on-surface-variant mt-1">
+              Elige tu categoría y presupuesto.
+            </p>
+</div>
+<p class="text-sm font-medium text-on-surface-variant" id="result-count">
+            Mostrando 3 vehículos
+          </p>
+</div>
+<!-- Category Underline Tabs -->
+<div aria-label="Categorías de vehículos" class="flex items-center gap-6 overflow-x-auto border-b border-black/10 mt-2" role="tablist">
+<button aria-selected="true" class="category-tab shrink-0 py-3.5 text-sm font-semibold text-on-surface border-b-2 border-primary -mb-px transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface" data-category="Todos" role="tab" type="button">
+            Todos
+          </button>
+<button aria-selected="false" class="category-tab shrink-0 py-3.5 text-sm font-medium text-on-surface-variant hover:text-on-surface border-b-2 border-transparent -mb-px transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface" data-category="SUV" role="tab" type="button">
+            SUV
+          </button>
+<button aria-selected="false" class="category-tab shrink-0 py-3.5 text-sm font-medium text-on-surface-variant hover:text-on-surface border-b-2 border-transparent -mb-px transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface" data-category="4x4" role="tab" type="button">
+            4x4
+          </button>
+<button aria-selected="false" class="category-tab shrink-0 py-3.5 text-sm font-medium text-on-surface-variant hover:text-on-surface border-b-2 border-transparent -mb-px transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface" data-category="Sedán" role="tab" type="button">
+            Sedán
+          </button>
+<button aria-selected="false" class="category-tab shrink-0 py-3.5 text-sm font-medium text-on-surface-variant hover:text-on-surface border-b-2 border-transparent -mb-px transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface" data-category="Compacto" role="tab" type="button">
+            Compacto
+          </button>
+<button aria-selected="false" class="category-tab shrink-0 py-3.5 text-sm font-medium text-on-surface-variant hover:text-on-surface border-b-2 border-transparent -mb-px transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface" data-category="Microbús" role="tab" type="button">
+            Microbús
+          </button>
+<button aria-selected="false" class="category-tab shrink-0 py-3.5 text-sm font-medium text-on-surface-variant hover:text-on-surface border-b-2 border-transparent -mb-px transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface" data-category="Pickup" role="tab" type="button">
+            Pickup
+          </button>
+</div>
+<!-- Compact Single Toolbar -->
+<form class="mt-6 flex flex-wrap lg:flex-nowrap items-center gap-3 bg-surface-container-low/90 border border-black/10 rounded-xl p-3" id="filter-form">
+<div class="relative flex-1 min-w-[200px]">
+<label class="sr-only" for="search-input">Buscar vehículo</label>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-lg bg-white border border-black/10 text-sm text-on-surface placeholder:text-on-surface-variant/60 focus:border-on-surface focus:ring-0" id="search-input" placeholder="Buscar vehículo (ej. Suzuki, Alto…)" type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<label class="sr-only" for="currency-select">Moneda</label>
+<select class="h-10 pl-3 pr-8 rounded-lg bg-white border border-black/10 text-sm font-medium text-on-surface focus:border-on-surface focus:ring-0" id="currency-select">
+<option selected="" value="USD">USD</option>
+<option value="NIO">NIO</option>
+</select>
+<label class="sr-only" for="rate-select">Tarifa</label>
+<select class="h-10 pl-3 pr-8 rounded-lg bg-white border border-black/10 text-sm font-medium text-on-surface focus:border-on-surface focus:ring-0" id="rate-select">
+<option selected="" value="day">Por día</option>
+<option value="hour">Por hora</option>
+</select>
+<label class="sr-only" for="sort-select">Ordenar</label>
+<select class="h-10 pl-3 pr-8 rounded-lg bg-white border border-black/10 text-sm font-medium text-on-surface focus:border-on-surface focus:ring-0" id="sort-select">
+<option selected="" value="price-asc">Menor precio</option>
+<option value="price-desc">Mayor precio</option>
+<option value="name-asc">Nombre A-Z</option>
+</select>
+</div>
+<div class="flex items-center gap-2 ml-auto">
+<button class="h-10 px-4 rounded-lg bg-primary text-on-primary hover:bg-primary/90 text-sm font-semibold inline-flex items-center gap-1.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface transition-colors" type="submit">
+<span>Buscar</span>
+</button>
+<button class="h-10 px-3.5 rounded-lg bg-white border border-black/10 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/50 text-sm font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface transition-colors" id="clear-filters-btn" type="button">
+              Limpiar
+            </button>
+</div>
+</form>
+<!-- Main Workspace Grid: Slim Left Filter Rail (~208px) + 3 Equal-Width Vehicle Cards -->
+<div class="mt-8 grid grid-cols-1 lg:grid-cols-[208px_1fr] gap-8 items-start">
+<!-- Left Filter Rail -->
+<aside aria-label="Filtro de presupuesto" class="bg-white border border-black/10 rounded-2xl p-4 shadow-sm">
+<div class="flex items-center justify-between gap-2 mb-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface">Rango de precio</span>
+<button class="text-xs font-medium text-on-surface-variant hover:text-on-surface underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface rounded" id="reset-price-btn" type="button">
+                Sin límite
+              </button>
+</div>
+<p class="text-sm font-semibold text-on-surface mb-2" id="price-range-readout">
+              US$35 – US$75 por día
+            </p>
+<!-- Dual-Handle Price Range Control -->
+<div class="dual-range-wrap" id="dual-range-container">
+<div class="dual-range-track">
+<div class="dual-range-fill" id="dual-range-fill" style="left: 0%; right: 0%;"></div>
+</div>
+<input aria-label="Precio mínimo" class="dual-range-input" id="range-min" max="75" min="35" step="5" type="range" value="35"/>
+<span aria-hidden="true" class="dual-range-thumb-visual" id="thumb-min-visual" style="left: 0%;"></span>
+<input aria-label="Precio máximo" class="dual-range-input" id="range-max" max="75" min="35" step="5" type="range" value="75"/>
+<span aria-hidden="true" class="dual-range-thumb-visual" id="thumb-max-visual" style="left: 100%;"></span>
+</div>
+<!-- Accessible Expandable Exact Inputs -->
+<details class="mt-2 pt-2 border-t border-black/10">
+<summary class="text-xs font-medium text-on-surface-variant hover:text-on-surface cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-on-surface rounded">
+                Ingresar montos exactos
+              </summary>
+<div class="mt-3 grid grid-cols-2 gap-2">
+<div>
+<label class="block text-[11px] font-medium text-on-surface-variant mb-1" for="exact-min">Mínimo</label>
+<input class="w-full h-8 px-2 rounded-lg border border-black/15 text-xs text-on-surface focus:border-on-surface focus:ring-0" id="exact-min" min="0" placeholder="35" type="number" value="35"/>
+</div>
+<div>
+<label class="block text-[11px] font-medium text-on-surface-variant mb-1" for="exact-max">Máximo</label>
+<input class="w-full h-8 px-2 rounded-lg border border-black/15 text-xs text-on-surface focus:border-on-surface focus:ring-0" id="exact-max" min="0" placeholder="75" type="number" value="75"/>
+</div>
+</div>
+</details>
+</aside>
+<!-- 3 Equal-Width Tactile Vehicle Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6" id="vehicle-grid">
+<!-- Vehicle 1: Suzuki Alto -->
+<article class="vehicle-card flex flex-col bg-white border border-black/10 rounded-2xl overflow-hidden shadow-sm" data-category="Sedán" data-name="Suzuki Alto" data-usd="35">
+<div class="relative w-full aspect-[1004/591] flex items-center justify-center p-4 overflow-hidden" style="background: linear-gradient(155deg, #f3f5f8 0%, #f8f6ef 100%);">
+<svg aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none opacity-30" fill="none" preserveaspectratio="none" viewbox="0 0 400 240">
+<path d="M-20 190 C 90 190, 140 70, 260 70 C 330 70, 360 130, 420 130" stroke="#d4d4d8" stroke-dasharray="4 4" stroke-width="1.25"></path>
+</svg>
+<img alt="Fotografía del vehículo Suzuki Alto" class="relative z-10 w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBekH_nUe6I2BVm6kqU25gdyCiBT-4zVM83VZ66Q3j8OpjkfZCjkIDrUQ33TfwSkeLeqGlyMIrHqxGoibgCAXSo7rDpEKN281IWWa0xN4yfYxGxVlUNXPKBgPAGICuDiQKjvjl4BCx6Te0MdE5PhMD_w7em-svuDI2igRK77TE7DNWoeldsImKYPhcwyw0Ys2uD3jAewantt-sn_5fJcP-cHUGw4HjS0BfQLAsTH7v1ybnNhv8I2TDv7L5Ey8wSNRI"/>
+</div>
+<div class="p-6 flex flex-col flex-1 justify-between gap-5">
+<div>
+<div class="flex items-baseline justify-between gap-2 mb-1">
+<h3 class="font-headline text-2xl font-bold tracking-tight text-on-surface">
+                      Suzuki Alto
+                    </h3>
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Sedán</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-4">
+                    5 pasajeros · Mecánica
+                  </p>
+<div class="flex flex-col gap-0.5">
+<span class="text-xl font-bold text-on-surface">US$35.00 por día</span>
+<span class="text-sm font-medium text-on-surface-variant">C$1,281.85 por día</span>
+<span class="text-xs text-on-surface-variant mt-1.5">Mínimo 3 días · Total mín. US$105.00 / C$3,845.55</span>
+</div>
+</div>
+<a class="w-full h-11 rounded-lg bg-primary text-on-primary font-semibold text-sm flex items-center justify-center gap-2 hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface transition-colors" href="#">
+<span>Ver vehículo</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Vehicle 2: Suzuki Swift -->
+<article class="vehicle-card flex flex-col bg-white border border-black/10 rounded-2xl overflow-hidden shadow-sm" data-category="Compacto" data-name="Suzuki Swift" data-usd="40">
+<div class="relative w-full aspect-[1004/591] flex items-center justify-center p-4 overflow-hidden" style="background: linear-gradient(155deg, #f3f5f8 0%, #f8f6ef 100%);">
+<svg aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none opacity-30" fill="none" preserveaspectratio="none" viewbox="0 0 400 240">
+<path d="M-20 190 C 90 190, 140 70, 260 70 C 330 70, 360 130, 420 130" stroke="#d4d4d8" stroke-dasharray="4 4" stroke-width="1.25"></path>
+</svg>
+<img alt="Fotografía del vehículo Suzuki Swift" class="relative z-10 w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDrMyW2ketgoRrvi_8pqZJyQmjV4gKNa1Zdo4dVK3ao_XAqGPQ5u4vUV4jTFn3UP7qXXP-HJj5YQCWLVV0j1pJjgLdFDjD-rZV0JTHdMjxQ7GsbzyVBTpHGWgqQVvAEr9ioVDvIIQCUe9iONVI9G0DN0tn_IbqMsbT749sBlWiuJ9nqWqHFNUjfhS7UYL2bKENrWMi2j01GrUgS4M9LIFp77yUfu3-7GQgqzqSvTUU49OLqYSjXeDuCJu98325hXM"/>
+</div>
+<div class="p-6 flex flex-col flex-1 justify-between gap-5">
+<div>
+<div class="flex items-baseline justify-between gap-2 mb-1">
+<h3 class="font-headline text-2xl font-bold tracking-tight text-on-surface">
+                      Suzuki Swift
+                    </h3>
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Compacto</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-4">
+                    5 pasajeros · Mecánica
+                  </p>
+<div class="flex flex-col gap-0.5">
+<span class="text-xl font-bold text-on-surface">US$40.00 por día</span>
+<span class="text-sm font-medium text-on-surface-variant">C$1,464.97 por día</span>
+<span class="text-xs text-on-surface-variant mt-1.5">Mínimo 3 días · Total mín. US$120.00 / C$4,394.91</span>
+</div>
+</div>
+<a class="w-full h-11 rounded-lg bg-primary text-on-primary font-semibold text-sm flex items-center justify-center gap-2 hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface transition-colors" href="#">
+<span>Ver vehículo</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</article>
+<!-- Vehicle 3: Suzuki Baleno -->
+<article class="vehicle-card flex flex-col bg-white border border-black/10 rounded-2xl overflow-hidden shadow-sm" data-category="Compacto" data-name="Suzuki Baleno" data-usd="45">
+<div class="relative w-full aspect-[1004/591] flex items-center justify-center p-4 overflow-hidden" style="background: linear-gradient(155deg, #f3f5f8 0%, #f8f6ef 100%);">
+<svg aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none opacity-30" fill="none" preserveaspectratio="none" viewbox="0 0 400 240">
+<path d="M-20 190 C 90 190, 140 70, 260 70 C 330 70, 360 130, 420 130" stroke="#d4d4d8" stroke-dasharray="4 4" stroke-width="1.25"></path>
+</svg>
+<img alt="Fotografía del vehículo Suzuki Baleno" class="relative z-10 w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5x9xurcD9YP8Z0BGnWcOqE87Z3ZX1m4G7OdNpkgnrr0UzWbZWIP3x9paatvPeyUjqI2GkE9om0CCHegjWrlkEY3FzKeYSeGKrGGp2WlUOtJPZgAF1LlsPjv1NAeGG7tG86WjKA4_y-uiuNFDm64xwjYx7DeqjKHVSdEQnl8hOSjTBaQGMETL6SqzH0pJzPnaR2bWCalG6WHSX8nYxshanOzUzIJwPUbEe213mT18DH2b6fhoSgqmCl1W2xEFFGUI"/>
+</div>
+<div class="p-6 flex flex-col flex-1 justify-between gap-5">
+<div>
+<div class="flex items-baseline justify-between gap-2 mb-1">
+<h3 class="font-headline text-2xl font-bold tracking-tight text-on-surface">
+                      Suzuki Baleno
+                    </h3>
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Compacto</span>
+</div>
+<p class="text-sm text-on-surface-variant mb-4">
+                    5 pasajeros · Mecánica
+                  </p>
+<div class="flex flex-col gap-0.5">
+<span class="text-xl font-bold text-on-surface">US$45.00 por día</span>
+<span class="text-sm font-medium text-on-surface-variant">C$1,648.09 por día</span>
+<span class="text-xs text-on-surface-variant mt-1.5">Mínimo 3 días · Total mín. US$135.00 / C$4,944.27</span>
+</div>
+</div>
+<a class="w-full h-11 rounded-lg bg-primary text-on-primary font-semibold text-sm flex items-center justify-center gap-2 hover:bg-primary/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-surface transition-colors" href="#">
+<span>Ver vehículo</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</article>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- 5. MODERN FOOTER -->
+<footer class="w-full bg-[#151515] text-white py-10 border-t border-white/10">
+<div class="max-w-[1440px] mx-auto px-6 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex items-center gap-4">
+<img alt="L Rent A Car" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANBO1iBRoC3wtyT42OXEmAZTfYlpvrRFKg7CGCWvxTRmJeToyxr2zxeON1dZeMSZPWt9ilVX0pxbhU3vY-Lj38DxxbjTpj6jyG18A0Yb8TijdMyiPi5rwicrd57N2P4LZ1ZZa_6ApFCHN6SvsBN0icODThulnbN8790iuJtLgrXeqm98RhLBQeI7qsmaSs0ghngCqJkslXP_UmLkEwifCheWR7Bj5g2Jn0lnmjOv7hls492ysnGGRdWC02CcBV7P4"/>
+<span class="text-sm font-medium text-white/70">Nicaragua</span>
+</div>
+<div class="flex items-center gap-6">
+<a class="text-sm text-white/75 hover:text-white transition-colors" data-path="contacto" href="#">Contacto</a>
+<a class="text-sm text-white/75 hover:text-white transition-colors" data-path="administración" href="#">Administración</a>
+</div>
+</div>
+</footer>
+<script>
+    (function () {
+      const form = document.getElementById("filter-form");
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+      });
+
+      const rangeMin = document.getElementById("range-min");
+      const rangeMax = document.getElementById("range-max");
+      const thumbMinVisual = document.getElementById("thumb-min-visual");
+      const thumbMaxVisual = document.getElementById("thumb-max-visual");
+      const fill = document.getElementById("dual-range-fill");
+      const readout = document.getElementById("price-range-readout");
+      const exactMin = document.getElementById("exact-min");
+      const exactMax = document.getElementById("exact-max");
+      const resetPriceBtn = document.getElementById("reset-price-btn");
+      const clearFiltersBtn = document.getElementById("clear-filters-btn");
+
+      const MIN_LIMIT = 35;
+      const MAX_LIMIT = 75;
+
+      function syncSliderUI(minVal, maxVal) {
+        const minPercent = ((minVal - MIN_LIMIT) / (MAX_LIMIT - MIN_LIMIT)) * 100;
+        const maxPercent = ((maxVal - MIN_LIMIT) / (MAX_LIMIT - MIN_LIMIT)) * 100;
+
+        fill.style.left = minPercent + "%";
+        fill.style.right = (100 - maxPercent) + "%";
+        thumbMinVisual.style.left = minPercent + "%";
+        thumbMaxVisual.style.left = maxPercent + "%";
+        readout.textContent = "US$" + minVal + " – US$" + maxVal + " por día";
+        exactMin.value = minVal;
+        exactMax.value = maxVal;
+      }
+
+      rangeMin.addEventListener("input", function () {
+        let minVal = Number(rangeMin.value);
+        let maxVal = Number(rangeMax.value);
+        if (minVal > maxVal) {
+          minVal = maxVal;
+          rangeMin.value = minVal;
+        }
+        syncSliderUI(minVal, maxVal);
+      });
+
+      rangeMax.addEventListener("input", function () {
+        let minVal = Number(rangeMin.value);
+        let maxVal = Number(rangeMax.value);
+        if (maxVal < minVal) {
+          maxVal = minVal;
+          rangeMax.value = maxVal;
+        }
+        syncSliderUI(minVal, maxVal);
+      });
+
+      exactMin.addEventListener("change", function () {
+        let val = Math.max(MIN_LIMIT, Math.min(Number(exactMin.value) || MIN_LIMIT, Number(rangeMax.value)));
+        rangeMin.value = val;
+        syncSliderUI(val, Number(rangeMax.value));
+      });
+
+      exactMax.addEventListener("change", function () {
+        let val = Math.min(MAX_LIMIT, Math.max(Number(exactMax.value) || MAX_LIMIT, Number(rangeMin.value)));
+        rangeMax.value = val;
+        syncSliderUI(Number(rangeMin.value), val);
+      });
+
+      function resetPriceRange() {
+        rangeMin.value = MIN_LIMIT;
+        rangeMax.value = MAX_LIMIT;
+        syncSliderUI(MIN_LIMIT, MAX_LIMIT);
+      }
+
+      resetPriceBtn.addEventListener("click", resetPriceRange);
+      clearFiltersBtn.addEventListener("click", function () {
+        form.reset();
+        resetPriceRange();
+      });
+
+      // Category tab active state
+      const tabs = document.querySelectorAll(".category-tab");
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          tabs.forEach(function (t) {
+            t.setAttribute("aria-selected", "false");
+            t.classList.remove("text-on-surface", "font-semibold", "border-primary");
+            t.classList.add("text-on-surface-variant", "font-medium", "border-transparent");
+          });
+          tab.setAttribute("aria-selected", "true");
+          tab.classList.remove("text-on-surface-variant", "font-medium", "border-transparent");
+          tab.classList.add("text-on-surface", "font-semibold", "border-primary");
+        });
+      });
+
+      syncSliderUI(MIN_LIMIT, MAX_LIMIT);
+    })();
+  </script>
+</body></html>

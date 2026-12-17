@@ -1,0 +1,92 @@
+@page "/admin/explorar/nuevo"
+@page "/admin/explorar/{Id:guid}"
+@attribute [Authorize]
+@attribute [StreamRendering]
+@layout AdminLayout
+@rendermode InteractiveServer
+@inject IAdminExploreService AdminExplore
+@inject NavigationManager Navigation
+
+<PageTitle>@ExploreText.Get(Id.HasValue ? "Editar lugar" : "Nuevo lugar") · @ExploreText.Get("Administración")</PageTitle>
+<p class="admin-eyebrow"><a href="/admin/explorar" class="inline-flex min-h-11 items-center gap-2 hover:underline"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5m6-6-6 6 6 6" /></svg>@ExploreText.Get("Volver a lugares")</a></p>
+<div class="page-actions"><div><h1 class="page-heading">@ExploreText.Get(Id.HasValue ? "Editar lugar" : "Nuevo lugar")</h1><p class="page-intro">@ExploreText.Get("Artículos, actividades y fotografías que se muestran en el sitio.")</p></div><button type="submit" form="explore-editor" class="btn-primary" disabled="@(_busy || _place is null)"><LoadingSpinner Visible="_busy" />@ExploreText.Get(_busy ? "Guardando…" : "Guardar lugar")</button></div>
+<AdminFeedback Message="@_message" IsError="_error" Revision="_revision" />
+@if (_loadError is not null) {<AdminLoadError Message="@_loadError" OnRetry="LoadAsync" />}
+else if (_notFound) {<p class="admin-note" role="alert">@ExploreText.Get("El lugar no existe.")</p>}
+else if (_place is null) {<LoadingSkeleton Kind="form" Count="2" Label="@ExploreText.Get("Cargando lugares…")" />}
+else
+{
+    <EditForm Model="_place" OnValidSubmit="SaveAsync" OnInvalidSubmit="InvalidSubmit" FormName="explore-editor" id="explore-editor">
+        <UnsavedChangesGuard @ref="_changesGuard" OnDirtyChanged="dirty => _dirty = dirty" />
+        <AdminValidationFocus @ref="_validationFocus" FormId="explore-editor" /><DataAnnotationsValidator /><ValidationSummary role="alert" />
+        <div class="mb-5 flex flex-wrap items-center gap-3"><span class="admin-badge @(_place.IsPublished ? "admin-badge-published" : "admin-badge-draft")">@ExploreText.Get(_place.IsPublished ? "Publicado" : "Borrador")</span>@if(_dirty){<span class="admin-badge admin-badge-draft">@ExploreText.Get("Cambios sin guardar")</span>}</div>
+        <fieldset disabled="@_busy" class="min-w-0">
+            <section class="admin-panel admin-form-section mb-6" aria-labelledby="explore-information-title">
+                <div class="admin-section-header"><h2 id="explore-information-title" class="panel-heading">@ExploreText.Get("Información")</h2></div>
+                <div class="grid gap-4 sm:grid-cols-2">
+                    <div><label class="field-label" for="explore-slug">@ExploreText.Get("Enlace del artículo")</label><InputText id="explore-slug" name="explore-slug" class="field" @bind-Value="_place.Slug" maxlength="180" autocomplete="off" aria-describedby="explore-slug-help explore-slug-error" /><p id="explore-slug-help" class="mt-2 text-sm text-muted">@ExploreText.Get("Se genera desde el título si lo dejas vacío. Cambiarlo modifica el enlace compartido.")</p><div id="explore-slug-error"><ValidationMessage For="() => _place.Slug" /></div></div>
+                    <div><label class="field-label" for="explore-order">@ExploreText.Get("Orden")</label><InputNumber id="explore-order" name="explore-order" class="field" @bind-Value="_place.SortOrder" min="0" max="100000" inputmode="numeric" aria-describedby="explore-order-error" /><div id="explore-order-error"><ValidationMessage For="() => _place.SortOrder" /></div></div>
+                    <div class="sm:col-span-2"><label class="field-label" for="explore-source">@ExploreText.Get("Fuente (URL HTTPS)")</label><InputText id="explore-source" name="explore-source" type="url" class="field" @bind-Value="_place.ContentSourceUrl" maxlength="2048" autocomplete="off" aria-describedby="explore-source-error" /><div id="explore-source-error"><ValidationMessage For="() => _place.ContentSourceUrl" /></div></div>
+                </div>
+            </section>
+            <div class="grid min-w-0 gap-6 xl:grid-cols-2">
+                <section class="admin-panel admin-form-section" aria-labelledby="explore-spanish-title">
+                    <div class="admin-section-header"><h2 id="explore-spanish-title" class="panel-heading">@ExploreText.Get("Contenido en español")</h2></div>
+                    <div class="space-y-4">
+                        <div><label class="field-label" for="explore-title-es">@ExploreText.Get("Título (ES)")</label><InputText id="explore-title-es" lang="es" name="explore-title-es" class="field" @bind-Value="_place.Title" maxlength="160" autocomplete="off" aria-describedby="explore-title-es-error" /><div id="explore-title-es-error"><ValidationMessage For="() => _place.Title" /></div></div>
+                        <div><label class="field-label" for="explore-region-es">@ExploreText.Get("Región (ES)")</label><InputText id="explore-region-es" lang="es" name="explore-region-es" class="field" @bind-Value="_place.Region" maxlength="160" autocomplete="off" aria-describedby="explore-region-es-error" /><div id="explore-region-es-error"><ValidationMessage For="() => _place.Region" /></div></div>
+                        <div><label class="field-label" for="explore-summary-es">@ExploreText.Get("Resumen (ES)")</label><InputTextArea id="explore-summary-es" lang="es" name="explore-summary-es" class="field min-h-28" @bind-Value="_place.Summary" maxlength="600" rows="3" aria-describedby="explore-summary-es-error" /><div id="explore-summary-es-error"><ValidationMessage For="() => _place.Summary" /></div></div>
+                        <div><label class="field-label" for="explore-body-es">@ExploreText.Get("Artículo (ES)")</label><InputTextArea id="explore-body-es" lang="es" name="explore-body-es" class="field min-h-80" @bind-Value="_place.Body" maxlength="30000" rows="13" aria-describedby="explore-body-help explore-body-es-error" /><div id="explore-body-es-error"><ValidationMessage For="() => _place.Body" /></div></div>
+                        <div><label class="field-label" for="explore-activities-es">@ExploreText.Get("Actividades (ES)")</label><InputTextArea id="explore-activities-es" lang="es" name="explore-activities-es" class="field min-h-36" @bind-Value="_place.Activities" maxlength="6000" rows="5" aria-describedby="explore-activities-help explore-activities-es-error" /><div id="explore-activities-es-error"><ValidationMessage For="() => _place.Activities" /></div></div>
+                    </div>
+                </section>
+                <section class="admin-panel admin-form-section" aria-labelledby="explore-english-title">
+                    <div class="admin-section-header"><h2 id="explore-english-title" class="panel-heading">@ExploreText.Get("Contenido en inglés")</h2><p>@ExploreText.Get("Si un campo en inglés está vacío, se muestra su contenido en español.")</p></div>
+                    <div class="space-y-4">
+                        <div><label class="field-label" for="explore-title-en">@ExploreText.Get("Título (EN)")</label><InputText id="explore-title-en" lang="en" name="explore-title-en" class="field" @bind-Value="_place.TitleEn" maxlength="160" autocomplete="off" aria-describedby="explore-title-en-error" /><div id="explore-title-en-error"><ValidationMessage For="() => _place.TitleEn" /></div></div>
+                        <div><label class="field-label" for="explore-region-en">@ExploreText.Get("Región (EN)")</label><InputText id="explore-region-en" lang="en" name="explore-region-en" class="field" @bind-Value="_place.RegionEn" maxlength="160" autocomplete="off" aria-describedby="explore-region-en-error" /><div id="explore-region-en-error"><ValidationMessage For="() => _place.RegionEn" /></div></div>
+                        <div><label class="field-label" for="explore-summary-en">@ExploreText.Get("Resumen (EN)")</label><InputTextArea id="explore-summary-en" lang="en" name="explore-summary-en" class="field min-h-28" @bind-Value="_place.SummaryEn" maxlength="600" rows="3" aria-describedby="explore-summary-en-error" /><div id="explore-summary-en-error"><ValidationMessage For="() => _place.SummaryEn" /></div></div>
+                        <div><label class="field-label" for="explore-body-en">@ExploreText.Get("Artículo (EN)")</label><InputTextArea id="explore-body-en" lang="en" name="explore-body-en" class="field min-h-80" @bind-Value="_place.BodyEn" maxlength="30000" rows="13" aria-describedby="explore-body-help explore-body-en-error" /><div id="explore-body-en-error"><ValidationMessage For="() => _place.BodyEn" /></div></div>
+                        <div><label class="field-label" for="explore-activities-en">@ExploreText.Get("Actividades (EN)")</label><InputTextArea id="explore-activities-en" lang="en" name="explore-activities-en" class="field min-h-36" @bind-Value="_place.ActivitiesEn" maxlength="6000" rows="5" aria-describedby="explore-activities-help explore-activities-en-error" /><div id="explore-activities-en-error"><ValidationMessage For="() => _place.ActivitiesEn" /></div></div>
+                    </div>
+                </section>
+            </div>
+            <p id="explore-body-help" class="mt-4 text-sm text-muted">@ExploreText.Get("Separa los párrafos con una línea en blanco. El contenido se publica como texto.")</p><p id="explore-activities-help" class="mt-2 text-sm text-muted">@ExploreText.Get("Escribe una actividad por línea.")</p>
+            <section class="admin-panel admin-form-section my-6" aria-labelledby="explore-publication-title"><h2 id="explore-publication-title" class="panel-heading mb-4">@ExploreText.Get("Publicación")</h2><label class="option-tile"><InputCheckbox name="explore-published" @bind-Value="_place.IsPublished" />@ExploreText.Get("Visible en Explorar")</label><p class="mt-3 text-sm text-muted">@ExploreText.Get("Para publicar, completa el artículo, las actividades y al menos tres fotografías.")</p>@if(_place.IsPublished && Id.HasValue){<a href="@($"/explorar/{_place.Slug}")" class="admin-text-action mt-3">@ExploreText.Get("Ver artículo público")</a>}<div class="admin-editor-actions"><button type="submit" class="btn-primary" disabled="@_busy" aria-busy="@_busy"><LoadingSpinner Visible="_busy" />@ExploreText.Get(_busy ? "Guardando…" : "Guardar cambios")</button><a href="/admin/explorar" class="btn-secondary">@ExploreText.Get("Volver a lugares")</a></div></section>
+        </fieldset>
+    </EditForm>
+    @if (Id.HasValue) {<ExplorePhotos Place="_place" ArticleDirty="@(_dirty || _busy)" />}
+    else {<section class="admin-panel p-6"><h2 class="panel-heading">@ExploreText.Get("Fotografías")</h2><p class="mt-3 text-muted">@ExploreText.Get("Guarda primero el lugar como borrador para agregar fotografías.")</p></section>}
+}
+
+@code {
+    [Parameter] public Guid? Id { get; set; }
+    private ExplorePlace? _place;
+    private UnsavedChangesGuard? _changesGuard;
+    private AdminValidationFocus? _validationFocus;
+    private string? _message, _loadError;
+    private bool _busy, _error, _dirty, _notFound;
+    private long _revision;
+    protected override async Task OnParametersSetAsync() => await LoadAsync();
+    private async Task LoadAsync()
+    {
+        _loadError = null; _notFound = false; _place = null; _dirty = false;
+        try { _place = Id.HasValue ? await AdminExplore.GetPlaceAsync(Id.Value) : new ExplorePlace(); _notFound = _place is null; }
+        catch (CatalogValidationException ex) { _loadError = ex.Message; }
+    }
+    private async Task SaveAsync()
+    {
+        if (_busy || _place is null) return;
+        _busy = true;
+        try
+        {
+            var id = await AdminExplore.SavePlaceAsync(_place);
+            _dirty = false; _changesGuard?.Reset(); Feedback(ExploreText.Get("Lugar guardado."));
+            if (!Id.HasValue) Navigation.NavigateTo($"/admin/explorar/{id}");
+        }
+        catch (CatalogValidationException ex) { Feedback(ex.Message, true); }
+        finally { _busy = false; }
+    }
+    private void InvalidSubmit(EditContext context) { Feedback(ExploreText.Get("Revisa los campos señalados antes de guardar."), true); _validationFocus?.Request(); }
+    private void Feedback(string message, bool error = false) { _message = message; _error = error; _revision++; }
+}

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Introduction" xml:space="preserve"><value>Hello, I have made a reservation.</value></data>
+  <data name="ReservationNumber" xml:space="preserve"><value>Reservation number: {0}</value></data>
+  <data name="Vehicle" xml:space="preserve"><value>Vehicle: {0}</value></data>
+  <data name="Customer" xml:space="preserve"><value>Customer: {0}</value></data>
+  <data name="CustomerWhatsApp" xml:space="preserve"><value>Customer WhatsApp: {0}</value></data>
+  <data name="AdminSearchTooLong" xml:space="preserve"><value>Search accepts up to {0} characters.</value></data>
+  <data name="Pickup" xml:space="preserve"><value>Pickup: {0} — {1}</value></data>
+  <data name="PickupAddress" xml:space="preserve"><value>Pickup address: {0}</value></data>
+  <data name="Return" xml:space="preserve"><value>Return: {0} — {1}</value></data>
+  <data name="ReturnAddress" xml:space="preserve"><value>Return address: {0}</value></data>
+  <data name="PickupPlaceInvalid" xml:space="preserve"><value>Select our office, Airport, or a department or region of Nicaragua for pickup.</value></data>
+  <data name="ReturnPlaceInvalid" xml:space="preserve"><value>Select our office, Airport, or a department or region of Nicaragua for return.</value></data>
+  <data name="PickupAddressTooLong" xml:space="preserve"><value>The pickup address must be 500 characters or fewer.</value></data>
+  <data name="ReturnAddressTooLong" xml:space="preserve"><value>The return address must be 500 characters or fewer.</value></data>
+  <data name="PlaceAddressInvalidCharacters" xml:space="preserve"><value>Check the pickup and return addresses and remove control characters.</value></data>
+  <data name="Rental" xml:space="preserve"><value>Rental: {0} {1}</value></data>
+  <data name="Hour" xml:space="preserve"><value>hour</value></data>
+  <data name="Hours" xml:space="preserve"><value>hours</value></data>
+  <data name="Day" xml:space="preserve"><value>day</value></data>
+  <data name="Days" xml:space="preserve"><value>days</value></data>
+  <data name="Total" xml:space="preserve"><value>Rental subtotal: {0} {1}</value></data>
+  <data name="Deposit" xml:space="preserve"><value>Required deposit: USD {0}</value></data>
+  <data name="PaymentTotalUsd" xml:space="preserve"><value>Total to pay: USD {0}</value></data>
+  <data name="PaymentTotalSeparateCurrencies" xml:space="preserve"><value>Total to pay: {0} {1} + USD {2}. Amounts are in different currencies, with no conversion.</value></data>
+  <data name="PaymentTotalUnknownDeposit" xml:space="preserve"><value>Total to pay is pending: no deposit was recorded for this reservation.</value></data>
+  <data name="InsuranceIncluded" xml:space="preserve"><value>Insurance is included in the rate at no extra charge.</value></data>
+  <data name="DepositNotConfigured" xml:space="preserve"><value>The business must configure this vehicle's deposit before accepting reservations.</value></data>
+  <data name="ConditionsChanged" xml:space="preserve"><value>The deposit or insurance conditions changed. Return to the summary to review them before confirming.</value></data>
+  <data name="ConfirmationPending" xml:space="preserve"><value>I am awaiting the business's confirmation of availability.</value></data>
+  <data name="PickupDatePast" xml:space="preserve"><value>The pickup date must be today or a later date, according to the date in Nicaragua.</value></data>
+  <data name="ReturnDateAfterPickup" xml:space="preserve"><value>The return date must be after the pickup date.</value></data>
+  <data name="MinimumRentalDay" xml:space="preserve"><value>This vehicle requires a minimum rental of {0} day.</value></data>
+  <data name="MinimumRentalDays" xml:space="preserve"><value>This vehicle requires a minimum rental of {0} days.</value></data>
+  <data name="PlaceLocal" xml:space="preserve"><value>At our office</value></data>
+  <data name="PlaceAirport" xml:space="preserve"><value>Airport</value></data>
+  <data name="PlaceNorthCaribbean" xml:space="preserve"><value>North Caribbean Coast Autonomous Region</value></data>
+  <data name="PlaceSouthCaribbean" xml:space="preserve"><value>South Caribbean Coast Autonomous Region</value></data>
+  <data name="PaymentTotalBeforeLocationChargeUsd" xml:space="preserve"><value>Total before possible extra charges: USD {0}</value></data>
+  <data name="PaymentTotalBeforeLocationChargeSeparateCurrencies" xml:space="preserve"><value>Total before possible extra charges: {0} {1} + USD {2}. Amounts are in different currencies, with no conversion.</value></data>
+  <data name="LocationChargeNotice" xml:space="preserve"><value>Vehicle delivery or collection away from the office may incur an additional charge based on the requested location, excluded from the total shown. The company will assess the charge and confirm its amount, if applicable, when arranging the rental agreement.</value></data>
+</root>

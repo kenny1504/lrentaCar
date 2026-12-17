@@ -1,0 +1,41 @@
+/* Reference card density; all styles compile through the shared Tailwind entry. */
+@layer components {
+  .public-showroom .vehicle-grid { @apply grid grid-cols-1 gap-6 md:grid-cols-2; }
+  .public-showroom .vehicle-card { @apply min-w-0 rounded-xl border border-line bg-surface; font-family: var(--font-catalog-body,var(--font-sans)); box-shadow: none; transition: border-color 120ms ease-out; }
+  .public-showroom .vehicle-card-header { @apply flex min-w-0 items-start justify-between gap-3 px-6 pt-6 pb-3; }
+  .public-showroom .vehicle-card-identity, .public-showroom .vehicle-card-rate { @apply min-w-0; }
+  .public-showroom .vehicle-card-category { @apply mb-0.5 text-xs font-normal leading-4 normal-case tracking-normal text-muted; }
+  .public-showroom .vehicle-card-name { @apply text-lg font-bold leading-6 tracking-normal; font-family: var(--font-catalog-heading,var(--font-sans)); overflow-wrap: anywhere; }
+  .public-showroom .vehicle-card-media { @apply mx-6 flex shrink-0 items-center justify-center rounded-control bg-soft; aspect-ratio: 16 / 9; }
+  .public-showroom .vehicle-card-photo-frame { @apply relative block h-full w-full overflow-hidden; }
+  .public-showroom .vehicle-card-media img { @apply h-full w-full; object-fit: contain; }
+  /* Only individually verified photos use this unchanged 3:2 crop frame. */
+  .public-showroom .vehicle-card-media.vehicle-media-crop .vehicle-card-photo-frame { @apply h-full w-auto max-w-full; aspect-ratio: 3 / 2; }
+  .public-showroom .vehicle-card-media.vehicle-media-crop img { position: absolute; width: 161.290323%; height: auto; max-width: none; left: -61.290323%; top: -43%; object-fit: initial; }
+  .public-showroom .vehicle-card-body { @apply flex flex-1 flex-col justify-start gap-3 px-6 pt-3 pb-5; }
+  .public-showroom .vehicle-card-facts { @apply min-w-0; }
+  .public-showroom .vehicle-card-specs { @apply m-0 flex min-h-0 min-w-0 flex-wrap gap-x-4 gap-y-1 text-sm leading-5 text-muted; }
+  .public-showroom .vehicle-card-specs span { @apply inline-flex min-w-0 items-center gap-1; }
+  .public-showroom .vehicle-card-specs svg { @apply size-4 shrink-0; }
+  .public-showroom .vehicle-card-footer { @apply mt-auto grid min-w-0 items-end gap-x-3 gap-y-1 border-t border-line pt-3; grid-template-columns: minmax(0,1fr) auto; }
+  .public-showroom .vehicle-card-rate { grid-column: 1; }
+  .public-showroom .vehicle-price-primary { @apply text-[22px] font-bold leading-7 tracking-normal tabular-nums; font-family: var(--font-catalog-body,var(--font-sans)); overflow-wrap: anywhere; }
+  .public-showroom .vehicle-price-primary > span { @apply inline text-xs font-normal leading-4 tracking-normal text-muted; font-family: var(--font-catalog-body,var(--font-sans)); }
+  .public-showroom .vehicle-price-secondary { @apply m-0 text-xs leading-4 text-muted tabular-nums; grid-column: 1 / -1; overflow-wrap: anywhere; }
+  .public-showroom .vehicle-card-totals { @apply m-0 text-sm leading-5 text-muted tabular-nums; grid-column: 1 / -1; overflow-wrap: anywhere; }
+  .public-showroom .vehicle-card-totals > span { @apply block; }
+  .public-showroom .vehicle-card-action { @apply min-h-11 shrink-0 gap-1 px-4 py-2.5 text-sm leading-5; grid-column: 2; grid-row: 1; font-family: var(--font-catalog-body,var(--font-sans)); }
+}
+@media (hover: hover) and (pointer: fine) {
+  .public-showroom .vehicle-card:hover { transform: none; border-color: var(--color-ink); }
+}
+@media (max-width: 767px) {
+  .public-showroom .vehicle-card-media { aspect-ratio: 3 / 2; }
+}
+@media (max-width: 359px) {
+  .public-showroom .vehicle-card-header { padding: 20px 20px 12px; gap: 8px; }
+  .public-showroom .vehicle-card-media { margin-inline: 20px; }
+  .public-showroom .vehicle-card-body { padding: 12px 20px 20px; }
+  .public-showroom .vehicle-card-footer { grid-template-columns: minmax(0,1fr); }
+  .public-showroom .vehicle-card-action { grid-column: 1; grid-row: auto; order: 1; width: 100%; margin-top: 4px; }
+}

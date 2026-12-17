@@ -1,0 +1,75 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "L Rent A Car · Showroom · Aprobado",
+                "theme": {
+                  "bodyFont": "PUBLIC_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#f4e500",
+                  "labelFont": "PUBLIC_SANS",
+                  "overrideNeutralColor": "#4f5963",
+                  "overridePrimaryColor": "#f4e500",
+                  "overrideSecondaryColor": "#151515",
+                  "roundness": "ROUND_EIGHT"
+                }
+              },
+              "name": "assets/5541116542023207994",
+              "version": "1"
+            },
+            "deviceType": "MOBILE",
+            "generatedBy": "figaro_agent",
+            "height": "10158",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/dad2865f53704b6bbe30082931ccfb97:download",
+              "mimeType": "text/html",
+              "name": "projects/10043224681305327462/files/dad2865f53704b6bbe30082931ccfb97"
+            },
+            "id": "0aa1632713814e94b842cf8a265ca76b",
+            "name": "projects/10043224681305327462/screens/0aa1632713814e94b842cf8a265ca76b",
+            "prompt": "Create a 390px mobile companion for the approved desktop Home screen {{DATA:SCREEN:SCREEN_3}} ('L Rent A Car — Inicio (Editorial Automotriz · 13 Años)') using the same approved Showroom design system (#151515, #F4E500, #FFFFFF, Barlow Condensed for hero & giant 13, Archivo for section headings, Public Sans for UI/body). Complete Home in a single-column layout under 768px, with generous 44px touch targets and prefers-reduced-motion support. No extra sections, no fake prices, reviews, stock, or guarantees.\n\n1. Header: Compact 65px dark header with the original L Rent A Car logo on the left, ES/EN toggle and menu button on the right.\n2. OPEN Hero: Dark #151515 full-width atmosphere with faint Palacio Nacional background, NO enclosing photo card, NO border, NO caption, NO eyebrow. Sentence-case Barlow Condensed heading 'Tu auto ideal te espera aquí.', short subtitle 'Alquila y conduce con libertad. Tu viaje, a tu ritmo.', two full-width or stacked 44px+ CTAs: 'Explorar la flota' (#F4E500) and 'Hablemos de tu viaje' (outlined/dark). Original red Toyota car cutout integrated cleanly on the dark stage below the text.\n3. Floating Catalogue Entry Dock: Compact white rounded card overlapping/touching the hero bottom with '¿Cómo quieres moverte?', 'Elige tu vehículo y modalidad.', stacked/compact selects for Categoría ('Todas las categorías'), Moneda ('USD / NIO'), Período ('Por día / Por hora'), and full-width #F4E500 CTA 'Ver vehículos'.\n4. Fleet Discovery ('Una opción para cada viaje.' + 'Explorar catálogo →'): Four raised white cards in a single column with soft layered shadows, clean car image podium, small category capsule, vehicle name, confirmed app facts (no invented capacity), and full-width dark 'Ver vehículo →' button:\n   - Suzuki Alto (SEDÁN)\n   - Suzuki Swift (COMPACTO)\n   - Toyota Hilux (4X4)\n   - Chevrolet N400 (MICROBÚS)\n5. Full-width Yellow 13 Years Story Section (#F4E500): GIANT black #151515 Barlow Condensed '13' with subordinate 'años' (no extra box), black editorial headline '13 años acompañando tus viajes.', brief authentic story about L Rent A Car in Nicaragua, discreet underlined social links ('Instagram @l.rent.a.car.nic', 'Facebook L Rent A Car Nic', 'TikTok @l.rent.a.car.nic' — no pill cards, no image, no Christmas artwork). Below a fine black translucent divider on the SAME yellow surface, compact subordinate terms ('Mínimo según vehículo', 'Depósito en USD por vehículo', 'Seguro incluido') and 'Consultar condiciones →'.\n6. Destinations ('Nicaragua te espera.' + 'Explorar Nicaragua →'): Three stacked destination cards (Granada, San Juan del Sur, Ometepe) with image, 'Guía L Rent A Car' credit, region label, title, and 'Ver ruta →' link. Avoid paragraphs.\n7. Contact & Footer: Compact 'Estamos en Managua.' ('Oficina Principal · Managua, Nicaragua') with 'Ir a Contacto →', followed by the dark photographic footer ('Tu próximo viaje empieza aquí.', 'Consultar vehículos', brand info, and links).",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/3ca580893f3c47b8bb146fbce68b3a93:download",
+              "name": "projects/10043224681305327462/files/3ca580893f3c47b8bb146fbce68b3a93"
+            },
+            "theme": {
+              "bodyFont": "PUBLIC_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#f4e500",
+              "labelFont": "PUBLIC_SANS",
+              "overrideNeutralColor": "#4f5963",
+              "overridePrimaryColor": "#f4e500",
+              "overrideSecondaryColor": "#151515",
+              "roundness": "ROUND_EIGHT"
+            },
+            "title": "L Rent A Car — Inicio (Editorial Automotriz · 13 Años · Móvil)",
+            "width": "780"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "He creado la versión móvil (390px) **L Rent A Car — Inicio (Editorial Automotriz · 13 Años · Móvil)** como complemento de la vista de escritorio aprobada, manteniendo el sistema visual Showroom (`#151515`, `#F4E500`, `#FFFFFF`, **Barlow Condensed**, **Archivo** y **Public Sans**), diseño en una sola columna bajo 768px, controles táctiles de al menos 44px y soporte para `prefers-reduced-motion`:\n\n- **Encabezado compacto (65px) y Hero abierto**: Mantiene el logotipo original de L Rent A Car, el selector `ES / EN` y el menú. El hero presenta el titular **«Tu auto ideal te espera aquí.»**, el subtítulo *«Alquila y conduce con libertad. Tu viaje, a tu ritmo.»*, los dos CTA (**Explorar la flota** y **Hablemos de tu viaje**) y el recorte del vehículo integrado directamente sobre el fondo oscuro con el Palacio Nacional suavemente fundido, sin marcos ni pies de foto.\n- **Dock de entrada al catálogo**: Tarjeta flotante compacta **«¿Cómo quieres moverte?»** con los selectores de **Categoría**, **Moneda** (`USD / NIO`), **Período** (`Por día / Por hora`) y el botón **Ver vehículos**.\n- **Flota destacada («Una opción para cada viaje.»)**: Cuatro tarjetas blancas elevadas con sombras suaves en capas para **Suzuki Alto**, **Suzuki Swift**, **Toyota Hilux** y **Chevrolet N400**, con su cápsula de categoría y botón oscuro de ancho completo **«Ver vehículo →»**.\n- **Banda amarilla «13 años» (`#F4E500`)**: Protagonismo tipográfico del **13** con **años** subordinado en negro (`#151515`), titular **«13 años acompañando tus viajes.»**, relato breve, enlaces sociales subrayados y las condiciones integradas debajo de un divisor fino sobre la misma superficie amarilla.\n- **Destinos, contacto y pie de página**: Tarjetas editoriales de **Granada**, **San Juan del Sur** y **Ometepe** con sus créditos y enlaces **«Ver ruta →»**, la banda **«Estamos en Managua.»** y el cierre oscuro con **«Tu próximo viaje empieza aquí.»**."
+    },
+    {
+      "suggestion": "Ajustar algún detalle de la vista móvil"
+    },
+    {
+      "suggestion": "Continuar con el catálogo de vehículos (/vehiculos)"
+    }
+  ],
+  "projectId": "10043224681305327462",
+  "sessionId": "5105567031369524535"
+}

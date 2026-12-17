@@ -17,6 +17,7 @@ src/LRentACar.Web/wwwroot/css/*.css
 src/LRentACar.Web/wwwroot/css/*.css.map
 
 # Datos persistentes, secretos y certificados
+/App_Data/
 .env
 .env.*
 !.env.example

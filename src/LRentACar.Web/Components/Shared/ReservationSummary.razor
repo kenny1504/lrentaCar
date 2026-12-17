@@ -1,0 +1,42 @@
+<aside class="reservation-panel reservation-summary @(Compact ? "reservation-summary-compact" : "")" aria-labelledby="@HeadingId">
+    <h2 id="@HeadingId" class="panel-heading">@PublicText.Get("Resumen de reserva")</h2>
+    @if (!Compact && CatalogPhotos.Cover(Vehicle) is { } photo)
+    {
+        <div class="reservation-photo"><img src="@photo.Path" alt="@Vehicle.Name" width="1004" height="591" /></div>
+    }
+    <h3 class="mt-5 font-display text-3xl font-semibold">@Vehicle.Name</h3>
+    <p class="mt-2 text-sm text-muted">@string.Join(" · ", new[] { PublicText.Transmission(Vehicle.Transmission), Vehicle.Seats is { } seats ? PublicText.Get("{0} pasajeros", seats) : null }.Where(value => !string.IsNullOrWhiteSpace(value)))</p>
+    <dl class="reservation-totals">
+        <div><dt>@PublicText.Get("Tarifa") @CatalogDisplay.Period(Period)</dt><dd>@CatalogDisplay.Price(Quote?.UnitPrice ?? VehiclePricing.GetPrice(Vehicle, Currency, Period), Currency)</dd></div>
+        @if (Quote is not null)
+        {
+            <div><dt>@PublicText.Get(Period == "hour" ? "Horas de renta" : "Días de renta")</dt><dd>@Quote.RentalUnits</dd></div>
+            <div><dt>@PublicText.Get("Total de renta")</dt><dd>@CatalogDisplay.Price(Quote.Total, Currency)</dd></div>
+        }
+        else
+        {
+            <div><dt>@PublicText.Get("Mínimo de renta")</dt><dd>@PublicText.Get(Settings.MinimumRentalDays == 1 ? "{0} día" : "{0} días", Settings.MinimumRentalDays)</dd></div>
+            <div><dt>@PublicText.Get("Total mínimo")</dt><dd>@CatalogDisplay.Price(VehiclePricing.GetMinimumTotal(Vehicle, Settings, Currency, Period), Currency)</dd></div>
+        }
+    </dl>
+    <RentalConditions DepositUsd="@(Quote is null ? Vehicle.DepositUsd : Quote.DepositUsd)" InsuranceIncluded="@(Quote is null ? InsuranceIncluded : Quote.InsuranceIncluded)" />
+    @if (Quote is not null)
+    {
+        <dl class="reservation-totals"><ReservationPaymentTotal Quote="Quote" /></dl>
+        <dl class="reservation-itinerary">
+            <div><dt>@PublicText.Get("Retiro")</dt><dd>@PublicText.Get(Quote.PickupLocationName)@if (!string.IsNullOrWhiteSpace(Quote.PickupLocationAddress)) {<span class="whitespace-pre-line">@Quote.PickupLocationAddress</span>}<span>@Quote.PickupAt.ToString("d", CultureInfo.CurrentCulture)</span></dd></div>
+            <div><dt>@PublicText.Get("Devolución")</dt><dd>@PublicText.Get(Quote.ReturnLocationName)@if (!string.IsNullOrWhiteSpace(Quote.ReturnLocationAddress)) {<span class="whitespace-pre-line">@Quote.ReturnLocationAddress</span>}<span>@Quote.ReturnAt.ToString("d", CultureInfo.CurrentCulture)</span></dd></div>
+        </dl>
+    }
+    <p class="mt-5 text-sm leading-relaxed text-muted">@PublicText.Get("La disponibilidad y las condiciones se coordinan con la rentadora.")</p>
+</aside>
+@code {
+    [Parameter, EditorRequired] public Vehicle Vehicle { get; set; } = default!;
+    [Parameter, EditorRequired] public BusinessSettings Settings { get; set; } = default!;
+    [Parameter] public ReservationQuote? Quote { get; set; }
+    [Parameter] public string Currency { get; set; } = "USD";
+    [Parameter] public string Period { get; set; } = "day";
+    [Parameter] public bool Compact { get; set; }
+    [Parameter] public bool? InsuranceIncluded { get; set; }
+    [Parameter] public string HeadingId { get; set; } = "reservation-summary-title";
+}

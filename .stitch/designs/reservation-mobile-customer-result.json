@@ -1,0 +1,78 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "L Rent A Car · Showroom · Aprobado",
+                "theme": {
+                  "bodyFont": "PUBLIC_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#f4e500",
+                  "labelFont": "PUBLIC_SANS",
+                  "overrideNeutralColor": "#4f5963",
+                  "overridePrimaryColor": "#f4e500",
+                  "overrideSecondaryColor": "#151515",
+                  "roundness": "ROUND_EIGHT"
+                }
+              },
+              "name": "assets/5541116542023207994",
+              "version": "1"
+            },
+            "deviceType": "MOBILE",
+            "generatedBy": "figaro_agent",
+            "height": "2834",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/5b67f4138d194ba29309bbaf19124e01:download",
+              "mimeType": "text/html",
+              "name": "projects/10043224681305327462/files/5b67f4138d194ba29309bbaf19124e01"
+            },
+            "id": "2cca345bff49475e834f0ec7268abd28",
+            "name": "projects/10043224681305327462/screens/2cca345bff49475e834f0ec7268abd28",
+            "prompt": "Mobile web screen at 390px portrait for the final customer step of the reservation workflow for L Rent A Car, in Spanish, matching the approved design system (ink #151515, brand yellow #f4e500, white #ffffff, soft #f3f5f6, secondary #4f5963, line #dde2e5, Archivo headings, Recursive body, Source Code Pro numbers).\n\n1. COMPACT HEADER:\n- Dark #151515 compact header (56-64px height) with back control 'Volver' (left) and title 'Tu reserva' (centered or next to back).\n\n2. COMPACT THREE-STEP PROGRESS:\n- Horizontal 3-step indicator: 'Tu viaje', 'Resumen', 'Tus datos' with step 3 ('Tus datos') active (highlighted with brand yellow #f4e500 / ink #151515), steps 1 and 2 completed/inactive.\n\n3. FORM SECTION:\n- Readable heading 'Completa tus datos'.\n- Stacked form fields with visible labels, comfortable 44px+ touch targets, blank inputs with generic placeholders (no private customer info), and no unnecessary icons inside inputs:\n  - 'Nombre *'\n  - 'Apellidos *'\n  - 'Correo electrónico *'\n  - 'Teléfono móvil *'\n  - 'Dirección de residencia *'\n  - 'Ciudad *'\n  - 'Notas adicionales (opcional)' (textarea)\n- Obvious keyboard focus styles, inline validation support, no horizontal scroll.\n\n4. CONCISE SELECTION SUMMARY (below fields):\n- Single concise summary block (no repetitive nested cards, no car photo/media):\n  - Heading: 'Resumen de reserva'\n  - Vehicle: 'Suzuki Swift'\n  - Pickup: 'Retiro: 18 dic 2026, 09:00' · 'Ubicación seleccionada'\n  - Return: 'Devolución: 21 dic 2026, 09:00' · 'Ubicación seleccionada'\n  - Rate breakdown: '3 días × US$ 40.00'\n  - Emphasized total: 'Total de renta US$ 120.00'\n\n5. ACTIONS & CAVEATS:\n- Clear primary yellow #f4e500 button (44px+ height, ink #151515 text): 'Guardar reserva'\n- Small note below button: 'Al guardar, se abrirá WhatsApp con tu número de reserva y el resumen.'\n- Clear status caveat: 'La disponibilidad será validada por la rentadora.'\n- Secondary back link ('Volver').\n- Strictly NO payment section, NO insurance, NO fake confirmation, NO invented terms, NO discounts, NO guarantee claims, NO marketing hero.\n\n6. COMPACT FOOTER:\n- Minimal compact footer with 'L Rent A Car · Nicaragua'.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/0169bd6002074fdd99beb7990612dfed:download",
+              "name": "projects/10043224681305327462/files/0169bd6002074fdd99beb7990612dfed"
+            },
+            "theme": {
+              "bodyFont": "PUBLIC_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#f4e500",
+              "labelFont": "PUBLIC_SANS",
+              "overrideNeutralColor": "#4f5963",
+              "overridePrimaryColor": "#f4e500",
+              "overrideSecondaryColor": "#151515",
+              "roundness": "ROUND_EIGHT"
+            },
+            "title": "Tu reserva — Tus datos (Móvil) | L Rent A Car",
+            "width": "780"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "He diseñado la pantalla móvil (390px) para el paso final del flujo de reserva **«Tu reserva — Tus datos»** (`Tu reserva — Tus datos (Móvil) | L Rent A Car`), siguiendo el sistema de diseño aprobado de **L Rent A Car** (`#151515`, `#f4e500`, `#ffffff`, `#f3f5f6`):\n\n### Estructura implementada\n1. **Encabezado compacto**: Barra oscura `#151515` con el control `Volver` y el título `Tu reserva`.\n2. **Progreso de 3 pasos**: Indicador horizontal con `Tu viaje`, `Resumen` y el paso 3 `Tus datos` activo.\n3. **Formulario «Completa tus datos»**: Campos apilados con etiquetas visibles, áreas táctiles cómodas (`44px+`), marcadores de posición genéricos y sin iconos innecesarios:\n   - `Nombre *`, `Apellidos *`, `Correo electrónico *`, `Teléfono móvil *`, `Dirección de residencia *`, `Ciudad *` y `Notas adicionales (opcional)`.\n4. **Resumen de reserva**: Bloque único debajo del formulario con `Suzuki Swift`, `Retiro: 18 dic 2026, 09:00 · Ubicación seleccionada`, `Devolución: 21 dic 2026, 09:00 · Ubicación seleccionada`, `3 días × US$ 40.00` y el total destacado `Total de renta US$ 120.00` (sin imágenes de vehículo ni tarjetas anidadas).\n5. **Acciones y avisos**: Botón principal `Guardar reserva`, nota explicativa sobre la apertura de WhatsApp, aviso de validación de disponibilidad (`La disponibilidad será validada por la rentadora.`), enlace secundario `Volver` y pie de página compacto.\n\n¿Deseas ajustar algún detalle de esta vista o diseñar los pasos previos (`Tu viaje` y `Resumen`) en móvil?"
+    },
+    {
+      "suggestion": "Diseñar el paso 1 «Tu viaje» en móvil"
+    },
+    {
+      "suggestion": "Diseñar el paso 2 «Resumen» en móvil"
+    },
+    {
+      "suggestion": "Crear la versión de escritorio de «Tus datos»"
+    }
+  ],
+  "projectId": "10043224681305327462",
+  "sessionId": "13033638673435715062"
+}

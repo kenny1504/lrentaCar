@@ -1,0 +1,129 @@
+@page "/admin/clientes/nuevo"
+@page "/admin/clientes/{Id:guid}"
+@attribute [Authorize(Roles = "Administrator")]
+@attribute [StreamRendering]
+@layout AdminLayout
+@rendermode InteractiveServer
+@inject ICustomerService CustomersService
+@inject IAdminReservationService ReservationsService
+@inject NavigationManager Navigation
+@inject ILogger<CustomerEditor> Logger
+
+<PageTitle>@CustomerAdminText.Get(Id.HasValue ? "EditCustomer" : "NewCustomer") · @CustomerAdminText.Get("Administration")</PageTitle>
+<div class="reservation-admin-detail-toolbar"><a class="admin-text-action -ml-3" href="@CustomerAdminText.ListUrl()">← @CustomerAdminText.Get("BackToCustomers")</a><div class="reservation-admin-language"><LanguageSelector /></div></div>
+<div class="page-actions">
+    <div><h1 class="page-heading">@CustomerAdminText.Get(Id.HasValue ? "EditCustomer" : "NewCustomer")</h1><p class="page-intro">@CustomerAdminText.Get("EditorIntro")</p></div>
+    <button type="submit" form="customer-editor" class="btn-primary admin-header-save" disabled="@(_busy || _customer is null || !RendererInfo.IsInteractive)"><LoadingSpinner Visible="_busy" />@CustomerAdminText.Get(_busy ? "Saving" : "SaveCustomer")</button>
+</div>
+<AdminFeedback Message="@_message" IsError="_messageError" Revision="_revision" />
+@if (_loadError is not null) {<AdminLoadError Message="@_loadError" OnRetry="LoadAsync" />}
+else if (_notFound) {<p class="admin-note" role="alert">@CustomerAdminText.Get("NotFound")</p>}
+else if (_customer is null) {<LoadingSkeleton Kind="form" Count="3" Label="@CustomerAdminText.Get("LoadingDetail")" />}
+else
+{
+    @if (_sourceNumber is not null) {<p class="admin-note mb-5">@CustomerAdminText.Get("SourceReservation", _sourceNumber)</p>}
+    <EditForm Model="_customer" OnValidSubmit="SaveAsync" OnInvalidSubmit="InvalidSubmit" FormName="customer-editor" id="customer-editor">
+        <UnsavedChangesGuard @ref="_changesGuard" OnDirtyChanged="dirty => _dirty = dirty" />
+        <AdminValidationFocus @ref="_validationFocus" FormId="customer-editor" />
+        <DataAnnotationsValidator />
+        @if (_dirty) {<p class="admin-badge admin-badge-draft mb-5">@CustomerAdminText.Get("UnsavedChanges")</p>}
+        <div class="admin-form-grid customer-editor-grid">
+            <fieldset class="min-w-0 space-y-6" disabled="@(_busy || !RendererInfo.IsInteractive)">
+                <CustomerFormFields Model="_customer" />
+            </fieldset>
+            <aside class="admin-panel customer-file-summary p-5 sm:p-6" aria-labelledby="customer-file-status-title">
+                <h2 id="customer-file-status-title" class="panel-heading">@CustomerAdminText.Get("FileStatus")</h2>
+                <span class="admin-badge @(FilePrepared ? "admin-badge-published" : "admin-badge-draft")">@CustomerAdminText.Get(FilePrepared ? "FileReady" : "FilePending")</span>
+                <p class="mt-4 text-sm leading-relaxed text-muted">@CustomerAdminText.Get("FileHelp")</p>
+                <h3 class="mt-5 border-t border-line pt-5 text-sm font-semibold">@CustomerAdminText.Get("ContractRequirements")</h3>
+                <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-muted"><li>@CustomerAdminText.Get("RequirementIdentity")</li><li>@CustomerAdminText.Get("RequirementLicense")</li><li>@CustomerAdminText.Get("RequirementPhoto")</li></ul>
+                @if (_customer.Id != Guid.Empty)
+                {
+                    <a class="btn-secondary mt-5 w-full" href="@RentalReturnUrl">@CustomerAdminText.Get(ReturnUrl is not null || Reservation.HasValue ? "ContinueRental" : "NewRental")</a>
+                    @if (_dirty) {<p class="mt-3 text-xs leading-relaxed text-muted">@CustomerAdminText.Get("SaveBeforeContinue")</p>}
+                }
+            </aside>
+        </div>
+        <div class="admin-form-footer mb-6"><p>@CustomerAdminText.Get("ReadyHelp")</p><div class="admin-footer-actions"><button type="submit" class="btn-primary" disabled="@(_busy || !RendererInfo.IsInteractive)" aria-busy="@_busy"><LoadingSpinner Visible="_busy" />@CustomerAdminText.Get(_busy ? "Saving" : "SaveCustomer")</button><a class="btn-secondary" href="@CustomerAdminText.ListUrl()">@CustomerAdminText.Get("Cancel")</a></div></div>
+    </EditForm>
+    <CustomerDocuments CustomerId="_customer.Id" OnDocumentsChanged="DocumentsChanged" />
+    @if (_customer.Id != Guid.Empty)
+    {
+        <section class="admin-panel admin-form-section mt-6 p-5 sm:p-6" aria-labelledby="customer-history-title">
+            <h2 id="customer-history-title" class="panel-heading">@CustomerAdminText.Get("RentalHistory")</h2>
+            @if (_rentals.Count == 0) {<p class="text-sm text-muted">@CustomerAdminText.Get("NoRentals")</p>}
+            else
+            {
+                <ul class="customer-history">@foreach(var rental in _rentals){<li><div><a class="admin-text-action -ml-3" href="@RentalUrl(rental.Id)" aria-label="@CustomerAdminText.Get("ViewRentalFor", rental.Number)">@rental.Number</a><p class="text-sm text-muted">@rental.VehicleName · @CustomerAdminText.Date(rental.PickupDate) — @CustomerAdminText.Date(rental.ReturnDate)</p></div><span class="admin-badge @RentalAdminText.StatusClass(rental.Status)">@CustomerAdminText.Get(rental.Status)</span><strong class="text-sm tabular-nums">@CatalogDisplay.Price(rental.Total, rental.Currency)</strong></li>}</ul>
+            }
+        </section>
+    }
+}
+
+@code {
+    [Parameter] public Guid? Id { get; set; }
+    [SupplyParameterFromQuery(Name = "reservation")] public long? Reservation { get; set; }
+    [SupplyParameterFromQuery(Name = "returnUrl")] public string? ReturnUrl { get; set; }
+    private LRentACar.Core.CustomerEditor? _customer;
+    private IReadOnlyList<RentalListItem> _rentals = [];
+    private IReadOnlyList<CustomerDocumentInfo> _documents = [];
+    private UnsavedChangesGuard? _changesGuard;
+    private AdminValidationFocus? _validationFocus;
+    private string? _loadError, _message, _sourceNumber;
+    private bool _busy, _dirty, _messageError, _notFound;
+    private long _revision;
+    private bool FilePrepared => _customer is not null && new[] { _customer.FirstName, _customer.LastName, _customer.MobilePhone, _customer.IdentityDocumentNumber, _customer.Address, _customer.City, _customer.LicenseNumber, _customer.LicenseCountry }.All(value => !string.IsNullOrWhiteSpace(value)) && _customer.LicenseExpiresOn >= BusinessCalendar.Today && _documents.Any(d => d.Kind == CustomerDocumentKind.LicenseFront);
+    private string RentalReturnUrl => CustomerAdminText.SafeRentalReturnUrl(ReturnUrl ?? "/admin/contrataciones/nueva" + (Reservation.HasValue ? $"?reservation={Reservation.Value.ToString(CultureInfo.InvariantCulture)}" : ""), _customer?.Id) ?? CustomerAdminText.ListUrl();
+    protected override Task OnParametersSetAsync() => LoadAsync();
+    private async Task LoadAsync()
+    {
+        _loadError = null; _notFound = false; _customer = null; _dirty = false; _sourceNumber = null; _rentals = []; _documents = [];
+        try
+        {
+            if (Id.HasValue)
+            {
+                var detail = await CustomersService.GetCustomerAsync(Id.Value);
+                _customer = detail?.Customer; _rentals = detail?.Rentals ?? []; _notFound = detail is null;
+            }
+            else
+            {
+                _customer = new LRentACar.Core.CustomerEditor();
+                if (Reservation is > 0 && await ReservationsService.GetReservationAsync(Reservation.Value) is { } source)
+                {
+                    _sourceNumber = source.ReservationNumber;
+                    _customer.FirstName = source.Customer.FirstName; _customer.LastName = source.Customer.LastName;
+                    _customer.Email = source.Customer.Email; _customer.MobilePhone = source.Customer.MobilePhone;
+                    _customer.Address = source.Customer.Address; _customer.City = source.Customer.City;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError("Customer file could not be loaded ({ExceptionType}).", ex.GetType().Name);
+            _loadError = CustomerAdminText.Get("LoadDetailError");
+        }
+    }
+    private async Task SaveAsync()
+    {
+        if (_busy || _customer is null) return;
+        _busy = true;
+        try
+        {
+            var id = await CustomersService.SaveCustomerAsync(_customer);
+            _changesGuard?.Reset(); _dirty = false;
+            Feedback(CustomerAdminText.Get("Saved"));
+            if (!Id.HasValue) Navigation.NavigateTo(CustomerAdminText.EditorUrl(id, Reservation, ReturnUrl));
+        }
+        catch (CatalogValidationException ex) { Feedback(ex.Message, true); }
+        catch (Exception ex)
+        {
+            Logger.LogError("Customer save failed ({ExceptionType}).", ex.GetType().Name);
+            Feedback(CustomerAdminText.Get("SaveError"), true);
+        }
+        finally { _busy = false; }
+    }
+    private void InvalidSubmit(EditContext _) { Feedback(CustomerAdminText.Get("InvalidForm"), true); _validationFocus?.Request(); }
+    private void Feedback(string message, bool error = false) { _message = message; _messageError = error; _revision++; }
+    private void DocumentsChanged(IReadOnlyList<CustomerDocumentInfo> documents) => _documents = documents;
+    private static string RentalUrl(Guid id) => $"/admin/contrataciones/{id:D}?lang={CustomerAdminText.Language}";
+}

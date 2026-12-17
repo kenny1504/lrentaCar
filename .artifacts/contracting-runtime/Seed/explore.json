@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "places": [
+    {
+      "id": "da6a8a27-58be-5449-b682-2ddf33f10b01",
+      "slug": "puerto-salvador-allende",
+      "titleEs": "Puerto Salvador Allende y malecón",
+      "titleEn": "Puerto Salvador Allende and waterfront",
+      "location": "Managua",
+      "locationEn": "Managua",
+      "summaryEs": "Un paseo junto al Xolotlán para descubrir el paisaje de la capital, su gastronomía y los colores del atardecer.",
+      "summaryEn": "Walk beside Lake Xolotlán to discover the capital's lakeside scenery, local food and sunset colours.",
+      "bodyEs": "El Puerto Salvador Allende permite acercarse al paisaje que da identidad a Managua: el lago Xolotlán y su amplio horizonte. El recorrido por el malecón reúne espacios para caminar, detenerse a mirar el agua y compartir una salida junto al lago. Es una manera de conocer otra cara de la capital, con el paisaje abierto como protagonista.\n\nReserva un momento para recorrer el paseo a tu ritmo, fotografiar la costa y probar la oferta gastronómica del sector. Si deseas salir al agua, consulta directamente con los operadores qué recorridos en embarcación están disponibles; el clima y la programación determinan cada salida. El final de la tarde ofrece una luz distinta para observar el horizonte.\n\nPuedes combinar esta visita con un recorrido por el centro histórico de Managua. Lleva agua y protección solar para la caminata y confirma los accesos antes de organizar el día. Las fotografías muestran distintos momentos del lugar y sirven para conocer su entorno; no representan una programación actual de actividades.",
+      "bodyEn": "Puerto Salvador Allende brings you close to a landscape central to Managua's identity: Lake Xolotlán and its broad horizon. The waterfront offers places to walk, pause by the water and spend time beside the lake. It is an opportunity to experience another side of the capital, with open scenery at the heart of the visit.\n\nAllow time to explore the promenade, photograph the shoreline and try the area's food options. If you would like to head onto the lake, ask operators which boat trips are available; departures depend on weather and their schedule. Late afternoon brings changing light across the horizon.\n\nCombine this stop with a walk around Managua's historic centre. Bring drinking water and sun protection, and confirm access before planning your day. The photographs record different moments at the destination and introduce its surroundings; they do not describe a current activity schedule.",
+      "activitiesEs": "Caminar por el malecón y observar el lago\nFotografiar el paisaje al atardecer\nProbar la gastronomía del sector\nConsultar paseos en embarcación con operadores locales",
+      "activitiesEn": "Walk along the waterfront and enjoy the lake\nPhotograph the landscape at sunset\nTry food from the surrounding area\nAsk local operators about available boat trips",
+      "displayOrder": 1,
+      "contentSourceUrl": "https://www.mapanicaragua.com/naturaleza-de-managua/",
+      "photos": [
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000003",
+          "url": "https://images.unsplash.com/photo-1674844475613-bcd9c1996124?w=2400&h=1500&fit=crop&crop=entropy&q=90&fm=jpg",
+          "altEs": "Malecón de Managua y lago Xolotlán al atardecer",
+          "altEn": "Managua waterfront and Lake Xolotlán at sunset",
+          "attribution": "Kohi · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/nfV0vWB61WY",
+          "license": "Unsplash License"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000001",
+          "url": "https://images.unsplash.com/photo-1674844476943-764c1590317e?w=2400&h=1500&fit=crop&crop=entropy&q=90&fm=jpg",
+          "altEs": "Embarcación y visitantes junto al puerto en Managua",
+          "altEn": "Boat and visitors beside the harbour in Managua",
+          "attribution": "Kohi · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/m8BTHVTr-Xs",
+          "license": "Unsplash License"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000002",
+          "url": "https://images.unsplash.com/photo-1674844481082-777a0385b2a5?w=2400&h=1500&fit=crop&crop=entropy&q=90&fm=jpg",
+          "altEs": "Detalle de un carrusel en el paseo de Managua",
+          "altEn": "Carousel detail along the Managua promenade",
+          "attribution": "Kohi · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/swDoKfnfDQs",
+          "license": "Unsplash License"
+        }
+      ]
+    },
+    {
+      "id": "da6a8a27-58be-5449-b682-2ddf33f10b02",
+      "slug": "loma-de-tiscapa",
+      "titleEs": "Loma y laguna de Tiscapa",
+      "titleEn": "Tiscapa hill and crater lake",
+      "location": "Managua",
+      "locationEn": "Managua",
+      "summaryEs": "Un mirador para reconocer Managua desde las alturas, junto a una laguna volcánica y un espacio de memoria histórica.",
+      "summaryEn": "Discover Managua from above, beside a volcanic crater lake and a place of historical memory.",
+      "bodyEs": "Tiscapa reúne naturaleza e historia dentro de Managua. La laguna ocupa una depresión de origen volcánico y la loma ofrece una perspectiva elevada de la ciudad. Desde sus espacios de observación se entiende mejor la relación entre el relieve, el lago Xolotlán y los barrios que componen la capital.\n\nLa silueta de Augusto C. Sandino es una de las referencias del parque histórico. Dedica tiempo a recorrer los puntos habilitados y leer la información del lugar: la visita puede ser tanto una pausa para disfrutar del paisaje como una oportunidad para acercarse a la memoria de Nicaragua. La vegetación de la cuenca añade un contraste verde al entorno urbano.\n\nPara las fotografías, busca encuadres de la laguna y del horizonte sin salir de las áreas permitidas. Usa calzado cómodo, lleva agua y verifica qué senderos están abiertos antes de caminar. El acceso a un mirador no implica autorización para bajar hasta la laguna ni para realizar actividades acuáticas.",
+      "bodyEn": "Tiscapa brings nature and history together within Managua. Its lake fills a volcanic depression, while the hill offers an elevated view of the city. The viewpoints help explain how the surrounding terrain, Lake Xolotlán and the capital's neighbourhoods fit together.\n\nThe silhouette of Augusto C. Sandino is a landmark of the historic park. Take time to explore the areas open to visitors and read the information on site: the visit offers both a pause to enjoy the scenery and an introduction to Nicaragua's historical memory. Vegetation around the crater adds a green contrast to the urban setting.\n\nFor photographs, look for views of the lake and skyline while staying within permitted areas. Wear comfortable shoes, bring water and check which paths are open before walking. Access to a viewpoint does not automatically allow a descent to the crater lake or any water activities.",
+      "activitiesEs": "Contemplar Managua desde los miradores\nFotografiar la laguna volcánica\nConocer el parque histórico y la silueta de Sandino\nRecorrer únicamente los senderos habilitados",
+      "activitiesEn": "See Managua from the viewpoints\nPhotograph the volcanic crater lake\nDiscover the historic park and Sandino silhouette\nWalk only on paths open to visitors",
+      "displayOrder": 2,
+      "contentSourceUrl": "https://www.mapanicaragua.com/reserva-natural-laguna-de-tiscapa/",
+      "photos": [
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000005",
+          "url": "https://www.flickr.com/photo_download.gne?id=53760026591&secret=dfa76d3377&size=3k&source=photoPageEngagement",
+          "altEs": "Panorámica de Managua y el lago Xolotlán desde el mirador de la Loma de Tiscapa",
+          "altEn": "Panoramic view of Managua and Lake Xolotlán from the Loma de Tiscapa viewpoint",
+          "attribution": "dave massie · CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/davemassie/53760026591/",
+          "license": "CC BY 2.0"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000004",
+          "url": "https://www.flickr.com/photo_download.gne?id=53760363689&secret=2a69fa5f6e&size=3k&source=photoPageEngagement",
+          "altEs": "Silueta de Sandino y explanada de la Loma de Tiscapa bajo un cielo azul",
+          "altEn": "Sandino silhouette and the Loma de Tiscapa esplanade beneath a blue sky",
+          "attribution": "dave massie · CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/davemassie/53760363689/",
+          "license": "CC BY 2.0"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000006",
+          "url": "https://www.flickr.com/photo_download.gne?id=53760361669&secret=20b52434a5&size=3k&source=photoPageEngagement",
+          "altEs": "Arbolado urbano, avenida Bolívar y costa del Xolotlán vistos desde la Loma de Tiscapa",
+          "altEn": "Urban greenery, Bolívar Avenue and the shore of Lake Xolotlán seen from Loma de Tiscapa",
+          "attribution": "dave massie · CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/",
+          "sourceUrl": "https://www.flickr.com/photos/davemassie/53760361669/",
+          "license": "CC BY 2.0"
+        }
+      ]
+    },
+    {
+      "id": "da6a8a27-58be-5449-b682-2ddf33f10b03",
+      "slug": "centro-historico-managua",
+      "titleEs": "Centro histórico de Managua",
+      "titleEn": "Managua's historic centre",
+      "location": "Managua",
+      "locationEn": "Managua",
+      "summaryEs": "Plazas, la Antigua Catedral y el Palacio Nacional invitan a conocer la arquitectura y la memoria de la capital.",
+      "summaryEn": "Squares, the Old Cathedral and the National Palace introduce the capital's architecture and historical memory.",
+      "bodyEs": "El centro histórico de Managua es un buen punto de partida para reconocer los edificios que forman parte de la memoria de la ciudad. La Plaza de la Revolución reúne vistas de la Antigua Catedral y del Palacio Nacional de la Cultura, dos referencias que permiten apreciar estilos y etapas distintas de la capital.\n\nOrganiza una caminata para observar las fachadas y detenerte en los espacios públicos. El Museo Nacional de Nicaragua ofrece un acercamiento a piezas arqueológicas e históricas; confirma previamente la apertura y las salas disponibles. La Antigua Catedral se aprecia desde el exterior: no asumas que su interior está habilitado para visitantes.\n\nLa visita puede continuar hacia el entorno del Teatro Nacional Rubén Darío o hacia el lago, según el tiempo disponible. Para conocer una exposición o asistir a un espectáculo, revisa la programación directamente con el recinto. Llevar agua, protegerse del sol y alternar caminatas con descansos permite recorrer el sector con mayor comodidad.",
+      "bodyEn": "Managua's historic centre is a useful starting point for discovering buildings that hold the city's memory. Plaza de la Revolución brings together views of the Old Cathedral and the National Palace of Culture, two landmarks that reveal different architectural styles and periods in the capital's history.\n\nPlan a walk to observe the façades and pause in the public spaces. Nicaragua's National Museum introduces archaeological and historical objects; check opening arrangements and available galleries beforehand. View the Old Cathedral from outside rather than assuming its interior is open to visitors.\n\nContinue towards the surroundings of the Rubén Darío National Theatre or the lake, depending on your available time. For an exhibition or performance, check the venue's programme directly. Drinking water, sun protection and breaks between walks make the area more comfortable to explore.",
+      "activitiesEs": "Recorrer la Plaza de la Revolución\nFotografiar la Antigua Catedral desde el exterior\nConsultar las salas abiertas del Museo Nacional\nRevisar la programación del Teatro Nacional Rubén Darío",
+      "activitiesEn": "Walk around Plaza de la Revolución\nPhotograph the Old Cathedral from outside\nCheck which National Museum galleries are open\nExplore the Rubén Darío National Theatre programme",
+      "displayOrder": 3,
+      "contentSourceUrl": "https://www.mapanicaragua.com/atractivos-turisticos-de-managua/",
+      "photos": [
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000007",
+          "url": "https://images.unsplash.com/photo-1674844477048-9c1be509eeac?w=2400&h=1500&fit=crop&crop=entropy&q=90&fm=jpg",
+          "altEs": "Palacio Nacional de la Cultura y su explanada en Managua",
+          "altEn": "National Palace of Culture and its plaza in Managua",
+          "attribution": "Kohi · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/EOgOeFCcpAU",
+          "license": "Unsplash License"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000008",
+          "url": "https://images.unsplash.com/photo-1674844477418-d1f44bbe4709?w=2400&h=1500&fit=crop&crop=entropy&q=90&fm=jpg",
+          "altEs": "Antigua Catedral de Managua y decoración de su plaza",
+          "altEn": "Old Cathedral of Managua and decorations in its plaza",
+          "attribution": "Kohi · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/2Z-ceSPCZ28",
+          "license": "Unsplash License"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000009",
+          "url": "https://images.unsplash.com/photo-1674844475564-8f6060357955?w=2400&h=1500&fit=crop&crop=entropy&q=90&fm=jpg",
+          "altEs": "Escultura de aves junto al centro histórico de Managua",
+          "altEn": "Bird sculpture beside the historic centre of Managua",
+          "attribution": "Kohi · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/YEZDBFCtM7g",
+          "license": "Unsplash License"
+        }
+      ]
+    },
+    {
+      "id": "da6a8a27-58be-5449-b682-2ddf33f10b04",
+      "slug": "granada-ciudad-colonial",
+      "titleEs": "Granada y su centro histórico",
+      "titleEn": "Granada and its historic centre",
+      "location": "Granada",
+      "locationEn": "Granada",
+      "summaryEs": "Calles de color, iglesias y patios tradicionales para recorrer una de las ciudades patrimoniales más conocidas de Nicaragua.",
+      "summaryEn": "Colourful streets, churches and traditional courtyards in one of Nicaragua's best-known heritage cities.",
+      "bodyEs": "Granada invita a descubrir la ciudad caminando. Alrededor del Parque Colón se encuentran la catedral y edificios que muestran su riqueza arquitectónica; hacia las calles vecinas aparecen portales, fachadas de color y patios que forman parte de la identidad granadina. La ciudad se fundó en 1524 y conserva un centro histórico que merece una visita pausada.\n\nPuedes comenzar por la plaza y continuar por La Calzada, deteniéndote para observar detalles de las casas y probar la gastronomía local. El conjunto de San Francisco aporta otra perspectiva cultural mediante sus espacios de museo. Consulta los horarios antes de entrar a iglesias, exposiciones o miradores, pues cada recinto organiza su acceso.\n\nSi deseas una vista elevada, pregunta por la visita a la torre de La Merced. Después, el entorno del lago Cocibolca permite cambiar la arquitectura por el paisaje lacustre. Elige un recorrido acorde al calor y a tu tiempo; una parada para descansar también es una oportunidad para observar la vida cotidiana de Granada.",
+      "bodyEn": "Granada rewards exploration on foot. Around Parque Colón, the cathedral and neighbouring buildings reveal the city's architectural character; nearby streets introduce arcades, colourful façades and courtyards central to Granada's identity. Founded in 1524, the city preserves a historic centre best discovered at an unhurried pace.\n\nStart at the square and continue along La Calzada, pausing to notice details on the houses and try local food. The San Francisco complex offers another cultural perspective through its museum spaces. Check opening arrangements before entering churches, exhibitions or viewpoints, as each venue manages its own access.\n\nFor an elevated view, ask about visiting the tower of La Merced. Afterwards, the surroundings of Lake Cocibolca offer a change from architecture to lakeside scenery. Choose a route that suits the heat and your available time; a break also provides an opportunity to watch everyday life in Granada.",
+      "activitiesEs": "Caminar por el Parque Colón y La Calzada\nDescubrir fachadas y patios tradicionales\nVisitar los museos del conjunto de San Francisco\nConsultar el acceso a la torre de La Merced",
+      "activitiesEn": "Walk through Parque Colón and La Calzada\nDiscover traditional façades and courtyards\nVisit museums in the San Francisco complex\nAsk about access to La Merced's tower",
+      "displayOrder": 4,
+      "contentSourceUrl": "https://www.mapanicaragua.com/municipio-de-granada/",
+      "photos": [
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000010",
+          "url": "https://images.pexels.com/photos/17782938/pexels-photo-17782938.jpeg?fm=jpg&cs=srgb&w=2400&h=1500&fit=crop",
+          "altEs": "Catedral de Granada: fachada amarilla, columnas y palomas bajo el cielo azul",
+          "altEn": "Granada Cathedral: yellow facade, columns and pigeons against the blue sky",
+          "attribution": "Manuel Guillén Vega · Pexels License · https://www.pexels.com/license/",
+          "sourceUrl": "https://www.pexels.com/photo/cathedral-in-granada-nicaragua-17782938/",
+          "license": "Pexels License"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000011",
+          "url": "https://images.unsplash.com/photo-1655346934940-b39b2924091f?w=2400&q=90&fm=jpg&fit=max",
+          "altEs": "Fachada amarilla y blanca de la Catedral de Granada iluminada por el sol.",
+          "altEn": "The sunlit yellow and white façade of Granada Cathedral.",
+          "attribution": "Sara Obando · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/gYSHbklASZQ",
+          "license": "Unsplash License"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000012",
+          "url": "https://images.unsplash.com/photo-1710172908681-bd2e80d776c0?w=2400&q=90&fm=jpg&fit=max",
+          "altEs": "Iglesia de Guadalupe y palmeras al final de la calle La Calzada, Granada.",
+          "altEn": "Guadalupe Church and palm trees at the end of La Calzada street, Granada.",
+          "attribution": "Mario von Rotz · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/Ut7N8FLg2sY",
+          "license": "Unsplash License"
+        }
+      ]
+    },
+    {
+      "id": "da6a8a27-58be-5449-b682-2ddf33f10b05",
+      "slug": "isletas-de-granada",
+      "titleEs": "Isletas de Granada",
+      "titleEn": "Granada's islets",
+      "location": "Granada",
+      "locationEn": "Granada",
+      "summaryEs": "Una salida al Cocibolca entre pequeñas islas, vegetación tropical y paisajes que cambian a cada tramo del recorrido.",
+      "summaryEn": "Explore Lake Cocibolca among small islands, tropical vegetation and scenery that changes along the route.",
+      "bodyEs": "Las isletas ofrecen una forma distinta de conocer Granada: desde el agua. Este conjunto de pequeñas islas de origen volcánico se encuentra en el lago Cocibolca, cerca de la ciudad, y combina vegetación, viviendas y paisajes lacustres. La escala de cada isla invita a observar los detalles que pasan inadvertidos desde la costa.\n\nUn paseo en lancha con un operador local permite recorrer los canales y conocer el entorno de las comunidades que viven del lago. Pregunta por una ruta que incluya observación de aves y explicaciones del paisaje, manteniendo distancia de la fauna. Algunos recorridos pueden acercarse a la isla del Castillo y su fortaleza San Pablo; confirma las paradas antes de contratar.\n\nAcuerda el punto de salida, la duración y los servicios incluidos directamente con el prestador. Usa chaleco salvavidas y sigue sus indicaciones, ya que el viento puede cambiar las condiciones del lago. Combinar el paseo con el centro histórico permite disfrutar dos ambientes de Granada sin convertir la visita en una carrera.",
+      "bodyEn": "The islets offer a different way to discover Granada: from the water. This group of small volcanic islands lies in Lake Cocibolca near the city, bringing together vegetation, homes and lakeside landscapes. Their intimate scale encourages attention to details that are difficult to notice from the shore.\n\nA boat trip with a local operator introduces the channels and the surroundings of communities connected to the lake. Ask for a route with birdwatching and explanations of the landscape while keeping a respectful distance from wildlife. Some routes may approach Isla del Castillo and its San Pablo fortress; confirm stops before booking.\n\nAgree on the departure point, duration and included services directly with the provider. Wear a life jacket and follow instructions, as wind can change conditions on the lake. Combine the trip with Granada's historic centre to experience two sides of the destination without rushing.",
+      "activitiesEs": "Recorrer los canales en lancha con operador local\nObservar aves sin acercarse a la fauna\nFotografiar las islas y el paisaje del Cocibolca\nConsultar recorridos hacia la fortaleza San Pablo",
+      "activitiesEn": "Explore the channels by boat with a local operator\nWatch birds while respecting wildlife\nPhotograph the islands and Lake Cocibolca\nAsk about routes towards San Pablo fortress",
+      "displayOrder": 5,
+      "contentSourceUrl": "https://www.mapanicaragua.com/naturaleza-de-granada/",
+      "photos": [
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000014",
+          "url": "https://images.unsplash.com/photo-1624256852056-f48987387a3c?w=2400&h=1500&fit=crop&crop=entropy&q=90&fm=jpg",
+          "altEs": "Lanchas entre las isletas de Granada, vegetación y el volcán Mombacho al fondo.",
+          "altEn": "Boats among the Granada Islets, green vegetation and Mombacho Volcano in the background.",
+          "attribution": "Marwan Abdalah · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/L_0CcU5Bh5M",
+          "license": "Unsplash License"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000013",
+          "url": "https://images.pexels.com/photos/33282583/pexels-photo-33282583.jpeg?cs=srgb&dl=pexels-alvisonhunter-33282583.jpg&fm=jpg&w=2400&fit=max",
+          "altEs": "Vista elevada de las isletas de Granada sobre el lago Cocibolca.",
+          "altEn": "Elevated view of the Granada Islets on Lake Cocibolca.",
+          "attribution": "Alvison Hunter · Pexels License · https://www.pexels.com/license/",
+          "sourceUrl": "https://www.pexels.com/photo/scenic-view-of-islets-on-lake-nicaragua-33282583/",
+          "license": "Pexels License"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000015",
+          "url": "https://images.unsplash.com/photo-1665518830618-7920cb6d68d3?w=2400&q=90&fm=jpg&fit=max",
+          "altEs": "Botes junto a las orillas arboladas de las isletas de Granada.",
+          "altEn": "Boats beside the wooded shores of the Granada Islets.",
+          "attribution": "Alvison Lucas Hunter Arnuero · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/KPQAo9W7hME",
+          "license": "Unsplash License"
+        }
+      ]
+    },
+    {
+      "id": "da6a8a27-58be-5449-b682-2ddf33f10b06",
+      "slug": "catedral-de-leon",
+      "titleEs": "Catedral de León y su entorno",
+      "titleEn": "León Cathedral and its surroundings",
+      "location": "León",
+      "locationEn": "León",
+      "summaryEs": "Arquitectura, luz y patrimonio en el corazón de León, alrededor de una catedral inscrita por la UNESCO.",
+      "summaryEn": "Architecture, light and heritage in central León, around its UNESCO-listed cathedral.",
+      "bodyEs": "La Catedral de León es una referencia del patrimonio nicaragüense y forma parte de la Lista del Patrimonio Mundial desde 2011. Su construcción comenzó en el siglo XVIII y reúne rasgos barrocos y neoclásicos. Observarla desde la plaza permite apreciar cómo el edificio se integra con los espacios de encuentro de la ciudad.\n\nDedica tiempo a recorrer su entorno y, cuando el templo esté abierto a visitas, a observar la luz natural y las obras de su interior con respeto por el uso religioso. La visita a las cubiertas, si está habilitada, ofrece otra lectura de la arquitectura y del paisaje urbano; consulta previamente las condiciones de acceso y las indicaciones del personal.\n\nCompleta el recorrido con una caminata por las calles cercanas y una pausa para probar la gastronomía local. El calor puede ser intenso en los espacios abiertos: lleva agua y protección solar. La experiencia se disfruta mejor alternando los detalles del edificio con la vida cotidiana que sucede alrededor de la plaza.",
+      "bodyEn": "León Cathedral is a landmark of Nicaraguan heritage and has belonged to the World Heritage List since 2011. Construction began in the eighteenth century, combining Baroque and Neoclassical features. From the square, notice how the building relates to the city's public meeting spaces.\n\nTake time to explore its surroundings and, when the church is open to visitors, observe the natural light and interior artworks while respecting religious activities. A visit to the roof, when available, offers another perspective on the architecture and urban landscape; check access conditions and follow staff instructions beforehand.\n\nComplete the route with a walk along neighbouring streets and a break to try local food. Open areas can be hot, so bring water and sun protection. The experience is best enjoyed by balancing attention to the building's details with the everyday life unfolding around the square.",
+      "activitiesEs": "Observar la arquitectura desde la plaza\nConocer el interior durante el horario permitido\nConsultar la visita a las cubiertas de la catedral\nRecorrer las calles del centro de León",
+      "activitiesEn": "Observe the architecture from the square\nDiscover the interior during visiting hours\nAsk about access to the cathedral roof\nExplore the streets of central León",
+      "displayOrder": 6,
+      "contentSourceUrl": "https://whc.unesco.org/en/list/1236/",
+      "photos": [
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000016",
+          "url": "https://images.unsplash.com/photo-1727841189728-361804225af2?w=2400&h=1500&fit=crop&crop=entropy&q=90&fm=jpg",
+          "altEs": "Relieves blancos, columnas y palomas en la fachada de la Catedral de León.",
+          "altEn": "White reliefs, columns and pigeons on the façade of León Cathedral.",
+          "attribution": "Silvia Munoz · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/XApwBc7ww54",
+          "license": "Unsplash License"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000017",
+          "url": "https://images.unsplash.com/photo-1684861746842-7115e4530437?w=2400&q=90&fm=jpg&fit=max",
+          "altEs": "Vista desde la azotea de la Catedral de León hacia los tejados y la iglesia El Calvario.",
+          "altEn": "View from the roof of León Cathedral towards the rooftops and El Calvario Church.",
+          "attribution": "Austin Curtis · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/kYXyvWGv9Z0",
+          "license": "Unsplash License"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000018",
+          "url": "https://images.unsplash.com/photo-1705460928336-9b97ca91eb2e?w=2400&q=90&fm=jpg&fit=max",
+          "altEs": "Fachada amarilla de la iglesia La Recolección, en el centro histórico de León.",
+          "altEn": "Yellow façade of La Recolección Church in the historic centre of León.",
+          "attribution": "Silvia Munoz · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/TIshyYSxkXs",
+          "license": "Unsplash License"
+        }
+      ]
+    },
+    {
+      "id": "da6a8a27-58be-5449-b682-2ddf33f10b07",
+      "slug": "isla-de-ometepe",
+      "titleEs": "Isla de Ometepe",
+      "titleEn": "Ometepe Island",
+      "location": "Rivas",
+      "locationEn": "Rivas",
+      "summaryEs": "Volcanes, playas de lago y memoria prehispánica en una isla que invita a viajar con tiempo y curiosidad.",
+      "summaryEn": "Volcanoes, lakeside beaches and pre-Hispanic heritage on an island best explored with time and curiosity.",
+      "bodyEs": "Ometepe emerge en el lago Cocibolca con las siluetas de los volcanes Concepción y Maderas. Su paisaje combina comunidades rurales, cultivos, playas de lago y zonas boscosas; recorrer la isla permite pasar de un ambiente a otro sin perder la presencia de los volcanes en el horizonte.\n\nMoyogalpa es una de sus puertas de entrada y un punto para organizar visitas. Puedes conocer la costa de Santo Domingo, buscar petroglifos en sitios habilitados o acercarte a reservas y proyectos comunitarios. En el sector de Altagracia también se ofrecen recorridos de naturaleza y experiencias alrededor de los humedales; consulta rutas y acompañamiento local.\n\nPlanifica el transporte lacustre con anticipación, especialmente si deseas trasladar un vehículo, y deja margen para cambios de tiempo. El senderismo en los volcanes exige preparación y guía según el recorrido; no equivale a un paseo urbano. Escoger unas pocas paradas permite disfrutar de la vida isleña, conversar con prestadores locales y observar el paisaje sin prisas.",
+      "bodyEn": "Ometepe rises from Lake Cocibolca beneath the outlines of Concepción and Maderas volcanoes. Rural communities, fields, lakeside beaches and wooded areas shape its scenery; travelling around the island reveals changing environments while the volcanoes remain a constant presence on the horizon.\n\nMoyogalpa is one of the gateways and a practical place to organise visits. Discover Santo Domingo's shoreline, look for petroglyphs at visitor sites or explore reserves and community projects. The Altagracia area also offers nature experiences around the wetlands; ask about routes and local guidance.\n\nPlan lake transport in advance, particularly when taking a vehicle, and allow time for weather changes. Volcano hikes require preparation and guidance appropriate to the route; they are different from an urban stroll. Choosing a few stops leaves time to enjoy island life, speak with local providers and observe the landscape without rushing.",
+      "activitiesEs": "Conocer las playas del lago en Santo Domingo\nObservar petroglifos en sitios autorizados\nExplorar rutas de naturaleza con guías locales\nVisitar iniciativas de turismo comunitario",
+      "activitiesEn": "Discover the lakeside beaches at Santo Domingo\nSee petroglyphs at authorised visitor sites\nExplore nature routes with local guides\nVisit community tourism initiatives",
+      "displayOrder": 7,
+      "contentSourceUrl": "https://www.mapanicaragua.com/municipio-de-altagracia/",
+      "photos": [
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000019",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Concepci%C3%B3n_%28volcano%29._Conceptcion._Ometepe_Island%2C_Nicaragua_03.jpg/3840px-Concepci%C3%B3n_%28volcano%29._Conceptcion._Ometepe_Island%2C_Nicaragua_03.jpg",
+          "altEs": "Volcán Concepción desde las aguas del Cocibolca, Ometepe",
+          "altEn": "Concepción volcano from Lake Cocibolca, Ometepe",
+          "attribution": "Ridiculopathy · CC0 · https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Concepci%C3%B3n_(volcano)._Conceptcion._Ometepe_Island,_Nicaragua_03.jpg",
+          "license": "CC0"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000020",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Concepci%C3%B3n_%28volcano%29._Conceptcion._Ometepe_Island%2C_Nicaragua_06.jpg/3840px-Concepci%C3%B3n_%28volcano%29._Conceptcion._Ometepe_Island%2C_Nicaragua_06.jpg",
+          "altEs": "Senderistas en las laderas verdes del volcán Concepción en Ometepe",
+          "altEn": "Hikers on the green slopes of Concepción volcano on Ometepe",
+          "attribution": "Ridiculopathy · CC0 · https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Concepci%C3%B3n_(volcano)._Conceptcion._Ometepe_Island,_Nicaragua_06.jpg",
+          "license": "CC0"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000021",
+          "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Concepci%C3%B3n_%28volcano%29._Conceptcion._Ometepe_Island%2C_Nicaragua_07.jpg/3840px-Concepci%C3%B3n_%28volcano%29._Conceptcion._Ometepe_Island%2C_Nicaragua_07.jpg",
+          "altEs": "Cresta del volcán Concepción con campos de Ometepe al fondo",
+          "altEn": "Concepción volcano ridge with Ometepe fields in the distance",
+          "attribution": "Ridiculopathy · CC0 · https://creativecommons.org/publicdomain/zero/1.0/",
+          "sourceUrl": "https://commons.wikimedia.org/wiki/File:Concepci%C3%B3n_(volcano)._Conceptcion._Ometepe_Island,_Nicaragua_07.jpg",
+          "license": "CC0"
+        }
+      ]
+    },
+    {
+      "id": "da6a8a27-58be-5449-b682-2ddf33f10b08",
+      "slug": "laguna-de-apoyo",
+      "titleEs": "Laguna de Apoyo",
+      "titleEn": "Laguna de Apoyo",
+      "location": "Masaya y Granada",
+      "locationEn": "Masaya and Granada",
+      "summaryEs": "Una laguna de origen volcánico rodeada de laderas verdes, ideal para alternar paisaje, descanso y actividades en el agua.",
+      "summaryEn": "A volcanic crater lake framed by green slopes, combining scenery, relaxation and activities on the water.",
+      "bodyEs": "La laguna de Apoyo ocupa un cráter entre los departamentos de Masaya y Granada. Las laderas que rodean el agua crean un paisaje distinto al de las ciudades vecinas, con vegetación y puntos de observación que permiten apreciar la forma de la cuenca. Es un destino para detenerse y disfrutar el entorno natural.\n\nPuedes elegir una visita panorámica o bajar a un establecimiento con acceso autorizado a la orilla. La natación y el kayak son actividades ofrecidas en la zona, siempre sujetas a las condiciones del momento, al equipo disponible y a tu experiencia. Para caminar en las laderas, consulta senderos abiertos y acompañamiento local.\n\nOrganiza el día sin asumir que todos los miradores permiten llegar directamente al agua. Confirma accesos, servicios y condiciones antes de salir; lleva tus residuos de vuelta y evita molestar a la fauna. Alternar una actividad con tiempo para observar las distintas tonalidades de la laguna permite disfrutar el lugar con una visita más pausada.",
+      "bodyEn": "Laguna de Apoyo fills a crater between the departments of Masaya and Granada. The slopes surrounding the water create scenery different from the neighbouring cities, with vegetation and viewpoints that reveal the shape of the basin. It is a destination for slowing down and enjoying a natural setting.\n\nChoose a panoramic visit or descend to an establishment with authorised shore access. Swimming and kayaking are offered in the area, depending on current conditions, available equipment and your experience. For walks on the slopes, ask about open paths and local guidance.\n\nPlan your day without assuming every viewpoint provides a direct route to the water. Confirm access, services and conditions before travelling; take your rubbish away and avoid disturbing wildlife. Balance an activity with time to notice the changing colours of the crater lake for a more relaxed visit.",
+      "activitiesEs": "Contemplar la cuenca desde miradores habilitados\nConsultar alquiler de kayak con equipo adecuado\nNadar únicamente en condiciones apropiadas\nRecorrer senderos autorizados y observar naturaleza",
+      "activitiesEn": "See the crater basin from open viewpoints\nAsk about kayak hire with suitable equipment\nSwim only when conditions are appropriate\nWalk permitted trails and observe nature",
+      "displayOrder": 8,
+      "contentSourceUrl": "https://www.mapanicaragua.com/reserva-natural-laguna-de-apoyo/",
+      "photos": [
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000022",
+          "url": "https://images.unsplash.com/photo-1687987572594-9a61a17d00bb?fm=jpg&q=90&w=2400&fit=max",
+          "altEs": "Panorámica de la laguna de Apoyo con sus laderas y el volcán Mombacho al fondo",
+          "altEn": "Panoramic view of Laguna de Apoyo, its wooded slopes and Mombacho volcano in the distance",
+          "attribution": "Axel Guevara · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/gP37pVvvQHM",
+          "license": "Unsplash License"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000023",
+          "url": "https://images.unsplash.com/photo-1685135971687-c16b284c1784?fm=jpg&q=92&w=2400&fit=max",
+          "altEs": "Camino hacia una palapa con la laguna de Apoyo al fondo",
+          "altEn": "Path to a thatched shelter with Laguna de Apoyo in the background",
+          "attribution": "Austin Curtis · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/a-pathway-leading-to-a-thatched-roof-hut-so0t06zOg6M",
+          "license": "Unsplash License"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000024",
+          "url": "https://images.pexels.com/photos/29028236/pexels-photo-29028236.jpeg?auto=compress&cs=tinysrgb&w=2400",
+          "altEs": "Puente colgante entre la vegetación de Catarina, en el entorno de la laguna de Apoyo",
+          "altEn": "Suspension bridge among the vegetation of Catarina, near Laguna de Apoyo",
+          "attribution": "Flavio Moya · Pexels License · https://www.pexels.com/license/",
+          "sourceUrl": "https://www.pexels.com/photo/rustic-suspension-bridge-in-tropical-forest-29028236/",
+          "license": "Pexels License"
+        }
+      ]
+    },
+    {
+      "id": "da6a8a27-58be-5449-b682-2ddf33f10b09",
+      "slug": "san-juan-del-sur",
+      "titleEs": "San Juan del Sur",
+      "titleEn": "San Juan del Sur",
+      "location": "Rivas",
+      "locationEn": "Rivas",
+      "summaryEs": "Una bahía del Pacífico para caminar frente al mar, conocer el ambiente costero y descubrir playas cercanas.",
+      "summaryEn": "A Pacific bay for seaside walks, coastal life and discovering nearby beaches.",
+      "bodyEs": "La bahía de San Juan del Sur dibuja una curva abierta hacia el Pacífico en el departamento de Rivas. La playa urbana, las embarcaciones y las calles del pueblo componen un paisaje ligado al mar. Caminar por el frente costero permite conocer el ambiente del destino sin necesidad de organizar una excursión larga.\n\nDedica una parte de la visita a probar la gastronomía local y observar cómo cambia la bahía hacia el atardecer. Para ampliar el recorrido, consulta las playas de los alrededores: Maderas es una referencia para el surf, con prestadores que ofrecen clases y alquiler de tablas. Elige la actividad y el punto de entrada según tu experiencia y el estado del mar.\n\nAntes de salir hacia otra playa, confirma la ruta y las condiciones del camino con un operador local; el acceso puede requerir un vehículo adecuado. La bahía urbana y las playas de surf ofrecen experiencias distintas. Deja tiempo para disfrutar el paisaje y regresar con luz si no conoces el trayecto.",
+      "bodyEn": "San Juan del Sur's bay curves towards the Pacific in the department of Rivas. Its town beach, boats and nearby streets create a landscape connected to the sea. Walking along the waterfront introduces the destination's coastal atmosphere without the need for a long excursion.\n\nSpend part of the visit trying local food and watching the bay change towards sunset. To extend the outing, ask about surrounding beaches: Maderas is known for surfing, with providers offering lessons and board hire. Choose an activity and entry point that match your experience and the state of the sea.\n\nBefore travelling to another beach, confirm the route and road conditions with a local operator; access may call for a suitable vehicle. The town's bay and nearby surf beaches offer different experiences. Allow time to enjoy the scenery and return in daylight when the route is unfamiliar.",
+      "activitiesEs": "Caminar por el frente costero de la bahía\nFotografiar el mar al atardecer\nProbar gastronomía de la zona\nConsultar clases de surf en playas cercanas",
+      "activitiesEn": "Walk along the bay's waterfront\nPhotograph the sea at sunset\nTry food from the area\nAsk about surfing lessons at nearby beaches",
+      "displayOrder": 9,
+      "contentSourceUrl": "https://www.mapanicaragua.com/sol-y-playa/",
+      "photos": [
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000025",
+          "url": "https://images.unsplash.com/photo-1682011321067-5259cef95882?fm=jpg&q=92&w=2400&fit=max",
+          "altEs": "Embarcación azul y blanca junto a las palmeras de San Juan del Sur",
+          "altEn": "Blue and white boat beside palm trees at San Juan del Sur",
+          "attribution": "John McFetridge · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/a-blue-and-white-boat-sitting-on-top-of-a-sandy-beach-_kwV6CwQkw0",
+          "license": "Unsplash License"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000026",
+          "url": "https://images.unsplash.com/photo-1648878077157-661c11bbe371?fm=jpg&q=92&w=2400&fit=max",
+          "altEs": "Bahía de San Juan del Sur bajo el cielo azul",
+          "altEn": "San Juan del Sur bay beneath a blue sky",
+          "attribution": "Leonel Ubeda · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/a-view-of-a-beach-with-a-mountain-in-the-background-v3zAaI-gL8Y",
+          "license": "Unsplash License"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000027",
+          "url": "https://images.unsplash.com/photo-1694406809705-728466e92bc0?fm=jpg&q=92&w=2400&fit=max",
+          "altEs": "Sombrillas frente al mar al atardecer en Playa Maderas, San Juan del Sur",
+          "altEn": "Beach umbrellas at sunset on Playa Maderas, San Juan del Sur",
+          "attribution": "Petrina Darrah · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/two-beach-chairs-with-umbrellas-on-a-beach-tGkoptuT5n8",
+          "license": "Unsplash License"
+        }
+      ]
+    },
+    {
+      "id": "da6a8a27-58be-5449-b682-2ddf33f10b10",
+      "slug": "parque-nacional-volcan-masaya",
+      "titleEs": "Parque Nacional Volcán Masaya",
+      "titleEn": "Masaya Volcano National Park",
+      "location": "Masaya",
+      "locationEn": "Masaya",
+      "summaryEs": "Paisajes volcánicos y bosque seco para acercarse a la geología de Nicaragua, siempre con el acceso autorizado del parque.",
+      "summaryEn": "Volcanic landscapes and dry forest introduce Nicaragua's geology, subject to the park's current access rules.",
+      "bodyEs": "El Parque Nacional Volcán Masaya muestra un paisaje marcado por cráteres, roca volcánica y bosque tropical seco. Conocer este entorno permite observar cómo la vegetación y la fauna se relacionan con un territorio de origen volcánico. Sus vistas son una oportunidad para comprender mejor la geología del Pacífico nicaragüense.\n\nEl recorrido debe ajustarse a las áreas que la administración mantenga habilitadas. Consulta si están disponibles los miradores, los senderos y el centro de interpretación, y sigue siempre las indicaciones del personal. La actividad volcánica y los gases pueden limitar la permanencia o modificar el acceso; ninguna fotografía garantiza que se verá lava durante una visita.\n\nAntes de organizar el viaje, confirma la apertura y las condiciones directamente con el parque. Lleva agua y calzado cerrado y evita salir de los caminos permitidos. Una visita responsable combina la observación del paisaje con la información del lugar, sin acercarse a bordes o sectores restringidos para conseguir una fotografía.",
+      "bodyEn": "Masaya Volcano National Park presents a landscape shaped by craters, volcanic rock and tropical dry forest. Exploring this environment reveals how plants and wildlife relate to volcanic terrain. Its views offer an introduction to the geology of Nicaragua's Pacific region.\n\nAdapt the visit to the areas currently open under park management. Ask whether viewpoints, trails and the interpretation centre are available, and follow staff instructions throughout. Volcanic activity and gases may limit visiting time or change access; no photograph guarantees that lava will be visible during a visit.\n\nBefore arranging the trip, confirm opening and conditions directly with the park. Bring water and closed shoes and stay on permitted routes. A responsible visit combines observation with the information provided on site, without approaching restricted areas or edges for a photograph.",
+      "activitiesEs": "Observar el paisaje desde miradores autorizados\nConocer la geología en espacios de interpretación abiertos\nConsultar senderos habilitados con el personal del parque\nFotografiar el entorno sin salir de las áreas permitidas",
+      "activitiesEn": "See the landscape from authorised viewpoints\nLearn about geology in open interpretation spaces\nAsk park staff which trails are available\nPhotograph the surroundings from permitted areas",
+      "displayOrder": 10,
+      "contentSourceUrl": "https://www.mapanicaragua.com/parque-nacional-volcan-masaya/",
+      "photos": [
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000028",
+          "url": "https://images.pexels.com/photos/16011054/pexels-photo-16011054.jpeg?auto=compress&cs=tinysrgb&w=2400",
+          "altEs": "Relieve volcánico del Parque Nacional Volcán Masaya bajo un cielo despejado",
+          "altEn": "Volcanic terrain in Masaya Volcano National Park beneath a clear sky",
+          "attribution": "MARIA TERESA ROJAS DAVILA · Pexels License · https://www.pexels.com/license/",
+          "sourceUrl": "https://www.pexels.com/photo/aerial-view-of-the-masaya-volcano-in-masaya-nicaragua-16011054/",
+          "license": "Pexels License"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000029",
+          "url": "https://images.pexels.com/photos/33298295/pexels-photo-33298295.jpeg?auto=compress&cs=tinysrgb&w=2400",
+          "altEs": "Paisaje de Masaya con laguna y relieve volcánico al fondo",
+          "altEn": "Masaya landscape with the lagoon and volcanic terrain in the distance",
+          "attribution": "Alvison Hunter · Pexels License · https://www.pexels.com/license/",
+          "sourceUrl": "https://www.pexels.com/photo/scenic-view-of-masaya-volcano-and-lagoon-33298295/",
+          "license": "Pexels License"
+        },
+        {
+          "id": "c7a0f168-dc1a-54fd-9182-000000000030",
+          "url": "https://images.unsplash.com/photo-1760726289561-f789c647bff4?fm=jpg&q=92&w=2400&fit=max",
+          "altEs": "Resplandor anaranjado del cráter del volcán Masaya durante la noche",
+          "altEn": "Orange glow inside Masaya Volcano crater at night",
+          "attribution": "Darya Luganskaya · Unsplash License · https://unsplash.com/license",
+          "sourceUrl": "https://unsplash.com/photos/volcanic-crater-glowing-with-fiery-lava-at-night-eREQuqbR5HQ",
+          "license": "Unsplash License"
+        }
+      ]
+    }
+  ]
+}

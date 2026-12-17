@@ -1,0 +1,2347 @@
+{
+  "projectUrl": "https://stitch.withgoogle.com/projects/10043224681305327462",
+  "projectId": "10043224681305327462",
+  "designSystem": "assets/5541116542023207994",
+  "status": "approved-palette-HTML-fidelity-EC-pagination-six-implemented-local-browser-QA-complete-no-deployment",
+  "title": "L Rent A Car · Modernización UI/UX · Propuesta",
+  "screens": [
+    {
+      "slug": "home-personality-yellow",
+      "name": "projects/10043224681305327462/screens/d75727a0c200459d82be14998d4ecb30",
+      "title": "L Rent A Car — Inicio y 13 años",
+      "deviceType": "DESKTOP",
+      "status": "implemented-locally-after-user-rejection-no-new-artistic-approval-claimed",
+      "html": "designs/home-personality-yellow.html",
+      "screenshot": "designs/home-personality-yellow.png",
+      "syncedWithStitch": false
+    },
+    {
+      "slug": "home-personality-mobile",
+      "name": "projects/10043224681305327462/screens/0aa1632713814e94b842cf8a265ca76b",
+      "title": "L Rent A Car — Inicio y 13 años móvil",
+      "deviceType": "MOBILE",
+      "status": "implemented-locally-after-user-rejection-no-new-artistic-approval-claimed",
+      "html": "designs/home-personality-mobile.html",
+      "screenshot": "designs/home-personality-mobile.png",
+      "syncedWithStitch": false
+    },
+    {
+      "slug": "home-reference-desktop",
+      "name": "projects/10043224681305327462/screens/17aab9c69e5a4881ae39032c67e6bab6",
+      "title": "L Rent A Car — Inicio según HTML adjunto",
+      "deviceType": "DESKTOP",
+      "status": "superseded-user-rejected-generic-composition",
+      "html": "designs/home-reference-stitch.html",
+      "screenshot": "designs/home-reference-stitch.png",
+      "syncedWithStitch": false
+    },
+    {
+      "slug": "home-reference-mobile",
+      "name": "projects/10043224681305327462/screens/338f3fdc4c244057b736db8fbbda6cb9",
+      "title": "L Rent A Car — Inicio según HTML adjunto móvil",
+      "deviceType": "MOBILE",
+      "status": "superseded-user-rejected-generic-composition",
+      "html": "designs/home-reference-mobile.html",
+      "screenshot": "designs/home-reference-mobile.png",
+      "syncedWithStitch": false
+    },
+    {
+      "slug": "home-desktop",
+      "name": "projects/10043224681305327462/screens/294223ed13f54cd1afc618de4b7a9372",
+      "title": "L Rent A Car — Inicio y Catálogo (Corregido)",
+      "deviceType": "DESKTOP",
+      "status": "superseded-initial-direction-rejected",
+      "html": "designs/home-desktop-review.html",
+      "screenshot": "designs/home-desktop-review.png",
+      "viewportScreenshot": "designs/home-desktop-viewport.jpg",
+      "syncedWithStitch": true
+    },
+    {
+      "slug": "admin-desktop",
+      "name": "projects/10043224681305327462/screens/c2d35818bfc74b3a919eaf8676637a50",
+      "title": "Vehículos — Administración de Flota | L Rent A Car",
+      "deviceType": "DESKTOP",
+      "status": "superseded-initial-direction-rejected",
+      "html": "designs/admin-desktop-review.html",
+      "screenshot": "designs/admin-desktop-review.png",
+      "viewportScreenshot": "designs/admin-desktop-viewport.jpg",
+      "syncedWithStitch": true
+    },
+    {
+      "slug": "home-mobile",
+      "name": "projects/10043224681305327462/screens/ce26eaca01264ff98c0cbcfef87d4cd6",
+      "title": "L Rent A Car — Inicio y Catálogo (Móvil)",
+      "deviceType": "MOBILE",
+      "status": "superseded-initial-direction-rejected",
+      "html": "designs/home-mobile-review.html",
+      "screenshot": "designs/home-mobile-review.png",
+      "viewportScreenshot": "designs/home-mobile-viewport.jpg",
+      "syncedWithStitch": true
+    },
+    {
+      "slug": "admin-mobile",
+      "name": "projects/10043224681305327462/screens/ac8422e5deb14b66805ad09db90cefdd",
+      "title": "Editar vehículo — Suzuki Alto (Móvil)",
+      "deviceType": "MOBILE",
+      "status": "superseded-initial-direction-rejected",
+      "html": "designs/admin-mobile-review.html",
+      "screenshot": "designs/admin-mobile-review.png",
+      "viewportScreenshot": "designs/admin-mobile-viewport.jpg",
+      "syncedWithStitch": true
+    },
+    {
+      "status": "design-reference-used-for-implemented-ui",
+      "catalogueScreenshot": "designs/home-v2-desktop-catalog.jpg",
+      "slug": "home-v2-desktop",
+      "html": "designs/home-v2-desktop-review.html",
+      "screenshot": "designs/home-v2-desktop-review.png",
+      "title": "L Rent A Car — Inicio y Catálogo (Showroom Moderno)",
+      "syncedWithStitch": true,
+      "name": "projects/10043224681305327462/screens/6044d9b9c25843bfb2e8ca52ef33bb25",
+      "deviceType": "DESKTOP"
+    },
+    {
+      "status": "design-reference-used-for-implemented-ui",
+      "catalogueScreenshot": "designs/home-v2-mobile-catalog.jpg",
+      "slug": "home-v2-mobile",
+      "html": "designs/home-v2-mobile-review.html",
+      "screenshot": "designs/home-v2-mobile-review.png",
+      "title": "L Rent A Car — Inicio y Catálogo (Showroom Moderno · Móvil)",
+      "syncedWithStitch": true,
+      "name": "projects/10043224681305327462/screens/d5d6132d89fb41108db0143b04fc6a77",
+      "deviceType": "MOBILE"
+    },
+    {
+      "slug": "admin-v2-fleet",
+      "name": "projects/10043224681305327462/screens/96588b05d8c24f35a7fcc936f02a8f2e",
+      "title": "Vehículos — Administración de Flota | L Rent A Car",
+      "deviceType": "DESKTOP",
+      "status": "design-reference-used-for-implemented-ui",
+      "designSystem": "assets/5541116542023207994",
+      "routes": [
+        "A02"
+      ],
+      "html": "designs/admin-v2-fleet.html",
+      "screenshot": "designs/admin-v2-fleet.png",
+      "inspectedAs": "design-reference-only",
+      "syncedWithStitch": false
+    },
+    {
+      "slug": "admin-v2-vehicle",
+      "name": "projects/10043224681305327462/screens/00ec2a42631146d9bd9fa51be8c5afc6",
+      "title": "Editar vehículo — Administración (Móvil)",
+      "deviceType": "MOBILE",
+      "status": "design-reference-used-for-implemented-ui",
+      "designSystem": "assets/5541116542023207994",
+      "routes": [
+        "A03",
+        "A04"
+      ],
+      "html": "designs/admin-v2-vehicle.html",
+      "screenshot": "designs/admin-v2-vehicle.png",
+      "inspectedAs": "design-reference-only",
+      "syncedWithStitch": false
+    },
+    {
+      "slug": "admin-v2-business",
+      "name": "projects/10043224681305327462/screens/92f1d0e545f24210a7e03aae59660ed0",
+      "title": "Negocio — Administración | L Rent A Car",
+      "deviceType": "DESKTOP",
+      "status": "design-reference-used-for-implemented-ui",
+      "designSystem": "assets/5541116542023207994",
+      "routes": [
+        "A05"
+      ],
+      "html": "designs/admin-v2-business.html",
+      "screenshot": "designs/admin-v2-business.png",
+      "inspectedAs": "design-reference-only",
+      "syncedWithStitch": false
+    },
+    {
+      "slug": "admin-v2-records",
+      "name": "projects/10043224681305327462/screens/07b2c6ab20584b70b6234174bdb15786",
+      "title": "Categorías — Administración | L Rent A Car",
+      "deviceType": "DESKTOP",
+      "status": "design-reference-used-for-implemented-ui",
+      "designSystem": "assets/5541116542023207994",
+      "routes": [
+        "A06",
+        "A07",
+        "A08"
+      ],
+      "html": "designs/admin-v2-records.html",
+      "screenshot": "designs/admin-v2-records.png",
+      "inspectedAs": "design-reference-only",
+      "syncedWithStitch": false
+    },
+    {
+      "slug": "secondary-detail",
+      "name": "projects/10043224681305327462/screens/f317a9d658914d9c8d5dbb296a731f3e",
+      "title": "Detalle de vehículo — Suzuki Alto | L Rent A Car",
+      "deviceType": "DESKTOP",
+      "status": "design-reference-used-for-implemented-ui",
+      "designSystem": "assets/5541116542023207994",
+      "routes": [
+        "P03"
+      ],
+      "html": "designs/secondary-detail.html",
+      "screenshot": "designs/secondary-detail.png",
+      "inspectedAs": "design-reference-only",
+      "syncedWithStitch": false
+    },
+    {
+      "slug": "secondary-contact",
+      "name": "projects/10043224681305327462/screens/928ec1c9da424eafaebeeb1c189258d7",
+      "title": "Contacto y ubicaciones | L Rent A Car",
+      "deviceType": "DESKTOP",
+      "status": "design-reference-used-for-implemented-ui",
+      "designSystem": "assets/5541116542023207994",
+      "routes": [
+        "P04",
+        "P05"
+      ],
+      "html": "designs/secondary-contact.html",
+      "screenshot": "designs/secondary-contact.png",
+      "inspectedAs": "design-reference-only",
+      "syncedWithStitch": false
+    },
+    {
+      "slug": "secondary-login",
+      "name": "projects/10043224681305327462/screens/aad8c7e80427457789e0943cc89309e5",
+      "title": "Acceso de Administración | L Rent A Car",
+      "deviceType": "DESKTOP",
+      "status": "design-reference-used-for-implemented-ui",
+      "designSystem": "assets/5541116542023207994",
+      "routes": [
+        "A01"
+      ],
+      "html": "designs/secondary-login.html",
+      "screenshot": "designs/secondary-login.png",
+      "inspectedAs": "design-reference-only",
+      "syncedWithStitch": false
+    },
+    {
+      "slug": "secondary-states",
+      "name": "projects/10043224681305327462/screens/a9b1340b832e4090b09898ebe85057f3",
+      "title": "Referencia de estados secundarios — Showroom V2",
+      "deviceType": "DESKTOP",
+      "status": "design-reference-used-for-implemented-ui",
+      "designSystem": "assets/5541116542023207994",
+      "routes": [
+        "P06",
+        "P07",
+        "shared"
+      ],
+      "html": "designs/secondary-states.html",
+      "screenshot": "designs/secondary-states.png",
+      "inspectedAs": "design-reference-only",
+      "syncedWithStitch": false
+    },
+    {
+      "slug": "kayak-desktop-2026-12-14",
+      "name": "projects/10043224681305327462/screens/c7a1a5e033d74432ad96dc253e1f7a23",
+      "title": "L Rent A Car — Inicio y Catálogo (Showroom V2)",
+      "deviceType": "DESKTOP",
+      "status": "composition-reference-only-authenticity-errors-rejected",
+      "designSystem": "assets/5541116542023207994",
+      "html": "designs/kayak-desktop.html",
+      "screenshot": "designs/kayak-desktop.png",
+      "result": "kayak-desktop-result.json",
+      "inspectedAs": "design-reference-not-production-data",
+      "syncedWithStitch": false,
+      "usedForRejectedPublicDirection": true,
+      "rejectionScope": "implemented-direction-user-rejected-no-claim-of-separate-raw-screen-review"
+    },
+    {
+      "slug": "kayak-desktop-corrected-2026-12-14",
+      "name": "projects/10043224681305327462/screens/7a3ccb7708394b468186199b4f9ddf8b",
+      "title": "L Rent A Car — Inicio y Catálogo (Showroom V2 · Corregido)",
+      "deviceType": "DESKTOP",
+      "status": "composition-reference-compared-synthetic-media-and-data-errors-rejected",
+      "designSystem": "assets/5541116542023207994",
+      "html": "designs/kayak-desktop-corrected.html",
+      "screenshot": "designs/kayak-desktop-corrected.png",
+      "result": "kayak-desktop-corrected-result.json",
+      "inspectedAs": "root-view-image-comparison-with-intentional-authentic-data-adaptations",
+      "syncedWithStitch": false,
+      "reviewScreenshot": "designs/kayak-desktop-corrected-review.jpg",
+      "usedForRejectedPublicDirection": true,
+      "rejectionScope": "implemented-direction-user-rejected-no-claim-of-separate-raw-screen-review"
+    },
+    {
+      "slug": "ux-search-rework-desktop-2026-12-14",
+      "name": "projects/10043224681305327462/screens/81a6aec244484d7db5df03e369f5831d",
+      "title": "L Rent A Car - Inicio y Catalogo (Propuesta KAYAK UX)",
+      "deviceType": "DESKTOP",
+      "status": "new-UX-proposal-unapproved-stock-vehicle-photos-rejected",
+      "designSystem": "assets/5541116542023207994",
+      "sessionId": "5517449773490748208",
+      "html": "designs/ux-search-rework.html",
+      "screenshot": "designs/ux-search-rework.png",
+      "result": "ux-search-rework-result.json",
+      "rasterSizePx": [
+        2560,
+        2878
+      ],
+      "inspectedAs": "root-view-image-proposal-composition-not-authentic-fleet-or-implemented-product",
+      "authenticityErrors": [
+        "aida-public-stock-images",
+        "Alto-shows-blue-Swift",
+        "Swift-shows-yellow-vehicle"
+      ],
+      "syncedWithStitch": false,
+      "userApproved": false,
+      "frontendImplemented": false,
+      "descriptor": "designs/ux-search-rework-screen.json",
+      "feedback": "designs/ux-search-rework-feedback.md"
+    },
+    {
+      "slug": "ux-search-rework-mobile-2026-12-14",
+      "name": "projects/10043224681305327462/screens/e2289a65a37a40ba8ba157e6762e7b8f",
+      "title": "L Rent A Car - Movil presupuesto abierto (Propuesta KAYAK UX)",
+      "deviceType": "MOBILE",
+      "status": "new-UX-proposal-unapproved-wrong-logo-hero-and-price-domain-rejected",
+      "designSystem": "assets/5541116542023207994",
+      "sessionId": "7364479953343593295",
+      "html": "designs/ux-search-rework-mobile.html",
+      "screenshot": "designs/ux-search-rework-mobile.png",
+      "descriptor": "designs/ux-search-rework-mobile-screen.json",
+      "feedback": "designs/ux-search-rework-mobile-feedback.md",
+      "result": "ux-search-rework-mobile-result.json",
+      "rasterSizePx": [
+        780,
+        1768
+      ],
+      "inspectedAs": "root-view-image-budget-sheet-structure-only-not-authentic-assets-or-price-domain",
+      "authenticityErrors": [
+        "wrong-phone-image-logo",
+        "framed-Toyota-instead-of-authentic-hero",
+        "invented-range-domain-0-to-150"
+      ],
+      "syncedWithStitch": false,
+      "userApproved": false,
+      "frontendImplemented": false
+    },
+    {
+      "slug": "ux-impact-editorial-2026-12-14",
+      "name": "projects/10043224681305327462/screens/d40a5d0c75c345a6b00d5e751279b5d1",
+      "title": "Opcion A - Nicaragua editorial",
+      "deviceType": "DESKTOP",
+      "status": "functional-static-visual-option-proposed-not-Blazor-implemented",
+      "sessionId": "2432033611063923582",
+      "html": "designs/ux-impact-editorial.html",
+      "screenshot": "designs/ux-impact-editorial.png",
+      "descriptor": "designs/ux-impact-editorial-screen.json",
+      "feedback": "designs/ux-impact-editorial-feedback.md",
+      "result": "ux-impact-editorial-result.json",
+      "combinedResult": "ux-impact-variants-result.json",
+      "rasterSizePx": [
+        2560,
+        2808
+      ],
+      "inspectedAs": "root-view-image-native-composition-stock-vehicle-images-and-A-Granada-rejected",
+      "authenticityErrors": [
+        "aida-stock-photos-for-three-vehicles",
+        "aida-Granada-not-original-site-photo"
+      ],
+      "userApproved": false,
+      "frontendImplemented": false,
+      "localReviewHtml": "designs/ux-impact-editorial-review.html",
+      "localReviewStatus": "own-final-320-390-1440-QA-complete-proposal-only",
+      "localReviewSyncedToStitch": false,
+      "directionSelectedByUser": true,
+      "selectionScope": "A-composition-with-authentic-resources-and-two-column-card-change-not-raw-assets"
+    },
+    {
+      "slug": "ux-impact-brand-2026-12-14",
+      "name": "projects/10043224681305327462/screens/287bee40d0214ab894b16e59d71a9478",
+      "title": "Opcion B - Marca con caracter",
+      "deviceType": "DESKTOP",
+      "status": "functional-static-visual-option-proposed-not-Blazor-implemented",
+      "sessionId": "2432033611063923582",
+      "html": "designs/ux-impact-brand.html",
+      "screenshot": "designs/ux-impact-brand.png",
+      "descriptor": "designs/ux-impact-brand-screen.json",
+      "feedback": "designs/ux-impact-brand-feedback.md",
+      "result": "ux-impact-brand-result.json",
+      "combinedResult": "ux-impact-variants-result.json",
+      "rasterSizePx": [
+        2560,
+        2806
+      ],
+      "inspectedAs": "root-view-image-native-composition-stock-vehicle-images-and-A-Granada-rejected",
+      "authenticityErrors": [
+        "aida-stock-photos-for-three-vehicles"
+      ],
+      "userApproved": false,
+      "frontendImplemented": false,
+      "localReviewHtml": "designs/ux-impact-brand-review.html",
+      "localReviewStatus": "own-final-320-390-1440-QA-complete-proposal-only",
+      "localReviewSyncedToStitch": false,
+      "directionSelectedByUser": false
+    },
+    {
+      "slug": "approved-A-two-column-grid-2026-12-14",
+      "name": "projects/10043224681305327462/screens/be2a7a27d8df4df7938acc7492011c9a",
+      "title": "L Rent A Car — Inicio y Catálogo (Opción A · Final 2 Columnas)",
+      "deviceType": "DESKTOP",
+      "status": "native-composition-reference-authorized-real-data-Razor-adaptation-implemented-and-validated-locally",
+      "sessionId": "17980254777026371983",
+      "html": "designs/approved-a-grid.html",
+      "screenshot": "designs/approved-a-grid.png",
+      "descriptor": "designs/approved-a-grid-screen.json",
+      "feedback": "designs/approved-a-grid-feedback.md",
+      "result": "approved-a-grid-result.json",
+      "rasterSizePx": [
+        2560,
+        3592
+      ],
+      "inspectedAs": "root-view-image-card-composition-only-authenticity-errors-rejected",
+      "authenticityErrors": [
+        "AIDA-Granada-photo",
+        "AIDA-vehicle-photos-including-blue-Spark"
+      ],
+      "directionAuthorized": true,
+      "authorizationScope": "selected-A-organization-with-two-column-cards-not-raw-generated-assets-or-changed-hero",
+      "rawArtifactUserApproval": false,
+      "frontendImplementationComplete": true,
+      "implementationScope": "real-data-Razor-adaptation-of-approved-A-with-two-column-cards-not-raw-asset-replica"
+    },
+    {
+      "slug": "enterprise-palette-reference-2026-12-14",
+      "name": "projects/10043224681305327462/screens/5dde6dcd68ea4bb0bc1004698c1f17a8",
+      "title": "L Rent A Car - Enterprise reference with established palette",
+      "deviceType": "DESKTOP",
+      "status": "selected-user-reference-real-media-Razor-adaptation-implemented-and-validated-locally",
+      "sessionId": "10155988376586997070",
+      "html": "designs/enterprise-palette-stitch.html",
+      "screenshot": "designs/enterprise-palette-stitch.png",
+      "result": "designs/enterprise-palette-stitch-result.json",
+      "rasterSizePx": [
+        2560,
+        3552
+      ],
+      "inspectedAs": "root-view-image-user-reference-and-native-composition-not-generated-media-authority",
+      "authenticityErrors": [
+        "AIDA-invented-city",
+        "AIDA-invented-vehicle-photos-including-blue-Spark"
+      ],
+      "directionAuthorized": true,
+      "authorizationText": "Me gusta mas la siguiente propuesta utilizando la paleta de colores que ya establecimos",
+      "authorizationScope": "selected-enterprise-HTML-composition-with-established-brand-palette-and-existing-product-contracts",
+      "rawArtifactUserApproval": false,
+      "frontendImplementationComplete": true,
+      "implementationScope": "public-Home-catalog-existing-Razor-components-not-new-reservation-business",
+      "productionDeploymentClaim": false
+    },
+    {
+      "slug": "fidelity-HTML-and-EC-patterns-2026-12-14",
+      "name": "projects/10043224681305327462/screens/fd9084eb6ecc4148beb5c4eda07bb5f8",
+      "title": "L Rent A Car - Fidelidad al HTML y patrones EC",
+      "deviceType": "DESKTOP",
+      "status": "source-six-item-pagination-isolated-Release-build-NU1900-HTTP-SSR-and-browser-QA-complete",
+      "sessionId": "11875457350190579487",
+      "html": "designs/fidelity-ec-stitch.html",
+      "screenshot": "designs/fidelity-ec-stitch.png",
+      "result": "designs/fidelity-ec-result.json",
+      "rasterSizePx": [
+        2560,
+        3806
+      ],
+      "inspectedAs": "root-view-image-native-composition-only-not-media-count-or-copy-authority",
+      "rejectedGeneratedContent": [
+        "invented-vehicle-photos",
+        "invented-counts",
+        "invented-business-claims-and-copy"
+      ],
+      "directionAuthorized": true,
+      "authorizationScope": "selected-user-HTML-composition-and-EC-category-footer-patterns-with-established-palette-and-current-functions",
+      "rawArtifactUserApproval": false,
+      "sourceAdaptationIntegrated": true,
+      "frontendImplementationComplete": true,
+      "productionDeploymentClaim": false
+    },
+    {
+      "slug": "vehicle-detail-density-desktop",
+      "name": "projects/10043224681305327462/screens/c312eb989eef449a9c452ec09ddf2889",
+      "title": "Detalle de vehículo — Suzuki Baleno | L Rent A Car",
+      "deviceType": "DESKTOP",
+      "status": "implemented-local-browser-QA-no-deployment",
+      "designSystem": "assets/5541116542023207994",
+      "html": "designs/detail-density-desktop.html",
+      "screenshot": "designs/detail-density-desktop.png",
+      "syncedWithStitch": true
+    },
+    {
+      "slug": "vehicle-detail-density-mobile",
+      "name": "projects/10043224681305327462/screens/b5d0c4c027f4402db49e74bd669e70bc",
+      "title": "Detalle de vehículo — Suzuki Baleno (Móvil) | L Rent A Car",
+      "deviceType": "MOBILE",
+      "status": "implemented-local-browser-QA-no-deployment",
+      "designSystem": "assets/5541116542023207994",
+      "html": "designs/detail-density-mobile.html",
+      "screenshot": "designs/detail-density-mobile.png",
+      "syncedWithStitch": true
+    },
+    {
+      "slug": "customer-create-modal",
+      "name": "projects/10043224681305327462/screens/bbb7bbf069044775a19467e48ba99c2c",
+      "sessionId": "14042907337319055014",
+      "title": "Nueva contratación — Modal Nuevo cliente",
+      "deviceType": "DESKTOP",
+      "html": "designs/customer-create-modal.html",
+      "screenshot": "designs/customer-create-modal.png",
+      "status": "implemented-locally-customer-selection-observed-documents-browser-QA-incomplete",
+      "syncedWithStitch": false
+    },
+    {
+      "slug": "rental-charges-compact",
+      "name": "projects/10043224681305327462/screens/fd987f9593584f10824cc052d34e9d6b",
+      "title": "Contratación compacta, tabla y modal de recargos",
+      "deviceType": "DESKTOP",
+      "status": "implemented-local-IAB-reviewed-within-approved-identity-no-deployment-reduced-motion-check-interrupted",
+      "html": "designs/rental-charges-compact.html",
+      "screenshot": "designs/rental-charges-compact.png",
+      "sessionId": "9834900212506659872",
+      "syncedWithStitch": true,
+      "verification": "../docs/contracting-ux-review.md"
+    }
+  ],
+  "activeRevision": 2,
+  "approval": {
+    "revision": 2,
+    "date": "2026-12-02",
+    "timezone": "America/Managua",
+    "text": "me parece OK",
+    "scope": "existing-public-and-administrative-screens",
+    "implementation": "implemented-15-routes",
+    "totalRoutes": 15,
+    "implementedRoutes": 15,
+    "verifiedRoutesAtApproval": 0
+  },
+  "designSystemEvidence": {
+    "name": "L Rent A Car · Showroom · Aprobado",
+    "arguments": "approved-v2-systemargs.json",
+    "created": "approved-v2-system-result.json",
+    "listed": "approved-v2-list-result.json",
+    "updateResult": "approved-v2-update-result.json",
+    "updateStatus": "failed-invalid-argument-not-applied",
+    "previousDesignSystem": "assets/11668582640384985656",
+    "previousStatus": "superseded-initial-direction-rejected"
+  },
+  "implementation": {
+    "routes": 15,
+    "totalRoutes": 15,
+    "framework": "existing-Blazor-CSharp-Tailwind",
+    "styles": "src/LRentACar.Web/Styles/tailwind.css",
+    "imports": [
+      "catalog.css",
+      "admin.css",
+      "secondary.css"
+    ],
+    "font": "locally-hosted-Public-Sans-with-official-OFL",
+    "screenshots": "../artifacts/ui-ux/after",
+    "productionBuild": "final-Release-passed-zero-errors-zero-warnings-including-outgoing-link-guard",
+    "cssBuild": "passed-real-BuildTailwind-target",
+    "browserHost": "http://127.0.0.1:5203",
+    "browserMode": "real-Razor-linked-with-nine-vehicle-seed-snapshot-and-synthetic-local-identity",
+    "publicWidths": [
+      390,
+      1440
+    ],
+    "secondaryWidths": [
+      320,
+      390,
+      1440
+    ],
+    "administrativeReview": "passed-320-390-1440-including-outgoing-link-guard-at-390",
+    "all768Routes": "not-accredited",
+    "authenticPhotosVerified": 9,
+    "cropOptIn": "slug-and-s3-host-and-filename",
+    "unverified": [
+      "real-authentication",
+      "production-security",
+      "SQL-persistence",
+      "S3-upload-delete",
+      "Docker",
+      "production-deployment",
+      "complete-WCAG-conformance",
+      "Core-Web-Vitals",
+      "native-beforeunload-close-reload"
+    ],
+    "catalogWidths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "administrativeWidths": [
+      320,
+      390,
+      1440
+    ],
+    "buildSeconds": 10.73,
+    "buildCommand": "dotnet build LRentACar.slnx -c Release --no-restore -p:UseSharedCompilation=false -m:1 -nodeReuse:false",
+    "visualHostBuild": "passed-zero-errors-zero-warnings",
+    "nativeNavigationGuard": "outgoing-links-keep-discard-clean-navigation-passed-native-close-reload-not-observed-by-CUA",
+    "locationsAlias": "direct-1440-browser-visit-passed-mobile-covered-by-shared-Contact-component",
+    "performanceEvidence": "static-payload-loading-priority-and-dependency-review-only-no-Core-Web-Vitals-measurements",
+    "currentLocalBytes": {
+      "generatedCss": 88882,
+      "publicSansFont": 103316,
+      "confirmationDom": 2821,
+      "focusDom": 700,
+      "newOutgoingGuard": 1565
+    },
+    "implementedAdaptation": {
+      "minimumPriceTextPx": 12,
+      "catalogueTextureDotPx": 1,
+      "conceptMinimumPriceTextPx": 13,
+      "conceptCatalogueTextureDotPx": 0.7
+    },
+    "finalCatalogueScreenshot": "../artifacts/ui-ux/after/catalog-final-1440.jpg",
+    "visualHostBuildSeconds": 8.82,
+    "directlyVisitedRoutePatterns": 15,
+    "sourceChangedAfterFinalBuild": false,
+    "previewCleanup": "temporary-host-5203-stopped-memory-snapshot-discarded-normal-5100-instance-not-restarted"
+  },
+  "publicDesktopRefresh": {
+    "date": "2026-12-14",
+    "timezone": "America/Managua",
+    "status": "implemented-public-direction-explicitly-rejected-by-user-technical-evidence-retained",
+    "scope": [
+      "public-home",
+      "public-catalogue",
+      "shared-public-components-and-footer"
+    ],
+    "referenceUrl": "https://www.es.kayak.com/cars",
+    "referenceReview": "root-observed-in-IAB-no-captcha-solved",
+    "referenceScreenshot": "../artifacts/ui-ux/2026-12-14/kayak-reference-1440.jpg",
+    "baselineHome": "../artifacts/ui-ux/2026-12-14/before-home-1440.jpg",
+    "baselineCatalogue": "../artifacts/ui-ux/2026-12-14/before-catalog-1440.jpg",
+    "baselineCatalogueState": "not-used-for-comparison-navigation-state-not-confirmed",
+    "record": "desktop-refresh-2026-12-14.md",
+    "priorApprovedRevision": 2,
+    "heroPreference": {
+      "text": "Conservar el hero oscuro",
+      "status": "explicit-user-preference-confirmed",
+      "preserve": "existing-header-and-red-car-hero-composition"
+    },
+    "newWholeScreenApproval": "implemented-direction-rejected-no-new-proposal-approval-recorded",
+    "designSystem": "assets/5541116542023207994",
+    "screens": [
+      "projects/10043224681305327462/screens/c7a1a5e033d74432ad96dc253e1f7a23",
+      "projects/10043224681305327462/screens/7a3ccb7708394b468186199b4f9ddf8b"
+    ],
+    "composition": [
+      "unified-search-dock",
+      "horizontal-dual-price-range",
+      "authentic-photographic-category-discovery",
+      "three-column-fleet-comparison",
+      "spacious-public-brand-contact-band"
+    ],
+    "rejectedGeneratedContent": [
+      "synthetic-or-other-business-vehicle-photos",
+      "racing-and-bus-category-images",
+      "Suzuki-Jimny",
+      "Hyundai-H1",
+      "invented-prices-or-specifications"
+    ],
+    "correctionEvidence": "root-compared-corrected-review-and-real-render-synthetic-media-and-data-errors-rejected",
+    "currentBuild": "passed-final-Release-zero-errors-zero-warnings-with-real-Tailwind-target",
+    "currentBrowserValidation": "historical-functional-checks-of-rejected-delivery-not-user-acceptance-of-UX",
+    "testFilesCreated": false,
+    "historyNote": "Existing revision-2 approval, implementation and verification fields describe the 2026-12-02 work; they are not evidence of the 2026-12-14 refresh.",
+    "approvalStatus": "explicit-user-rejection-new-UX-proposal-pending",
+    "authenticPhotos": 9,
+    "sparkTransmission": "Automática-from-real-data-not-Stitch-feedback",
+    "viewportWidths": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "documentWidths": [
+      305,
+      375,
+      753,
+      1425
+    ],
+    "documentOverflowObserved": false,
+    "mobileLayoutPx": {
+      "formBefore": 714.25,
+      "formAfter": 577.75,
+      "categoriesBefore": 587,
+      "categoriesAfter": 197,
+      "inputFont": 16,
+      "controlHeightMin": 48,
+      "controlHeightMax": 50,
+      "rangeHitArea": 44
+    },
+    "hero": {
+      "markupComparedByteIdentical": true,
+      "heightPx": 543,
+      "dockTopPx": 511,
+      "overlapPx": 32,
+      "flowFix": "flow-root-preserves-hero-background",
+      "resource": "unchanged-original-red-car"
+    },
+    "externalStreamRenderingFalsePreserved": true,
+    "buildEvidence": {
+      "releaseSeconds": 7.63,
+      "errors": 0,
+      "warnings": 0,
+      "tailwindMs": 138,
+      "previewSeconds": 5.66,
+      "previewErrors": 0,
+      "previewWarnings": 0,
+      "scope": "final-after-two-nonvisual-query-preserving-link-fixes"
+    },
+    "intentionalAdaptations": [
+      "exact-original-header-and-dark-hero",
+      "Public-Sans-section-headings-instead-of-condensed-mockup",
+      "sort-within-single-form",
+      "service-recommended-order-and-real-categories-instead-of-mockup-prices-order",
+      "local-category-scroll-on-mobile",
+      "all-real-service-prices-minimums-and-authentic-fleet-photos"
+    ],
+    "functionalEvidence": {
+      "category4x4": "Toyota Hilux",
+      "categorySuv": "Chevrolet Tracker",
+      "exact40to40": "Suzuki Swift",
+      "keyboard": "39.99-40.01-range-max-solid-focus-outline",
+      "pointerRange": "42.49-64.87-five-vehicles",
+      "nioHourlyBounds": "53.47-114.63",
+      "searchToyotaSortName": [
+        "Toyota Corolla",
+        "Toyota Hilux"
+      ],
+      "clear": "nine-vehicles",
+      "invalid80to20": "error-aria-invalid-and-focus-catalog-min",
+      "cardLink": "Suzuki-Alto-detail-real-day-hour-USD-NIO-and-minimum3",
+      "brandContactLink": "contact-route-and-honest-empty-seed-state-no-sends",
+      "mobileMenu": "opens-and-closes",
+      "categoryNavigationQuery": "HTTP-SSR-real-link-preserves-currency-NIO-period-hour-sort-name-category4x4-single-Hilux",
+      "allFleetNavigationQuery": "HTTP-SSR-real-link-preserves-currency-NIO-period-hour-sort-name-nine-units"
+    },
+    "consoleEvidence": {
+      "finalErrorQuery": "empty-after-16:56-UTC",
+      "historicalErrors": "16:55-UTC-Blazor-load-failure-during-preview-stop-restart-resolved-on-reload",
+      "globalZeroErrorsClaim": false
+    },
+    "reducedMotion": "source-reviewed-global-motion-disable-and-discovery-transform-none-no-runtime-emulation",
+    "sourceChangedAfterFinalBuild": false,
+    "diffCheck": "passed-no-whitespace-errors-pre-existing-CRLF-warnings-distinguished",
+    "previewCleanup": "viewport-reset-review-tabs-closed-preview-host-stopped-memory-discarded-5100-not-restarted",
+    "unverified": [
+      "new-administrative-regression",
+      "real-authentication",
+      "SQL-persistence",
+      "AWS-operations",
+      "Docker",
+      "production-deployment",
+      "Core-Web-Vitals",
+      "complete-WCAG-audit",
+      "runtime-reduced-motion-emulation",
+      "JavaScript-disabled-GET-flow"
+    ],
+    "screenshots": {
+      "deliveryDesktop": "../artifacts/ui-ux/2026-12-14/after-desktop-preview.jpg",
+      "home1440": "../artifacts/ui-ux/2026-12-14/after-home-1440.jpg",
+      "viewport1440": "../artifacts/ui-ux/2026-12-14/after-viewport-1440.jpg",
+      "catalog1440": "../artifacts/ui-ux/2026-12-14/after-catalog-1440.jpg",
+      "home390": "../artifacts/ui-ux/2026-12-14/after-home-390.jpg",
+      "mobile320": "../artifacts/ui-ux/2026-12-14/after-mobile-320.jpg",
+      "catalog768": "../artifacts/ui-ux/2026-12-14/after-catalog-768.jpg"
+    },
+    "desktopColumns": 3,
+    "desktopColumnApproxPx": 437.66,
+    "finalSourceChange": "two-public-discovery-hrefs-preserve-current-query-no-visual-change",
+    "nonVisualLinkFixAfterScreenshots": true,
+    "screenshotsRemainCurrentVisually": true,
+    "independentReview": "no-known-regressions-pending-after-final-link-fix",
+    "adHocVerificationNote": "initial-observer-expected-h3-but-catalogue-uses-correct-h2-observer-corrected-check-passed-no-test-file",
+    "rejections": [
+      {
+        "id": "2026-12-14-implemented-public-direction-rejected",
+        "date": "2026-12-14",
+        "timezone": "America/Managua",
+        "scope": "implemented-public-desktop-direction-not-technical-build-results",
+        "explicitUserRejection": true,
+        "quoteExcerpt": "No me gusta se ve aun mas chafa de como estaba",
+        "reason": "user-states-KAYAK-reference-was-about-UX-and-usability-and-result-does-not-deliver",
+        "previousStatus": "implemented-locally-public-ui-validated-with-documented-adaptations-and-limits",
+        "functionalBuildAndScreenshotEvidenceRetained": true,
+        "prior20261202ApprovalUnchanged": true,
+        "newApprovalAssumed": false,
+        "nextStep": "new-UX-proposal-in-Stitch-no-frontend-implementation-or-redeploy-this-turn"
+      }
+    ],
+    "rejectionRecord": "ux-rework-2026-12-14.md"
+  },
+  "uxRework20261214": {
+    "date": "2026-12-14",
+    "timezone": "America/Managua",
+    "status": "authorized-A-two-column-public-Razor-implemented-and-validated-locally-not-production",
+    "record": "ux-rework-2026-12-14.md",
+    "referenceUrl": "https://www.es.kayak.com/cars",
+    "referenceReview": "root-revisited-in-browser-compact-search-in-hero-progressive-filters-single-primary-action",
+    "triggerRejectionId": "2026-12-14-implemented-public-direction-rejected",
+    "heroPreference": {
+      "text": "Conservar el hero oscuro",
+      "status": "explicit-preference-retained"
+    },
+    "priorApprovedRevision": 2,
+    "newApproval": "user-selected-A-direction-with-two-column-cards-public-integration-authorized",
+    "proposedScope": [
+      "public-home-search-entry",
+      "public-filter-interaction",
+      "public-vehicle-comparison-results",
+      "practical-public-footer"
+    ],
+    "proposedInteraction": [
+      "compact-search-integrated-in-dark-hero",
+      "lightweight-currency-period-context",
+      "budget-popover-with-dual-range-and-exact-values",
+      "one-category-choice-no-photographic-category-mosaic",
+      "horizontal-results-authentic-photo-about-220px-metadata-center-price-minimum-right",
+      "practical-footer"
+    ],
+    "reportedRejectedDeliveryMetrics": {
+      "firstVisiblePriceApproxPx": 1740,
+      "publicSearchFormApproxHeightPx": 276,
+      "scope": "root-reported-desktop-review-not-universal-layout-constants"
+    },
+    "screens": [
+      "projects/10043224681305327462/screens/81a6aec244484d7db5df03e369f5831d",
+      "projects/10043224681305327462/screens/e2289a65a37a40ba8ba157e6762e7b8f"
+    ],
+    "stitchResult": "ux-search-rework-result.json",
+    "newBuildOrRuntimeValidationClaimed": true,
+    "newValidationScope": "static-design-prototype-runtime-only-no-product-build-or-application-runtime-validation",
+    "testFilesCreated": false,
+    "historyNote": "Previous functional QA is retained for the rejected delivery. It does not imply usability acceptance or validation of this proposal.",
+    "sessionId": "5517449773490748208",
+    "rawExportAuthenticity": "stock-aida-public-images-wrong-vehicle-photos-rejected",
+    "desktopRawRasterSizePx": [
+      2560,
+      2878
+    ],
+    "localReviewStatus": "complete-demonstrative-static-HTML-with-authentic-assets-and-catalogue-domain-root-browser-QA",
+    "heroComposition": "dark-red-car-mood-retained-search-integration-and-CTA-replacement-proposed-not-pixel-identical",
+    "mobileBudgetState": "open-sheet-validated-at-320-and-390-assets-and-domain-corrected-in-local-prototype",
+    "mobileSessionId": "7364479953343593295",
+    "mobileStitchResult": "ux-search-rework-mobile-result.json",
+    "mobileRawRasterSizePx": [
+      780,
+      1768
+    ],
+    "mobileRawExportAuthenticity": "wrong-logo-framed-hero-and-invented-price-domain-rejected",
+    "localReviewHtml": "designs/ux-search-rework-review.html",
+    "localReviewBytes": 40818,
+    "localReviewAssets": "designs/ux-review-assets",
+    "localReviewAssetCount": 6,
+    "localReviewContainsAidaPublic": false,
+    "localReviewSyncedToStitch": false,
+    "staticDesignPrototypeCreated": true,
+    "prototypeValidation": {
+      "source": "root-reported-browser-and-final-view-image-inspection",
+      "scope": "static-demonstration-of-search-filter-compare-vehicle-consultation-not-15-system-screens",
+      "url": "http://127.0.0.1:5204/ux-search-rework-review.html",
+      "viewportWidths": [
+        320,
+        390,
+        1440
+      ],
+      "documentWidths": [
+        305,
+        375,
+        1425
+      ],
+      "documentOverflowObserved": false,
+      "desktopPrimaryPriceY": 795,
+      "rejectedDeliveryPrimaryPriceApproxY": 1740,
+      "desktopMainSearchHeightPx": 64,
+      "desktopFirstRowFullWithinViewportHeightPx": 1000,
+      "mobile390PrimaryPriceY": 1036,
+      "mobileInputFontPx": 16,
+      "mobileControlHeightPx": [
+        44,
+        52
+      ],
+      "mobileSortFontPx": 16,
+      "budget320Sheet": {
+        "widthPx": 320,
+        "heightPx": 480.89,
+        "bottomPx": 844,
+        "viewportPx": [
+          320,
+          844
+        ],
+        "inputCount": 4,
+        "inputFontPx": 16,
+        "inputHeightPx": 48
+      },
+      "authenticVehicles": 9,
+      "independentRatesAndMinimums": "matched-real-catalogue-JSON-by-root",
+      "photos": "nine-authentic-explicit-crops-checked-full-original-in-vehicle-demonstration",
+      "localFontsHeroLogoLoaded": true,
+      "exact40to40": "Swift-and-query-reflected",
+      "nioHour4x4": "Hilux-C114.63-min72-total-C8253.36-USD225.36-context-preserved",
+      "invalid80to20": "inline-alert-focus-min",
+      "rangeKeyboard": "minimum-ArrowRight-35-to-35.01-solid-focus-outline",
+      "escape": "discards-draft-returns-focus-budget-trigger-no-blocking-error-on-next-search",
+      "nextSuvSearch": "Tracker",
+      "vehicleSheet": "Tracker-full-authentic-photo-and-real-facts-no-reservation",
+      "contactAndLocations": "explicit-out-of-scope-dialogs-not-fake-pages",
+      "consoleFinalFreshTabErrors": [],
+      "globalZeroErrorsClaim": false,
+      "finalScreenshotsInspected": true,
+      "capturesAfterLastCSSChange": true,
+      "viewportReset": true,
+      "deliverableTabRetained": true,
+      "loopbackHostLeftRunningIntentionally": true,
+      "serverSessionId": 2185,
+      "productionBuildPerformed": false,
+      "productionDeploymentPerformed": false
+    },
+    "prototypeScreenshots": {
+      "desktop": {
+        "path": "../artifacts/ui-ux/2026-12-14/proposal-search-1440.jpg",
+        "clipPx": [
+          1425,
+          1230
+        ]
+      },
+      "mobile": "../artifacts/ui-ux/2026-12-14/proposal-search-390.jpg",
+      "mobileClipPx": [
+        375,
+        1300
+      ],
+      "mobileBudget": "../artifacts/ui-ux/2026-12-14/proposal-budget-390.jpg"
+    },
+    "intentionalAdaptations": [
+      "authentic-nine-photo-authority-and-local-logo-hero-replace-incorrect-Stitch-assets",
+      "compact-context-and-unique-category-preserve-query-in-demonstration",
+      "64px-search-and-horizontal-results-Public-Sans-title-outline-row-actions",
+      "independent-currency-period-rates-and-actual-minimums-replace-invented-range",
+      "dark-red-hero-mood-retained-search-integration-and-CTA-replacement-proposed",
+      "mobile-budget-sheet-exacts-keyboard-cancel-focus-and-16px-sort",
+      "secondary-screens-explicitly-out-of-scope-of-static-demonstration"
+    ],
+    "pending": [],
+    "unverified": [
+      "complete-WCAG-audit",
+      "runtime-reduced-motion-emulation",
+      "Core-Web-Vitals",
+      "authentication",
+      "persistence",
+      "excluded-system-modules"
+    ],
+    "feedbackEvents": [
+      {
+        "id": "2026-12-14-prototype-usability-improves-visual-impact-missing",
+        "date": "2026-12-14",
+        "timezone": "America/Managua",
+        "quote": "La usabilidad mejora, pero falta impacto visual",
+        "scope": "static-UX-prototype-partial-usability-feedback",
+        "usabilityFeedback": "positive-partial",
+        "visualImpactFeedback": "insufficient",
+        "globalVisualApproval": false,
+        "BlazorImplementationApproved": false,
+        "priorImplementedDirectionRejectionRetained": true
+      },
+      {
+        "id": "2026-12-14-user-selects-A-two-column-cards",
+        "date": "2026-12-14",
+        "timezone": "America/Managua",
+        "scope": "public-home-catalogue-and-shared-public-footer",
+        "userDecision": "Select A Nicaragua editorial and replace horizontal list with two-column vehicle cards while retaining A organization",
+        "AorBPreferenceResolved": true,
+        "directionSelected": "A",
+        "cardsDesktopColumns": 2,
+        "RazorIntegrationAuthorized": true,
+        "newAdministrativeScopeApproved": false,
+        "productionDeploymentApprovedByThisDecision": false,
+        "priorImplementedDirectionRejectionRetained": true
+      }
+    ],
+    "visualImpactVariants": {
+      "status": "A-selected-with-two-column-card-revision-B-not-selected",
+      "scope": "desktop-visual-impact-preserve-compact-search-progressive-budget-nine-authentic-results",
+      "variants": [
+        {
+          "key": "A",
+          "title": "Nicaragua editorial",
+          "direction": "Granada-reference-photo-with-authentic-Toyota",
+          "screen": "projects/10043224681305327462/screens/d40a5d0c75c345a6b00d5e751279b5d1",
+          "staticReview": "designs/ux-impact-editorial-review.html",
+          "result": "ux-impact-editorial-result.json",
+          "rasterSizePx": [
+            2560,
+            2808
+          ],
+          "nativeExportInspectedByRoot": true,
+          "staticReviewStatus": "own-final-320-390-1440-QA-complete-proposal-only",
+          "userPreference": "selected-with-two-column-card-change",
+          "staticReviewBytes": 43866,
+          "liveUrl": "http://127.0.0.1:5204/ux-impact-editorial-review.html",
+          "proposedHeadline": "Nicaragua, a tu ritmo.",
+          "proposedHeadlineFont": "Public Sans",
+          "headlineUserApproved": false,
+          "firstDesktopPrimaryPriceY": 773,
+          "directionSelectedByUser": true,
+          "integrationStatus": "authorized-with-two-column-card-change-in-progress",
+          "headlineStatus": "included-in-selected-A-direction"
+        },
+        {
+          "key": "B",
+          "title": "Marca con caracter",
+          "direction": "dark-hero-large-yellow-plane-authentic-Toyota-no-racing",
+          "screen": "projects/10043224681305327462/screens/287bee40d0214ab894b16e59d71a9478",
+          "staticReview": "designs/ux-impact-brand-review.html",
+          "result": "ux-impact-brand-result.json",
+          "rasterSizePx": [
+            2560,
+            2806
+          ],
+          "nativeExportInspectedByRoot": true,
+          "staticReviewStatus": "own-final-320-390-1440-QA-complete-proposal-only",
+          "userPreference": "not-selected",
+          "staticReviewBytes": 43614,
+          "liveUrl": "http://127.0.0.1:5204/ux-impact-brand-review.html",
+          "proposedHeadline": "El viaje empieza contigo.",
+          "proposedHeadlineFont": "Barlow Condensed",
+          "headlineUserApproved": false,
+          "firstDesktopPrimaryPriceY": 758,
+          "directionSelectedByUser": false,
+          "integrationStatus": "historical-alternative"
+        }
+      ],
+      "granadaReference": {
+        "url": "https://lrentacarni2023.web.app/granada.png",
+        "source": "original-site-public-image-root-browser-observed",
+        "imageSizePx": [
+          1000,
+          667
+        ],
+        "productionLicenseVerified": false,
+        "productionUsageAuthorizedByReference": false
+      },
+      "applicationSourceChanges": false,
+      "globalVisualApproval": false,
+      "result": "ux-impact-variants-result.json",
+      "sessionId": "2432033611063923582",
+      "rawExportAuthenticity": "incorrect-aida-photos-rejected-local-reviews-use-authentic-originals",
+      "localReviewPlan": "correct-authentic-original-Granada-and-nine-S3-photos-preserve-working-search-budget-and-data",
+      "priorPrototypeQADoesNotValidateNewVariants": true,
+      "validation": {
+        "source": "root-browser-and-native-export-inspection",
+        "scriptJsonAndIdsLiteralMatchOriginalPrototype": true,
+        "rootScriptHashComparisonPassedBoth": true,
+        "containsAidaPublic": false,
+        "granadaOriginalLoaded": true,
+        "granadaNaturalSizePx": [
+          1000,
+          667
+        ],
+        "viewportWidths": [
+          320,
+          390,
+          1440
+        ],
+        "documentClientScrollWidths": [
+          305,
+          375,
+          1425
+        ],
+        "documentOverflowObserved": false,
+        "headerHeightPx": 96,
+        "heroHeightPx": 540,
+        "desktopSortClippingObserved": false,
+        "optionAExact40to40": "Swift-query-correct",
+        "optionBNioHour4x4": "Hilux-C114.63-minimum72-hours-actual-data",
+        "mobileControlsInherited": "16px-type-and-budget-native44px-minimum-unchanged-partial-proof",
+        "mobileACaptionOverlap": "fixed-and-reviewed-no-overlap",
+        "mobileBPlanePosition": "anchored-in-hero-media-after-paragraph",
+        "mobileBFinalCaptionLegibility": "final-view-image-verified-white-text-on-black-yellow-plane-after-paragraph",
+        "optionBFreshConsoleErrors": [],
+        "globalZeroErrorsClaim": false,
+        "desktopScreenshotClipHeightPx": 1000,
+        "mobileScreenshotClipHeightPx": 1300,
+        "budgetScreenshotPreCaptionPolishUIUnchanged": true,
+        "viewportReset": true,
+        "deliverableTabsRetained": {
+          "A": 9,
+          "B": 8
+        },
+        "loopbackHostRetainedIntentionally": true,
+        "staticServerSessionId": 2185,
+        "originalPrototypeUnchanged": true,
+        "applicationSourcesChanged": false,
+        "newProductionBuildPerformed": false,
+        "productionDeployed": false,
+        "completeWcagAudit": false,
+        "coreWebVitalsMeasured": false,
+        "desktopSortWidthPxByOption": {
+          "A": 168,
+          "B": 192
+        },
+        "desktopSortBMinWidthPx": 192,
+        "desktopSortBOverrideFromViewportPx": 768,
+        "desktopSortBFontPx": 14,
+        "desktopSortBFullLabelObserved": "Destacados",
+        "mobileACaptionGeometryPx": {
+          "captionBottom": 483,
+          "contextStart": 488.5,
+          "overlapObserved": false
+        },
+        "finalDesktopBothAndMobileBViewImageInspected": true,
+        "optionBScreenshotRefreshedAfterSortFix": true,
+        "scriptAndJsonUnchangedAfterFinalPolish": true
+      },
+      "screenshots": {
+        "A_desktop": "../artifacts/ui-ux/2026-12-14/impact-editorial-1440.jpg",
+        "A_mobile": "../artifacts/ui-ux/2026-12-14/impact-editorial-390.jpg",
+        "B_desktop": "../artifacts/ui-ux/2026-12-14/impact-brand-1440.jpg",
+        "B_mobile": "../artifacts/ui-ux/2026-12-14/impact-brand-390.jpg",
+        "B_budget": "../artifacts/ui-ux/2026-12-14/impact-brand-budget-390.jpg"
+      },
+      "rootRecommendation": "A-for-fresh-local-context-B-as-stronger-brand-alternative-not-user-selection",
+      "userPreference": "A-selected-with-specific-two-column-card-change",
+      "preferencePending": false,
+      "selectionScope": "A-organization-with-authentic-resources-and-two-column-cards-not-raw-generated-assets"
+    },
+    "selectedDirection": "A-Nicaragua-editorial-with-two-column-vehicle-cards",
+    "integrationAuthorization": {
+      "id": "2026-12-14-user-selects-A-two-column-cards",
+      "date": "2026-12-14",
+      "timezone": "America/Managua",
+      "scope": "public-home-catalogue-and-shared-public-footer",
+      "userDecision": "Select A Nicaragua editorial and replace horizontal list with two-column vehicle cards while retaining A organization",
+      "AorBPreferenceResolved": true,
+      "directionSelected": "A",
+      "cardsDesktopColumns": 2,
+      "RazorIntegrationAuthorized": true,
+      "newAdministrativeScopeApproved": false,
+      "productionDeploymentApprovedByThisDecision": false,
+      "priorImplementedDirectionRejectionRetained": true
+    },
+    "implementationCurrent": {
+      "status": "implemented-and-validated-locally-public-scope-complete-not-production",
+      "scope": [
+        "public-home",
+        "public-catalogue",
+        "shared-public-footer"
+      ],
+      "desktopVehicleColumns": 2,
+      "preserve": [
+        "compact-search",
+        "progressive-budget",
+        "A-organization",
+        "dark-red-car-hero-identity",
+        "nine-authentic-vehicles-and-photos",
+        "independent-rates-and-minimums",
+        "filters-and-query-contracts"
+      ],
+      "stitchCardsResult": "approved-a-grid-result.json",
+      "finalBuildEvidence": {
+        "releaseSeconds": 7.78,
+        "errors": 0,
+        "warnings": 0,
+        "tailwindMs": 150,
+        "previewSeconds": 5.63,
+        "previewErrors": 0,
+        "previewWarnings": 0,
+        "scope": "actual-source-after-final-under359-mobile-control-polish-not-deployment"
+      },
+      "finalRazorBrowserEvidence": {
+        "status": "passed-with-documented-limits",
+        "detailField": "currentRazorBrowserEvidence",
+        "scope": "authorized-public-Home-catalogue-shared-footer-only"
+      },
+      "productionDeploymentClaimed": false,
+      "new15RouteQACoverageClaimed": false,
+      "businessServiceAuthDatabaseChangesAuthorized": false,
+      "GranadaAssetFlow": {
+        "status": "original-public-site-image-copied-as-is-to-local-decorative-hero-asset",
+        "sourceUrl": "https://lrentacarni2023.web.app/granada.png",
+        "path": "../src/LRentACar.Web/wwwroot/images/granada.jpg",
+        "format": "JPEG",
+        "bytes": 163053,
+        "sourceLegacyExtension": "png",
+        "imageEdited": false,
+        "newImageDependencyAdded": false,
+        "S3WritesPerformed": false,
+        "vehiclePhotoAndAdminUploadFlowsChanged": false,
+        "productionLicenseVerified": false
+      },
+      "testFilesCreated": false,
+      "stitchCardsScreen": "projects/10043224681305327462/screens/be2a7a27d8df4df7938acc7492011c9a",
+      "stitchCardsSessionId": "17980254777026371983",
+      "nativeGridComposition": "card-header-name-and-rate-central-photo-specs-alternate-currency-minimum-total-and-action",
+      "nativeGridAuthenticity": "AIDA-Granada-and-vehicle-images-rejected",
+      "heroAuthority": "chosen-authentic-local-A-two-line-Public-Sans-headline-real-Granada-and-red-Toyota-not-new-native-hero",
+      "reportedSourceIntegration": "Home-A-compact-search-budget-sort-two-column-authentic-cards-no-repeated-categories-or-promo-footer-conditional-header-WhatsApp-and-compact-real-link-footer",
+      "currentRazorBrowserEvidence": {
+        "status": "final-public-Razor-QA-closed",
+        "source": "root-real-Razor-and-InteractiveServer-browser-HTTP-SSR-QA",
+        "host": "http://127.0.0.1:5203",
+        "previewSessionId": 7101,
+        "data": "in-memory-no-SQL-AWS-real-login",
+        "desktop1440": {
+          "columns": 2,
+          "columnWidthPx": 596,
+          "gapPx": 24,
+          "formCount": 1,
+          "sortCount": 1,
+          "duplicateIds": false,
+          "heroHeightPx": 542,
+          "headerHeightPx": 96,
+          "firstPriceY": 781
+        },
+        "desktop1920": {
+          "columns": 2,
+          "columnWidthPx": 596
+        },
+        "photos": {
+          "authenticCount": 9,
+          "allS3ImagesLoaded": true,
+          "rootViewImageAllVehiclesComplete": true,
+          "stageRatio": "3:2",
+          "desktopStagePx": [
+            384,
+            256
+          ]
+        },
+        "VehicleCardCodeBlockUnchanged": true,
+        "mobile320": {
+          "clientWidth": 305,
+          "scrollWidth": 305,
+          "columns": 1,
+          "columnWidthPx": 265,
+          "fontPx": 16,
+          "controlHeightsPx": [
+            44,
+            52
+          ]
+        },
+        "under359Polish": {
+          "categoryWidthPxBefore": 151,
+          "categoryWidthPxAfter": 215,
+          "searchIconControlPx": 48,
+          "accessibleNamePreserved": true,
+          "fullButtonTextFromViewportPx": 360
+        },
+        "mobile390": {
+          "columns": 1,
+          "nativeMenu": "opens-and-closes"
+        },
+        "rangeKeyboard": "minimum-ArrowRight-35-to-35.01",
+        "exact40": "Swift-correct-query",
+        "sortName": "preserves-min40-max40",
+        "clear": "preserves-USD-day-sort",
+        "Toyota4x4NioHour": "Hilux-C114.63-min3days-72hours-total-C8253.36-USD225.36",
+        "invalidDraft80to20": "Spanish-error-focus-catalog-min",
+        "escape": "discard-draft-return-budget-trigger-focus-unlock-document-subsequent-search-Hilux",
+        "closeButtonInkRgb": [
+          21,
+          21,
+          21
+        ],
+        "calculationAndValidation": "CSharp-not-JS-business",
+        "jsScope": "native-dialog-and-DOM-interop",
+        "SSR": {
+          "action": "/vehiculos#catalogo",
+          "forms": 1,
+          "minInputs": 1,
+          "maxInputs": 1,
+          "externalSortFormAssociation": true,
+          "valid40": "Swift",
+          "invalid80to20": "details-open-noscript-recovery-link-catalog-min",
+          "duplicateAlertRemoved": true,
+          "noscriptAlertOnlySSR": true,
+          "browserJavaScriptDisabledClaim": false
+        },
+        "new15RouteQAClaim": false,
+        "newAdministrativeQAClaim": false,
+        "productionDeploymentClaim": false,
+        "desktop768": {
+          "clientWidth": 753,
+          "scrollWidth": 753,
+          "columns": 1,
+          "columnWidthPx": 689
+        },
+        "desktop1024": {
+          "clientWidth": 1009,
+          "scrollWidth": 1009,
+          "columns": 2,
+          "columnWidthPx": 460.5
+        },
+        "responsiveGridRule": "one-column-below1024-exactly-two-from1024",
+        "directInvalid80to20": "opens-dialog-error-focus-catalog-min-no-duplicate-IDs",
+        "mouseDrag": {
+          "minimumFrom": 35,
+          "minimumTo": 45.04,
+          "maximumFrom": 75,
+          "maximumTo": 65.04,
+          "appliedUrl": "min=45.04&max=65.04#catalogo",
+          "onlyResults": [
+            "Tracker55",
+            "N40060"
+          ]
+        },
+        "finalLinks": {
+          "TrackerVehicle": "correct-real-detail-and-rates",
+          "footerContact": "/contacto-no-send",
+          "logo": "returns-Home"
+        },
+        "freshFinalBrowserConsole": {
+          "tab": 11,
+          "errors": [],
+          "warnings": [],
+          "scope": "fresh-final-browser-tab-not-all-server-history",
+          "knownPreviewServerWarnings": "antiforgery",
+          "globalServerLogsCleanClaim": false
+        },
+        "sourceChangedAfterFinalBuild": false,
+        "finalDesktopScreenshotRefreshedAfterBuild": true,
+        "finalDesktopScreenshotViewImageInspectedVehiclesWhole": true,
+        "cleanup": {
+          "viewportReset": true,
+          "finalBrowserTabClosed": true,
+          "isolatedPreview7101Stopped": true,
+          "isolatedPreviewExitObserved": true,
+          "Rider5100Intact": true,
+          "static5204Session2185Intact": true,
+          "finalTcp": {
+            "5100": "listening",
+            "5203": "closed",
+            "5204": "listening"
+          }
+        }
+      },
+      "currentScreenshots": {
+        "allNinePhotos": "../artifacts/ui-ux/2026-12-14/approved-a-nine-photos-1440.jpg",
+        "mobile320": "../artifacts/ui-ux/2026-12-14/approved-a-two-columns-320.jpg",
+        "mobile390": "../artifacts/ui-ux/2026-12-14/approved-a-two-columns-390.jpg",
+        "desktop1440": "../artifacts/ui-ux/2026-12-14/approved-a-two-columns-1440.jpg"
+      },
+      "sourceChangedAfterFinalBuild": false,
+      "businessServiceAuthDatabaseChangesClaimed": false
+    },
+    "staticPrototypePhaseMutationEvidence": {
+      "frontendCodeChangedThisTurn": false,
+      "applicationSourcesChangedThisTurn": false,
+      "redeployedThisTurn": false,
+      "scope": "historical-static-prototype-phase-before-A-two-column-integration-authorization"
+    },
+    "supersededPublicCompositionBy": "enterpriseReference20261214"
+  },
+  "enterpriseReference20261214": {
+    "date": "2026-12-14",
+    "timezone": "America/Managua",
+    "status": "implemented-and-validated-locally-final-QA-and-cleanup-closed",
+    "record": "enterprise-reference-2026-12-14.md",
+    "selectionText": "Me gusta mas la siguiente propuesta utilizando la paleta de colores que ya establecimos",
+    "referenceOriginalFilename": "1_rent_a_car_flota_enterprise_estilo_kayak.html",
+    "referenceCopy": "designs/enterprise-user-reference.html",
+    "referenceScreenshot": "../artifacts/ui-ux/2026-12-14/enterprise-reference-1440.png",
+    "referenceScreenshotIsProductEvidence": false,
+    "priorComposition": "A-two-column-cards-superseded-not-rejected-history-erased",
+    "palette": {
+      "brand": "#F4E500",
+      "ink": "#151515",
+      "surface": "#FFFFFF",
+      "soft": "#F3F5F6",
+      "muted": "#4F5963"
+    },
+    "designSystem": "assets/5541116542023207994",
+    "stitchScreen": "projects/10043224681305327462/screens/5dde6dcd68ea4bb0bc1004698c1f17a8",
+    "stitchSessionId": "10155988376586997070",
+    "nativeRasterSizePx": [
+      2560,
+      3552
+    ],
+    "nativeMediaAuthority": false,
+    "rootVisualReferenceInspection": true,
+    "rawAssetsRejected": [
+      "invented-city",
+      "invented-car-photos",
+      "broken-AIDA-user-reference-images",
+      "fictional-1-logo"
+    ],
+    "selectedComposition": [
+      "compact-dark-hero-real-red-car",
+      "white-structured-search-with-visible-labels",
+      "three-truthful-catalog-capability-cells",
+      "desktop-filter-sidebar",
+      "two-column-cards-with-primary-price-and-yellow-detail-CTA-at-footer"
+    ],
+    "plannedResponsive": {
+      "singleColumnBelowPx": 768,
+      "exactTwoColumnsFromPx": 768,
+      "lateralSidebarFromPx": 1024,
+      "sidebarAt1024Px": 224,
+      "desktopSidebarPx": 272
+    },
+    "intentionalAdaptations": [
+      "established-local-fonts-and-brand-tokens",
+      "authentic-verified-original-media",
+      "two-GET-forms-with-query-state-and-unique-IDs",
+      "existing-CSharp-budget-and-price-validation",
+      "registered-independent-USD-NIO-day-hour-rates",
+      "optional-per-vehicle-minimum-and-luggage",
+      "existing-accessible-mobile-navigation-and-configured-real-footer-links"
+    ],
+    "unsupportedContentOmitted": [
+      "pickup-return-and-dates-with-no-business-contract",
+      "live-availability-or-booking",
+      "global-three-day-minimum-or-min3-price-mode",
+      "transmission-filter-or-capacity-sort-with-no-current-contract",
+      "free-cancellation-certified-inspection-no-hidden-fees",
+      "airport-hotel-delivery-or-24-7-assistance",
+      "fictional-branches-contacts-corporate-accounts",
+      "promotional-badges-or-reintroduced-AirConditioning"
+    ],
+    "applicationStack": "dotnet-CSharp-Blazor-Razor-Tailwind",
+    "newFrameworkDependencies": false,
+    "testFilesCreated": false,
+    "browserValidation": {
+      "status": "final-public-Razor-QA-closed",
+      "host": "http://127.0.0.1:5203",
+      "data": "isolated-in-memory-real-Razor-InteractiveServer-no-SQL-AWS-real-auth",
+      "currentPreviewSessionId": 36219,
+      "previousSession16830Stopped": true,
+      "usesPriorAValidationAsCurrentProof": false,
+      "desktop1440": {
+        "headerHeightPx": 73,
+        "heroHeightPx": 415,
+        "sidebarPx": 272,
+        "resultsPx": 912,
+        "workspaceGapPx": 32,
+        "cardColumns": 2,
+        "cardWidthPx": 444,
+        "clientWidth": 1425,
+        "scrollWidth": 1425
+      },
+      "tablet768": {
+        "clientWidth": 753,
+        "scrollWidth": 753,
+        "workspacePx": 689,
+        "cardColumns": 2,
+        "cardWidthPx": 332.5,
+        "lateralSidebar": false
+      },
+      "desktop1024": {
+        "clientWidth": 1009,
+        "scrollWidth": 1009,
+        "sidebarPx": 224,
+        "resultsPx": 689,
+        "cardColumns": 2,
+        "cardWidthPx": 332.5
+      },
+      "mobile320": {
+        "clientWidth": 305,
+        "scrollWidth": 305,
+        "cardColumns": 1,
+        "cardWidthPx": 265,
+        "menuOpenClose": true
+      },
+      "mobile390": {
+        "documentOverflowObserved": false,
+        "cardColumns": 1,
+        "directInvalidURL": "filter-panel-opens-with-error",
+        "clientWidth": 375,
+        "scrollWidth": 375,
+        "decorativeGranadaCaptionComputedDisplay": "none"
+      },
+      "controlSizes": {
+        "inputFontPx": 16,
+        "controlMinimumPx": 44,
+        "rangeMinimumPx": 48,
+        "radioLabelMobilePx": 44,
+        "radioLabelDesktopPx": 36,
+        "completeWcagAuditClaim": false
+      },
+      "exact40": "Swift",
+      "sortName": "preserves-min40-max40",
+      "Toyota4x4NioHour": {
+        "vehicle": "Hilux",
+        "registeredRateNio": 114.63,
+        "minimumDays": 3,
+        "minimumHours": 72,
+        "minimumNio": 8253.36,
+        "minimumUsd": 225.36,
+        "currencyOrPeriodClearsBounds": true
+      },
+      "categorySUV": "Tracker",
+      "emptyResults": "zero-and-recovery",
+      "clear": "preserves-NIO-hour-name-and-returns-nine",
+      "rangeKeyboard": {
+        "minimum": "35-to-35.01",
+        "maximum": "75-to-74.99"
+      },
+      "rangeMouseDrag": {
+        "minimum": 45,
+        "maximum": 64.35,
+        "appliedURLValuesExact": true,
+        "matchingVehicles": [
+          "Baleno",
+          "Tracker",
+          "Corolla",
+          "Elantra",
+          "N400"
+        ]
+      },
+      "invalid80to20": "Spanish-error-focus-catalog-min-desktop-and-direct390-panel-open",
+      "mobileFilterToggle": "operational",
+      "photos": {
+        "authenticCount": 9,
+        "allLoaded": true,
+        "rootViewImageWholeCars": true,
+        "originalVerifiedFramesPreserved": true,
+        "screenshot": "../artifacts/ui-ux/2026-12-14/enterprise-nine-cars-1440.jpg"
+      },
+      "fidelityInspection": [
+        "user-HTML-reference1440",
+        "native-Stitch2560",
+        "actual-Razor1440",
+        "actual-Razor390",
+        "all-nine-authentic-vehicle-photos"
+      ],
+      "SSR": {
+        "method": "HTTP-parser-not-JavaScript-disabled-browser",
+        "forms": 2,
+        "successfulFieldCountPerSubmission": 7,
+        "externalSortFormAssociation": true,
+        "uniqueIDs": true,
+        "scopeLinksPreserveQueryAndClearBounds": true,
+        "validExactAndInvalidRangeVerified": true
+      },
+      "freshTab14Console": {
+        "errors": [],
+        "warnings": [],
+        "scope": "fresh-tab14-before-close-not-final-tab15-or-global-server-history"
+      },
+      "finalPending": [],
+      "cleanup": {
+        "status": "closed-root-confirmed",
+        "viewportReset": true,
+        "temporaryReferenceTab12Closed": true,
+        "actualFinalTab15Closed": true,
+        "isolatedPreviewSession36219Stopped": true,
+        "isolatedPreview5203Closed": true,
+        "temporaryReference5205Closed": true,
+        "referencePythonProcess37652CommandlineVerifiedBeforeStop": true,
+        "Rider5100Preserved": true,
+        "existingStatic5204Preserved": true,
+        "TCP": {
+          "5100": "listening",
+          "5203": "closed",
+          "5204": "listening",
+          "5205": "closed"
+        },
+        "diffCheck": "passed-only-historical-CRLF-warnings"
+      },
+      "desktop1920": {
+        "clientWidth": 1905,
+        "scrollWidth": 1905,
+        "sidebarPx": 272,
+        "resultsPx": 912,
+        "cardColumns": 2,
+        "cardWidthPx": 444
+      },
+      "mobileFiltersToggleAriaExpanded": {
+        "open": "true",
+        "closed": "false",
+        "verifiedOnFinalTab": 15
+      },
+      "finalFreshTab15Console": {
+        "errors": [],
+        "warnings": [],
+        "scope": "fresh-final-browser-tab-not-all-server-history",
+        "knownEphemeralServerWarning": "antiforgery-deserialization-on-first-GET-after-restarts",
+        "globalServerLogsCleanClaim": false
+      },
+      "finalScreenshotsRefreshedAfterBuild": true,
+      "finalFidelityInspection": [
+        "same-view-image-pass-user-reference1440-and-current-Razor1440-and320",
+        "390-previously-inspected-and-final-caption-hidden-verified-by-DOM-computed-style",
+        "all-nine-authentic-photos-whole-inspected"
+      ]
+    },
+    "productionDeploymentClaim": false,
+    "new15RouteQAClaim": false,
+    "businessServiceAuthDatabaseChangesClaimed": false,
+    "sourceBuild": {
+      "configuration": "Release",
+      "seconds": 7.7,
+      "errors": 0,
+      "warnings": 0,
+      "tailwindMilliseconds": 154,
+      "previewSeconds": 6.06,
+      "previewErrors": 0,
+      "previewWarnings": 0,
+      "source": "root-reported-final-source-build"
+    },
+    "lastSourceAdjustments": [
+      "mobile-toggle-aria-expanded-explicit-true-false",
+      "decorative-Granada-caption-hidden-on-mobile-to-prevent-car-overlap"
+    ],
+    "currentScreenshots": {
+      "allNine": "../artifacts/ui-ux/2026-12-14/enterprise-nine-cars-1440.jpg",
+      "desktop1440": "../artifacts/ui-ux/2026-12-14/enterprise-home-1440.jpg",
+      "mobile390": "../artifacts/ui-ux/2026-12-14/enterprise-home-390.jpg",
+      "mobile320": "../artifacts/ui-ux/2026-12-14/enterprise-home-320.jpg"
+    },
+    "sourceChangedAfterFinalBuild": false,
+    "finalScreenshotClipSizePx": {
+      "desktop1440": [
+        1440,
+        1450
+      ],
+      "mobile390": [
+        390,
+        1800
+      ],
+      "mobile320": [
+        320,
+        1800
+      ]
+    },
+    "unverified": [
+      "new15-route-QA",
+      "administration",
+      "CI",
+      "Docker",
+      "real-authentication",
+      "SQL-persistence",
+      "AWS-operations",
+      "production",
+      "full-WCAG-audit",
+      "Core-Web-Vitals"
+    ]
+  },
+  "reservationDesign20261214": {
+    "projectId": "10043224681305327462",
+    "designSystem": "assets/5541116542023207994",
+    "status": "design-reference-for-user-authorized-reservation-flow",
+    "record": "reservation-design-2026-12-14.md",
+    "screens": [
+      {
+        "slug": "reservation-desktop-trip",
+        "name": "projects/10043224681305327462/screens/fe2eeac3e6a94aeca3e7abd609fddba2",
+        "deviceType": "DESKTOP",
+        "html": "designs/reservation-desktop-trip.html",
+        "screenshot": "designs/reservation-desktop-trip.png"
+      },
+      {
+        "slug": "reservation-desktop-summary",
+        "name": "projects/10043224681305327462/screens/90f6c6334b9349ccaa3844ee597f9665",
+        "deviceType": "DESKTOP",
+        "html": "designs/reservation-desktop-summary.html",
+        "screenshot": "designs/reservation-desktop-summary.png"
+      },
+      {
+        "slug": "reservation-mobile-customer",
+        "name": "projects/10043224681305327462/screens/2cca345bff49475e834f0ec7268abd28",
+        "deviceType": "MOBILE",
+        "html": "designs/reservation-mobile-customer.html",
+        "screenshot": "designs/reservation-mobile-customer.png"
+      }
+    ],
+    "implementationVerified": false
+  },
+  "fidelityEC20261214": {
+    "date": "2026-12-14",
+    "timezone": "America/Managua",
+    "status": "implemented-local-build-HTTP-SSR-browser-QA-and-cleanup-complete-no-deployment",
+    "record": "fidelity-ec-2026-12-14.md",
+    "priorDelivery": "enterpriseReference20261214",
+    "priorDeliveryUserFeedback": "la verdad esque no veo parecido el modelo que yo te he proporcionado con el que me diste tu",
+    "priorDeliveryAcceptance": "rejected-for-visual-fidelity-after-local-technical-QA",
+    "currentFunctionalChoice": "Conservar funciones actuales",
+    "referenceHTML": "designs/enterprise-user-reference.html",
+    "referenceScreenshot": "../artifacts/ui-ux/2026-12-14/enterprise-reference-1440.png",
+    "ecReferenceURL": "https://ecrentacar.com/ni/flota",
+    "ecReferenceScope": [
+      "category-pills",
+      "large-CTA-background-multicolumn-footer"
+    ],
+    "ecReferenceScreenshots": {
+      "categories": "../artifacts/ui-ux/2026-12-14/ec-categories-reference.jpg",
+      "footer": "../artifacts/ui-ux/2026-12-14/ec-footer-reference.jpg"
+    },
+    "palettePreserved": {
+      "ink": "#151515",
+      "brand": "#F4E500",
+      "surface": "#FFFFFF",
+      "soft": "#F3F5F6",
+      "line": "#DDE2E5",
+      "muted": "#4F5963"
+    },
+    "designSystem": "assets/5541116542023207994",
+    "stitchScreen": "projects/10043224681305327462/screens/fd9084eb6ecc4148beb5c4eda07bb5f8",
+    "stitchSessionId": "11875457350190579487",
+    "nativeRasterSizePx": [
+      2560,
+      3806
+    ],
+    "nativeContentAuthority": false,
+    "rejectedGeneratedContent": [
+      "invented-vehicle-photos",
+      "invented-counts",
+      "invented-business-claims-and-copy"
+    ],
+    "localPublicFonts": [
+      {
+        "family": "Archivo",
+        "file": "../src/LRentACar.Web/wwwroot/fonts/Archivo-Latin.woff2",
+        "bytes": 34928,
+        "license": "../src/LRentACar.Web/wwwroot/fonts/Archivo-OFL.txt"
+      },
+      {
+        "family": "Recursive",
+        "file": "../src/LRentACar.Web/wwwroot/fonts/Recursive-Latin.woff2",
+        "bytes": 55860,
+        "license": "../src/LRentACar.Web/wwwroot/fonts/Recursive-OFL.txt"
+      },
+      {
+        "family": "Source Code Pro",
+        "file": "../src/LRentACar.Web/wwwroot/fonts/SourceCodePro-Latin.woff2",
+        "bytes": 11628,
+        "license": "../src/LRentACar.Web/wwwroot/fonts/SourceCodePro-OFL.txt"
+      }
+    ],
+    "fontScope": "public-catalogue-header-and-footer-not-administration",
+    "selectedComposition": [
+      "user-HTML-blueprint-not-free-reinterpretation",
+      "compact-header-and-hero",
+      "five-search-cells-3-3-2-2-2",
+      "real-category-counts-and-EC-centered-wrapping-44px-pills",
+      "two-column-authentic-photo-cards-with-compact-price-footer",
+      "EC-large-CTA-photo-backdrop-and-five-real-content-footer-groups"
+    ],
+    "searchCellSubstitution": {
+      "reference": [
+        "pickup",
+        "dates",
+        "category",
+        "model",
+        "search"
+      ],
+      "existingFunctions": [
+        "minimum-price",
+        "maximum-price",
+        "category",
+        "model",
+        "search"
+      ],
+      "functionalChoice": "explicitly-keep-existing-functions"
+    },
+    "categoryCountsSource": "published-vehicles-already-fetched-by-Home-configured-category-IDs-and-slugs",
+    "zeroCountShortcut": "hidden-unless-selected-applied-category-sidebar-zero-retained",
+    "businessFilterQueryContractsPreserved": true,
+    "categoryLinksPreserveAppliedQueryContext": true,
+    "newBusinessFilterFeatures": false,
+    "optionalPerVehicleMinimumAndRegisteredTotalsPreserved": true,
+    "footerData": "configured-business-content-and-categories-passed-from-layout-no-footer-service-queries",
+    "footerGroups": [
+      "brand-and-configured-socials",
+      "configured-locations",
+      "configured-fleet-categories",
+      "existing-company-routes",
+      "conditional-real-contact"
+    ],
+    "inventedLegalOrCommercialClaims": false,
+    "publicLanguage": {
+      "selector": "LanguageSelector",
+      "copyLayer": "PublicText",
+      "status": "product-source-preserved-SSR-link-URLs-only-helper-forces-Spanish-runtime-QA-not-claimed",
+      "runtimeQAClaim": false,
+      "helperForcesSpanish": true
+    },
+    "firstIntegrationBuild": {
+      "configuration": "Release",
+      "seconds": 30.55,
+      "errors": 0,
+      "warnings": 0,
+      "tailwindMilliseconds": 427,
+      "previewSeconds": 12.9,
+      "previewErrors": 0,
+      "previewWarnings": 0,
+      "source": "root-reported-provisional-integration-not-final-source-proof"
+    },
+    "firstIntegrationMetrics": {
+      "headerPx": 65,
+      "heroPx": 399,
+      "searchPx": 147,
+      "referenceSearchApproxPx": 145,
+      "cardApproxPx": 456,
+      "previousRejectedCardApproxPx": 510,
+      "finalMeasurementsPending": false
+    },
+    "finalSourceBuild": {
+      "configuration": "Release",
+      "entryProject": "src/LRentACar.Web/LRentACar.Web.csproj",
+      "builtProjects": [
+        "Core",
+        "Infrastructure",
+        "Web"
+      ],
+      "outputPath": ".tools/fidelity-build",
+      "seconds": 16.57,
+      "errors": 0,
+      "warnings": 1,
+      "warningCodes": [
+        "NU1900"
+      ],
+      "warningReason": "NuGet-audit-index-connectivity",
+      "tailwindMilliseconds": 195,
+      "reportedBy": "root",
+      "sourceAssociation": "current-user-requested-six-item-pagination-source",
+      "normalReleaseOutput": "blocked-by-DLL-in-use-from-non-owned-process",
+      "nonOwnedProcessStopped": false,
+      "zeroWarningsClaim": false,
+      "CSharpChangesReportedAfterBuild": false
+    },
+    "browserValidation": {
+      "status": "passed-scoped-local-catalogue-pagination-visual-and-interaction-QA",
+      "host": "http://127.0.0.1:5207",
+      "mode": "isolated-real-Razor-and-Presentation-in-memory-no-production-initialization",
+      "previewSessionAtRecordCreation": 6038,
+      "temporaryTabsAtRecordCreation": [
+        16,
+        17
+      ],
+      "usesPriorEnterpriseQAAsCurrentProof": false,
+      "pending": [],
+      "currentHelper": ".tools/fidelity-preview",
+      "currentFreshActualTabReportedByRoot": 22,
+      "previousPreviewHostAtRecordCreation": "http://127.0.0.1:5203",
+      "previousPreviewIdentifiersAreCurrentProof": false,
+      "HTTPSSR": {
+        "status": "passed-with-current-six-item-pagination",
+        "method": "inline-Python-urllib-HTMLParser-no-test-files",
+        "host": "http://127.0.0.1:5207",
+        "responseHeader": "seed-snapshot-memory-only-no-database",
+        "javascriptDisabledBrowserClaim": false,
+        "forms": 2,
+        "formAction": "/vehiculos#catalogo",
+        "successfulFieldCountPerForm": 7,
+        "successfulNames": [
+          "search",
+          "category",
+          "currency",
+          "period",
+          "min",
+          "max",
+          "sort"
+        ],
+        "visibleNumberBoundsByForm": {
+          "catalog-search-form": [
+            "catalog-search-min",
+            "catalog-search-max"
+          ],
+          "catalog-filter-form": [
+            "catalog-min",
+            "catalog-max"
+          ]
+        },
+        "externalSortAssociation": "catalog-sort-name-sort-form-catalog-filter-form",
+        "uniqueIDsInAllThreeCases": true,
+        "cases": [
+          "Toyota-4x4-NIO-hour-min100-max200-name-lang-es-Hilux",
+          "USD-day-exact40-40-only-Swift",
+          "invalid80-20-zero-cards-Spanish-inline-error"
+        ],
+        "cardDetailLinksPreserveCurrencyPeriod": true,
+        "categoryPillAndFooterLinksPreserve": [
+          "search",
+          "currency",
+          "period",
+          "min",
+          "max",
+          "sort",
+          "lang"
+        ],
+        "categoryOnlyChangeAndCatalogueFragment": "category-change-and-page-reset-other-applied-context-preserved",
+        "publishedSnapshotCounts": {
+          "all": 9,
+          "SUV": 1,
+          "4x4": 1,
+          "Sedan": 3,
+          "Compacto": 3,
+          "Microbus": 1,
+          "Pickup": 0
+        },
+        "zeroPickupShortcutHiddenButSidebarRetained": true,
+        "realLanguageLinks": {
+          "es": "lang=es-preserves-other-query",
+          "en": "lang=en-preserves-other-query",
+          "runtimeQAClaim": false,
+          "helperRendersSpanishForAllLanguageQueryValues": true
+        },
+        "fictionalContactOrClaimMarkersAbsent": [
+          "50500000000",
+          "Ubicacion-de-prueba",
+          "reservas-at-1rentacar-dot-com-dot-ni",
+          "2255-0100",
+          "Asistencia-vial-24-7"
+        ],
+        "messagesSent": false,
+        "pagination": {
+          "status": "passed-inline-HTTP-HTMLParser-not-JavaScript-disabled-browser",
+          "context": {
+            "currency": "NIO",
+            "period": "hour",
+            "min": "0",
+            "max": "200",
+            "sort": "name",
+            "lang": "en"
+          },
+          "pageOneCount": 6,
+          "pageTwoCount": 3,
+          "disjoint": true,
+          "union": 9,
+          "fullResultCountBothPages": 9,
+          "pageOne": [
+            "chevrolet-n400",
+            "chevrolet-spark",
+            "chevrolet-tracker",
+            "hyundai-elantra",
+            "suzuki-alto",
+            "suzuki-baleno"
+          ],
+          "pageTwo": [
+            "suzuki-swift",
+            "toyota-corolla",
+            "toyota-hilux"
+          ],
+          "boundaries": {
+            "page1": "previous-disabled-next-link-page2",
+            "page2": "previous-link-omits-page-next-disabled"
+          },
+          "linksPreserve": [
+            "current-route",
+            "currency",
+            "period",
+            "min",
+            "max",
+            "sort",
+            "lang",
+            "catalogo-fragment"
+          ],
+          "pageOneOmittedFromURL": true,
+          "homeRouteRemainsSlash": true,
+          "invalidPageRequests": {
+            "0": {
+              "HTTP": 200,
+              "effectivePage": 1,
+              "cards": 6
+            },
+            "999": {
+              "HTTP": 200,
+              "effectivePage": 2,
+              "cards": 3
+            },
+            "abc": {
+              "HTTP": 200,
+              "effectivePage": 1,
+              "cards": 6
+            },
+            "-1": {
+              "HTTP": 200,
+              "effectivePage": 1,
+              "cards": 6
+            }
+          },
+          "filtered40to40RequestedPage2": {
+            "HTTP": 200,
+            "effectivePage": 1,
+            "cards": [
+              "suzuki-swift"
+            ],
+            "pagerPresent": false
+          },
+          "categoryShortcutAndFooterLinksResetPage": true,
+          "otherAppliedContextPreservedOnCategoryReset": true,
+          "nativeFormsContainPageField": false,
+          "sortResetEvidence": "source-inspection-page-null",
+          "sortBrowserEventTestClaim": false,
+          "uniqueIDs": true
+        }
+      },
+      "currentOwnedPreviewSessionId": 98970,
+      "currentActualTabIdentifiers": [
+        22
+      ],
+      "previousFreshActualTab20IsFinalPaginationProof": false,
+      "finalSourceAssociation": "latest-six-item-pagination-helper-build-8.10-seconds",
+      "browserPagination": {
+        "pageOne": [
+          "Suzuki Alto",
+          "Suzuki Swift",
+          "Suzuki Baleno",
+          "Chevrolet Spark",
+          "Chevrolet Tracker",
+          "Toyota Hilux"
+        ],
+        "pageTwo": [
+          "Toyota Corolla",
+          "Hyundai Elantra",
+          "Chevrolet N400"
+        ],
+        "firstBoundary": "previous-disabled-next-page2",
+        "lastBoundary": "previous-link-omits-page-next-disabled",
+        "clickedNextThenPrevious": true,
+        "keyboardEnterNextAt320": true,
+        "destinationHeadingWaitedFor": true,
+        "mobileControlsPx": [
+          44,
+          44
+        ],
+        "visibleFocusCaptured": true,
+        "catalogueFragmentPreserved": true,
+        "arbitraryFilterContextPreservationEvidence": "HTTP-SSR-separate-matrix",
+        "sortResetEvidence": "source-not-browser-event"
+      },
+      "responsivePostPagination": [
+        {
+          "viewport": 320,
+          "client": 305,
+          "scroll": 305,
+          "pageOneCards": 6,
+          "pageTwoCards": 3
+        },
+        {
+          "viewport": 390,
+          "client": 375,
+          "scroll": 375,
+          "pageOneCards": 6
+        },
+        {
+          "viewport": 1440,
+          "columns": 2,
+          "cardWidth": 446
+        }
+      ],
+      "finalFreshTabConsole": {
+        "tab": 22,
+        "levels": [
+          "warn",
+          "error"
+        ],
+        "entries": [],
+        "globalServerCleanClaim": false
+      },
+      "catalogueFlows": [
+        "exact40-Swift",
+        "invalid80to20-inline-error-focus-catalog-min",
+        "scope-NIO-hour-clears-bounds",
+        "4x4-Toyota-Hilux",
+        "footer-SUV-context-empty",
+        "clear-recovers-nine",
+        "footer-CTA-opens-Contact-no-submit"
+      ],
+      "fontAndPhotoEvidence": {
+        "computedFamilies": [
+          "Archivo",
+          "Recursive"
+        ],
+        "authenticPhotosLoaded": 9,
+        "allPhotosInspectedBeforePagination": true,
+        "samePhotosAfterPagination": true
+      }
+    },
+    "cleanup": {
+      "status": "complete",
+      "currentOwnHelperHost": "http://127.0.0.1:5207",
+      "currentFreshActualTabReportedByRoot": 22,
+      "olderPreviewIdentifiers": "historical-not-current-cleanup-proof",
+      "Rider5100MustRemain": "preserved",
+      "existingStatic5204MustRemain": "preserved",
+      "parallelForeignProcessesMustRemain": "untouched",
+      "currentOwnHelperSessionId": 98970,
+      "ownTemporaryTabClosed": true,
+      "viewportReset": true,
+      "ownSession98970Stopped": true,
+      "socket5207": "closed",
+      "socket5100": "open",
+      "socket5204": "open",
+      "socket5206": "closed-observed-not-stopped-by-this-task",
+      "nonOwnedProcessesStopped": false
+    },
+    "productionDeploymentClaim": false,
+    "new15RouteQAClaim": false,
+    "newFrameworkDependencies": false,
+    "testFilesCreated": false,
+    "unverified": [
+      "new15-route-QA",
+      "administration",
+      "reservation-runtime",
+      "language-runtime-in-this-Spanish-helper",
+      "production-Program-whole-runtime",
+      "real-authentication",
+      "SQL-persistence",
+      "AWS-operations",
+      "Docker",
+      "production",
+      "complete-WCAG-audit",
+      "Core-Web-Vitals"
+    ],
+    "latestProductBuild": {
+      "configuration": "Release",
+      "entryProject": "src/LRentACar.Web/LRentACar.Web.csproj",
+      "builtProjects": [
+        "Core",
+        "Infrastructure",
+        "Web"
+      ],
+      "outputPath": ".tools/fidelity-build",
+      "seconds": 16.57,
+      "errors": 0,
+      "warnings": 1,
+      "warningCodes": [
+        "NU1900"
+      ],
+      "warningReason": "NuGet-audit-index-connectivity",
+      "tailwindMilliseconds": 195,
+      "reportedBy": "root",
+      "sourceAssociation": "current-user-requested-six-item-pagination-source",
+      "normalReleaseOutput": "blocked-by-DLL-in-use-from-non-owned-process",
+      "nonOwnedProcessStopped": false,
+      "zeroWarningsClaim": false,
+      "CSharpChangesReportedAfterBuild": false
+    },
+    "latestIsolatedHelperBuild": {
+      "directory": ".tools/fidelity-preview",
+      "host": "http://127.0.0.1:5207",
+      "seconds": 8.1,
+      "errors": 0,
+      "warnings": 0,
+      "reportedBy": "root",
+      "sourceAssociation": "current-pagination-source"
+    },
+    "isolatedHelper": {
+      "directory": ".tools/fidelity-preview",
+      "host": "http://127.0.0.1:5207",
+      "markup": "real-linked-Razor-and-Presentation-and-resource-links",
+      "buildIsolation": "private-obj-and-bin",
+      "culture": "force-es-NI-each-request-independent-of-Accept-Language",
+      "data": "published-seed-snapshot-in-memory",
+      "contactsAndLocations": "unconfigured-no-fictional-reservation-fixture-content",
+      "reservationPageAndStubs": "excluded-from-this-catalogue-review",
+      "productionProgramInvoked": false,
+      "SQLAWSRealAuthClaim": false,
+      "sharedForeignChangesPreserved": [
+        "MainLayout-language-selector",
+        "PublicText-localization",
+        "Core-reservation-contracts"
+      ],
+      "resolvedPreparationIssues": [
+        "owned-host-stopped-and-rebuilt-after-premature-start-file-lock",
+        "old-reservation-stub-conflict-removed-from-own-isolated-helper-scope"
+      ],
+      "productionWholeRuntimeProof": false,
+      "applicationLanguageCookieWrites": false,
+      "languageRuntimeQAClaim": false,
+      "productionLocalizationSourceChangedByHelperIsolation": false,
+      "currentOwnedPreviewSessionId": 98970
+    },
+    "previousProductBuilds": [
+      {
+        "configuration": "Release",
+        "seconds": 15.36,
+        "errors": 0,
+        "warnings": 1,
+        "warningCodes": [
+          "NU1900"
+        ],
+        "warningReason": "NuGet-audit-index-connectivity",
+        "tailwindMilliseconds": 316,
+        "reportedBy": "root",
+        "finalSourceAssociationConfirmed": false,
+        "zeroWarningsClaim": false
+      }
+    ],
+    "previousIsolatedHelperBuilds": [
+      {
+        "directory": ".tools/fidelity-preview",
+        "seconds": 9.18,
+        "errors": 0,
+        "warnings": 0,
+        "reportedBy": "root",
+        "finalSourceAssociationConfirmed": false
+      }
+    ],
+    "pagination": {
+      "request": "explicit-subsequent-user-request-six-vehicles-per-page-and-two-circular-arrow-controls",
+      "referenceImage": "designs/pagination-user-reference.png",
+      "minorExistingDesignCorrection": "AGENTS-rule17-no-additional-Stitch-generation-claimed",
+      "pageSize": 6,
+      "queryParameter": "page",
+      "queryParameterType": "string",
+      "parse": "NumberStyles.Integer-CultureInfo.InvariantCulture-intTryParse-fallback1",
+      "clamp": "1-through-max1-totalPages",
+      "selection": "existing-filtered-results-Skip-Take",
+      "fullResultCountPreserved": true,
+      "backendSQLPaginationClaim": false,
+      "controls": {
+        "count": 2,
+        "minimumSizePx": 44,
+        "boundary": "disabled-button-instead-of-link",
+        "screenReaderPosition": "Pagina-X-de-Y",
+        "svgIcons": true
+      },
+      "URL": "same-current-path-and-full-query-replace-page-only-plus-catalogo-fragment-page1-omits-page",
+      "resetOn": [
+        "filter-native-GET",
+        "category-shortcut",
+        "footer-category",
+        "sort-change"
+      ],
+      "newReservationBusiness": false,
+      "browserVisualInteractionFinalVerification": "passed-desktop-1-to-2-to-1-and-mobile-Enter-boundaries-44px-focus-no-overflow"
+    },
+    "finalMeasurements": {
+      "viewportWidth": 1440,
+      "headerPx": 65,
+      "heroPx": 399,
+      "searchPx": 147,
+      "sidebarPx": 284,
+      "resultsPx": 916,
+      "cardWidthPx": 446,
+      "cardHeightPx": 459.75,
+      "firstRowTopPx": 727,
+      "exactPixelReplicaClaim": false
+    },
+    "finalScreenshots": {
+      "desktop1440": "../artifacts/ui-ux/2026-12-14/fidelity-home-1440.jpg",
+      "mobile320": "../artifacts/ui-ux/2026-12-14/fidelity-home-320.jpg",
+      "mobile390": "../artifacts/ui-ux/2026-12-14/fidelity-home-390.jpg",
+      "firstPageArrowsAndFooter": "../artifacts/ui-ux/2026-12-14/fidelity-pagination-1440.jpg",
+      "lastPageArrowsAndFooter": "../artifacts/ui-ux/2026-12-14/fidelity-pagination-page-2-1440.jpg",
+      "mobileArrowsWithFocus": "../artifacts/ui-ux/2026-12-14/fidelity-pagination-320.jpg",
+      "pageTwoVehicles": "../artifacts/ui-ux/2026-12-14/fidelity-page-2-1440.jpg",
+      "correctedFooter1440": "../artifacts/ui-ux/2026-12-14/fidelity-footer-1440.jpg"
+    },
+    "finalDiffCheck": {
+      "exitCode": 0,
+      "whitespaceErrors": false,
+      "gitCRLFNormalizationNotices": true
+    }
+  },
+  "adminReservations20261214": {
+    "projectId": "10043224681305327462",
+    "designSystem": "assets/5541116542023207994",
+    "status": "implemented-source-awaiting-application-build-and-browser-QA",
+    "record": "admin-reservations-2026-12-14.md",
+    "screens": [
+      {
+        "slug": "admin-reservations-list",
+        "name": "projects/10043224681305327462/screens/40d6051dba264ed18e8734c01ef748cf",
+        "sessionId": "10357372301362605142",
+        "deviceType": "DESKTOP",
+        "html": "designs/admin-reservations-list.html",
+        "screenshot": "designs/admin-reservations-list.png",
+        "nativeSize": [
+          2560,
+          2048
+        ]
+      },
+      {
+        "slug": "admin-reservations-detail",
+        "name": "projects/10043224681305327462/screens/ad85111f1d4a438486666520ce296b3f",
+        "sessionId": "15924421308259563154",
+        "deviceType": "MOBILE",
+        "html": "designs/admin-reservations-detail.html",
+        "screenshot": "designs/admin-reservations-detail.png",
+        "nativeSize": [
+          780,
+          2614
+        ]
+      }
+    ],
+    "nativePngInspectedWithViewImage": true,
+    "syntheticDataOnly": true,
+    "implementationBrowserVerified": false
+  },
+  "uiReviewRefinements20261215": {
+    "date": "2026-12-15",
+    "scope": "approved-review-refinements",
+    "sessionId": "18183047253002660147",
+    "desktopScreen": "d3900ee76efd45b3b3dc544a7daae5a0",
+    "mobileScreen": "7597785264a44c8f912f961cf4d779dc",
+    "desktopReference": "designs/ux-refinement-desktop.png",
+    "mobileReference": "designs/ux-refinement-mobile.png",
+    "desktopHtml": "designs/ux-refinement-desktop-reference.html",
+    "mobileHtml": "designs/ux-refinement-mobile-reference.html",
+    "implementation": "Blazor-Razor-Tailwind",
+    "businessYears": "configured-dynamic-no-fixed-18",
+    "record": "docs/ui-review-refinements-2026-12-15.md"
+  },
+  "customerRentals20261215": {
+    "date": "2026-12-15",
+    "projectId": "10043224681305327462",
+    "designSystem": "assets/5541116542023207994",
+    "scope": "Solicitudes de reserva, catálogo de clientes, expediente privado y contratación manual o desde solicitud.",
+    "status": "Implemented locally; browser and integration validation pending at design recording.",
+    "references": [
+      {
+        "slug": "customer-editor-2026-12-15",
+        "screen": "91391acf4b87447e859be14d64023d60",
+        "session": "601445016571069272",
+        "device": "DESKTOP",
+        "width": 2560,
+        "height": 3702,
+        "name": "projects/10043224681305327462/screens/91391acf4b87447e859be14d64023d60",
+        "html": "designs/customer-editor-2026-12-15.html",
+        "screenshot": "designs/customer-editor-2026-12-15.png"
+      },
+      {
+        "slug": "rental-editor-2026-12-15",
+        "screen": "7f3cae96198c4d278cdbde9c6e907140",
+        "session": "13714442846014101479",
+        "device": "DESKTOP",
+        "width": 2560,
+        "height": 2710,
+        "name": "projects/10043224681305327462/screens/7f3cae96198c4d278cdbde9c6e907140",
+        "html": "designs/rental-editor-2026-12-15.html",
+        "screenshot": "designs/rental-editor-2026-12-15.png"
+      },
+      {
+        "slug": "customers-requests-lists-2026-12-15",
+        "screen": "b81809557ec84bab9790ed7e365373e4",
+        "session": "9173353902716661123",
+        "device": "DESKTOP",
+        "width": 2560,
+        "height": 2048,
+        "name": "projects/10043224681305327462/screens/b81809557ec84bab9790ed7e365373e4",
+        "html": "designs/customers-requests-lists-2026-12-15.html",
+        "screenshot": "designs/customers-requests-lists-2026-12-15.png"
+      },
+      {
+        "slug": "customer-editor-mobile-2026-12-15",
+        "screen": "77cc1d65069d49698c8d25a82dd56063",
+        "session": "10278501900391344714",
+        "device": "MOBILE",
+        "width": 780,
+        "height": 4398,
+        "name": "projects/10043224681305327462/screens/77cc1d65069d49698c8d25a82dd56063",
+        "html": "designs/customer-editor-mobile-2026-12-15.html",
+        "screenshot": "designs/customer-editor-mobile-2026-12-15.png"
+      }
+    ],
+    "retained": "Existing production logo, approved admin tokens and 240px sidebar, localized resources, Blazor/C#/Tailwind.",
+    "adaptations": [
+      "Separate production routes instead of a two-reference board.",
+      "First and last name match the customer model; no nationality, residence country or licence category without a matching contract.",
+      "Document kinds are identity front/back and licence front/back; 8 MiB JPEG/PNG, immutable versions, authenticated downloads.",
+      "No static errors, invented availability, refund terms, technical enum names or fabricated progress.",
+      "Mobile form pairs begin at sm for legible fields at 320px; existing administration menu retained.",
+      "Save customer action precedes independent document uploads; documents are persisted immediately."
+    ]
+  }
+}

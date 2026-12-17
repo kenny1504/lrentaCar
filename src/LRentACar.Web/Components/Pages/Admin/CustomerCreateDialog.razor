@@ -1,0 +1,97 @@
+@implements IAsyncDisposable
+@inject ICustomerService CustomersService
+@inject IJSRuntime JS
+@inject ILogger<CustomerCreateDialog> Logger
+
+<dialog @ref="_dialog" class="customer-create-dialog" aria-labelledby="customer-create-title" aria-describedby="customer-create-intro" aria-busy="@Busy">
+    <div class="customer-create-layout">
+        <header class="customer-create-header">
+            <div class="min-w-0"><h2 id="customer-create-title" class="panel-heading" tabindex="-1" data-dialog-title>@CustomerAdminText.Get("NewCustomer")</h2><p id="customer-create-intro" class="mt-2 text-sm text-muted">@CustomerAdminText.Get("ModalIntro")</p></div>
+            <button type="button" class="admin-icon-button shrink-0" disabled="@Busy" aria-label="@CustomerAdminText.Get("CloseCustomer")" @onclick="CloseAsync"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        </header>
+        <div class="customer-create-body">
+            <AdminFeedback Message="@_message" IsError="true" Revision="_revision" />
+            @if (_customer.Id != Guid.Empty) {<p class="admin-note mb-5" role="status">@CustomerAdminText.Get("ModalSavedHelp")</p>}
+            <EditForm EditContext="_editContext" OnValidSubmit="SaveAsync" OnInvalidSubmit="InvalidSubmit" FormName="customer-create" id="customer-create-form">
+                <UnsavedChangesGuard @ref="_guard" HandlesNavigation="false" OnDirtyChanged="OnDirtyChanged" />
+                <AdminValidationFocus @ref="_validationFocus" FormId="customer-create-form" />
+                <DataAnnotationsValidator />
+                <fieldset class="min-w-0 space-y-5" disabled="@Busy"><CustomerFormFields Model="_customer" /></fieldset>
+            </EditForm>
+            <fieldset class="mt-5 min-w-0" disabled="@_saving">
+                <CustomerDocuments @ref="_documents" CustomerId="_customer.Id" DeferUploads="true" OnPendingChanged="DocumentsChanged" />
+            </fieldset>
+        </div>
+        <footer class="customer-create-footer"><p class="text-xs leading-relaxed text-muted">@CustomerAdminText.Get("ModalSelectionHelp")</p><div class="customer-create-actions"><button type="button" class="btn-secondary" disabled="@Busy" @onclick="CloseAsync">@CustomerAdminText.Get("Cancel")</button><button type="submit" form="customer-create-form" class="btn-primary" disabled="@Busy"><LoadingSpinner Visible="Busy" />@CustomerAdminText.Get(Busy ? "Saving" : "SaveAndSelect")</button></div></footer>
+    </div>
+</dialog>
+
+@code {
+    [Parameter] public AdminReservationDetail? SourceReservation { get; set; }
+    [Parameter] public EventCallback<Guid> OnSaved { get; set; }
+    [Parameter] public EventCallback OnCancel { get; set; }
+    [Parameter] public EventCallback<bool> OnDirtyChanged { get; set; }
+    private readonly LRentACar.Core.CustomerEditor _customer = new();
+    private EditContext _editContext = default!;
+    private UnsavedChangesGuard? _guard;
+    private AdminValidationFocus? _validationFocus;
+    private CustomerDocuments? _documents;
+    private ElementReference _dialog;
+    private IJSObjectReference? _module, _controller;
+    private DotNetObjectReference<CustomerCreateDialog>? _reference;
+    private bool _saving;
+    private string? _message;
+    private long _revision;
+    private bool Busy => _saving || _documents?.IsBusy == true;
+
+    protected override void OnInitialized()
+    {
+        if (SourceReservation is { } source)
+        {
+            _customer.FirstName = source.Customer.FirstName; _customer.LastName = source.Customer.LastName;
+            _customer.MobilePhone = source.Customer.MobilePhone; _customer.Email = source.Customer.Email;
+            _customer.Address = source.Customer.Address; _customer.City = source.Customer.City;
+        }
+        _editContext = new EditContext(_customer);
+    }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_controller is null)
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/customer-dialog.js");
+            _reference = DotNetObjectReference.Create(this);
+            _controller = await _module.InvokeAsync<IJSObjectReference>("create", _dialog, _reference);
+        }
+        await _controller.InvokeVoidAsync("sync", Busy);
+    }
+    private void DocumentsChanged() => _editContext.NotifyFieldChanged(new FieldIdentifier(this, nameof(_documents)));
+    private void InvalidSubmit(EditContext _) { Feedback(CustomerAdminText.Get("InvalidForm")); _validationFocus?.Request(); }
+    private void Feedback(string message) { _message = message; _revision++; }
+    [JSInvokable] public Task RequestClose() => InvokeAsync(CloseAsync);
+    private Task CloseAsync() => Busy ? Task.CompletedTask : _guard?.RunWhenCleanAsync(() => OnCancel.InvokeAsync()) ?? OnCancel.InvokeAsync();
+    private async Task SaveAsync()
+    {
+        if (Busy) return;
+        _saving = true; _message = null;
+        try
+        {
+            var id = await CustomersService.SaveCustomerAsync(_customer);
+            if (_documents is not null && !await _documents.SavePendingAsync(id)) return;
+            _guard?.Reset();
+            await OnSaved.InvokeAsync(id);
+        }
+        catch (CatalogValidationException ex) { Feedback(ex.Message); }
+        catch (Exception ex) { Logger.LogError("Inline customer save failed ({ExceptionType}).", ex.GetType().Name); Feedback(CustomerAdminText.Get("SaveError")); }
+        finally { _saving = false; }
+    }
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_controller is not null) { await _controller.InvokeVoidAsync("dispose"); await _controller.DisposeAsync(); }
+            if (_module is not null) await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+        finally { _reference?.Dispose(); }
+    }
+}

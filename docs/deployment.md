@@ -85,6 +85,8 @@ Para una copia coherente de toda la información:
 
 El respaldo del volumen Docker no incluye SQL Server ni fotografías. Mantener coherencia entre las referencias de imágenes de la base y los objetos al restaurar. No ejecutar respaldos, restauraciones ni cambios sobre la base de Smart TPV Nova como parte de esta aplicación.
 
+Los **documentos privados de clientes** se almacenan aparte de las fotografías públicas: en Docker utilizan `/app/data/customer-documents`, dentro del volumen `lrentacar-data`. Ese volumen debe conservar también sus archivos GUID y permisos al actualizar o recrear el contenedor. En desarrollo, `CustomerDocuments:Directory` apunta a `App_Data/customer-documents` en la raíz del repositorio, excluida de Git. Respaldar estos documentos junto con sus metadatos SQL; no utilizar limpieza de archivos ignorados ni eliminación del volumen sobre expedientes que deban conservarse. [Detalles de almacenamiento y restauración](customer-documents.md).
+
 El archivo SQLite de la etapa inicial y sus archivos auxiliares se conservan. No se importan automáticamente a SQL Server ni deben eliminarse al cambiar de proveedor. Cualquier importación futura requiere revisar los datos y definir su correspondencia con `rentacar`.
 
 ### Actualizaciones del esquema de datos

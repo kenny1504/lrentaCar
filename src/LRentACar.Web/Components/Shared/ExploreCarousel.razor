@@ -1,0 +1,290 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@rendermode InteractiveServer
+
+<section @ref="_root" class="explore-carousel" role="region" aria-roledescription="@ExploreText.Get("Carrusel")" aria-label="@ExploreText.Get("Galería de {0}", PlaceName)">
+    @if (CurrentPhoto is { } photo)
+    {
+        <figure>
+            <div class="explore-carousel-stage on-dark" tabindex="-1" role="group" data-explore-carousel-keys aria-describedby="@(_id + "-help")"
+                 aria-label="@PublicText.Get("Fotografía {0} de {1}", _index + 1, _photos.Length)" @ontouchstart="StartTouch" @ontouchend="EndTouch" @ontouchcancel="CancelTouch">
+                @if (_interactive)
+                {
+                    <button type="button" class="explore-carousel-preview" aria-label="@PublicText.Get("Ampliar fotografía de {0}", PlaceName)" aria-haspopup="dialog" disabled="@_imageError" @onclick="OpenLightbox">
+                        <img @key="ImageKey" data-explore-carousel-image src="@photo.Path" alt="@ExploreText.Alt(photo)" width="1920" height="1080" fetchpriority="high" draggable="false"
+                             aria-hidden="@(_imageError ? "true" : "false")" class="explore-carousel-image can-enter @(_imageError ? "has-error" : "")" />
+                    </button>
+                }
+                else
+                {
+                    <a href="@photo.Path" target="_blank" rel="noopener noreferrer" class="explore-carousel-preview" aria-label="@PublicText.Get("Ampliar fotografía de {0}", PlaceName)">
+                        <img @key="ImageKey" data-explore-carousel-image src="@photo.Path" alt="@ExploreText.Alt(photo)" width="1920" height="1080" fetchpriority="high" draggable="false" class="explore-carousel-image" />
+                    </a>
+                }
+                @if (_photos.Length > 1)
+                {
+                    <button type="button" class="explore-carousel-arrow is-previous" aria-label="@PublicText.Get("Fotografía anterior")" disabled="@(!_interactive || _imageError)" @onclick="() => Move(-1)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
+                    </button>
+                    <button type="button" class="explore-carousel-arrow is-next" aria-label="@PublicText.Get("Fotografía siguiente")" disabled="@(!_interactive || _imageError)" @onclick="() => Move(1)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg>
+                    </button>
+                }
+                <div class="explore-carousel-bottom">
+                    <span class="explore-carousel-counter" aria-hidden="true">@(_index + 1) / @_photos.Length</span>
+                    @if (_interactive)
+                    {
+                        <button type="button" class="explore-carousel-open" aria-haspopup="dialog" disabled="@_imageError" @onclick="OpenLightbox">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7" /></svg>
+                            <span>@ExploreText.Get("Ver fotografía completa")</span>
+                        </button>
+                    }
+                    else
+                    {
+                        <a href="@photo.Path" target="_blank" rel="noopener noreferrer" class="explore-carousel-open">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 4h6v6m0-6-7 7M10 20H4v-6m0 6 7-7" /></svg>
+                            <span>@ExploreText.Get("Ver fotografía completa")</span>
+                        </a>
+                    }
+                </div>
+                @if (_loading)
+                {
+                    <div class="explore-carousel-loading" role="status"><LoadingSpinner Label="@PublicText.Get("Cargando fotografía…")" /></div>
+                }
+                @if (_imageError)
+                {
+                    <div class="explore-carousel-error" role="status"><p>@PublicText.Get("No se pudo cargar la fotografía. Intenta de nuevo.")</p><button type="button" class="btn-primary" @onclick="Retry">@PublicText.Get("Reintentar")</button></div>
+                }
+            </div>
+            <div class="explore-carousel-detail">
+                @if (_photos.Length > 1)
+                {
+                    <div class="explore-carousel-thumbnails" data-explore-carousel-thumbnails data-explore-carousel-keys role="group" aria-label="@ExploreText.Get("Seleccionar fotografía")">
+                        @for (var index = 0; index < _photos.Length; index++)
+                        {
+                            var photoIndex = index;
+                            var thumbnail = _photos[photoIndex];
+                            <button type="button" @key="thumbnail.Id" class="explore-carousel-thumbnail" data-explore-carousel-thumb aria-pressed="@(photoIndex == _index ? "true" : "false")"
+                                    aria-label="@PublicText.Get("Ver fotografía {0} de {1}", photoIndex + 1, _photos.Length)" disabled="@(!_interactive)" @onclick="() => SelectPhoto(photoIndex)">
+                                <img src="@thumbnail.Path" alt="" width="240" height="150" loading="lazy" draggable="false" />
+                            </button>
+                        }
+                    </div>
+                }
+                <figcaption class="explore-carousel-caption">
+                    <p class="explore-carousel-description">@ExploreText.Alt(photo)</p>
+                    <div class="explore-carousel-credits">
+                        @if (ExploreText.Credit(photo) is { Length: > 0 } credit) {<span>@credit</span>}
+                        @if (!string.IsNullOrWhiteSpace(photo.License))
+                        {
+                            @if (ExploreText.LicenseUrl(photo) is { } licenseUrl) {<a href="@licenseUrl" target="_blank" rel="noopener noreferrer">@photo.License</a>}
+                            else {<span>@photo.License</span>}
+                        }
+                        @if (!string.IsNullOrWhiteSpace(photo.SourceUrl)) {<a href="@photo.SourceUrl" target="_blank" rel="noopener noreferrer">@ExploreText.Get("Fotografía original")</a>}
+                    </div>
+                </figcaption>
+            </div>
+        </figure>
+        <p id="@(_id + "-help")" class="sr-only">@ExploreText.Get("Usa las flechas izquierda y derecha para cambiar de fotografía. Inicio y Fin seleccionan la primera y la última. En móvil puedes deslizar.")</p>
+        <span class="sr-only" aria-live="polite" aria-atomic="true">@PublicText.Get("Fotografía {0} de {1}", _index + 1, _photos.Length): @ExploreText.Alt(photo)</span>
+    }
+    else
+    {
+        <div class="explore-carousel-empty"><p>@PublicText.Get("Fotografías pendientes")</p></div>
+    }
+    <dialog class="gallery-dialog on-dark explore-lightbox" data-explore-lightbox data-explore-carousel-keys aria-labelledby="@(_id + "-lightbox-title")" aria-describedby="@(_id + "-help")">
+        @if (CurrentPhoto is { } expandedPhoto)
+        {
+            <header class="explore-lightbox-header">
+                <div>
+                    <h2 id="@(_id + "-lightbox-title")">@PlaceName</h2>
+                    <p aria-live="polite" aria-atomic="true">@PublicText.Get("Fotografía {0} de {1}", _index + 1, _photos.Length)</p>
+                </div>
+                <button type="button" class="gallery-control" aria-label="@PublicText.Get("Cerrar galería")" autofocus @onclick="CloseLightbox">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
+                </button>
+            </header>
+            <div class="explore-lightbox-stage" data-explore-lightbox-stage tabindex="0" role="group" aria-label="@PublicText.Get("Fotografía {0} de {1}", _index + 1, _photos.Length)"
+                 @ontouchstart="StartTouch" @ontouchend="EndTouch" @ontouchcancel="CancelTouch">
+                <img @key="ImageKey" data-explore-lightbox-image src="@expandedPhoto.Path" alt="@ExploreText.Alt(expandedPhoto)" width="1920" height="1080" draggable="false"
+                     aria-hidden="@(_imageError ? "true" : "false")" class="explore-lightbox-image @(_imageError ? "has-error" : "")" />
+                @if (_photos.Length > 1)
+                {
+                    <button type="button" class="explore-carousel-arrow is-previous" aria-label="@PublicText.Get("Fotografía anterior")" disabled="@(!_interactive || _imageError)" @onclick="() => Move(-1)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg>
+                    </button>
+                    <button type="button" class="explore-carousel-arrow is-next" aria-label="@PublicText.Get("Fotografía siguiente")" disabled="@(!_interactive || _imageError)" @onclick="() => Move(1)">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg>
+                    </button>
+                }
+                @if (_loading)
+                {
+                    <div class="explore-carousel-loading" role="status"><LoadingSpinner Label="@PublicText.Get("Cargando fotografía…")" /></div>
+                }
+                @if (_imageError)
+                {
+                    <div class="explore-carousel-error" role="status"><p>@PublicText.Get("No se pudo cargar la fotografía. Intenta de nuevo.")</p><button type="button" class="btn-primary" @onclick="Retry">@PublicText.Get("Reintentar")</button></div>
+                }
+            </div>
+            <footer class="explore-lightbox-footer">
+                <p>@ExploreText.Alt(expandedPhoto)</p>
+                <div class="explore-carousel-credits">
+                    @if (ExploreText.Credit(expandedPhoto) is { Length: > 0 } expandedCredit) {<span>@expandedCredit</span>}
+                    @if (!string.IsNullOrWhiteSpace(expandedPhoto.License))
+                    {
+                        @if (ExploreText.LicenseUrl(expandedPhoto) is { } expandedLicenseUrl) {<a href="@expandedLicenseUrl" target="_blank" rel="noopener noreferrer">@expandedPhoto.License</a>}
+                        else {<span>@expandedPhoto.License</span>}
+                    }
+                    @if (!string.IsNullOrWhiteSpace(expandedPhoto.SourceUrl)) {<a href="@expandedPhoto.SourceUrl" target="_blank" rel="noopener noreferrer">@ExploreText.Get("Fotografía original")</a>}
+                </div>
+            </footer>
+        }
+    </dialog>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<ExplorePhoto> Photos { get; set; } = [];
+    [Parameter] public Guid PlaceId { get; set; }
+    [Parameter] public string PlaceName { get; set; } = string.Empty;
+    private readonly string _id = "explore-carousel-" + Guid.NewGuid().ToString("N");
+    private ExplorePhoto[] _photos = [];
+    private Guid _placeId;
+    private int _index;
+    private long _imageRevision;
+    private bool _interactive, _loading, _imageError, _focusThumbnail, _focusStage, _isOpen;
+    private (double X, double Y)? _touch;
+    private ElementReference _root;
+    private IJSObjectReference? _module, _controller;
+    private DotNetObjectReference<ExploreCarousel>? _reference;
+    private ExplorePhoto? CurrentPhoto => _photos.ElementAtOrDefault(_index);
+    private string ImageKey => $"{CurrentPhoto?.Id:N}:{_imageRevision}";
+
+    protected override void OnParametersSet()
+    {
+        var previousId = CurrentPhoto?.Id;
+        var previousPath = CurrentPhoto?.Path;
+        var placeChanged = _placeId != PlaceId;
+        _photos = Photos.OrderBy(photo => photo.SortOrder).ThenBy(photo => photo.Id).ToArray();
+        var selected = _placeId == PlaceId ? Array.FindIndex(_photos, photo => photo.Id == previousId) : -1;
+        _placeId = PlaceId;
+        _index = Math.Max(0, selected);
+        if (placeChanged || CurrentPhoto is null) _isOpen = false;
+        if (CurrentPhoto?.Id != previousId || CurrentPhoto?.Path != previousPath)
+        {
+            _imageRevision++;
+            _loading = _imageError = false;
+            _touch = null;
+        }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (CurrentPhoto is null)
+        {
+            if (_controller is not null) await _controller.InvokeVoidAsync("sync", string.Empty, _imageRevision, false, false, false);
+            return;
+        }
+        if (_controller is null)
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/explore-carousel.js?v=20261215-detail");
+            _reference = DotNetObjectReference.Create(this);
+            _controller = await _module.InvokeAsync<IJSObjectReference>("create", _root, _reference);
+            _interactive = true;
+            StateHasChanged();
+        }
+        var focusThumbnail = _focusThumbnail;
+        var focusStage = _focusStage;
+        _focusThumbnail = _focusStage = false;
+        await _controller.InvokeVoidAsync("sync", CurrentPhoto.Id.ToString("N"), _imageRevision, focusThumbnail, _isOpen, focusStage);
+    }
+
+    private void OpenLightbox()
+    {
+        if (!_interactive || _imageError || CurrentPhoto is null) return;
+        _isOpen = true;
+        _loading = true;
+        _touch = null;
+    }
+
+    private void CloseLightbox()
+    {
+        _isOpen = false;
+        _touch = null;
+    }
+
+    [JSInvokable]
+    public Task OnLightboxClosed() => InvokeAsync(() =>
+    {
+        CloseLightbox();
+        StateHasChanged();
+    });
+
+    private void Move(int direction)
+    {
+        if (_interactive && _photos.Length > 1) SelectPhoto((_index + direction + _photos.Length) % _photos.Length);
+    }
+
+    private void SelectPhoto(int index)
+    {
+        if (!_interactive || index < 0 || index >= _photos.Length || index == _index) return;
+        _index = index;
+        _imageRevision++;
+        _loading = true;
+        _imageError = false;
+    }
+
+    private void Retry()
+    {
+        _imageRevision++;
+        _loading = true;
+        _imageError = false;
+        _focusStage = true;
+    }
+
+    private void StartTouch(TouchEventArgs args) => _touch = _interactive && args.Touches.Length == 1 ? (args.Touches[0].ClientX, args.Touches[0].ClientY) : null;
+    private void CancelTouch() => _touch = null;
+    private void EndTouch(TouchEventArgs args)
+    {
+        var start = _touch;
+        _touch = null;
+        if (start is null || args.ChangedTouches.Length != 1 || args.Touches.Length > 0) return;
+        var dx = args.ChangedTouches[0].ClientX - start.Value.X;
+        var dy = args.ChangedTouches[0].ClientY - start.Value.Y;
+        if (Math.Abs(dx) >= 48 && Math.Abs(dx) > Math.Abs(dy) * 2) Move(dx < 0 ? 1 : -1);
+    }
+
+    [JSInvokable]
+    public Task OnKeyboard(string key, bool fromThumbnail) => InvokeAsync(() =>
+    {
+        if (!_interactive || _photos.Length < 2) return;
+        _focusThumbnail = fromThumbnail;
+        switch (key)
+        {
+            case "ArrowLeft": Move(-1); break;
+            case "ArrowRight": Move(1); break;
+            case "Home": SelectPhoto(0); break;
+            case "End": SelectPhoto(_photos.Length - 1); break;
+        }
+        StateHasChanged();
+    });
+
+    [JSInvokable]
+    public Task OnImageState(string photoId, long revision, bool loaded) => InvokeAsync(() =>
+    {
+        if (CurrentPhoto?.Id.ToString("N") != photoId || revision != _imageRevision || (!_loading && _imageError == !loaded)) return;
+        _loading = false;
+        _imageError = !loaded;
+        StateHasChanged();
+    });
+
+    public async ValueTask DisposeAsync()
+    {
+        try
+        {
+            if (_controller is not null) { await _controller.InvokeVoidAsync("dispose"); await _controller.DisposeAsync(); }
+            if (_module is not null) await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+        finally { _reference?.Dispose(); }
+    }
+}

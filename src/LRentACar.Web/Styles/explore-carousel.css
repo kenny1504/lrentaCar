@@ -1,0 +1,49 @@
+@layer components {
+  .explore-carousel { @apply min-w-0; }
+  .explore-carousel-stage { @apply relative isolate w-full overflow-hidden rounded-media border border-line bg-ink; aspect-ratio: 16 / 10; touch-action: pan-y pinch-zoom; }
+  .explore-carousel-stage::after { content: ""; @apply pointer-events-none absolute inset-0; background: linear-gradient(to top, color-mix(in srgb, var(--color-ink) 40%, transparent), transparent 36%); }
+  .explore-carousel-stage:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 4px; }
+  .explore-carousel-preview { @apply absolute inset-0 z-0 block h-full w-full cursor-zoom-in border-0 bg-transparent p-0 disabled:cursor-default; }
+  .explore-carousel-preview:focus-visible { outline: 2px solid var(--color-brand); outline-offset: -4px; }
+  .explore-carousel-image { @apply h-full w-full object-cover; }
+  .explore-carousel-image.can-enter { animation: explore-photo-enter 180ms ease-out both; }
+  .explore-carousel-image.has-error { @apply opacity-0; animation: none; }
+  .explore-carousel-arrow { @apply absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-ink/80 text-white hover:bg-ink disabled:cursor-default disabled:opacity-55 sm:h-12 sm:w-12; transition: background-color 150ms ease-out, opacity 150ms ease-out; }
+  .explore-carousel-arrow.is-previous { @apply left-3 sm:left-5; }
+  .explore-carousel-arrow.is-next { @apply right-3 sm:right-5; }
+  .explore-carousel-bottom { @apply absolute inset-x-3 bottom-3 z-10 flex items-end justify-between gap-2 sm:inset-x-5 sm:bottom-5; }
+  .explore-carousel-counter { @apply inline-flex min-h-11 shrink-0 items-center rounded-control bg-ink/85 px-3 text-sm font-semibold text-white tabular-nums; }
+  .explore-carousel-open { @apply inline-flex min-h-11 min-w-0 items-center justify-center gap-2 rounded-control bg-ink/85 px-3 py-2 text-xs font-medium leading-4 text-white hover:bg-ink disabled:cursor-default disabled:opacity-55 sm:text-sm; max-width: 78%; }
+  .explore-carousel-open svg { @apply shrink-0; }
+  .explore-carousel-open span { @apply min-w-0; }
+  .explore-carousel-loading { @apply pointer-events-none absolute left-1/2 top-4 z-20 -translate-x-1/2 rounded-control bg-ink/85 px-4 py-2 text-sm text-white; }
+  .explore-carousel-error { @apply absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-ink p-6 text-center text-sm text-white sm:text-base; }
+  .explore-carousel-detail { @apply mt-4 grid min-w-0 items-center gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-12; }
+  .explore-carousel-detail:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+  .explore-carousel-thumbnails { @apply relative flex min-w-0 gap-3 overflow-x-auto p-1; scrollbar-width: thin; }
+  .explore-carousel-thumbnail { @apply relative h-20 min-h-11 w-28 shrink-0 overflow-hidden rounded-control border-2 border-transparent bg-soft opacity-60 hover:opacity-100 disabled:cursor-default; transition: opacity 150ms ease-out, border-color 150ms ease-out; }
+  .explore-carousel-thumbnail[aria-pressed=true] { @apply border-brand opacity-100; box-shadow: 0 0 0 2px var(--color-ink); }
+  .explore-carousel-thumbnail:focus-visible { outline-offset: 2px; box-shadow: inset 0 0 0 3px var(--color-ink), 0 0 0 2px var(--color-ink); }
+  .explore-carousel-thumbnail img { @apply h-full w-full object-cover; }
+  .explore-carousel-caption { @apply min-w-0 break-words pt-1 lg:text-right; overflow-wrap: anywhere; }
+  .explore-carousel-description { @apply text-sm font-medium leading-relaxed text-ink; }
+  .explore-carousel-credits { @apply mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs leading-relaxed text-muted lg:justify-end; }
+  .explore-carousel-credits a { @apply inline-flex min-h-6 items-center underline underline-offset-4 hover:text-ink; }
+  .explore-carousel-empty { @apply flex aspect-[16/9] items-center justify-center rounded-media bg-soft p-6 text-center text-muted; }
+  .explore-lightbox-stage { @apply relative flex min-h-0 flex-1 items-center justify-center overflow-hidden bg-ink; touch-action: pan-y pinch-zoom; }
+  .explore-lightbox-stage:focus-visible { outline: 2px solid var(--color-brand); outline-offset: -4px; }
+  .explore-lightbox-image { @apply h-full w-full object-contain; }
+  .explore-lightbox-image.has-error { @apply opacity-0; }
+  .explore-lightbox-header { @apply flex shrink-0 items-center gap-4 border-b border-white/15 px-4 py-3 sm:px-6; }
+  .explore-lightbox-header > div { @apply min-w-0 flex-1; }
+  .explore-lightbox-header h2 { @apply line-clamp-2 break-words font-catalog-heading text-lg font-semibold leading-tight sm:text-xl; }
+  .explore-lightbox-header p { @apply mt-1 text-sm text-white/75 tabular-nums; }
+  .explore-lightbox-footer { @apply max-h-[25dvh] shrink-0 overflow-y-auto border-t border-white/15 px-4 py-3 sm:px-6; }
+  .explore-lightbox-footer > p { @apply break-words text-sm leading-relaxed text-white; }
+  .explore-lightbox .explore-carousel-credits { @apply justify-start text-white/75; }
+  .explore-lightbox .explore-carousel-credits a { @apply hover:text-white; }
+  .explore-lightbox-stage .explore-carousel-error { @apply z-20; }
+  @media (min-width: 768px) { .explore-carousel-stage { aspect-ratio: 16 / 9; max-height: 540px; } }
+  @media (prefers-reduced-motion: reduce) { .explore-carousel-image.can-enter { animation: none; } .explore-carousel-arrow, .explore-carousel-thumbnail { transition: none; } }
+  @keyframes explore-photo-enter { from { opacity: .65; } to { opacity: 1; } }
+}

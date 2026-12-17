@@ -1,0 +1,100 @@
+@layer components {
+  .admin-shell { @apply min-h-screen bg-white text-ink; }
+  .admin-sidebar { @apply fixed inset-y-0 left-0 hidden w-60 flex-col overflow-y-auto border-r border-line bg-soft lg:flex; }
+  .admin-brand { @apply flex min-h-32 shrink-0 flex-col items-center justify-center gap-1 bg-ink px-5 py-3 text-white; }
+  .admin-brand img { @apply h-20 w-40 object-contain; }
+  .admin-brand span { @apply text-xs font-semibold tracking-[.08em] text-white/70; }
+  .admin-navigation { @apply space-y-1 px-3 py-6; }
+  .admin-nav-link { @apply flex min-h-12 items-center gap-3 rounded-lg px-3 py-3 text-left text-sm font-medium text-muted hover:bg-white hover:text-ink; }
+  .admin-nav-link.active { @apply bg-brand font-semibold text-ink; }
+  .admin-sidebar-footer { @apply mt-auto space-y-1 border-t border-line p-3; }
+  .admin-mobile-header { @apply relative z-30 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-ink px-5 py-3 text-white lg:hidden; }
+  .admin-mobile-brand { @apply flex min-w-0 items-center gap-3; }
+  .admin-mobile-brand img { @apply h-12 w-24 object-contain; }
+  .admin-mobile-brand > span { @apply hidden border-l border-white/20 pl-3 text-xs font-medium text-white/70 min-[390px]:block; }
+  .admin-mobile-menu { @apply shrink-0; }
+  .admin-menu-toggle { @apply flex min-h-11 list-none items-center justify-center gap-3 rounded-lg border border-white/25 px-3 text-sm font-semibold hover:bg-white/10; }
+  .admin-mobile-menu-content { @apply absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-b border-line bg-white p-3 text-ink shadow-lg; padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+  .admin-mobile-menu-content :focus-visible { outline-color: var(--color-ink); }
+  .admin-mobile-menu-footer { @apply mt-3 border-t border-line pt-3; }
+  .admin-workspace { @apply min-w-0 lg:pl-60; }
+  .admin-content { @apply mx-auto w-full min-w-0 max-w-[1440px] px-5 py-7 sm:px-8 sm:py-9 xl:px-10; overflow-wrap: anywhere; }
+  .admin-workspace .page-actions > div { @apply min-w-0; }
+  .admin-workspace .page-heading { @apply text-4xl sm:text-[40px]; }
+  .admin-workspace .page-actions { @apply mb-7 items-center gap-4; }
+  .admin-workspace .page-intro { @apply mt-2 text-sm leading-relaxed; }
+  .admin-workspace .panel-heading { @apply mb-5 font-sans text-base leading-6 font-semibold; }
+  .admin-eyebrow { @apply mb-2 text-xs font-semibold tracking-[.1em] text-muted; }
+  .admin-metrics { @apply mb-6 grid grid-cols-3 gap-2 sm:gap-3; }
+  .admin-metric { @apply min-w-0 rounded-xl border border-line bg-soft px-2 py-4 sm:px-5; }
+  .admin-metric > span { @apply block break-words text-xs text-muted sm:text-sm; }
+  .admin-metric > strong { @apply mt-2 block font-sans text-2xl leading-none font-semibold tabular-nums; }
+  .admin-filterbar { @apply grid gap-4 border-b border-line bg-soft/50 p-4 sm:grid-cols-[minmax(0,1fr)_12rem] sm:p-5; }
+  .admin-list-heading { @apply flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4 text-sm font-semibold; }
+  .admin-list-count { @apply rounded-md bg-soft px-2 py-1 text-xs font-medium tabular-nums text-muted; }
+  .admin-fleet-row { @apply grid min-w-0 grid-cols-[5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-3 px-4 py-4 sm:grid-cols-[5rem_minmax(0,1fr)_auto_auto] sm:px-5; }
+  .admin-fleet-image { @apply flex h-16 w-20 items-center justify-center overflow-hidden rounded-lg border border-line bg-soft text-muted; }
+  .admin-fleet-image img { @apply h-full w-full object-contain; }
+  .admin-fleet-name { @apply break-words text-sm font-semibold hover:underline; }
+  .admin-fleet-meta { @apply mt-1 break-words text-xs leading-relaxed text-muted; }
+  .admin-fleet-state { @apply col-start-2 row-start-2 sm:col-auto sm:row-auto; }
+  .admin-fleet-action { @apply col-start-2 row-start-3 justify-self-start sm:col-auto sm:row-auto; }
+  .explore-admin-row { @apply grid min-w-0 grid-cols-[5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-3 p-4 md:grid-cols-[6rem_minmax(0,1fr)_auto_auto] sm:p-5; }
+  .explore-admin-thumb { @apply h-16 w-20 rounded-lg bg-soft object-cover md:h-20 md:w-24; }
+  .explore-admin-state { @apply col-start-2 row-start-2 justify-self-start md:col-auto md:row-auto; }
+  .explore-admin-actions { @apply col-span-full flex min-w-0 flex-wrap items-center gap-2 md:col-span-1; }
+  .admin-badge { @apply inline-flex max-w-full items-center gap-1.5 rounded-md bg-soft px-2.5 py-1 text-xs font-medium text-muted; }
+  .admin-badge::before { content: ''; @apply h-1.5 w-1.5 shrink-0 rounded-full bg-current; }
+  .admin-badge-published, .admin-badge-success { color: var(--color-success); background: color-mix(in srgb, var(--color-success) 8%, white); }
+  .admin-badge-draft, .admin-badge-warning, .admin-pending { color: var(--color-warning); background: color-mix(in srgb, var(--color-warning) 7%, white); }
+  .admin-badge-info { color: var(--color-info); background: color-mix(in srgb, var(--color-info) 8%, white); }
+  .admin-badge-error { color: var(--color-error); background: color-mix(in srgb, var(--color-error) 8%, white); }
+  .admin-records { @apply grid items-start gap-6 xl:grid-cols-[minmax(0,1.15fr)_minmax(320px,1fr)]; }
+  .admin-records-editor { @apply order-first min-w-0 xl:order-none; }
+  .admin-editor-heading { @apply flex flex-wrap items-center justify-between gap-2 border-b border-line pb-4; scroll-margin-top: 1.5rem; }
+  .admin-workspace .admin-editor-heading .panel-heading { @apply mb-0; }
+  .admin-record { @apply min-w-0 px-5 py-4; }
+  .admin-record.is-editing { @apply border-l-[3px] border-l-brand bg-soft/70; }
+  .admin-record-name { @apply flex flex-wrap items-center gap-2 text-sm font-semibold; }
+  .admin-record-meta { @apply mt-1 break-words text-xs leading-relaxed text-muted; }
+  .admin-record-actions { @apply mt-3 flex flex-wrap gap-2; }
+  .admin-text-action { @apply inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold hover:bg-soft disabled:cursor-not-allowed disabled:opacity-50; }
+  .admin-delete-action { @apply inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-medium text-error hover:bg-error/5 disabled:cursor-not-allowed disabled:opacity-50; }
+  .admin-row-action { @apply min-h-11 min-w-0 max-w-full justify-center border border-muted/65 bg-white px-3 py-2 text-center leading-5 hover:border-ink hover:bg-soft; overflow-wrap: anywhere; }
+  .admin-delete-action.admin-row-action { @apply border-error/60 bg-error/5 hover:border-error hover:bg-error/10; }
+  .admin-row-action > svg { @apply shrink-0; }
+  .admin-editor-actions { @apply flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:flex-wrap; }
+  .admin-form-grid { @apply grid items-start gap-6 xl:grid-cols-[minmax(0,1.6fr)_minmax(300px,1fr)]; }
+  .admin-section-header { @apply mb-5 border-b border-line pb-4; }
+  .admin-section-header .panel-heading { @apply mb-1; }
+  .admin-section-header p { @apply text-sm leading-relaxed text-muted; }
+  .admin-form-jump { @apply mb-6 flex flex-wrap gap-x-5 gap-y-1 border-y border-line py-2; }
+  .admin-form-jump a { @apply inline-flex min-h-11 items-center text-xs font-semibold text-muted hover:text-ink hover:underline; }
+  .admin-pending { @apply mb-5 flex flex-wrap items-center justify-between gap-3 rounded-lg px-4 py-3 text-sm; }
+  .admin-form-footer { @apply mt-6 flex flex-col gap-3 rounded-xl border border-line bg-soft p-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:p-5; }
+  .admin-form-footer > p { @apply min-w-0 text-sm text-muted; }
+  .admin-footer-actions { @apply flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap; }
+  .admin-workspace .admin-header-save { @apply hidden sm:inline-flex; }
+  .admin-note { @apply rounded-lg border border-line bg-soft p-4 text-sm leading-relaxed text-muted; }
+  .admin-photo-grid { @apply grid min-w-0 gap-4; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .admin-rate-grid { @apply grid min-w-0 gap-4; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+  .admin-photo { @apply min-w-0 rounded-xl border border-line bg-soft/50 p-3; }
+  .admin-photo-image { @apply relative mb-3 overflow-hidden rounded-lg bg-white; }
+  .admin-photo-image img { @apply aspect-[4/3] w-full object-contain; }
+  .admin-photo-cover { @apply absolute left-2 top-2 rounded-md bg-brand px-2 py-1 text-xs font-semibold; }
+  .admin-photo-actions { @apply -mx-1 mt-2 flex flex-wrap items-center gap-1; }
+  .admin-upload { @apply mt-5 flex flex-col gap-3 rounded-xl border border-dashed border-muted/50 bg-soft p-4; }
+  .admin-upload-title { @apply flex items-center gap-3 text-sm font-semibold; }
+  .admin-danger-zone { @apply mt-6 rounded-xl border border-error/25 bg-white p-5 sm:p-6; }
+  .admin-danger-zone .panel-heading { @apply mb-2 text-error; }
+  .admin-load-error { @apply flex items-start gap-4 rounded-xl border border-error/20 bg-error/5 p-5 sm:p-6; }
+  .admin-load-error-icon { @apply flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-error text-base font-semibold text-error; }
+  .admin-load-error h2 { @apply text-base font-semibold; }
+  .admin-load-error p { @apply mt-2 break-words text-sm leading-relaxed text-muted; }
+  .admin-entity-empty { @apply flex min-h-48 flex-col items-center justify-center px-5 py-9 text-center; }
+  .admin-entity-empty > svg { @apply mb-4 h-9 w-9 text-muted/50; }
+  .admin-entity-empty h2 { @apply text-base font-semibold; }
+  .admin-entity-empty p { @apply mt-2 max-w-sm text-sm leading-relaxed text-muted; }
+  .admin-form-section { scroll-margin-top: 1.5rem; }
+  .admin-form-section [id], .admin-editor-heading h2 { scroll-margin-top: 1.5rem; }
+}

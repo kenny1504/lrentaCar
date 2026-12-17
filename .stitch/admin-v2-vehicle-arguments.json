@@ -1,0 +1,6 @@
+{
+  "deviceType": "MOBILE",
+  "designSystem": "assets/5541116542023207994",
+  "projectId": "10043224681305327462",
+  "prompt": "Design one complete mobile 390px administration vehicle editor for L Rent A Car in Spanish, using the approved project design system. Compact mobile brand header and expandable administration menu. Breadcrumb Volver a vehículos, title Editar vehículo, clear public/draft status. Group form into Información del vehículo (name,brand,model,optional year,km,category,transmission,drivetrain,fuel,passengers,luggage,description,order,slug), publication switch, Fotografías with neutral image placeholders (never fake fleet photography), cover label, alt text field, cover/delete actions and multiple file upload, then explicit independent USD/NIO day/hour rates and optional minimum days checkbox. Avoid giant cards or decorative heavy gradients on forms. Clear draft-first explanation for new record, inline errors, pending changes indicator, bottom mobile save action that does not cover fields, visible destructive zone with confirmation. No extra booking features, no fabricated facts. One full legible editor screen, not collage."
+}

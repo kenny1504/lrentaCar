@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>L Rent A Car — Nuestra flota</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .font-barlow {
+      font-family: 'Barlow Condensed', sans-serif;
+    }
+    .dot-pattern {
+      background-image: radial-gradient(rgba(21, 21, 21, 0.055) 0.7px, transparent 0.7px);
+      background-size: 20px 20px;
+    }
+    .hero-ambient {
+      background: radial-gradient(circle at 75% 32%, rgba(244, 229, 0, 0.22) 0%, rgba(244, 229, 0, 0.06) 38%, rgba(21, 21, 21, 0) 68%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light font-display text-[#151515] antialiased flex justify-center min-h-screen">
+<!-- Mobile 390px Frame -->
+<div class="relative w-full max-w-[390px] min-h-screen bg-white shadow-xl overflow-hidden flex flex-col">
+<!-- 1. COMPACT HEADER & DARK HERO (#151515) -->
+<header class="bg-[#151515] text-white px-4 h-14 flex items-center justify-between shrink-0 z-10">
+<a aria-label="L Rent A Car inicio" class="flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded" href="#">
+<img alt="L Rent A Car" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsLGFBFc4Qzosf6RdyQ9IJbFMtVyduH3pYF4IRR1I4VWYadO5SfgXGic6WJ6Rr-my4wG6gwmfSAi2Y_ETBiTEJ3WIEM4A6PADrXpHpwKDsyWfFimAwFpeAiPiyy7JqV4iou0FMN7z4zMYF3V5twcsD9Hw9PoU0-c3Q4BDq_QQBbTukH4XDPnGzB__SxhIuPn4IhwBzVZ4DTWLk9CFRs5Vj5z84-jJFSZ15dNnggPFTD8IBqlp_KifO7wt_BCIafLY"/>
+</a>
+<button aria-label="Abrir menú" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-150" type="button">
+<span class="material-symbols-outlined text-[20px]">menu</span>
+<span>Menú</span>
+</button>
+</header>
+<section class="relative bg-[#151515] text-white px-4 pt-3 pb-5 hero-ambient shrink-0">
+<!-- Hero Copy + Compact Toyota Cutout -->
+<div class="relative flex items-start justify-between gap-2 mb-4">
+<div class="max-w-[225px] z-10">
+<h1 class="font-barlow text-[28px] leading-[1.08] font-bold tracking-tight text-white">
+            Tu próximo viaje empieza aquí.
+          </h1>
+<p class="mt-1.5 text-[13px] leading-[1.4] text-white/80">
+            Encuentra el vehículo que va contigo. Explora nuestra flota y consulta tu tarifa.
+          </p>
+</div>
+<div class="w-[138px] h-[84px] shrink-0 -mr-2 mt-1 flex items-center justify-end pointer-events-none">
+<img alt="Vehículo Toyota rojo" class="w-full h-full object-contain drop-shadow-md" data-alt="Studio side-three-quarter cutout photograph of a sleek red Toyota compact sedan on a pure dark charcoal background, crisp studio lighting highlighting glossy crimson bodywork and alloy wheels, clean commercial automotive catalog style matching a dark hero banner with subtle warm yellow ambient glow." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUD45ptnnk-hnerhn3G21p-4gn4lvv7lepXMo-RVprhOr28zBZUN6WSEfsTVwJMfhOZVEdlBipFk4ZlP_CdDCoKQZ1qYsxUsWeCEqFmPDRpiGW4DtHdXH8k_SoEFa52M5UsP7p8nyrOiXhWnnQSAOYWe3kmkpnh4muEoNGmshjTNeHnQYzNft9bMCR_c8vHbdGXULfOuUTIcDMR3BBb38ZzspiFmLpZfJkn0Jm3rehdDDC8L0y_YnMrYisdBUozH8"/>
+</div>
+</div>
+<!-- Integrated Search Inside Hero -->
+<div class="space-y-2.5">
+<!-- Context Controls: Currency & Period -->
+<div class="flex items-center gap-2">
+<div class="inline-flex items-center bg-white/10 rounded-full p-0.5 text-xs font-medium">
+<button class="px-2.5 py-1 rounded-full bg-primary text-[#151515] font-semibold" type="button">USD</button>
+<button class="px-2.5 py-1 rounded-full text-white/80 hover:text-white" type="button">NIO</button>
+</div>
+<div class="inline-flex items-center bg-white/10 rounded-full p-0.5 text-xs font-medium">
+<button class="px-2.5 py-1 rounded-full bg-white text-[#151515] font-semibold" type="button">Por día</button>
+<button class="px-2.5 py-1 rounded-full text-white/80 hover:text-white" type="button">Por hora</button>
+</div>
+</div>
+<!-- Two-Row Compound Search Grid -->
+<form class="space-y-2" onsubmit="return false;">
+<!-- Row 1: 48px-high Marca o modelo -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#4f5963] text-[20px]">search</span>
+<input aria-label="Marca o modelo" class="w-full h-12 pl-10 pr-3 rounded-lg bg-white text-[#151515] placeholder-[#4f5963] text-sm border border-[#dde2e5] focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Marca o modelo" type="text"/>
+</div>
+<!-- Row 2: Todas las categorías + Buscar vehículos -->
+<div class="grid grid-cols-2 gap-2">
+<div class="relative">
+<select aria-label="Categoría de vehículo" class="w-full h-11 pl-3 pr-8 rounded-lg bg-white text-[#151515] text-sm border border-[#dde2e5] appearance-none focus:outline-none focus:ring-2 focus:ring-primary">
+<option value="">Todas las categorías</option>
+<option value="sedan">Sedán</option>
+<option value="suv">SUV</option>
+<option value="pickup">Pickup</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-[#4f5963] text-[18px] pointer-events-none">expand_more</span>
+</div>
+<button class="h-11 px-3 rounded-lg bg-primary text-[#151515] font-semibold text-sm flex items-center justify-center gap-1.5 hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white transition-opacity duration-150" type="submit">
+<span>Buscar vehículos</span>
+</button>
+</div>
+</form>
+<!-- Budget Trigger -->
+<button class="w-full flex items-center justify-between px-3 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-white text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-150" id="open-budget-btn" type="button">
+<span class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">tune</span>
+<span id="hero-budget-label">Presupuesto · Sin límite</span>
+</span>
+<span class="material-symbols-outlined text-white/70 text-[18px]">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- 2. UNDERLYING RESULTS (visible behind the bottom sheet backdrop) -->
+<main class="flex-1 bg-[#f3f5f6] dot-pattern px-4 pt-4 pb-8">
+<!-- Results Header -->
+<div class="flex items-end justify-between gap-2 mb-3">
+<div>
+<h2 class="text-lg font-bold text-[#151515] leading-tight">Nuestra flota</h2>
+<p class="text-xs text-[#4f5963] mt-0.5">9 vehículos · Tarifas en USD · Por día</p>
+</div>
+<button class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-white border border-[#dde2e5] text-xs font-medium text-[#151515]" type="button">
+<span>Ordenar: Destacados</span>
+<span class="material-symbols-outlined text-[16px] text-[#4f5963]">expand_more</span>
+</button>
+</div>
+<!-- First Vehicle Row: Suzuki Alto -->
+<article class="bg-white rounded-[16px] border border-[#dde2e5] p-3.5 shadow-sm">
+<div class="flex gap-3 items-center">
+<div class="w-28 h-20 rounded-lg bg-[#f3f5f6] flex items-center justify-center p-1.5 shrink-0">
+<img alt="Suzuki Alto" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKzUqhx0lx4oDl31sfrEI0cCH5nu7eGs6rv2kQEXPUzMDZ4S_aQ17JEbqub8JGp-diM2OZg6T7BnT_2t6nw4cIaZjhaksN7hOoQOa3j0mgsyqYPXrkaNwdWUq4noB-4VRayZGIoW7Crk2oEWJEUmJksGq1uKuHQe-dVf4812Euh0PJ5xUZa1aJW89uIv4HsxvDtC2PDcgnlpXXtNCghS6hHIRbS1tMOjrq4c4z3QN-7HdvbQxs1GXftZlYN7_lMy4"/>
+</div>
+<div class="min-w-0 flex-1">
+<span class="inline-block text-[10px] font-bold tracking-wider text-[#4f5963]">SEDÁN</span>
+<h3 class="text-base font-bold text-[#151515] leading-snug">Suzuki Alto</h3>
+<p class="text-xs text-[#4f5963] mt-0.5">5 pasajeros · Mecánica</p>
+</div>
+</div>
+<div class="mt-3 pt-3 border-t border-[#dde2e5] flex items-end justify-between gap-2">
+<div>
+<p class="text-sm font-bold text-[#151515]">US$35.00 por día</p>
+<p class="text-[11px] text-[#4f5963]">C$1,281.85 por día</p>
+<p class="text-[11px] text-[#4f5963] mt-1">Mínimo 3 días</p>
+<p class="text-[11px] font-medium text-[#151515]">Total mínimo US$105.00 / C$3,845.55</p>
+</div>
+<a class="px-3.5 py-2 rounded-lg bg-primary text-[#151515] text-xs font-semibold shrink-0" href="#">
+            Ver vehículo
+          </a>
+</div>
+</article>
+</main>
+<!-- 3. OPEN BUDGET BOTTOM SHEET (PRIMARY FOCUS) -->
+<div aria-labelledby="budget-sheet-title" aria-modal="true" class="fixed inset-0 max-w-[390px] mx-auto bg-[#151515]/55 z-30 flex items-end transition-opacity duration-150" id="budget-backdrop" role="dialog">
+<div class="w-full bg-white rounded-t-[16px] shadow-2xl flex flex-col max-h-[751px]">
+<!-- Drag Handle -->
+<div class="flex justify-center pt-2.5 pb-1">
+<div aria-hidden="true" class="w-10 h-1 rounded-full bg-[#dde2e5]"></div>
+</div>
+<!-- Sheet Header -->
+<div class="px-4 pt-1 pb-3 border-b border-[#dde2e5] flex items-start justify-between gap-3">
+<div>
+<h2 class="text-lg font-bold text-[#151515] leading-tight" id="budget-sheet-title">Presupuesto</h2>
+<p class="text-xs text-[#4f5963] mt-0.5">Tarifas en USD · Por día</p>
+</div>
+<button aria-label="Cerrar presupuesto" class="w-9 h-9 -mr-1.5 rounded-lg flex items-center justify-center text-[#4f5963] hover:bg-[#f3f5f6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#151515]" id="close-budget-btn" type="button">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<!-- Sheet Body -->
+<div class="px-4 py-4 space-y-5 overflow-y-auto">
+<!-- Range Readout -->
+<div class="bg-[#f3f5f6] rounded-lg px-3.5 py-2.5 flex items-center justify-between">
+<span class="text-xs font-medium text-[#4f5963]">Rango seleccionado</span>
+<span class="text-sm font-bold text-[#151515]" id="range-readout">US$35 – US$75 por día</span>
+</div>
+<!-- Dual-Handle Price Range Slider -->
+<div class="px-2 pt-2 pb-1">
+<div class="relative h-2 bg-[#dde2e5] rounded-full select-none" id="slider-track">
+<!-- Active Yellow Band -->
+<div class="absolute top-0 h-full bg-primary rounded-full" id="slider-active-band" style="left: 17.5%; right: 50%;"></div>
+<!-- Min Handle (44px touch target) -->
+<button aria-label="Precio mínimo" aria-valuemax="150" aria-valuemin="0" aria-valuenow="35" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 flex items-center justify-center focus-visible:outline-none group cursor-grab active:cursor-grabbing" id="handle-min" role="slider" style="left: 17.5%;" tabindex="0" type="button">
+<span class="w-6 h-6 rounded-full bg-white border-2 border-[#151515] shadow-md group-focus-visible:ring-2 group-focus-visible:ring-primary"></span>
+</button>
+<!-- Max Handle (44px touch target) -->
+<button aria-label="Precio máximo" aria-valuemax="150" aria-valuemin="0" aria-valuenow="75" class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 flex items-center justify-center focus-visible:outline-none group cursor-grab active:cursor-grabbing" id="handle-max" role="slider" style="left: 50%;" tabindex="0" type="button">
+<span class="w-6 h-6 rounded-full bg-white border-2 border-[#151515] shadow-md group-focus-visible:ring-2 group-focus-visible:ring-primary"></span>
+</button>
+</div>
+<div class="flex justify-between text-[11px] text-[#4f5963] mt-3">
+<span>US$0</span>
+<span>US$150+</span>
+</div>
+</div>
+<!-- Optional Exact Numeric Inputs -->
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-medium text-[#4f5963] mb-1" for="input-min">Mínimo (USD)</label>
+<input class="w-full h-11 px-3 rounded-lg border border-[#dde2e5] text-sm font-medium text-[#151515] focus:outline-none focus:ring-2 focus:ring-primary focus:border-[#151515]" id="input-min" max="150" min="0" type="number" value="35"/>
+</div>
+<div>
+<label class="block text-xs font-medium text-[#4f5963] mb-1" for="input-max">Máximo (USD)</label>
+<input class="w-full h-11 px-3 rounded-lg border border-[#dde2e5] text-sm font-medium text-[#151515] focus:outline-none focus:ring-2 focus:ring-primary focus:border-[#151515]" id="input-max" max="150" min="0" type="number" value="75"/>
+</div>
+</div>
+</div>
+<!-- Footer Actions with Safe-Area Padding -->
+<div class="px-4 pt-3 pb-6 border-t border-[#dde2e5] bg-white grid grid-cols-2 gap-3">
+<button class="h-11 rounded-lg border border-[#dde2e5] bg-white text-[#151515] text-sm font-semibold hover:bg-[#f3f5f6] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#151515]" id="reset-budget-btn" type="button">
+            Sin límite
+          </button>
+<button class="h-11 rounded-lg bg-primary text-[#151515] text-sm font-bold hover:opacity-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#151515]" id="apply-budget-btn" type="button">
+            Aplicar
+          </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+    (function () {
+      const MAX_LIMIT = 150;
+      let minVal = 35;
+      let maxVal = 75;
+
+      const backdrop = document.getElementById('budget-backdrop');
+      const openBtn = document.getElementById('open-budget-btn');
+      const closeBtn = document.getElementById('close-budget-btn');
+      const resetBtn = document.getElementById('reset-budget-btn');
+      const applyBtn = document.getElementById('apply-budget-btn');
+
+      const track = document.getElementById('slider-track');
+      const activeBand = document.getElementById('slider-active-band');
+      const handleMin = document.getElementById('handle-min');
+      const handleMax = document.getElementById('handle-max');
+      const inputMin = document.getElementById('input-min');
+      const inputMax = document.getElementById('input-max');
+      const readout = document.getElementById('range-readout');
+      const heroLabel = document.getElementById('hero-budget-label');
+
+      function updateUI() {
+        const minPct = (minVal / MAX_LIMIT) * 100;
+        const maxPct = (maxVal / MAX_LIMIT) * 100;
+
+        handleMin.style.left = minPct + '%';
+        handleMax.style.left = maxPct + '%';
+        activeBand.style.left = minPct + '%';
+        activeBand.style.right = (100 - maxPct) + '%';
+
+        handleMin.setAttribute('aria-valuenow', minVal);
+        handleMax.setAttribute('aria-valuenow', maxVal);
+
+        inputMin.value = minVal;
+        inputMax.value = maxVal;
+
+        if (minVal === 0 && maxVal === MAX_LIMIT) {
+          readout.textContent = 'Sin límite';
+        } else {
+          readout.textContent = `US$${minVal} – US$${maxVal} por día`;
+        }
+      }
+
+      function attachDrag(handle, isMin) {
+        let dragging = false;
+
+        function onMove(clientX) {
+          const rect = track.getBoundingClientRect();
+          let pct = (clientX - rect.left) / rect.width;
+          pct = Math.max(0, Math.min(1, pct));
+          const val = Math.round(pct * MAX_LIMIT);
+
+          if (isMin) {
+            minVal = Math.min(val, maxVal - 5);
+          } else {
+            maxVal = Math.max(val, minVal + 5);
+          }
+          updateUI();
+        }
+
+        handle.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          handle.setPointerCapture(e.pointerId);
+        });
+
+        handle.addEventListener('pointermove', (e) => {
+          if (dragging) onMove(e.clientX);
+        });
+
+        handle.addEventListener('pointerup', () => {
+          dragging = false;
+        });
+
+        handle.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            if (isMin) minVal = Math.max(0, minVal - 5);
+            else maxVal = Math.max(minVal + 5, maxVal - 5);
+            updateUI();
+          } else if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            if (isMin) minVal = Math.min(maxVal - 5, minVal + 5);
+            else maxVal = Math.min(MAX_LIMIT, maxVal + 5);
+            updateUI();
+          }
+        });
+      }
+
+      attachDrag(handleMin, true);
+      attachDrag(handleMax, false);
+
+      inputMin.addEventListener('change', () => {
+        const val = parseInt(inputMin.value, 10);
+        if (!isNaN(val)) {
+          minVal = Math.max(0, Math.min(val, maxVal - 5));
+          updateUI();
+        }
+      });
+
+      inputMax.addEventListener('change', () => {
+        const val = parseInt(inputMax.value, 10);
+        if (!isNaN(val)) {
+          maxVal = Math.min(MAX_LIMIT, Math.max(val, minVal + 5));
+          updateUI();
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        minVal = 0;
+        maxVal = MAX_LIMIT;
+        updateUI();
+        heroLabel.textContent = 'Presupuesto · Sin límite';
+      });
+
+      applyBtn.addEventListener('click', () => {
+        if (minVal === 0 && maxVal === MAX_LIMIT) {
+          heroLabel.textContent = 'Presupuesto · Sin límite';
+        } else {
+          heroLabel.textContent = `Presupuesto · US$${minVal} – US$${maxVal}`;
+        }
+        backdrop.classList.add('hidden');
+      });
+
+      closeBtn.addEventListener('click', () => {
+        backdrop.classList.add('hidden');
+      });
+
+      openBtn.addEventListener('click', () => {
+        backdrop.classList.remove('hidden');
+      });
+
+      updateUI();
+    })();
+  </script>
+</body></html>

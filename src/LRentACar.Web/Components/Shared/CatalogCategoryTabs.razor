@@ -1,0 +1,38 @@
+@inject NavigationManager Navigation
+
+<nav class="catalog-category-tabs" aria-label="@PublicText.Get("Filtrar flota por categoría")">
+    <a href="@CategoryUrl(null)" class="catalog-category-tab" aria-current="@(string.IsNullOrEmpty(Selected) ? "page" : null)">
+        <span>@PublicText.Get("Todos")</span>
+    </a>
+    @foreach(var category in Categories.Where(category=>!CategoryCounts.TryGetValue(category.Id,out var count) || count>0))
+    {
+        <a href="@CategoryUrl(category.Slug)" class="catalog-category-tab" aria-current="@(Selected==category.Slug ? "page" : null)">
+            <span>@PublicText.Category(category.Name)</span>
+        </a>
+    }
+</nav>
+
+@code {
+    [Parameter] public IReadOnlyList<Category> Categories {get;set;}=[];
+    [Parameter] public IReadOnlyDictionary<Guid,int> CategoryCounts {get;set;}=new Dictionary<Guid,int>();
+    [Parameter] public string? Selected {get;set;}
+    [Parameter] public string? Currency {get;set;}
+    [Parameter] public string? Period {get;set;}
+    [Parameter] public string? Sort {get;set;}
+    [Parameter] public string? Search {get;set;}
+    [Parameter] public string? Minimum {get;set;}
+    [Parameter] public string? Maximum {get;set;}
+
+    private string CategoryUrl(string? slug)
+    {
+        var values=new Dictionary<string,object?> { ["lang"]=PublicText.Language,["category"]=slug, ["page"]=null };
+        if(Currency is not null)values["currency"]=Currency;
+        if(Period is not null)values["period"]=Period;
+        if(Sort is not null)values["sort"]=Sort;
+        if(Search is not null)values["search"]=Search;
+        if(Minimum is not null)values["min"]=Minimum;
+        if(Maximum is not null)values["max"]=Maximum;
+        var destination=Navigation.BaseUri+"vehiculos"+new Uri(Navigation.Uri).Query;
+        return Navigation.GetUriWithQueryParameters(destination,values)+"#catalogo";
+    }
+}

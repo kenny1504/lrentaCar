@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Panel de Administración — L Rent A Car</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"],
+            "heading": ["Archivo", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-slate-900 font-display antialiased min-h-screen">
+<!-- SideNavBar (Fixed Left on Desktop, Drawer on Mobile) -->
+<aside aria-label="Navegación principal" class="fixed left-0 top-0 h-full w-64 bg-white border-r border-slate-200 flex flex-col justify-between p-4 z-40 -translate-x-full lg:translate-x-0 transition-transform duration-150" id="sidebar">
+<div>
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-3 mb-6">
+<div class="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center shrink-0">
+<span class="text-primary font-heading font-bold text-lg">L</span>
+</div>
+<div class="min-w-0">
+<p class="font-heading text-base font-bold text-slate-900 leading-tight truncate">L Rent A Car</p>
+<p class="text-xs text-slate-500 truncate">Panel de Administración</p>
+</div>
+</div>
+<!-- Primary Navigation Tabs -->
+<nav class="space-y-1">
+<a aria-current="page" class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm font-bold text-slate-900 bg-primary/20 border-l-2 border-primary transition-opacity duration-150" href="#reservas">
+<span class="material-symbols-outlined text-[20px] text-slate-900">event_note</span>
+<span>Reservas</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-opacity duration-150" href="#contrataciones">
+<span class="material-symbols-outlined text-[20px]">assignment</span>
+<span>Contrataciones</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-opacity duration-150" href="#clientes">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Clientes</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-opacity duration-150" href="#vehiculos">
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+<span>Vehículos</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-opacity duration-150" href="#negocio">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+<span>Negocio</span>
+</a>
+</nav>
+</div>
+<!-- Footer Navigation -->
+<div class="pt-4 border-t border-slate-200 space-y-1">
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-opacity duration-150" href="#catalogo">
+<span class="material-symbols-outlined text-[20px]">open_in_new</span>
+<span>Ver catálogo</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 px-3 rounded-lg text-sm text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-opacity duration-150" href="#logout">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span>Cerrar sesión</span>
+</a>
+</div>
+</aside>
+<!-- Mobile Sidebar Backdrop -->
+<div aria-hidden="true" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden" id="sidebar-backdrop"></div>
+<!-- Main Shell -->
+<div class="lg:pl-64 flex flex-col min-h-screen">
+<!-- TopNavBar (Admin Header without bottom border) -->
+<header class="sticky top-0 z-20 bg-white/95 backdrop-blur-sm shadow-sm px-4 sm:px-6 py-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<button aria-label="Abrir menú" class="lg:hidden p-2 -ml-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-primary" id="menu-toggle" type="button">
+<span class="material-symbols-outlined text-[22px]">menu</span>
+</button>
+<h1 class="font-heading text-lg font-bold tracking-tight text-slate-900">L Rent A Car</h1>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Notificaciones" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary transition-opacity duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+</button>
+<button aria-label="Cuenta de usuario" class="p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-primary transition-opacity duration-150" type="button">
+<span class="material-symbols-outlined text-[22px]">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Content Area: Two-Column Operational Grid -->
+<main class="flex-1 p-4 sm:p-6">
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
+<!-- COLUMNA IZQUIERDA: Solicitudes de reserva -->
+<section aria-labelledby="heading-reservas" class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col">
+<!-- Card Header -->
+<div class="p-4 sm:p-5 border-b border-slate-200 flex flex-wrap items-start justify-between gap-4">
+<div>
+<h2 class="font-heading text-lg font-bold text-slate-900" id="heading-reservas">Solicitudes de reserva</h2>
+<p class="text-sm text-slate-600 mt-0.5">Las solicitudes se revisan al abrir su detalle</p>
+</div>
+<button class="bg-primary text-slate-950 font-semibold text-sm px-4 py-2.5 rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-slate-900 transition-opacity duration-150 shrink-0" type="button">
+              Nueva contratación
+            </button>
+</div>
+<!-- Compact Filter Bar -->
+<form class="p-4 bg-slate-50/70 border-b border-slate-200 flex flex-wrap items-center gap-2.5" onsubmit="return false;">
+<div class="flex-1 min-w-[160px]">
+<label class="sr-only" for="search-reservas">Buscar solicitud</label>
+<input class="w-full text-sm rounded-lg border-slate-300 bg-white px-3 py-2 focus:border-slate-900 focus:ring-slate-900" id="search-reservas" placeholder="Buscar solicitud, cliente..." type="text"/>
+</div>
+<div class="min-w-[130px]">
+<label class="sr-only" for="estado-reservas">Estado</label>
+<select class="w-full text-sm rounded-lg border-slate-300 bg-white px-3 py-2 focus:border-slate-900 focus:ring-slate-900" id="estado-reservas">
+<option value="">Estado: Todos</option>
+<option value="registrada">Registrada</option>
+<option value="revisada">Revisada</option>
+<option value="contratada">Contratada</option>
+<option value="cancelada">Cancelada</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-2 text-sm font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-primary transition-opacity duration-150" type="submit">
+                Buscar
+              </button>
+<button class="px-3.5 py-2 text-sm font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-900 transition-opacity duration-150" type="reset">
+                Limpiar
+              </button>
+</div>
+</form>
+<!-- Dense Table (Desktop) & Stacked Cards (Mobile) -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="hidden md:table-header-group bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+<tr>
+<th class="py-2.5 px-3">Solicitud</th>
+<th class="py-2.5 px-3">Cliente/WhatsApp</th>
+<th class="py-2.5 px-3">Vehículo</th>
+<th class="py-2.5 px-3">Retiro/Devolución</th>
+<th class="py-2.5 px-3">Total de renta</th>
+<th class="py-2.5 px-3">Estado</th>
+<th class="py-2.5 px-3 text-right">Ver detalle</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 text-sm">
+<!-- Row 1: Registrada -->
+<tr class="block md:table-row p-4 md:p-0 hover:bg-slate-50/80">
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3 font-medium text-slate-900">
+<span class="md:hidden text-xs font-semibold text-slate-500">Solicitud</span>
+<span>Solicitud 001</span>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3">
+<span class="md:hidden text-xs font-semibold text-slate-500">Cliente/WhatsApp</span>
+<div class="text-right md:text-left">
+<div class="text-slate-900">Cliente de ejemplo</div>
+<div class="text-xs text-slate-500">WhatsApp de ejemplo</div>
+</div>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3 text-slate-700">
+<span class="md:hidden text-xs font-semibold text-slate-500">Vehículo</span>
+<span>Vehículo</span>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3 text-xs text-slate-600">
+<span class="md:hidden font-semibold text-slate-500">Retiro/Devolución</span>
+<span>12/05/2026 - 15/05/2026</span>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3 font-medium text-slate-900">
+<span class="md:hidden text-xs font-semibold text-slate-500">Total de renta</span>
+<span>$ 0.00</span>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3">
+<span class="md:hidden text-xs font-semibold text-slate-500">Estado</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">
+                      Registrada
+                    </span>
+</td>
+<td class="flex justify-between md:table-cell py-2 md:py-2.5 md:px-3 md:text-right">
+<span class="md:hidden text-xs font-semibold text-slate-500">Acción</span>
+<a class="text-xs font-semibold text-sky-800 hover:underline focus:outline-none focus:ring-2 focus:ring-primary rounded" href="#detalle-001">Ver detalle</a>
+</td>
+</tr>
+<!-- Row 2: Revisada -->
+<tr class="block md:table-row p-4 md:p-0 hover:bg-slate-50/80">
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3 font-medium text-slate-900">
+<span class="md:hidden text-xs font-semibold text-slate-500">Solicitud</span>
+<span>Solicitud 002</span>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3">
+<span class="md:hidden text-xs font-semibold text-slate-500">Cliente/WhatsApp</span>
+<div class="text-right md:text-left">
+<div class="text-slate-900">Cliente de ejemplo</div>
+<div class="text-xs text-slate-500">WhatsApp de ejemplo</div>
+</div>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3 text-slate-700">
+<span class="md:hidden text-xs font-semibold text-slate-500">Vehículo</span>
+<span>Vehículo</span>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3 text-xs text-slate-600">
+<span class="md:hidden font-semibold text-slate-500">Retiro/Devolución</span>
+<span>18/05/2026 - 20/05/2026</span>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3 font-medium text-slate-900">
+<span class="md:hidden text-xs font-semibold text-slate-500">Total de renta</span>
+<span>$ 0.00</span>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3">
+<span class="md:hidden text-xs font-semibold text-slate-500">Estado</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-sky-50 text-sky-800 border border-sky-200">
+                      Revisada
+                    </span>
+</td>
+<td class="flex justify-between md:table-cell py-2 md:py-2.5 md:px-3 md:text-right">
+<span class="md:hidden text-xs font-semibold text-slate-500">Acción</span>
+<a class="text-xs font-semibold text-sky-800 hover:underline focus:outline-none focus:ring-2 focus:ring-primary rounded" href="#detalle-002">Ver detalle</a>
+</td>
+</tr>
+<!-- Row 3: Contratada -->
+<tr class="block md:table-row p-4 md:p-0 hover:bg-slate-50/80">
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3 font-medium text-slate-900">
+<span class="md:hidden text-xs font-semibold text-slate-500">Solicitud</span>
+<span>Solicitud 003</span>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3">
+<span class="md:hidden text-xs font-semibold text-slate-500">Cliente/WhatsApp</span>
+<div class="text-right md:text-left">
+<div class="text-slate-900">Cliente de ejemplo</div>
+<div class="text-xs text-slate-500">WhatsApp de ejemplo</div>
+</div>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3 text-slate-700">
+<span class="md:hidden text-xs font-semibold text-slate-500">Vehículo</span>
+<span>Vehículo</span>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3 text-xs text-slate-600">
+<span class="md:hidden font-semibold text-slate-500">Retiro/Devolución</span>
+<span>22/05/2026 - 25/05/2026</span>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3 font-medium text-slate-900">
+<span class="md:hidden text-xs font-semibold text-slate-500">Total de renta</span>
+<span>$ 0.00</span>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3">
+<span class="md:hidden text-xs font-semibold text-slate-500">Estado</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-50 text-green-800 border border-green-200">
+                      Contratada
+                    </span>
+</td>
+<td class="flex justify-between md:table-cell py-2 md:py-2.5 md:px-3 md:text-right">
+<span class="md:hidden text-xs font-semibold text-slate-500">Acción</span>
+<a class="text-xs font-semibold text-sky-800 hover:underline focus:outline-none focus:ring-2 focus:ring-primary rounded" href="#detalle-003">Ver detalle</a>
+</td>
+</tr>
+<!-- Row 4: Cancelada -->
+<tr class="block md:table-row p-4 md:p-0 hover:bg-slate-50/80">
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3 font-medium text-slate-900">
+<span class="md:hidden text-xs font-semibold text-slate-500">Solicitud</span>
+<span>Solicitud 004</span>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3">
+<span class="md:hidden text-xs font-semibold text-slate-500">Cliente/WhatsApp</span>
+<div class="text-right md:text-left">
+<div class="text-slate-900">Cliente de ejemplo</div>
+<div class="text-xs text-slate-500">WhatsApp de ejemplo</div>
+</div>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3 text-slate-700">
+<span class="md:hidden text-xs font-semibold text-slate-500">Vehículo</span>
+<span>Vehículo</span>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3 text-xs text-slate-600">
+<span class="md:hidden font-semibold text-slate-500">Retiro/Devolución</span>
+<span>28/05/2026 - 30/05/2026</span>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3 font-medium text-slate-900">
+<span class="md:hidden text-xs font-semibold text-slate-500">Total de renta</span>
+<span>$ 0.00</span>
+</td>
+<td class="flex justify-between md:table-cell py-1 md:py-2.5 md:px-3">
+<span class="md:hidden text-xs font-semibold text-slate-500">Estado</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-red-50 text-red-800 border border-red-200">
+                      Cancelada
+                    </span>
+</td>
+<td class="flex justify-between md:table-cell py-2 md:py-2.5 md:px-3 md:text-right">
+<span class="md:hidden text-xs font-semibold text-slate-500">Acción</span>
+<a class="text-xs font-semibold text-sky-800 hover:underline focus:outline-none focus:ring-2 focus:ring-primary rounded" href="#detalle-004">Ver detalle</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Informative Footer Note -->
+<div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-xs text-slate-600">
+            Nota: Abrir el detalle cambia únicamente el estado <strong>Registrada → Revisada</strong>; listar la tabla por sí sola nunca cambia el estado.
+          </div>
+</section>
+<!-- COLUMNA DERECHA: Clientes -->
+<section aria-labelledby="heading-clientes" class="bg-white rounded-xl border border-slate-200 overflow-hidden flex flex-col">
+<!-- Card Header -->
+<div class="p-4 sm:p-5 border-b border-slate-200 flex flex-wrap items-start justify-between gap-4">
+<div>
+<h2 class="font-heading text-lg font-bold text-slate-900" id="heading-clientes">Clientes</h2>
+<p class="text-sm text-slate-600 mt-0.5">Expedientes reutilizables para las contrataciones</p>
+</div>
+<button class="bg-primary text-slate-950 font-semibold text-sm px-4 py-2.5 rounded-lg hover:opacity-90 focus:outline-none focus:ring-2 focus:ring-slate-900 transition-opacity duration-150 shrink-0" type="button">
+              Nuevo cliente
+            </button>
+</div>
+<!-- Compact Search Bar -->
+<form class="p-4 bg-slate-50/70 border-b border-slate-200 flex flex-wrap items-center gap-2.5" onsubmit="return false;">
+<div class="flex-1 min-w-[200px]">
+<label class="sr-only" for="search-clientes">Buscar cliente</label>
+<input class="w-full text-sm rounded-lg border-slate-300 bg-white px-3 py-2 focus:border-slate-900 focus:ring-slate-900" id="search-clientes" placeholder="Nombre, documento, teléfono o licencia..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3.5 py-2 text-sm font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-primary transition-opacity duration-150" type="submit">
+                Buscar
+              </button>
+<button class="px-3.5 py-2 text-sm font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-900 transition-opacity duration-150" type="reset">
+                Limpiar
+              </button>
+</div>
+</form>
+<!-- Compact Data Table with Empty State -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600">
+<tr>
+<th class="py-2.5 px-3">Cliente</th>
+<th class="py-2.5 px-3">WhatsApp</th>
+<th class="py-2.5 px-3">Documento</th>
+<th class="py-2.5 px-3">Licencia</th>
+<th class="py-2.5 px-3">Ciudad</th>
+<th class="py-2.5 px-3 text-right">Editar expediente</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="py-12 px-4 text-center text-sm text-slate-500" colspan="6">
+                    No hay clientes registrados
+                  </td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+
+    function toggleSidebar() {
+      const isOpen = !sidebar.classList.contains('-translate-x-full');
+      if (isOpen) {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      } else {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      }
+    }
+
+    if (menuToggle && sidebar && backdrop) {
+      menuToggle.addEventListener('click', toggleSidebar);
+      backdrop.addEventListener('click', toggleSidebar);
+    }
+  </script>
+</body></html>

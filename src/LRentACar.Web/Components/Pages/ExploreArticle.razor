@@ -1,0 +1,88 @@
+@page "/explorar/{Slug}"
+@attribute [StreamRendering]
+@inject IExploreService ExploreService
+@inject ICatalogService Catalog
+@inject NavigationManager Navigation
+
+<PageTitle>@(_place is null ? ExploreText.Get("Explorar") : ExploreText.Title(_place)) · L Rent A Car</PageTitle>
+@if(_place is null)
+{
+    <div class="content-shell py-12"><LoadingSkeleton Kind="detail" Count="1" Label="@ExploreText.Get("Cargando lugares…")" /></div>
+}
+else
+{
+    <HeadContent><meta name="description" content="@ExploreText.Summary(_place)" /><meta property="og:title" content="@ExploreText.Title(_place)" /><meta property="og:description" content="@ExploreText.Summary(_place)" />@if(_photos.FirstOrDefault() is {} cover){<meta property="og:image" content="@cover.Path" />}</HeadContent>
+    <div class="explore-page explore-editorial-page">
+        <article class="explore-article">
+            <a href="/explorar" class="explore-back"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5m6-6-6 6 6 6" /></svg>@ExploreText.Get("Volver a Explorar")</a>
+            <header class="explore-article-header">
+                <div class="explore-article-heading">
+                    <p class="explore-region"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>@ExploreText.Region(_place)</p>
+                    <h1>@ExploreText.Title(_place)</h1>
+                    <p class="explore-article-summary">@ExploreText.Summary(_place)</p>
+                </div>
+                @if(ExploreText.HasSpanishFallback(_place)){<p class="explore-language-note">@ExploreText.Get("Este artículo utiliza contenido en español cuando aún no hay traducción al inglés.")</p>}
+            </header>
+            <ExploreCarousel PlaceId="_place.Id" PlaceName="@ExploreText.Title(_place)" Photos="_photos" @key="_place.Id" />
+            <div class="explore-article-content">
+                <section class="explore-story" aria-labelledby="explore-story-title">
+                    <h2 id="explore-story-title">@ExploreText.Get("Conoce el lugar")</h2>
+                    <div class="explore-prose" lang="@(ExploreText.English && !string.IsNullOrWhiteSpace(_place.BodyEn) ? "en" : "es")">
+                        @foreach(var paragraph in ExploreText.Paragraphs(ExploreText.Content(_place.Body, _place.BodyEn))){<p>@paragraph</p>}
+                    </div>
+                    <section class="explore-article-activities" aria-labelledby="explore-activities-title">
+                        <h2 id="explore-activities-title">@ExploreText.Get("Qué hacer")</h2>
+                        <ol class="explore-activity-grid" lang="@(ExploreText.English && !string.IsNullOrWhiteSpace(_place.ActivitiesEn) ? "en" : "es")">
+                            @foreach (var activity in ExploreText.Lines(ExploreText.Content(_place.Activities, _place.ActivitiesEn)))
+                            {
+                                <li><span>@activity</span></li>
+                            }
+                        </ol>
+                    </section>
+                </section>
+                <aside class="explore-trip-sidebar" aria-label="@ExploreText.Get("Planea tu visita")">
+                    <section class="explore-visit-panel" aria-labelledby="explore-visit-title">
+                        <header class="explore-visit-heading">
+                            <h2 id="explore-visit-title">@ExploreText.Get("Planea tu visita")</h2>
+                            <p class="explore-visit-region"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>@ExploreText.Region(_place)</p>
+                        </header>
+                        <p>@ExploreText.Get("Consulta la información del lugar antes de organizar tu recorrido.")</p>
+                        @if (!string.IsNullOrWhiteSpace(_place.ContentSourceUrl))
+                        {
+                            <p class="explore-source"><a href="@_place.ContentSourceUrl" target="_blank" rel="noopener noreferrer">@ExploreText.Get("Fuente de información")<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3h7v7m0-7L10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" /></svg></a></p>
+                        }
+                    </section>
+                    <section class="explore-trip-action on-dark" aria-labelledby="explore-trip-title">
+                        <h2 id="explore-trip-title">@ExploreText.Get("Elige el auto para tu viaje")</h2>
+                        <p>@ExploreText.Get("Explora nuestra flota y consulta las tarifas y condiciones de renta.")</p>
+                        <div class="explore-trip-links">
+                            <a href="/vehiculos" class="btn-primary">@ExploreText.Get("Ver vehículos") <ArrowIcon /></a>
+                            @if (CatalogDisplay.WhatsApp(_settings, ExploreText.Get("Me gustaría consultar un vehículo para visitar {0}.", ExploreText.Title(_place))) is { } whatsapp)
+                            {
+                                <a href="@whatsapp" target="_blank" rel="noopener noreferrer" class="explore-trip-contact">@PublicText.Get("Consultar por WhatsApp")</a>
+                            }
+                            else
+                            {
+                                <a href="/contacto" class="explore-trip-contact">@PublicText.Get("Ver contacto")</a>
+                            }
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </article>
+    </div>
+}
+
+@code {
+    [Parameter] public string Slug { get; set; } = string.Empty;
+    private ExplorePlace? _place;
+    private IReadOnlyList<ExplorePhoto> _photos = [];
+    private BusinessSettings _settings = new();
+    protected override async Task OnParametersSetAsync()
+    {
+        _place = await ExploreService.GetPlaceBySlugAsync(Slug);
+        if (_place is null) { Navigation.NotFound(); return; }
+        _photos = _place.Photos.OrderBy(photo => photo.SortOrder).ToList();
+        _settings = (await Catalog.GetBusinessContentAsync()).Settings;
+    }
+}

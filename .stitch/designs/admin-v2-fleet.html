@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={theme:{extend:{colors:{primary:"#f4e500","on-primary":"#151515",surface:"#ffffff","on-surface":"#151515","surface-container-low":"#f3f5f6","surface-container-high":"#e8ecef","on-surface-variant":"#4f5963",outline:"#dde2e5",charcoal:"#151515","on-charcoal":"#ffffff",success:"#166534",error:"#b91c1c",warning:"#92400e",info:"#075985"},fontFamily:{body:["Public Sans","sans-serif"],headline:["Barlow Condensed","sans-serif"]}}}}</script></head><body class="bg-surface font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-low border-r border-outline z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-14 bg-charcoal px-5 flex items-center gap-2.5 border-b border-outline"><div class="w-7 h-7 rounded bg-primary flex items-center justify-center"><span class="font-headline font-bold text-on-primary text-lg leading-none">L</span></div><span class="font-headline font-bold text-on-charcoal text-lg tracking-wide">L Rent A Car</span></div><nav class="flex flex-col gap-1 p-3" data-active-classes="bg-primary text-on-primary font-semibold"><a aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-lg transition-colors bg-primary text-on-primary font-semibold" data-path="vehículos" href="#"><span class="material-symbols-outlined text-[20px]">directions_car</span><span>Vehículos</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="negocio" href="#"><span class="material-symbols-outlined text-[20px]">storefront</span><span>Negocio</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="ubicaciones" href="#"><span class="material-symbols-outlined text-[20px]">location_on</span><span>Ubicaciones</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="redes-sociales" href="#"><span class="material-symbols-outlined text-[20px]">share</span><span>Redes sociales</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="categorías" href="#"><span class="material-symbols-outlined text-[20px]">category</span><span>Categorías</span></a></nav></div><div class="p-3 border-t border-outline flex flex-col gap-1"><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">open_in_new</span><span>Ver catálogo</span></a><a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-error transition-colors" href="#"><span class="material-symbols-outlined text-[20px]">logout</span><span>Cerrar sesión</span></a></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-14 bg-surface/90 backdrop-blur-md border-b border-outline z-40 px-8 flex items-center justify-end gap-4"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></header><main class="relative pt-14 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full max-w-6xl mx-auto px-4 sm:px-8 py-6 sm:py-8 flex flex-col gap-6">
+<!-- Header -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div class="flex flex-col gap-1">
+<span class="text-xs font-semibold uppercase tracking-wider text-on-surface-variant">Administración</span>
+<h1 class="font-headline font-bold text-3xl sm:text-4xl text-on-surface tracking-tight leading-none">Vehículos</h1>
+<p class="text-sm text-on-surface-variant mt-1">Administra los vehículos disponibles en el catálogo y su estado de publicación.</p>
+</div>
+<div class="flex-shrink-0">
+<button class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary text-on-primary font-semibold text-sm px-4 py-2.5 rounded-lg hover:opacity-90 active:scale-[0.99] transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-on-surface" type="button">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Agregar vehículo</span>
+</button>
+</div>
+</div>
+<!-- Compact Count Indicators -->
+<div class="grid grid-cols-3 gap-3 sm:gap-4">
+<div class="bg-surface-container-low border border-outline rounded-lg px-4 py-3 flex flex-col gap-0.5">
+<span class="text-xs font-medium text-on-surface-variant">Vehículos</span>
+<span class="font-headline font-bold text-2xl text-on-surface leading-tight">—</span>
+</div>
+<div class="bg-surface-container-low border border-outline rounded-lg px-4 py-3 flex flex-col gap-0.5">
+<span class="text-xs font-medium text-on-surface-variant">Publicados</span>
+<span class="font-headline font-bold text-2xl text-success leading-tight">—</span>
+</div>
+<div class="bg-surface-container-low border border-outline rounded-lg px-4 py-3 flex flex-col gap-0.5">
+<span class="text-xs font-medium text-on-surface-variant">Borradores</span>
+<span class="font-headline font-bold text-2xl text-on-surface-variant leading-tight">—</span>
+</div>
+</div>
+<!-- Filter Bar -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+<div class="relative flex-1">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input aria-label="Buscar vehículo" class="w-full bg-surface border border-outline rounded-lg pl-10 pr-4 py-2 text-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-on-surface transition-colors" id="vehicle-search" placeholder="Buscar vehículo..." type="search"/>
+</div>
+<div class="sm:w-52 flex-shrink-0">
+<select aria-label="Estado de publicación" class="w-full bg-surface border border-outline rounded-lg px-3 py-2 text-sm text-on-surface focus:outline-none focus:border-on-surface transition-colors" id="status-filter">
+<option value="all">Todos los estados</option>
+<option value="publicado">Publicado</option>
+<option value="borrador">Borrador</option>
+</select>
+</div>
+</div>
+<!-- Compact Vehicle List -->
+<div class="bg-surface border border-outline rounded-lg overflow-hidden">
+<div class="divide-y divide-outline" id="vehicle-list">
+<!-- Row 1 -->
+<div class="vehicle-row flex items-center justify-between gap-3 sm:gap-4 px-4 py-3 hover:bg-surface-container-low transition-colors" data-status="publicado">
+<div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+<div aria-hidden="true" class="w-14 h-10 sm:w-16 sm:h-11 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-semibold text-on-surface truncate">Nombre del vehículo</span>
+<span class="text-xs text-on-surface-variant truncate">Categoría · Año</span>
+</div>
+</div>
+<div class="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-success">Publicado</span>
+<button class="inline-flex items-center gap-1 text-sm font-medium text-on-surface hover:text-on-surface-variant px-2.5 py-1.5 rounded-lg hover:bg-surface-container-high transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span class="hidden sm:inline">Editar</span>
+</button>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="vehicle-row flex items-center justify-between gap-3 sm:gap-4 px-4 py-3 hover:bg-surface-container-low transition-colors" data-status="borrador">
+<div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+<div aria-hidden="true" class="w-14 h-10 sm:w-16 sm:h-11 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-semibold text-on-surface truncate">Nombre del vehículo</span>
+<span class="text-xs text-on-surface-variant truncate">Categoría · Año</span>
+</div>
+</div>
+<div class="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-warning/10 text-warning">Borrador</span>
+<button class="inline-flex items-center gap-1 text-sm font-medium text-on-surface hover:text-on-surface-variant px-2.5 py-1.5 rounded-lg hover:bg-surface-container-high transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span class="hidden sm:inline">Editar</span>
+</button>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="vehicle-row flex items-center justify-between gap-3 sm:gap-4 px-4 py-3 hover:bg-surface-container-low transition-colors" data-status="publicado">
+<div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+<div aria-hidden="true" class="w-14 h-10 sm:w-16 sm:h-11 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-semibold text-on-surface truncate">Nombre del vehículo</span>
+<span class="text-xs text-on-surface-variant truncate">Categoría · Año</span>
+</div>
+</div>
+<div class="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-success/10 text-success">Publicado</span>
+<button class="inline-flex items-center gap-1 text-sm font-medium text-on-surface hover:text-on-surface-variant px-2.5 py-1.5 rounded-lg hover:bg-surface-container-high transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span class="hidden sm:inline">Editar</span>
+</button>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="vehicle-row flex items-center justify-between gap-3 sm:gap-4 px-4 py-3 hover:bg-surface-container-low transition-colors" data-status="borrador">
+<div class="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+<div aria-hidden="true" class="w-14 h-10 sm:w-16 sm:h-11 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="text-sm font-semibold text-on-surface truncate">Nombre del vehículo</span>
+<span class="text-xs text-on-surface-variant truncate">Categoría · Año</span>
+</div>
+</div>
+<div class="flex items-center gap-3 sm:gap-4 flex-shrink-0">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-warning/10 text-warning">Borrador</span>
+<button class="inline-flex items-center gap-1 text-sm font-medium text-on-surface hover:text-on-surface-variant px-2.5 py-1.5 rounded-lg hover:bg-surface-container-high transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-on-surface" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+<span class="hidden sm:inline">Editar</span>
+</button>
+</div>
+</div>
+</div>
+<div class="hidden px-4 py-10 text-center text-sm text-on-surface-variant" id="empty-state">
+        No se encontraron vehículos con los filtros seleccionados.
+      </div>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    const searchInput = document.getElementById('vehicle-search');
+    const statusFilter = document.getElementById('status-filter');
+    const rows = Array.from(document.querySelectorAll('.vehicle-row'));
+    const emptyState = document.getElementById('empty-state');
+
+    function applyFilters() {
+      const query = (searchInput.value || '').trim().toLowerCase();
+      const status = statusFilter.value;
+      let visibleCount = 0;
+
+      rows.forEach((row) => {
+        const rowStatus = row.getAttribute('data-status');
+        const text = row.textContent.toLowerCase();
+        const matchesStatus = status === 'all' || rowStatus === status;
+        const matchesQuery = !query || text.includes(query);
+
+        if (matchesStatus && matchesQuery) {
+          row.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    statusFilter.addEventListener('change', applyFilters);
+  })();
+</script></main></div></body></html>

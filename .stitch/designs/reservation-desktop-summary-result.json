@@ -1,0 +1,78 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "L Rent A Car · Showroom · Aprobado",
+                "theme": {
+                  "bodyFont": "PUBLIC_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#f4e500",
+                  "labelFont": "PUBLIC_SANS",
+                  "overrideNeutralColor": "#4f5963",
+                  "overridePrimaryColor": "#f4e500",
+                  "overrideSecondaryColor": "#151515",
+                  "roundness": "ROUND_EIGHT"
+                }
+              },
+              "name": "assets/5541116542023207994",
+              "version": "1"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "figaro_agent",
+            "height": "2048",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/7a356de156e64bb2b194e20cee2e92bf:download",
+              "mimeType": "text/html",
+              "name": "projects/10043224681305327462/files/7a356de156e64bb2b194e20cee2e92bf"
+            },
+            "id": "90f6c6334b9349ccaa3844ee597f9665",
+            "name": "projects/10043224681305327462/screens/90f6c6334b9349ccaa3844ee597f9665",
+            "prompt": "Desktop web page (1440px) for L Rent A Car reservation flow, Step 2: Resumen, matching the clean two-column layout and visual hierarchy of the Step 1 screen.\n\n1. HEADER: Compact dark TopNavBar (#151515) with L Rent A Car brand on the left and links Inicio, Flota, Contacto on the right.\n2. PAGE HEADER & STEPPER:\n   - Back link with left arrow: \"Editar viaje\"\n   - Main heading: \"Revisa tu reserva\"\n   - Three-step progress indicator on the right:\n     - Step 1: \"1 Tu viaje\" (completed state with check icon)\n     - Step 2: \"2 Resumen\" (active state with yellow #f4e500 badge/pill)\n     - Step 3: \"3 Tus datos\" (upcoming state)\n3. TWO-COLUMN MAIN CONTENT (no marketing hero):\n   - LEFT COLUMN (Main factual trip review card):\n     - Section heading: \"Retiro y devolución\"\n     - Clean structured rows/grid showing:\n       - Lugar de retiro: \"Ubicación seleccionada\"\n       - Lugar de devolución: \"Ubicación seleccionada\"\n       - Fecha y hora de retiro: \"18 dic 2026, 09:00\"\n       - Fecha y hora de devolución: \"21 dic 2026, 09:00\"\n       - Duración de renta: \"3 días\"\n       - Mínimo configurado: \"3 días\"\n     - Action area below the details:\n       - Primary CTA button (yellow #f4e500, ink #151515 text, 44px+ height): \"Confirmar reserva\"\n       - Secondary button/link (44px+ touch target): \"Editar viaje\"\n       - Concise note below: \"En el siguiente paso completarás tus datos.\"\n   - RIGHT COLUMN (Single purposeful vehicle & tariff summary panel):\n     - Honest authentic-media placeholder box (neutral #f3f5f6 background, car icon, label \"Fotografía original del vehículo\" — do NOT generate or invent a car photo).\n     - Vehicle title: \"Suzuki Swift\"\n     - Subtitle: \"Compacto · Mecánica · 5 pasajeros\"\n     - Divider\n     - \"Tarifa por día\" — \"US$ 40.00\"\n     - \"Días de renta\" — \"3 días\"\n     - Divider\n     - \"Total de renta\" — \"US$ 120.00\" (bold)\n     - Qualification note: \"La disponibilidad será validada por la rentadora.\"\n4. FOOTER: Compact footer with \"L Rent A Car\", \"© 2026 L Rent A Car. Todos los derechos reservados.\", and links Inicio, Flota, Contacto, Términos y Condiciones.\n\nStrictly NO payment methods, NO extras, NO invented taxes, NO insurance, NO availability guarantee. All controls keyboard accessible (44px+ height), sentence case labels, Spanish UI.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/8ba1103260824d5db0683cd7fcea0a69:download",
+              "name": "projects/10043224681305327462/files/8ba1103260824d5db0683cd7fcea0a69"
+            },
+            "theme": {
+              "bodyFont": "PUBLIC_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#f4e500",
+              "labelFont": "PUBLIC_SANS",
+              "overrideNeutralColor": "#4f5963",
+              "overridePrimaryColor": "#f4e500",
+              "overrideSecondaryColor": "#151515",
+              "roundness": "ROUND_EIGHT"
+            },
+            "title": "Revisa tu reserva — Paso 2: Resumen | L Rent A Car",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "He creado la pantalla de escritorio para el **Paso 2: Resumen** del flujo de reserva (**Revisa tu reserva — Paso 2: Resumen | L Rent A Car**), manteniendo la composición de dos columnas del paso anterior y el sistema de diseño aprobado:\n\n1. **Encabezado y progreso**:\n   - Barra superior compacta de **L Rent A Car** (`Inicio`, `Flota`, `Contacto`), enlace de regreso **«Editar viaje»**, título **«Revisa tu reserva»** e indicador de tres pasos con **«2 Resumen»** activo.\n2. **Columna principal — Retiro y devolución**:\n   - Muestra los datos del viaje: `Lugar de retiro` y `Lugar de devolución` como *«Ubicación seleccionada»*, retiro `18 dic 2026, 09:00`, devolución `21 dic 2026, 09:00`, `Duración de renta: 3 días` y `Mínimo configurado: 3 días`.\n   - Incluye el botón principal **«Confirmar reserva»**, la acción secundaria **«Editar viaje»** y la nota *«En el siguiente paso completarás tus datos.»*.\n3. **Panel de resumen del vehículo y tarifa**:\n   - Marcador de fotografía original del vehículo, **Suzuki Swift** (`Compacto · Mecánica · 5 pasajeros`), `Tarifa por día US$ 40.00`, `3 días`, `Total de renta US$ 120.00` y la aclaración *«La disponibilidad será validada por la rentadora.»*.\n4. **Pie de página compacto**:\n   - Enlaces prácticos existentes (`Inicio`, `Flota`, `Contacto`, `Términos y Condiciones`).\n\n¿Te gustaría ajustar algún detalle de esta pantalla o continuar con el paso 3 en escritorio?"
+    },
+    {
+      "suggestion": "Crear el paso 3 «Tus datos» en escritorio"
+    },
+    {
+      "suggestion": "Crear la versión móvil del paso 2 «Resumen»"
+    },
+    {
+      "suggestion": "Ajustar algún texto o detalle visual"
+    }
+  ],
+  "projectId": "10043224681305327462",
+  "sessionId": "4298120375855362067"
+}

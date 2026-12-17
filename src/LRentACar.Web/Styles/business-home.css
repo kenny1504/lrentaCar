@@ -1,0 +1,169 @@
+/* L Rent A Car: open automotive hero, raised fleet and configured business tenure. */
+@layer components {
+  .campaign-home { font-family: var(--font-catalog-body); }
+  .campaign-home h1, .campaign-home h2, .campaign-home h3 { font-family: var(--font-catalog-heading); text-wrap: balance; }
+  .campaign-home .content-shell { padding-inline: 24px; }
+  .campaign-hero { @apply relative isolate overflow-hidden bg-ink text-white; }
+  .home-hero-atmosphere { @apply pointer-events-none absolute inset-y-0 right-0 -z-10 w-[65%]; }
+  .home-hero-atmosphere img { @apply h-full w-full object-cover; opacity: .2; object-position: 50% 40%; }
+  .home-hero-atmosphere::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg,var(--color-ink),transparent 75%),linear-gradient(0deg,var(--color-ink),transparent 70%); }
+  .home-hero-grid { @apply relative grid min-w-0 items-center gap-5; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); min-height: 460px; padding-block: 40px 76px; }
+  .home-hero-copy { @apply relative z-10 min-w-0; }
+  .campaign-home .home-hero-copy h1 { @apply max-w-xl text-[76px] font-bold leading-[1.02] tracking-[-.6px]; font-family: var(--font-display); }
+  .home-hero-copy h1 > span { @apply text-brand; }
+  .home-hero-copy > p { @apply mt-5 max-w-[420px] text-lg leading-7 text-white/75; }
+  .home-hero-actions { @apply mt-7 flex flex-wrap items-center gap-3; }
+  .campaign-home .home-hero-actions > a { @apply min-h-12 rounded-control px-6 text-sm; }
+  .home-hero-secondary { @apply inline-flex items-center justify-center border border-white/35 bg-white/5 py-3 font-semibold text-white hover:border-white hover:bg-white/10; }
+  .home-hero-stage { @apply relative flex min-w-0 items-center justify-center; height: 340px; }
+  .home-hero-car { @apply relative h-auto shrink-0 object-contain; width: 170%; max-width: none; filter: drop-shadow(0 20px 16px rgb(0 0 0 / .4)); }
+  .home-entry-band { @apply relative z-10 -mt-8; }
+  .home-catalog-entry { @apply grid min-w-0 items-end gap-5 rounded-media border border-line bg-white p-5 shadow-popover; grid-template-columns: minmax(0,1.25fr) minmax(0,1.1fr) minmax(0,.65fr) minmax(0,.7fr) auto; }
+  .home-entry-intro { @apply min-w-0 self-center; }
+  .home-catalog-entry h2 { @apply text-xl font-bold leading-7 tracking-tight; }
+  .home-entry-field { @apply min-w-0; }
+  .home-entry-field label { @apply mb-2 block text-sm font-semibold text-muted; }
+  .home-entry-fixed { @apply self-center border-l border-line pl-4; }
+  .home-entry-fixed > span { @apply block text-sm leading-5 text-muted; }
+  .home-entry-fixed > strong { @apply mt-1 block text-sm font-semibold leading-6 text-ink; }
+  .home-entry-field select { @apply min-h-12 w-full min-w-0 rounded-control border border-muted/65 bg-white px-3 py-3 text-sm text-ink hover:border-ink; }
+  .home-catalog-entry > button { @apply min-h-12 whitespace-nowrap; }
+  .home-section { @apply relative py-14; }
+  .home-section-heading { @apply mb-8 flex flex-wrap items-end justify-between gap-4; }
+  .home-section-heading h2 { @apply text-[34px] font-bold leading-tight tracking-[-.75px]; }
+  .home-section-heading p { @apply mt-3 max-w-2xl text-sm leading-6 text-muted; }
+  .home-text-link { @apply inline-flex min-h-11 shrink-0 items-center gap-3 border-b-2 border-brand text-sm font-semibold hover:border-ink; }
+  .home-fleet-grid { @apply grid gap-6; grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .home-fleet-card { @apply flex min-w-0 flex-col overflow-hidden rounded-media border border-line/70 bg-white; box-shadow: var(--shadow-home-vehicle); transition: transform 180ms ease-out; }
+  .home-fleet-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-home-vehicle-hover); }
+  .home-fleet-media { @apply relative block bg-white; }
+  .home-fleet-media::before { content: ""; position: absolute; inset: auto 15% 10% 15%; height: 12%; border-radius: 50%; background: rgb(21 21 21 / .1); filter: blur(12px); }
+  .home-car-photo { @apply relative flex h-full w-full items-center justify-center overflow-hidden; }
+  .home-car-frame { @apply relative block w-full overflow-hidden; aspect-ratio: 3 / 2; }
+  .home-car-frame img { @apply h-full w-full object-contain; transition: transform 200ms ease-out; }
+  .home-fleet-card:hover .home-car-frame img { transform: scale(1.025); }
+  /* Individually verified poster crop; replacement uploads keep their complete image. */
+  .home-car-crop .home-car-frame img { position: absolute; width: 161.290323%; height: auto; max-width: none; left: -61.290323%; top: -43%; object-fit: initial; }
+  .home-fleet-copy { @apply flex min-w-0 flex-1 flex-col px-5 pb-5 pt-3; }
+  .home-fleet-category { @apply mb-3 self-start rounded-full bg-soft px-3 py-1 text-xs font-semibold text-muted; }
+  .home-fleet-copy h3 { @apply break-words text-xl font-bold leading-7 tracking-tight; }
+  .home-fleet-copy h3 a:hover { @apply underline underline-offset-4; }
+  .home-fleet-facts { @apply mb-5 mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm leading-5 text-muted; }
+  .home-fleet-link { @apply mt-auto flex min-h-12 items-center justify-between gap-3 rounded-control bg-ink px-4 py-3 text-sm font-semibold text-white hover:bg-ink/85; }
+  .home-fleet-link svg { @apply size-5 text-brand; }
+  .home-fleet-empty { @apply rounded-media border border-line bg-white p-6 text-muted; }
+  .home-story-band { @apply bg-brand text-ink; }
+  .home-story-grid { @apply grid min-w-0 items-center gap-12; grid-template-columns: minmax(0,.65fr) minmax(0,1.35fr); }
+  .home-story-anniversary { @apply flex min-w-0 items-end justify-center gap-3; }
+  .home-story-number { font-family: var(--font-display); font-size: 260px; font-weight: 700; line-height: .78; letter-spacing: -8px; }
+  .home-story-years { font-family: var(--font-display); font-size: 44px; font-weight: 600; line-height: 1; }
+  .home-story-copy { @apply min-w-0; }
+  .home-story-copy h2 { @apply max-w-2xl text-[40px] font-bold leading-[1.15] tracking-[-1px]; }
+  .home-story-description { @apply mt-4 max-w-2xl text-base leading-7; }
+  .home-story-profiles { @apply mt-5 flex flex-wrap gap-x-6 gap-y-1; }
+  .home-story-profiles a { @apply inline-flex min-h-11 items-center gap-2 border-b border-ink/40 text-sm font-semibold hover:border-ink; }
+  .home-story-profiles svg { @apply size-4; }
+  .home-story-terms { @apply mt-10 flex min-w-0 items-center gap-6 border-t border-ink/25 pt-6; scroll-margin-top: 24px; }
+  .home-story-terms dl { @apply grid min-w-0 flex-1 gap-6; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .home-story-terms dl > div { @apply min-w-0; }
+  .home-story-terms dt { @apply text-sm font-bold leading-5; }
+  .home-story-terms dd { @apply mt-1.5 text-sm leading-5; }
+  .home-story-contact { @apply inline-flex min-h-12 shrink-0 items-center justify-center gap-5 rounded-control bg-ink px-5 py-3 text-sm font-semibold text-white hover:bg-ink/85; }
+  .home-story-contact svg { @apply size-5 text-brand; }
+  .home-destination-grid { @apply grid min-w-0 items-stretch gap-6; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .home-destination { @apply grid min-w-0; grid-row: span 2; grid-template-rows: subgrid; row-gap: 8px; }
+  .home-destination > a { @apply flex min-w-0 flex-1 flex-col overflow-hidden rounded-media border border-line bg-white text-ink hover:border-muted; }
+  .home-destination-photo { @apply overflow-hidden; aspect-ratio: 16 / 9; }
+  .home-destination-photo img { @apply h-full w-full object-cover; transition: transform 200ms ease-out; }
+  .home-destination > a:hover img { transform: scale(1.025); }
+  .home-destination-copy { @apply flex min-w-0 flex-1 flex-col p-5; }
+  .home-destination-copy > p:first-child { @apply mb-2 text-xs font-semibold text-muted; }
+  .home-destination-copy h3 { @apply break-words text-xl font-bold leading-7; }
+  .home-destination-link { @apply mt-auto flex min-h-11 items-center justify-between gap-3 pt-4 text-sm font-semibold; }
+  .home-destination-link svg { @apply size-5; }
+  .home-destination-credit { @apply flex flex-wrap gap-x-2 break-words text-xs leading-5 text-muted; }
+  .home-destination-credit a { @apply underline underline-offset-2 hover:text-ink; }
+  .home-office-band { @apply border-t border-line bg-soft; }
+  .home-office { @apply flex items-center gap-6 py-8; }
+  .home-office-icon { @apply flex size-12 shrink-0 items-center justify-center rounded-full bg-brand; }
+  .home-office-icon svg { @apply size-6; }
+  .home-office-copy { @apply max-w-3xl min-w-0 flex-1; }
+  .home-office h2 { @apply text-2xl font-bold leading-8 tracking-tight; }
+  .home-office p { @apply mt-1 break-words text-sm leading-6 text-muted; }
+  .home-office .home-office-name { @apply mt-2 font-semibold text-ink; }
+  .home-office > a { @apply shrink-0; }
+}
+@media (max-width: 1199px) {
+  .campaign-home .home-hero-copy h1 { font-size: 64px; }
+  .home-hero-grid { min-height: 420px; }
+  .home-catalog-entry { grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.8fr) auto; }
+  .home-entry-intro { grid-column: 1 / -1; }
+  .home-story-grid { gap: 32px; }
+  .home-story-number { font-size: 220px; }
+  .home-story-terms { align-items: flex-start; flex-wrap: wrap; }
+  .home-story-terms dl { flex-basis: 100%; }
+}
+@media (max-width: 1023px) {
+  .campaign-home .home-hero-copy h1 { font-size: 56px; }
+  .home-hero-copy > p { font-size: 16px; line-height: 26px; }
+  .home-hero-stage { height: 280px; }
+  .home-hero-grid { min-height: 380px; padding-block: 36px 68px; }
+  .home-fleet-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .home-story-grid { grid-template-columns: minmax(0,1fr) minmax(0,1.4fr); }
+  .home-story-copy h2 { font-size: 32px; }
+  .home-story-number { font-size: 190px; }
+  .home-story-years { font-size: 36px; }
+  .home-destination-grid { gap: 16px; }
+  .home-destination-copy { padding: 16px; }
+}
+@media (max-width: 767px) {
+  .campaign-home .content-shell { padding-inline: 20px; }
+  .home-hero-grid { grid-template-columns: minmax(0,1fr); min-height: 0; gap: 0; padding-block: 32px 60px; }
+  .campaign-home .home-hero-copy h1 { max-width: 500px; font-size: 54px; line-height: 1.02; }
+  .home-hero-copy > p { font-size: 15px; line-height: 25px; margin-top: 16px; max-width: 340px; }
+  .home-hero-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; max-width: 400px; margin-top: 22px; gap: 10px; }
+  .campaign-home .home-hero-actions > a { padding-inline: 12px; font-size: 14px; gap: 8px; }
+  .home-hero-atmosphere { top: 0; width: 100%; mask-image: linear-gradient(transparent, #000 40%, #000 80%, transparent); }
+  .home-hero-stage { height: 195px; }
+  .home-hero-car { width: 168%; }
+  .home-catalog-entry { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; padding: 20px; }
+  .home-entry-intro, .home-entry-field:nth-child(2), .home-catalog-entry > button { grid-column: 1 / -1; }
+  .home-catalog-entry h2 { font-size: 20px; }
+  .home-entry-field select { font-size: 16px; }
+  .home-section { padding-block: 40px; }
+  .home-section-heading { margin-bottom: 24px; gap: 14px; }
+  .home-section-heading h2 { font-size: 27px; letter-spacing: -.5px; }
+  .home-section-heading p { font-size: 14px; line-height: 24px; margin-top: 12px; }
+  .home-fleet-grid { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .home-story-grid { grid-template-columns: minmax(0,1fr); gap: 28px; }
+  .home-story-anniversary { justify-content: flex-start; gap: 16px; }
+  .home-story-number { font-size: 156px; letter-spacing: -4px; }
+  .home-story-years { font-size: 36px; }
+  .home-story-copy h2 { font-size: 30px; letter-spacing: -.6px; }
+  .home-story-description { font-size: 14px; line-height: 24px; }
+  .home-story-profiles { gap: 16px; margin-top: 16px; }
+  .home-story-profiles a { font-size: 14px; }
+  .home-story-terms { gap: 20px; margin-top: 28px; padding-top: 24px; }
+  .home-story-terms dl { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .home-story-terms dl > div { border-bottom: 1px solid rgb(21 21 21 / .18); padding-bottom: 12px; }
+  .home-story-contact { width: 100%; }
+  .home-destination-grid { grid-template-columns: minmax(0,1fr); gap: 24px; }
+  .home-destination-copy { padding: 20px; }
+  .home-office { flex-wrap: wrap; gap: 16px; padding-block: 28px; }
+  .home-office-copy { flex-basis: calc(100% - 80px); }
+  .home-office-icon { align-self: flex-start; }
+  .home-office h2 { font-size: 22px; line-height: 29px; }
+  .home-office > a { width: 100%; }
+}
+@media (max-width: 359px) {
+  .campaign-home .home-hero-copy h1 { font-size: 48px; }
+  .home-hero-actions { grid-template-columns: minmax(0,1fr); }
+  .campaign-home .home-hero-actions > a { padding-inline: 14px; font-size: 14px; }
+  .home-hero-stage { height: 175px; }
+  .home-catalog-entry { padding: 16px; gap: 14px; }
+  .home-catalog-entry h2 { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-fleet-card, .home-car-frame img, .home-destination-photo img { transition: none; }
+  .home-fleet-card:hover, .home-fleet-card:hover .home-car-frame img, .home-destination > a:hover img { transform: none; }
+}

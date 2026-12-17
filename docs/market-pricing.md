@@ -1,6 +1,6 @@
 # Tarifas iniciales y mínimo de renta
 
-Fecha de consulta: **2 de diciembre de 2026**, Nicaragua. El usuario autorizó establecer tarifas iniciales según referencias del mercado nicaragüense y un mínimo de renta opcional por vehículo. Los importes son una decisión comercial inicial para L Rent A Car: no son cotizaciones de sus unidades ni precios publicados por su sitio anterior.
+Fecha de consulta de precios: **2 de diciembre de 2026**, Nicaragua. El usuario autorizó establecer tarifas iniciales según referencias del mercado nicaragüense. Los importes son una decisión comercial inicial para L Rent A Car: no son cotizaciones de sus unidades ni precios publicados por su sitio anterior. Las reglas de depósito, seguro incluido y mínimo indicadas abajo proceden de la **confirmación directa del negocio del 14 de diciembre de 2026**, que sustituye el mínimo opcional inicial de tres días.
 
 El manifiesto [`catalogue.json`](../src/LRentACar.Web/Seed/catalogue.json) contiene los valores para importaciones nuevas. La aplicación mantiene tarifas independientes por moneda y modalidad; la investigación no crea una actualización automática de precios.
 
@@ -38,32 +38,34 @@ La conversión y el prorrateo se realizan para preparar la semilla. Después, lo
 
 | Vehículo | USD/día | NIO/día | USD/hora | NIO/hora | Mínimo inicial |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Suzuki Alto | 35.00 | 1,281.85 | 1.46 | 53.47 | 3 días |
-| Suzuki Swift | 40.00 | 1,464.97 | 1.67 | 61.16 | 3 días |
-| Suzuki Baleno | 45.00 | 1,648.09 | 1.88 | 68.85 | 3 días |
-| Chevrolet Spark | 35.00 | 1,281.85 | 1.46 | 53.47 | 3 días |
-| Chevrolet Tracker | 55.00 | 2,014.34 | 2.29 | 83.87 | 3 días |
-| Toyota Hilux | 75.00 | 2,746.82 | 3.13 | 114.63 | 3 días |
-| Toyota Corolla | 45.00 | 1,648.09 | 1.88 | 68.85 | 3 días |
-| Hyundai Elantra | 45.00 | 1,648.09 | 1.88 | 68.85 | 3 días |
-| Chevrolet N400 | 60.00 | 2,197.46 | 2.50 | 91.56 | 3 días |
+| Suzuki Alto | 35.00 | 1,281.85 | 1.46 | 53.47 | 2 días |
+| Suzuki Swift | 40.00 | 1,464.97 | 1.67 | 61.16 | 2 días |
+| Suzuki Baleno | 45.00 | 1,648.09 | 1.88 | 68.85 | 2 días |
+| Chevrolet Spark | 35.00 | 1,281.85 | 1.46 | 53.47 | 2 días |
+| Chevrolet Tracker | 55.00 | 2,014.34 | 2.29 | 83.87 | 2 días |
+| Toyota Hilux | 75.00 | 2,746.82 | 3.13 | 114.63 | 2 días |
+| Toyota Corolla | 45.00 | 1,648.09 | 1.88 | 68.85 | 2 días |
+| Hyundai Elantra | 45.00 | 1,648.09 | 1.88 | 68.85 | 2 días |
+| Chevrolet N400 | 60.00 | 2,197.46 | 2.50 | 91.56 | 2 días |
 
 La tabla documenta el manifiesto autorizado. El resultado efectivo de su aplicación en SQL Server, de las migraciones y de la verificación en navegador se registra por separado en [`verification.md`](verification.md).
 
-## Mínimo opcional por vehículo
+## Mínimo de dos días y condiciones confirmadas
 
-Los mínimos de dos y tres días observados son condiciones comerciales de proveedores concretos, no una regla universal del mercado. Se establece **tres días únicamente como valor inicial de cada uno de los nueve vehículos de la semilla**. El operador puede cambiarlo o desactivarlo para cada vehículo sin afectar los demás.
+Los mínimos de dos y tres días observados son condiciones comerciales de proveedores concretos, no una regla universal del mercado. La aclaración posterior del negocio del 14 de diciembre de 2026 establece un **mínimo global configurable**, inicialmente **dos días**. Sustituye las decisiones anteriores de tres días opcionales y de al menos dos días por vehículo; las verificaciones anteriores conservan únicamente su valor histórico.
 
-`Vehicle.MinimumRentalDays` es un entero positivo opcional. `null` significa que ese vehículo no tiene mínimo configurado; no existe un mínimo global del negocio ni un valor obligatorio de tres días para vehículos creados manualmente. Dejar el campo vacío desactiva la restricción; no utilizar cero como sustituto de `null`.
+`BusinessSettings.MinimumRentalDays` se administra en **Negocio** y admite valores de **1 a 365**. Un cambio aplica a todo el catálogo y a las nuevas cotizaciones, sin editar cada vehículo. `Vehicle.MinimumRentalDays` se conserva como dato legado sin determinar la política vigente. Las reservas ya registradas conservan su snapshot del mínimo.
 
-El mínimo representa duración, por lo que también se conserva al elegir la modalidad por hora: tres días equivalen a **72 horas**. La tarifa mínima informada resulta de multiplicar la tarifa registrada por tres en modalidad diaria o por 72 en modalidad horaria. Cambiar de moneda o modalidad no elude ese mínimo.
+El mínimo representa duración, por lo que también se conserva al elegir la modalidad por hora: **N días equivalen a N × 24 horas**. La tarifa mínima informada resulta de multiplicar la tarifa registrada por N en modalidad diaria o por N × 24 en modalidad horaria. Con el valor inicial de dos días son 48 horas. Cambiar de moneda o modalidad no elude ese mínimo.
 
-El redondeo puede producir pequeñas diferencias entre modalidades y monedas. Por ejemplo, Alto cuesta 105.00 USD al multiplicar 35.00 por tres días y 105.12 USD al multiplicar 1.46 por 72 horas. Cada total utiliza su importe almacenado; no ajustar otro campo silenciosamente para igualarlos.
+El redondeo puede producir pequeñas diferencias entre modalidades y monedas. Por ejemplo, Alto cuesta 70.00 USD al multiplicar 35.00 por dos días y 70.08 USD al multiplicar 1.46 por 48 horas. Cada total utiliza su importe almacenado; no ajustar otro campo silenciosamente para igualarlos.
 
-Este catálogo informa tarifas y condiciones; no confirma reservas ni disponibilidad. Seguros, IVA, depósitos, entrega, kilometraje incluido, descuentos y recargos propios del negocio siguen sujetos a su definición. Las condiciones de competidores no autorizan anunciar que L Rent A Car las incluye ni crear cargos adicionales.
+Todos los vehículos requieren **depósito dinámico e independiente por cada registro de auto**, administrado en `Vehicle.DepositUsd` como importe USD positivo con hasta dos decimales. USD 100 para sedanes/pequeños y USD 200 para camionetas son referencias iniciales del negocio, no valores exclusivos ni un cálculo por categoría. Los seis registros correspondientes de la semilla contienen USD 100 como importe inicial editable; Tracker, Hilux y N400 quedan pendientes de configuración manual en sus fichas, sin requerir otra aclaración de tipos. Cambiar la categoría no altera el depósito. Se muestra separado del total de renta, siempre en USD aunque el alquiler se elija en NIO, sin conversión, prorrateo ni multiplicación por duración. No se han definido sus condiciones de devolución.
+
+El **seguro está incluido en el precio, sin cargo adicional**, según el negocio; la inclusión se administra con `BusinessSettings.InsuranceIncluded`. No se han definido coberturas, deducibles ni exclusiones. IVA, entrega, kilometraje incluido, descuentos y otros recargos siguen pendientes de definición. Las condiciones de competidores no autorizan completar esos datos. El catálogo y el registro de una solicitud no confirman disponibilidad.
 
 ## Aplicación y conservación de cambios
 
-En una base nueva, la importación explícita `--seed-catalogue` utiliza estos importes y mínimos del JSON. Una importación ya completada permanece omitida por `CatalogSeedImports`, aunque cambie el manifiesto: repetir la semilla no actualiza precios ni deshace las ediciones del operador.
+En una base nueva, la importación explícita `--seed-catalogue` utiliza los importes del JSON; el mínimo vigente procede de Negocio. Una importación ya completada permanece omitida por `CatalogSeedImports`, aunque cambie el manifiesto: repetir la semilla no actualiza precios, no cambia el mínimo global ni deshace las ediciones del operador.
 
-Para una base ya importada se requiere una operación de datos separada, limitada a los identificadores de estos nueve vehículos y con comprobación anterior y posterior en `rentacar`. Debe conservar tarifas existentes no nulas y los demás datos del negocio; no borrar registros, historial ni fotografías para volver a sembrar. Las tarifas y mínimos posteriores se administran por vehículo. No activar una sincronización de precios con las páginas investigadas.
+La aplicación de las condiciones del 14 de diciembre y de la configuración global posterior a una base existente requiere revisar las migraciones correspondientes, comprobar antes y después el destino `rentacar` y preparar respaldo. Los nuevos campos globales inician el mínimo en dos días; deben conservar tarifas, fotografías, historial, datos legados de vehículos y demás información del negocio. No reemplazar los snapshots de mínimos de las reservas históricas ni atribuirles depósitos o condiciones de seguro que no se registraron en ellas. Esta actualización documental no acredita aplicación de migraciones ni guardado administrativo verificado: consultar `verification.md`. No borrar registros para volver a sembrar ni activar una sincronización de precios con las páginas investigadas.

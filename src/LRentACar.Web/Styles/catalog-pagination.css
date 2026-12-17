@@ -1,0 +1,11 @@
+/* Shared SSR catalogue arrows, compiled through the Tailwind entry. */
+@layer components {
+  .catalog-pagination { @apply mt-8 flex items-center justify-center gap-4; }
+  .catalog-page-control { @apply inline-flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-line bg-surface text-ink; transition: border-color 120ms ease-out, background-color 120ms ease-out; }
+  a.catalog-page-control:hover { @apply border-ink bg-soft; }
+  .catalog-page-control svg { @apply size-5; }
+  button.catalog-page-control:disabled { @apply cursor-default bg-soft text-muted/50; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog-page-control { transition: none; }
+}

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Required" xml:space="preserve"><value>Este campo es obligatorio.</value></data>
+  <data name="TooLong" xml:space="preserve"><value>Este campo admite hasta {1} caracteres.</value></data>
+  <data name="IdentityTypeInvalid" xml:space="preserve"><value>Selecciona cédula o pasaporte.</value></data>
+  <data name="IdentityNumberInvalid" xml:space="preserve"><value>Escribe un número de documento de identidad válido.</value></data>
+  <data name="LicenseNumberInvalid" xml:space="preserve"><value>Escribe un número de licencia válido.</value></data>
+  <data name="CurrencyInvalid" xml:space="preserve"><value>Selecciona una moneda habilitada para la renta.</value></data>
+  <data name="PeriodInvalid" xml:space="preserve"><value>Selecciona una modalidad de renta habilitada.</value></data>
+  <data name="VehicleNotPublished" xml:space="preserve"><value>Este vehículo ya no está publicado. Selecciona otro del catálogo.</value></data>
+  <data name="RateMissing" xml:space="preserve"><value>El vehículo no tiene una tarifa disponible en esta moneda y modalidad.</value></data>
+  <data name="AmountTooLarge" xml:space="preserve"><value>El período seleccionado supera el importe que puede registrarse. Reduce el período de renta.</value></data>
+  <data name="EmergencyPhoneInvalid" xml:space="preserve"><value>Revisa el teléfono del contacto de emergencia.</value></data>
+  <data name="BirthDateInvalid" xml:space="preserve"><value>La fecha de nacimiento debe ser anterior a hoy.</value></data>
+  <data name="CustomerNotFound" xml:space="preserve"><value>No se encontró el cliente. Recarga el catálogo de clientes.</value></data>
+  <data name="RecordChanged" xml:space="preserve"><value>Otro operador actualizó este registro. Recarga la página y revisa los cambios antes de guardar.</value></data>
+  <data name="DuplicateIdentity" xml:space="preserve"><value>Ya existe un cliente con este documento de identidad. Busca y utiliza su registro.</value></data>
+  <data name="InvalidCharacters" xml:space="preserve"><value>Retira los caracteres de control de los datos del cliente.</value></data>
+  <data name="SearchTooLong" xml:space="preserve"><value>La búsqueda admite hasta 120 caracteres.</value></data>
+  <data name="StatusInvalid" xml:space="preserve"><value>Selecciona un estado válido.</value></data>
+  <data name="SubmissionInvalid" xml:space="preserve"><value>Selecciona un cliente y recarga el formulario antes de confirmar.</value></data>
+  <data name="NotesInvalid" xml:space="preserve"><value>Las notas admiten hasta 2000 caracteres y no pueden contener caracteres de control.</value></data>
+  <data name="SubmissionChanged" xml:space="preserve"><value>Esta operación ya fue guardada con otros datos. Abre la contratación registrada.</value></data>
+  <data name="QuoteChanged" xml:space="preserve"><value>La tarifa o las condiciones cambiaron. Revisa el resumen actualizado antes de contratar.</value></data>
+  <data name="ReservationAlreadyContracted" xml:space="preserve"><value>La solicitud ya tiene una contratación. Recarga su detalle para abrirla.</value></data>
+  <data name="RentalNotFound" xml:space="preserve"><value>No se encontró la contratación.</value></data>
+  <data name="RentalStateTransitionInvalid" xml:space="preserve"><value>Solo las contrataciones confirmadas pueden completarse o cancelarse.</value></data>
+  <data name="ReservationNotFound" xml:space="preserve"><value>No se encontró la solicitud de reserva.</value></data>
+  <data name="ReservationNotConvertible" xml:space="preserve"><value>La solicitud ya fue contratada o cancelada. Recarga su detalle para revisar su estado.</value></data>
+  <data name="VehicleNotFound" xml:space="preserve"><value>El vehículo de la solicitud ya no está en el catálogo.</value></data>
+  <data name="PickupDatePast" xml:space="preserve"><value>La fecha de retiro ya pasó. Registra una contratación con fechas vigentes.</value></data>
+  <data name="HistoricalConditionsMissing" xml:space="preserve"><value>Esta solicitud histórica no tiene todas las condiciones necesarias. Registra una contratación manual y revisa sus importes.</value></data>
+  <data name="VehicleUnavailable" xml:space="preserve"><value>No quedan unidades disponibles de este vehículo para las fechas seleccionadas. Elige otras fechas u otro vehículo.</value></data>
+  <data name="CustomerIncomplete" xml:space="preserve"><value>Completa nombres, apellidos, WhatsApp, cédula o pasaporte, dirección, ciudad, número y país de licencia y su vencimiento antes de contratar.</value></data>
+  <data name="CustomerMissingFields" xml:space="preserve"><value>Completa estos datos del expediente antes de contratar: {0}.</value></data>
+  <data name="CustomerFieldFirstName" xml:space="preserve"><value>nombre</value></data>
+  <data name="CustomerFieldLastName" xml:space="preserve"><value>apellidos</value></data>
+  <data name="CustomerFieldMobilePhone" xml:space="preserve"><value>WhatsApp</value></data>
+  <data name="CustomerFieldIdentityDocumentNumber" xml:space="preserve"><value>número de cédula o pasaporte</value></data>
+  <data name="CustomerFieldAddress" xml:space="preserve"><value>dirección</value></data>
+  <data name="CustomerFieldCity" xml:space="preserve"><value>ciudad</value></data>
+  <data name="CustomerFieldLicenseNumber" xml:space="preserve"><value>número de licencia</value></data>
+  <data name="CustomerFieldLicenseCountry" xml:space="preserve"><value>país emisor de la licencia</value></data>
+  <data name="CustomerFieldLicenseExpiresOn" xml:space="preserve"><value>fecha de vencimiento de la licencia</value></data>
+  <data name="LicenseExpiresBeforeReturn" xml:space="preserve"><value>La licencia debe estar vigente hasta la fecha de devolución del vehículo.</value></data>
+  <data name="LicensePhotoRequired" xml:space="preserve"><value>Carga la fotografía frontal de la licencia en el expediente del cliente antes de contratar.</value></data>
+  <data name="OperationBusy" xml:space="preserve"><value>Otro operador está confirmando una operación sobre este vehículo. Inténtalo de nuevo.</value></data>
+  <data name="ReservationCannotCancel" xml:space="preserve"><value>La solicitud no existe o ya fue contratada. Una contratación se cancela desde su propio detalle.</value></data>
+  <data name="AdditionalChargesTooMany" xml:space="preserve"><value>Puedes registrar hasta 100 costos adicionales por servicio.</value></data>
+  <data name="AdditionalChargeInvalid" xml:space="preserve"><value>Revisa los conceptos de los costos adicionales.</value></data>
+  <data name="AdditionalChargeAmountInvalid" xml:space="preserve"><value>Cada costo adicional debe ser mayor que cero y tener hasta dos decimales.</value></data>
+  <data name="AdditionalChargeDescriptionRequired" xml:space="preserve"><value>Indica el concepto de cada costo adicional.</value></data>
+  <data name="AdditionalChargeDescriptionInvalid" xml:space="preserve"><value>Cada concepto admite hasta 500 caracteres y no puede contener caracteres de control.</value></data>
+  <data name="AdditionalChargesTotalInvalid" xml:space="preserve"><value>El total de renta y costos adicionales supera el importe máximo permitido.</value></data>
+  <data name="ChargesUpdateNotAllowed" xml:space="preserve"><value>No se pueden modificar los costos adicionales de una contratación cancelada.</value></data>
+  <data name="QuantityInvalid" xml:space="preserve"><value>La cantidad de vehículos debe ser un número entero de 1 o mayor.</value></data>
+  <data name="QuantityBelowCommitments" xml:space="preserve"><value>No puedes reducir la cantidad a menos de {0}: hay contrataciones confirmadas que necesitan esas unidades en las mismas fechas.</value></data>
+</root>

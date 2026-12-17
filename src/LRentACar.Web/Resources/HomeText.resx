@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="HeroTitleStart" xml:space="preserve"><value>Tu viaje por Nicaragua</value></data>
+  <data name="HeroTitleEnd" xml:space="preserve"><value>empieza aquí.</value></data>
+  <data name="HeroDescription" xml:space="preserve"><value>Elige tu vehículo y recorre Nicaragua a tu ritmo, desde Managua.</value></data>
+  <data name="HeroChat" xml:space="preserve"><value>Consultar viaje</value></data>
+  <data name="HeroFleet" xml:space="preserve"><value>Ver la flota</value></data>
+  <data name="DepositBenefit" xml:space="preserve"><value>Depósito por vehículo</value></data>
+  <data name="StoryYears" xml:space="preserve"><value>años</value></data>
+  <data name="StoryTitle" xml:space="preserve"><value>{0} años acompañando tus viajes.</value></data>
+  <data name="StoryDescription" xml:space="preserve"><value>Somos L Rent A Car. Desde Managua, te acompañamos a recorrer Nicaragua a tu ritmo. Cuéntanos tu plan y encuentra el vehículo para tu próxima historia.</value></data>
+  <data name="TermsTitle" xml:space="preserve"><value>Condiciones de renta</value></data>
+  <data name="FleetEmpty" xml:space="preserve"><value>Estamos preparando nuevas opciones para tu viaje.</value></data>
+  <data name="ViewAllFleet" xml:space="preserve"><value>Ver toda la flota</value></data>
+  <data name="RoutesCta" xml:space="preserve"><value>Conocer el destino</value></data>
+  <data name="SocialProfiles" xml:space="preserve"><value>Redes sociales de L Rent A Car</value></data>
+  <data name="MinimumTitle" xml:space="preserve"><value>Renta desde {0} días</value></data>
+  <data name="MinimumDescription" xml:space="preserve"><value>El mismo mínimo para toda nuestra flota.</value></data>
+  <data name="DepositDescription" xml:space="preserve"><value>En USD, separado de tu renta.</value></data>
+  <data name="InsuranceTitle" xml:space="preserve"><value>Seguro incluido</value></data>
+  <data name="InsuranceDescription" xml:space="preserve"><value>En tu tarifa, sin cargo adicional.</value></data>
+  <data name="InsuranceConfirmTitle" xml:space="preserve"><value>Condiciones del seguro</value></data>
+  <data name="InsuranceConfirmDescription" xml:space="preserve"><value>Confirma los detalles con nuestro equipo.</value></data>
+  <data name="ConsultConditions" xml:space="preserve"><value>Consultar condiciones</value></data>
+  <data name="StoryYear" xml:space="preserve"><value>año</value></data>
+  <data name="StoryTitleSingular" xml:space="preserve"><value>{0} año acompañando tus viajes.</value></data>
+  <data name="MinimumTitleSingular" xml:space="preserve"><value>Renta desde {0} día</value></data>
+</root>

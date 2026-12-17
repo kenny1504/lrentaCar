@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>L Rent A Car — Alquiler de vehículos en Nicaragua</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"],
+            "headline": ["Archivo", "sans-serif"],
+            "body": ["Public Sans", "sans-serif"],
+            "label": ["Public Sans", "sans-serif"]
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      color: #151515;
+      background-color: #ffffff;
+    }
+    .font-archivo {
+      font-family: 'Archivo', sans-serif;
+    }
+    .bg-ink {
+      background-color: #151515;
+    }
+    .text-ink {
+      color: #151515;
+    }
+    .text-secondary-ink {
+      color: #4f5963;
+    }
+    .border-line {
+      border-color: #dde2e5;
+    }
+    .bg-soft {
+      background-color: #f3f5f6;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-primary selection:text-ink">
+<!-- 1. COMPACT 65px TOP NAVIGATION -->
+<header class="bg-ink sticky top-0 z-50 h-[65px] flex items-center border-b border-white/10">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-6">
+<!-- Left: Brand Logo -->
+<a class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded" href="/">
+<span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-ink font-archivo font-extrabold text-lg tracking-tight">L</span>
+<span class="text-xl font-archivo font-bold text-white tracking-tight">L Rent A Car</span>
+</a>
+<!-- Center: Navigation Links (Desktop) -->
+<nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8 text-sm">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 transition-colors duration-150" href="/">Inicio</a>
+<a class="text-white/85 hover:text-primary font-medium transition-colors duration-150" href="/vehiculos">Catálogo</a>
+<a class="text-white/85 hover:text-primary font-semibold tracking-wide transition-colors duration-150" href="/explorar">EXPLORAR</a>
+<a class="text-white/85 hover:text-primary font-medium transition-colors duration-150" href="/contacto">Contacto</a>
+</nav>
+<!-- Right: Language Selector & WhatsApp -->
+<div class="hidden md:flex items-center gap-4">
+<div class="flex items-center text-xs font-medium text-white/75 border border-white/15 rounded-lg px-2.5 py-1.5">
+<button class="text-white font-semibold hover:text-primary transition-colors" type="button">ES</button>
+<span class="mx-1.5 text-white/30">/</span>
+<button class="text-white/60 hover:text-primary transition-colors" type="button">EN</button>
+</div>
+<a class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-primary text-white hover:text-ink text-sm font-semibold px-3.5 py-1.5 rounded-lg transition-colors duration-150" href="https://wa.me/50500000000" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>WhatsApp</span>
+</a>
+</div>
+<!-- Mobile Menu Toggle -->
+<button aria-expanded="false" aria-label="Abrir menú" class="md:hidden inline-flex items-center justify-center p-2 rounded-lg text-white hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined text-[24px]">menu</span>
+</button>
+</div>
+</header>
+<!-- Mobile Navigation Drawer -->
+<div class="hidden md:hidden bg-ink border-t border-white/10 px-6 py-5 space-y-4" id="mobile-menu">
+<nav class="flex flex-col space-y-3 text-base">
+<a class="text-primary font-bold" href="/">Inicio</a>
+<a class="text-white/90 hover:text-primary font-medium" href="/vehiculos">Catálogo</a>
+<a class="text-white/90 hover:text-primary font-semibold tracking-wide" href="/explorar">EXPLORAR</a>
+<a class="text-white/90 hover:text-primary font-medium" href="/contacto">Contacto</a>
+</nav>
+<div class="pt-3 border-t border-white/10 flex items-center justify-between">
+<div class="flex items-center text-xs font-medium text-white/75 border border-white/15 rounded-lg px-2.5 py-1.5">
+<button class="text-white font-semibold" type="button">ES</button>
+<span class="mx-1.5 text-white/30">/</span>
+<button class="text-white/60" type="button">EN</button>
+</div>
+<a class="inline-flex items-center gap-1.5 bg-primary text-ink text-sm font-semibold px-4 py-2 rounded-lg" href="https://wa.me/50500000000" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span>WhatsApp</span>
+</a>
+</div>
+</div>
+<!-- 2. BALANCED SPLIT HERO (dark #151515) -->
+<section class="relative bg-ink text-white overflow-hidden">
+<div class="max-w-7xl mx-auto px-6 pt-12 pb-24 md:pt-16 md:pb-28">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+<!-- Left Column: Location Label, Headline, Body, CTAs, Divider + 3 Benefits -->
+<div class="lg:col-span-6 space-y-6">
+<div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-white/75">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>L Rent A Car · Nicaragua</span>
+</div>
+<h1 class="font-archivo font-extrabold text-[40px] sm:text-[48px] lg:text-[56px] leading-[1.05] tracking-tight text-white">
+            Tu auto ideal te espera <span class="text-primary">aquí.</span>
+</h1>
+<p class="text-base md:text-lg text-white/80 leading-relaxed max-w-lg">
+            Alquila y conduce con libertad. Tu viaje, a tu ritmo.
+          </p>
+<div class="flex flex-wrap items-center gap-4 pt-1">
+<a class="inline-flex items-center justify-center bg-primary hover:opacity-90 text-ink font-semibold text-sm md:text-base px-6 py-3.5 rounded-lg transition-opacity duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515]" href="/vehiculos">
+              Explorar la flota
+            </a>
+<a class="inline-flex items-center justify-center border border-white/30 hover:border-primary text-white hover:text-primary font-semibold text-sm md:text-base px-6 py-3.5 rounded-lg transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" href="#condiciones">
+              Ver condiciones
+            </a>
+</div>
+<!-- Fine Divider Rule + Three Short Benefits -->
+<div class="pt-6 border-t border-white/15 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs md:text-sm text-white/85 font-medium">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">verified_user</span>
+<span>Seguro incluido</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">payments</span>
+<span>Depósito por vehículo</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">support_agent</span>
+<span>Asesoría personalizada</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Framed Media with Red Toyota Car floating against Palacio Nacional -->
+<div class="lg:col-span-6">
+<div class="relative rounded-2xl overflow-hidden border border-white/15 bg-[#1b1b1b] shadow-2xl">
+<!-- Backdrop: Palacio Nacional -->
+<div class="relative aspect-[16/10] flex items-center justify-center overflow-hidden">
+<img alt="Palacio Nacional de la Cultura en Managua, Nicaragua" class="absolute inset-0 w-full h-full object-cover object-center opacity-45" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkbtdH1UfXhHB3Hj7_xM4s4sOAXRbqqRyo7c1nGs4raiBJvqgajVRE6D-q53HVoVL5hJs2lFSb6asAJ8Ns9JRXjiC_Uw9Yo0_bm9nDn82bWTYNXRn76Q_Dy7iRnEmoSy22OFBWQFt3BWLg5HL52t9Cz_2b4bDZC2THy4-tQQ2bD4rKXS1RtWT2gtlbn0oaUcVJHNuJt4Js23FAp2YYW7YJo-ei5HJqk5awQB5DdTHAVW_f3G5xSr6ex8ND8LdJ9XQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#151515] via-[#151515]/35 to-[#151515]/20"></div>
+<!-- Original Red Toyota Cutout -->
+<img alt="Sedán Toyota rojo de la flota de L Rent A Car" class="relative z-10 w-[88%] h-auto object-contain drop-shadow-[0_24px_32px_rgba(0,0,0,0.8)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7AVGwzAVnK33qnvlvPRQOI0rdsqUUuUJhaXYNdYFwdaXZ46fLnA89v6SiIiqjvk8tz8hRS6qLsRoMvPg38f3Z0cnp9SqV65LKV3HkraZHCVjwZ19PPXUsMNDcFwD6mFn6KBZHxUp9qrMOQhVZmIJjT_Vz2Z95iFsAuTQ2EeZtcgUdebrJXP7n8UZ39l-Ej_rWH7dH5BEXSRsUpKRq4n0yFFYrS1IwjFlF9nk77hgh7g4QJ0H2oBMxep_8qyKurAM"/>
+</div>
+<!-- Bottom Strip -->
+<a class="relative z-10 flex items-center justify-between px-6 py-4 bg-[#111111] border-t border-white/10 hover:bg-white/5 transition-colors group" href="/vehiculos">
+<span class="text-sm font-semibold text-white">Tu próxima ruta empieza aquí.</span>
+<span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-ink group-hover:translate-x-1 transition-transform duration-150">
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. WHITE CATALOGUE-ENTRY BAR OVERLAPPING THE BOTTOM EDGE OF THE HERO -->
+<section class="relative z-20 -mt-12 md:-mt-14 px-6">
+<div class="max-w-7xl mx-auto">
+<div class="bg-white border border-line rounded-2xl p-6 md:p-8 shadow-lg">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+<div class="lg:w-1/4 space-y-1">
+<h2 class="font-archivo font-bold text-xl md:text-2xl text-ink leading-tight">
+              ¿Cómo quieres moverte?
+            </h2>
+<p class="text-xs md:text-sm text-secondary-ink">
+              Elige tu vehículo y modalidad.
+            </p>
+</div>
+<form action="/vehiculos" class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end" method="get">
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-secondary-ink mb-2" for="vehicle-category">
+                Categoría
+              </label>
+<select class="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm font-medium text-ink focus:border-ink focus:ring-ink" id="vehicle-category" name="category">
+<option value="">Todas las categorías</option>
+<option value="Sedan">Sedán</option>
+<option value="Compacto">Compacto</option>
+<option value="SUV">SUV</option>
+<option value="4x4">4x4</option>
+<option value="Microbus">Microbús</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-secondary-ink mb-2" for="rental-currency">
+                Moneda
+              </label>
+<select class="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm font-medium text-ink focus:border-ink focus:ring-ink" id="rental-currency" name="currency">
+<option value="USD">USD / NIO</option>
+<option value="USD">USD ($)</option>
+<option value="NIO">NIO (C$)</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold uppercase tracking-wider text-secondary-ink mb-2" for="billing-period">
+                Período
+              </label>
+<select class="w-full rounded-lg border border-line bg-white px-3.5 py-2.5 text-sm font-medium text-ink focus:border-ink focus:ring-ink" id="billing-period" name="period">
+<option value="day">Por día / Por hora</option>
+<option value="day">Por día</option>
+<option value="hour">Por hora</option>
+</select>
+</div>
+<button class="w-full inline-flex items-center justify-center bg-primary hover:opacity-90 text-ink font-semibold text-sm md:text-base px-6 py-2.5 rounded-lg transition-opacity duration-150 whitespace-nowrap" type="submit">
+              Ver vehículos
+            </button>
+</form>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. 'UNA OPCIÓN PARA CADA VIAJE.' SECTION (4 EQUAL FLEET DISCOVERY CARDS) -->
+<section class="bg-white py-16 md:py-24">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+<div class="space-y-2 max-w-2xl">
+<h2 class="font-archivo font-bold text-[28px] md:text-[34px] leading-tight text-ink">
+            Una opción para cada viaje.
+          </h2>
+<p class="text-sm md:text-base text-secondary-ink">
+            Vehículos listos para viajes de placer y negocios en toda Nicaragua.
+          </p>
+</div>
+<a class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:opacity-75 transition-opacity shrink-0" href="/vehiculos">
+<span class="border-b-2 border-primary pb-0.5">Explorar catálogo</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- Four Equal Discovery Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1: Suzuki Alto (Sedán) -->
+<a class="group rounded-2xl border border-line bg-white overflow-hidden flex flex-col hover:border-ink transition-colors duration-150" href="/vehiculos?category=Sedan">
+<div class="aspect-[4/3] bg-soft p-5 flex items-center justify-center overflow-hidden">
+<img alt="Suzuki Alto — Sedán" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7AVGwzAVnK33qnvlvPRQOI0rdsqUUuUJhaXYNdYFwdaXZ46fLnA89v6SiIiqjvk8tz8hRS6qLsRoMvPg38f3Z0cnp9SqV65LKV3HkraZHCVjwZ19PPXUsMNDcFwD6mFn6KBZHxUp9qrMOQhVZmIJjT_Vz2Z95iFsAuTQ2EeZtcgUdebrJXP7n8UZ39l-Ej_rWH7dH5BEXSRsUpKRq4n0yFFYrS1IwjFlF9nk77hgh7g4QJ0H2oBMxep_8qyKurAM"/>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between gap-4">
+<div>
+<span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-secondary-ink mb-1">Sedán</span>
+<h3 class="font-archivo font-bold text-xl text-ink">Suzuki Alto</h3>
+</div>
+<div class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink group-hover:translate-x-1 transition-transform duration-150">
+<span>Ver vehículo</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Card 2: Suzuki Swift (Compacto) -->
+<a class="group rounded-2xl border border-line bg-white overflow-hidden flex flex-col hover:border-ink transition-colors duration-150" href="/vehiculos?category=Compacto">
+<div class="aspect-[4/3] bg-soft p-5 flex items-center justify-center overflow-hidden">
+<img alt="Suzuki Swift — Compacto" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7AVGwzAVnK33qnvlvPRQOI0rdsqUUuUJhaXYNdYFwdaXZ46fLnA89v6SiIiqjvk8tz8hRS6qLsRoMvPg38f3Z0cnp9SqV65LKV3HkraZHCVjwZ19PPXUsMNDcFwD6mFn6KBZHxUp9qrMOQhVZmIJjT_Vz2Z95iFsAuTQ2EeZtcgUdebrJXP7n8UZ39l-Ej_rWH7dH5BEXSRsUpKRq4n0yFFYrS1IwjFlF9nk77hgh7g4QJ0H2oBMxep_8qyKurAM"/>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between gap-4">
+<div>
+<span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-secondary-ink mb-1">Compacto</span>
+<h3 class="font-archivo font-bold text-xl text-ink">Suzuki Swift</h3>
+</div>
+<div class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink group-hover:translate-x-1 transition-transform duration-150">
+<span>Ver vehículo</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Card 3: Toyota Hilux (4x4) -->
+<a class="group rounded-2xl border border-line bg-white overflow-hidden flex flex-col hover:border-ink transition-colors duration-150" href="/vehiculos?category=4x4">
+<div class="aspect-[4/3] bg-soft p-5 flex items-center justify-center overflow-hidden">
+<img alt="Toyota Hilux — 4x4" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7AVGwzAVnK33qnvlvPRQOI0rdsqUUuUJhaXYNdYFwdaXZ46fLnA89v6SiIiqjvk8tz8hRS6qLsRoMvPg38f3Z0cnp9SqV65LKV3HkraZHCVjwZ19PPXUsMNDcFwD6mFn6KBZHxUp9qrMOQhVZmIJjT_Vz2Z95iFsAuTQ2EeZtcgUdebrJXP7n8UZ39l-Ej_rWH7dH5BEXSRsUpKRq4n0yFFYrS1IwjFlF9nk77hgh7g4QJ0H2oBMxep_8qyKurAM"/>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between gap-4">
+<div>
+<span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-secondary-ink mb-1">4x4</span>
+<h3 class="font-archivo font-bold text-xl text-ink">Toyota Hilux</h3>
+</div>
+<div class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink group-hover:translate-x-1 transition-transform duration-150">
+<span>Ver vehículo</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Card 4: Toyota Hiace (Microbús) -->
+<a class="group rounded-2xl border border-line bg-white overflow-hidden flex flex-col hover:border-ink transition-colors duration-150" href="/vehiculos?category=Microbus">
+<div class="aspect-[4/3] bg-soft p-5 flex items-center justify-center overflow-hidden">
+<img alt="Toyota Hiace — Microbús" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7AVGwzAVnK33qnvlvPRQOI0rdsqUUuUJhaXYNdYFwdaXZ46fLnA89v6SiIiqjvk8tz8hRS6qLsRoMvPg38f3Z0cnp9SqV65LKV3HkraZHCVjwZ19PPXUsMNDcFwD6mFn6KBZHxUp9qrMOQhVZmIJjT_Vz2Z95iFsAuTQ2EeZtcgUdebrJXP7n8UZ39l-Ej_rWH7dH5BEXSRsUpKRq4n0yFFYrS1IwjFlF9nk77hgh7g4QJ0H2oBMxep_8qyKurAM"/>
+</div>
+<div class="p-5 flex-1 flex flex-col justify-between gap-4">
+<div>
+<span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-secondary-ink mb-1">Microbús</span>
+<h3 class="font-archivo font-bold text-xl text-ink">Toyota Hiace</h3>
+</div>
+<div class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink group-hover:translate-x-1 transition-transform duration-150">
+<span>Ver vehículo</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</div>
+</a>
+</div>
+</div>
+</section>
+<!-- 5. TRUST AND CONDITIONS 5/7 SPLIT MODULE -->
+<section class="bg-soft py-16 md:py-24 border-y border-line" id="condiciones">
+<div class="max-w-7xl mx-auto px-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+<!-- Left (5 cols): Existing Public Brand Artwork + Social Profile Links -->
+<div class="lg:col-span-5 space-y-5">
+<div class="aspect-square max-w-[380px] mx-auto lg:mx-0 rounded-2xl overflow-hidden border border-line bg-ink relative flex flex-col items-center justify-center p-8 text-center shadow-sm">
+<!-- Bokeh Lights Accent -->
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(244,229,0,0.22),transparent_40%),radial-gradient(circle_at_78%_30%,rgba(255,255,255,0.12),transparent_35%),radial-gradient(circle_at_65%_80%,rgba(244,229,0,0.18),transparent_45%)] pointer-events-none"></div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="relative inline-flex items-center justify-center w-24 h-24 rounded-2xl bg-primary text-ink font-archivo font-extrabold text-5xl shadow-lg mb-4">
+                L
+              </div>
+<span class="font-archivo font-bold text-2xl text-white tracking-tight">L Rent A Car</span>
+<span class="mt-1 text-xs font-medium text-white/70">@l.rent.a.car.nic · Nicaragua</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 max-w-[380px] mx-auto lg:mx-0">
+<a class="inline-flex items-center gap-1.5 bg-white hover:bg-primary border border-line text-ink font-semibold text-xs px-3.5 py-2 rounded-lg transition-colors duration-150" href="https://www.instagram.com/l.rent.a.car.nic" rel="noopener noreferrer" target="_blank">
+<span>Instagram</span>
+<span class="text-secondary-ink font-normal">@l.rent.a.car.nic</span>
+</a>
+<a class="inline-flex items-center gap-1.5 bg-white hover:bg-primary border border-line text-ink font-semibold text-xs px-3.5 py-2 rounded-lg transition-colors duration-150" href="https://www.facebook.com" rel="noopener noreferrer" target="_blank">
+<span>Facebook</span>
+<span class="text-secondary-ink font-normal">L Rent A Car Nic</span>
+</a>
+<a class="inline-flex items-center gap-1.5 bg-white hover:bg-primary border border-line text-ink font-semibold text-xs px-3.5 py-2 rounded-lg transition-colors duration-150" href="https://www.tiktok.com/@l.rent.a.car.nic" rel="noopener noreferrer" target="_blank">
+<span>TikTok</span>
+<span class="text-secondary-ink font-normal">@l.rent.a.car.nic</span>
+</a>
+</div>
+</div>
+<!-- Right (7 cols): 'Todo claro, antes de salir.' + 3 Numbered Conditions + CTA -->
+<div class="lg:col-span-7 space-y-8">
+<h2 class="font-archivo font-bold text-[28px] md:text-[34px] leading-tight text-ink">
+            Todo claro, antes de salir.
+          </h2>
+<div class="divide-y divide-[#dde2e5] border-y border-line">
+<!-- Condition 01 -->
+<div class="py-5 flex items-start gap-5">
+<span class="font-archivo font-extrabold text-xl text-ink bg-primary px-2.5 py-1 rounded">01</span>
+<div class="space-y-1">
+<h3 class="font-archivo font-bold text-lg text-ink">Mínimo según vehículo</h3>
+<p class="text-sm text-secondary-ink leading-relaxed">Al menos 2 días de renta, según la categoría y modelo seleccionado.</p>
+</div>
+</div>
+<!-- Condition 02 -->
+<div class="py-5 flex items-start gap-5">
+<span class="font-archivo font-extrabold text-xl text-ink bg-primary px-2.5 py-1 rounded">02</span>
+<div class="space-y-1">
+<h3 class="font-archivo font-bold text-lg text-ink">Depósito en USD por vehículo</h3>
+<p class="text-sm text-secondary-ink leading-relaxed">Configurado individualmente y separado del monto total de la renta.</p>
+</div>
+</div>
+<!-- Condition 03 -->
+<div class="py-5 flex items-start gap-5">
+<span class="font-archivo font-extrabold text-xl text-ink bg-primary px-2.5 py-1 rounded">03</span>
+<div class="space-y-1">
+<h3 class="font-archivo font-bold text-lg text-ink">Seguro incluido</h3>
+<p class="text-sm text-secondary-ink leading-relaxed">Cobertura incluida según la configuración vigente del negocio.</p>
+</div>
+</div>
+</div>
+<div>
+<a class="inline-flex items-center justify-center gap-2 bg-ink hover:opacity-90 text-white font-semibold text-sm md:text-base px-6 py-3.5 rounded-lg transition-opacity duration-150" href="/contacto">
+<span>Consultar condiciones</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. 'NICARAGUA TE ESPERA.' SECTION (3 EQUAL EDITORIAL DESTINATION CARDS) -->
+<section class="bg-white py-16 md:py-24">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+<h2 class="font-archivo font-bold text-[28px] md:text-[34px] leading-tight text-ink">
+          Nicaragua te espera.
+        </h2>
+<a class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:opacity-75 transition-opacity" href="/explorar">
+<span class="border-b-2 border-primary pb-0.5">Explorar Nicaragua</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- Three Equal Editorial Destination Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Card 1: Granada -->
+<a class="group rounded-2xl overflow-hidden border border-line bg-white flex flex-col hover:border-ink transition-colors duration-150" href="/explorar/granada">
+<div class="relative aspect-[16/10] bg-soft overflow-hidden">
+<img alt="Catedral de Granada, Nicaragua" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzyecVP8bU-JYUX8EKMyg6825wyJDaa63eKgoIfdvnxn_f9KFPEA8_wenJQ60r3h3yQ3oOi_UgotJEC8wHV3uNnIYKzotOUNP7pBWXZddjFbw3GmTqVtJBAZY5soih0W_kN4_AMD2_fLHWRO7GIrI07X7k8fbdSCD2lm8b-4g8jpCN57wBE6ohGmGUWRnax3IB9EJYzPwedIQ2PwJdGAVIco4vAl-lc38bn5TicDDgLZI3wnuIDy_8yA8tmhYmILw"/>
+<span class="absolute bottom-2.5 right-3 text-[10px] font-medium text-white/85 bg-black/50 px-2 py-0.5 rounded">Guía L Rent A Car</span>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between gap-4">
+<div class="space-y-1.5">
+<span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-secondary-ink">Pacífico Sur</span>
+<h3 class="font-archivo font-bold text-2xl text-ink">Granada</h3>
+<p class="text-sm text-secondary-ink leading-relaxed">Arquitectura colonial, isletas y rutas accesibles desde Managua.</p>
+</div>
+<div class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink group-hover:translate-x-1 transition-transform duration-150">
+<span>Ver ruta</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Card 2: San Juan del Sur -->
+<a class="group rounded-2xl overflow-hidden border border-line bg-white flex flex-col hover:border-ink transition-colors duration-150" href="/explorar/san-juan-del-sur">
+<div class="relative aspect-[16/10] bg-ink overflow-hidden flex items-center justify-center">
+<div class="absolute inset-0 bg-gradient-to-br from-[#23220f] via-[#151515] to-[#2c2c2c]"></div>
+<span class="material-symbols-outlined text-[48px] text-primary/40 relative z-10">beach_access</span>
+<span class="absolute bottom-2.5 right-3 text-[10px] font-medium text-white/85 bg-black/50 px-2 py-0.5 rounded">Guía L Rent A Car</span>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between gap-4">
+<div class="space-y-1.5">
+<span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-secondary-ink">Rivas</span>
+<h3 class="font-archivo font-bold text-2xl text-ink">San Juan del Sur</h3>
+<p class="text-sm text-secondary-ink leading-relaxed">Playas del Pacífico, miradores costeros y escapadas de fin de semana.</p>
+</div>
+<div class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink group-hover:translate-x-1 transition-transform duration-150">
+<span>Ver ruta</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</div>
+</a>
+<!-- Card 3: Ometepe -->
+<a class="group rounded-2xl overflow-hidden border border-line bg-white flex flex-col hover:border-ink transition-colors duration-150" href="/explorar/ometepe">
+<div class="relative aspect-[16/10] bg-ink overflow-hidden flex items-center justify-center">
+<div class="absolute inset-0 bg-gradient-to-br from-[#151515] via-[#262626] to-[#23220f]"></div>
+<span class="material-symbols-outlined text-[48px] text-primary/40 relative z-10">landscape</span>
+<span class="absolute bottom-2.5 right-3 text-[10px] font-medium text-white/85 bg-black/50 px-2 py-0.5 rounded">Guía L Rent A Car</span>
+</div>
+<div class="p-6 flex-1 flex flex-col justify-between gap-4">
+<div class="space-y-1.5">
+<span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-secondary-ink">Lago Cocibolca</span>
+<h3 class="font-archivo font-bold text-2xl text-ink">Ometepe</h3>
+<p class="text-sm text-secondary-ink leading-relaxed">Dos volcanes, senderos naturales y carreteras ideales para 4x4.</p>
+</div>
+<div class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink group-hover:translate-x-1 transition-transform duration-150">
+<span>Ver ruta</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</div>
+</div>
+</a>
+</div>
+</div>
+</section>
+<!-- 7. CONFIGURED LOCATION/CONTACT BAND -->
+<section class="bg-soft border-t border-line py-12 md:py-16">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="space-y-1.5">
+<h2 class="font-archivo font-bold text-2xl md:text-[28px] text-ink">
+            Estamos en Managua.
+          </h2>
+<p class="text-sm md:text-base text-secondary-ink">
+<strong class="font-semibold text-ink">Oficina Principal · Managua, Nicaragua</strong>
+</p>
+</div>
+<a class="inline-flex items-center justify-center gap-2 bg-ink hover:opacity-90 text-white font-semibold text-sm px-6 py-3 rounded-lg transition-opacity duration-150 self-start md:self-auto" href="/contacto">
+<span>Ir a Contacto</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 8. FOOTER (dark #151515) -->
+<footer class="bg-ink text-white">
+<div class="max-w-7xl mx-auto px-6 py-12 md:py-16">
+<!-- Top CTA Row -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6 pb-10 border-b border-white/10">
+<h2 class="font-archivo font-bold text-2xl md:text-3xl text-white">
+          Tu próximo viaje empieza aquí.
+        </h2>
+<a class="inline-flex items-center justify-center bg-primary hover:opacity-90 text-ink font-semibold text-sm md:text-base px-6 py-3 rounded-lg transition-opacity duration-150 self-start sm:self-auto" href="/vehiculos">
+          Consultar vehículos
+        </a>
+</div>
+<!-- Footer Columns -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 py-12 border-b border-white/10 text-sm">
+<!-- Brand Summary -->
+<div class="lg:col-span-3 space-y-3">
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center justify-center w-6 h-6 rounded bg-primary text-ink font-archivo font-extrabold text-sm">L</span>
+<span class="font-archivo font-bold text-base text-white">L Rent A Car</span>
+</div>
+<p class="text-white/70 leading-relaxed">
+            Alquila y conduce con libertad. Tu viaje, a tu ritmo.
+          </p>
+</div>
+<!-- Ubicaciones -->
+<div class="lg:col-span-2 space-y-3">
+<h3 class="font-archivo font-bold text-white">Ubicaciones</h3>
+<ul class="space-y-2 text-white/70">
+<li>Managua, Nicaragua</li>
+<li>
+<a class="hover:text-primary transition-colors duration-150" href="/contacto">Oficina Principal</a>
+</li>
+</ul>
+</div>
+<!-- Categorías -->
+<div class="lg:col-span-2 space-y-3">
+<h3 class="font-archivo font-bold text-white">Categorías</h3>
+<ul class="space-y-2 text-white/70">
+<li><a class="hover:text-primary transition-colors duration-150" href="/vehiculos?category=Sedan">Sedán</a></li>
+<li><a class="hover:text-primary transition-colors duration-150" href="/vehiculos?category=Compacto">Compacto</a></li>
+<li><a class="hover:text-primary transition-colors duration-150" href="/vehiculos?category=SUV">SUV</a></li>
+<li><a class="hover:text-primary transition-colors duration-150" href="/vehiculos?category=4x4">4x4</a></li>
+<li><a class="hover:text-primary transition-colors duration-150" href="/vehiculos?category=Microbus">Microbús</a></li>
+</ul>
+</div>
+<!-- Empresa -->
+<div class="lg:col-span-2 space-y-3">
+<h3 class="font-archivo font-bold text-white">Empresa</h3>
+<ul class="space-y-2 text-white/70">
+<li><a class="hover:text-primary transition-colors duration-150" href="/">Inicio</a></li>
+<li><a class="hover:text-primary transition-colors duration-150" href="/vehiculos">Catálogo</a></li>
+<li><a class="hover:text-primary transition-colors duration-150" href="/explorar">Explorar</a></li>
+<li><a class="hover:text-primary transition-colors duration-150" href="/contacto">Contacto</a></li>
+</ul>
+</div>
+<!-- Contrast Contact Panel -->
+<div class="lg:col-span-3">
+<div class="bg-white/5 border border-white/10 rounded-xl p-5 space-y-3">
+<h3 class="font-archivo font-bold text-white text-base">¿Cotización rápida?</h3>
+<p class="text-white/70 text-xs leading-relaxed">
+              Escríbenos directamente para consultar disponibilidad y detalles de tu recorrido.
+            </p>
+<a class="inline-flex items-center gap-1.5 text-primary font-semibold text-sm hover:underline" href="/contacto">
+<span>Ir a Contacto</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Bottom Bar -->
+<div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-white/60">
+<p>© L Rent A Car · Nicaragua</p>
+<div class="flex items-center gap-4">
+<a class="hover:text-primary transition-colors" href="https://www.instagram.com/l.rent.a.car.nic" rel="noopener noreferrer" target="_blank">Instagram</a>
+<a class="hover:text-primary transition-colors" href="https://www.facebook.com" rel="noopener noreferrer" target="_blank">Facebook</a>
+<a class="hover:text-primary transition-colors" href="https://www.tiktok.com/@l.rent.a.car.nic" rel="noopener noreferrer" target="_blank">TikTok</a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const isExpanded = menuBtn.getAttribute('aria-expanded') === 'true';
+        menuBtn.setAttribute('aria-expanded', !isExpanded);
+        mobileMenu.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body></html>

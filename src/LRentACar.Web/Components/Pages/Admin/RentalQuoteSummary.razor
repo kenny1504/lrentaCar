@@ -1,0 +1,51 @@
+<section class="admin-panel admin-form-section" aria-labelledby="@HeadingId">
+    <h2 id="@HeadingId" class="panel-heading">@RentalAdminText.Get("Summary")</h2>
+    <p class="mt-4 font-semibold">@Quote.VehicleName</p>
+    <dl class="reservation-admin-data rental-summary-amounts">
+        <div><dt>@RentalAdminText.Get("Rate") @CatalogDisplay.Period(Quote.Period)</dt><dd>@CatalogDisplay.Price(Quote.UnitPrice, Quote.Currency)</dd></div>
+        <div><dt>@RentalAdminText.Get("Units")</dt><dd>@Quote.RentalUnits.ToString("N0", CultureInfo.CurrentCulture)</dd></div>
+        <div><dt>@RentalAdminText.Get("Total")</dt><dd>@CatalogDisplay.Price(Quote.Total, Quote.Currency)</dd></div>
+        <div><dt>@RentalAdminText.Get("AdditionalChargesTotal")</dt><dd>@CatalogDisplay.Price(RentalAdditionalCharges.Total(AdditionalCharges), Quote.Currency)</dd></div>
+        <div><dt>@RentalAdminText.Get("ServiceTotal")</dt><dd>@CatalogDisplay.Price(ServiceTotal, Quote.Currency)</dd></div>
+        <div><dt>@RentalAdminText.Get("Deposit")</dt><dd>@(Quote.DepositUsd is { } deposit ? CatalogDisplay.Price(deposit, "USD") : RentalAdminText.Get("Unspecified"))</dd></div>
+        <div><dt>@RentalAdminText.Get("Insurance")</dt><dd>@RentalAdminText.Get(Quote.InsuranceIncluded switch { true => "Included", false => "NotIncluded", _ => "Unspecified" })</dd></div>
+        <div class="reservation-admin-total">
+            <dt>@PublicText.Get("Total a pagar")</dt>
+            <dd>
+                @if (PaymentTotals.TotalUsd is { } totalUsd)
+                { @CatalogDisplay.Price(totalUsd, "USD") }
+                else if (Quote.DepositUsd is { } depositUsd)
+                { @CatalogDisplay.Price(ServiceTotal, Quote.Currency)<wbr /><text> + </text>@CatalogDisplay.Price(depositUsd, "USD") }
+                else
+                { @PublicText.Get("RentalDepositToConfirm") }
+            </dd>
+        </div>
+    </dl>
+    @if (AdditionalCharges.Count > 0)
+    {
+        <details class="rental-summary-details">
+            <summary>@RentalAdminText.Get("AdditionalCharges") (@AdditionalCharges.Count.ToString("N0", CultureInfo.CurrentCulture))</summary>
+            <dl class="reservation-admin-data">
+                @foreach (var charge in AdditionalCharges)
+                {<div><dt class="whitespace-pre-line break-words">@charge.Description</dt><dd>@CatalogDisplay.Price(charge.Amount, Quote.Currency)</dd></div>}
+            </dl>
+        </details>
+    }
+    <details class="rental-summary-details">
+        <summary>@RentalAdminText.Get("Trip")</summary>
+        <dl class="reservation-admin-data">
+            <div><dt>@RentalAdminText.Get("PickupDate")</dt><dd>@ReservationAdminText.Date(DateOnly.FromDateTime(Quote.PickupAt))</dd></div>
+            <div><dt>@RentalAdminText.Get("PickupPlace")</dt><dd>@PublicText.Get(Quote.PickupLocationName)<span class="reservation-admin-meta whitespace-pre-line">@Quote.PickupLocationAddress</span></dd></div>
+            <div><dt>@RentalAdminText.Get("ReturnDate")</dt><dd>@ReservationAdminText.Date(DateOnly.FromDateTime(Quote.ReturnAt))</dd></div>
+            <div><dt>@RentalAdminText.Get("ReturnPlace")</dt><dd>@PublicText.Get(Quote.ReturnLocationName)<span class="reservation-admin-meta whitespace-pre-line">@Quote.ReturnLocationAddress</span></dd></div>
+        </dl>
+    </details>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public ReservationQuote Quote { get; set; } = default!;
+    [Parameter] public string HeadingId { get; set; } = "rental-summary";
+    [Parameter] public IReadOnlyList<RentalAdditionalCharge> AdditionalCharges { get; set; } = [];
+    private decimal ServiceTotal => RentalAdditionalCharges.ServiceTotal(Quote, AdditionalCharges);
+    private ReservationPaymentTotals PaymentTotals => ReservationPaymentTotals.Calculate(Quote.Currency, ServiceTotal, Quote.DepositUsd);
+}

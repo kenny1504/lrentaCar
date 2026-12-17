@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>L Rent A Car — Componente de Teléfono</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"],
+            "heading": ["Archivo", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      background-color: #f8f8f5;
+      color: #151515;
+    }
+    .font-archivo {
+      font-family: 'Archivo', sans-serif;
+    }
+    .dot-grid {
+      background-image: radial-gradient(rgba(21, 21, 21, 0.055) 0.7px, transparent 0.7px);
+      background-size: 20px 20px;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light text-[#151515] antialiased dot-grid min-h-screen py-8">
+<main class="space-y-10">
+<!-- 1. Closed Field State (390px mobile, 20px gutters) -->
+<section aria-labelledby="sec-1-title" class="w-full max-w-[390px] mx-auto px-[20px]">
+<div class="mb-2.5 flex items-center justify-between">
+<h2 class="font-archivo text-xs font-bold uppercase tracking-wider text-[#4f5963]" id="sec-1-title">
+          1. Estado cerrado (390px móvil)
+        </h2>
+<span class="text-[11px] font-medium text-[#4f5963] bg-white border border-[#dde2e5] px-2 py-0.5 rounded">
+          20px gutters
+        </span>
+</div>
+<div class="bg-white border border-[#dde2e5] rounded-xl p-4 shadow-sm">
+<label class="block text-sm font-semibold text-[#151515] mb-1.5" for="phone-closed">
+          WhatsApp o teléfono
+        </label>
+<div class="flex items-stretch gap-2">
+<!-- Country Selector Button -->
+<button aria-expanded="false" aria-haspopup="dialog" aria-label="Seleccionar país, actual Nicaragua +505" class="min-h-[48px] px-3 flex items-center gap-2 bg-[#f3f5f6] hover:bg-[#eaecef] border border-[#dde2e5] rounded-lg text-base font-medium text-[#151515] shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] focus-visible:ring-offset-1" type="button">
+<img alt="Bandera de Nicaragua" class="w-6 h-4 object-cover rounded-[2px] border border-[#dde2e5] shrink-0" data-alt="A crisp, flat rectangular national flag of Nicaragua featuring three horizontal stripes of cobalt blue, pure white, and cobalt blue with the detailed triangular coat of arms centered in the white band. Clean studio-lit graphic style with sharp edges, accurate colors, and high-key neutral presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSeA5gBlfh_p-SVlPc3ajIDbZ8cmMpGMC6iaLhSu0nKw-qzgSrXhBk5u6loI17XleQ_NKwUoqU8_TaGwZ0wZqTrBvQT7QNpyyWCvOJNOZ97EmtPi11OxmXy854zeCZXPuZ-Ry67HlQ8MViTaSUGB9bumc7GSFjrZ8qzoxgqqO0sIZzAKo03fJFNXvVJBYlpbP9Vj64fWnx0Z8jdFmHnoT7nYKqaXtIMCPRsdiEl2EjRgvHh3sHSBuPTYefDS4xXJE"/>
+<span class="text-base font-medium text-[#151515]">+505</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#4f5963]">expand_more</span>
+</button>
+<!-- National Number Input -->
+<input autocomplete="tel-national" class="min-h-[48px] w-full px-3.5 bg-white border border-[#dde2e5] rounded-lg text-base text-[#151515] placeholder:text-[#4f5963]/70 focus:outline-none focus:border-[#151515] focus:ring-2 focus:ring-primary transition-shadow" id="phone-closed" inputmode="numeric" placeholder="8888 0000" type="tel"/>
+</div>
+<p class="mt-1.5 text-xs text-[#4f5963]">
+          Escribe solo tu número de teléfono.
+        </p>
+</div>
+</section>
+<!-- 2. Opened Country-Selection Modal (390px mobile, within dvh with safe areas) -->
+<section aria-labelledby="sec-2-title" class="w-full max-w-[390px] mx-auto px-[20px]">
+<div class="mb-2.5">
+<h2 class="font-archivo text-xs font-bold uppercase tracking-wider text-[#4f5963]" id="sec-2-title">
+          2. Modal de selección de país
+        </h2>
+</div>
+<div aria-labelledby="modal-country-title" aria-modal="true" class="bg-white border border-[#dde2e5] rounded-2xl shadow-lg overflow-hidden flex flex-col max-h-[724px] pb-[env(safe-area-inset-bottom,12px)]" role="dialog">
+<!-- Modal Header -->
+<div class="flex items-center justify-between px-4 pt-3.5 pb-3 border-b border-[#dde2e5]">
+<h3 class="font-archivo text-lg font-bold text-[#151515]" id="modal-country-title">
+            Selecciona tu país
+          </h3>
+<button aria-label="Cerrar selector de país" class="min-w-[44px] min-h-[44px] -mr-2 flex items-center justify-center rounded-lg text-[#4f5963] hover:text-[#151515] hover:bg-[#f3f5f6] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515]" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<!-- Labeled Search Input -->
+<div class="px-4 pt-3.5 pb-2.5 bg-white">
+<label class="block text-xs font-semibold text-[#4f5963] mb-1.5" for="country-search">
+            Buscar país o prefijo
+          </label>
+<div class="relative flex items-center">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#4f5963] absolute left-3 pointer-events-none">search</span>
+<input class="min-h-[48px] w-full pl-10 pr-3.5 bg-[#f3f5f6] border border-[#dde2e5] rounded-lg text-base text-[#151515] placeholder:text-[#4f5963]/70 focus:bg-white focus:outline-none focus:border-[#151515] focus:ring-2 focus:ring-primary transition-colors" id="country-search" placeholder="Ej. Nicaragua o +505" type="search"/>
+</div>
+</div>
+<!-- Scrollable Country List -->
+<ul aria-label="Lista de países" class="overflow-y-auto px-2 pb-2 space-y-1 max-h-[280px]" role="listbox">
+<!-- Nicaragua (Selected) -->
+<li>
+<button aria-selected="true" class="w-full min-h-[48px] px-3 py-2 flex items-center justify-between gap-3 rounded-lg bg-primary/20 border border-primary text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515]" role="option" type="button">
+<span class="flex items-center gap-3 min-w-0">
+<img alt="Bandera de Nicaragua" class="w-6 h-4 object-cover rounded-[2px] border border-[#dde2e5] shrink-0" data-alt="A crisp, flat rectangular national flag of Nicaragua featuring three horizontal stripes of cobalt blue, pure white, and cobalt blue with the detailed triangular coat of arms centered in the white band. Clean studio-lit graphic style with sharp edges, accurate colors, and high-key neutral presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN4caaSCjdppMFOjlT-oBTCnntxoOkDKXBJx4y4G-XH7qMdmMDE0fyQKhoW3C_Ov5WNalrXjJGaMy3WSJPrxu_Q02vaztaAlMBjhEfSqZAKc0R_mlcWCfsWWl7gF2TOjzyYE8Z4EyVw115n9s_4trGzwgkgkeD2hRxAnP8b62x27M4R7PwZrJKdhpyYIhP2EAM8ZnmlHEhuSIzp1rUnGbb8S8eWXBYCQUxCzFriOkoW-oqqnQB8Ni4aROoNMfrtKw"/>
+<span class="text-base font-semibold text-[#151515] truncate">Nicaragua</span>
+<span class="text-sm font-medium text-[#4f5963] shrink-0">+505</span>
+</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#151515] shrink-0">check</span>
+</button>
+</li>
+<!-- Estados Unidos -->
+<li>
+<button aria-selected="false" class="w-full min-h-[48px] px-3 py-2 flex items-center justify-between gap-3 rounded-lg hover:bg-[#f3f5f6] text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515]" role="option" type="button">
+<span class="flex items-center gap-3 min-w-0">
+<img alt="Bandera de Estados Unidos" class="w-6 h-4 object-cover rounded-[2px] border border-[#dde2e5] shrink-0" data-alt="A crisp, flat rectangular national flag of the United States featuring thirteen alternating red and white horizontal stripes and a dark navy blue canton with fifty white stars. Clean studio-lit graphic style with sharp edges, accurate colors, and high-key neutral presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAarx6roa831qU5mpvtcy7PJbOK1LD2EExMzQxArQgUe_BNXv4YFwMoHDx3hUDMcckEaY0fF36tjZnJyAtRk25EtudqezpVP9IG55ymsVZMnWi8BikSE3WWmS2Efd_jJ0nDGP-i-i1HaGl9l8WgBZU--qc90SQ3TrNkNPXDjFPPD-6rkFwVvydu_fBCwQgR8Gj3E7hbUVBVqCkQqLk4hrLn4R8-FhHnP8z18EqYrXOTUQji0o4DM1I3QH1qgEz-FLs"/>
+<span class="text-base font-normal text-[#151515] truncate">Estados Unidos</span>
+<span class="text-sm font-medium text-[#4f5963] shrink-0">+1</span>
+</span>
+</button>
+</li>
+<!-- Costa Rica -->
+<li>
+<button aria-selected="false" class="w-full min-h-[48px] px-3 py-2 flex items-center justify-between gap-3 rounded-lg hover:bg-[#f3f5f6] text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515]" role="option" type="button">
+<span class="flex items-center gap-3 min-w-0">
+<img alt="Bandera de Costa Rica" class="w-6 h-4 object-cover rounded-[2px] border border-[#dde2e5] shrink-0" data-alt="A crisp, flat rectangular national flag of Costa Rica featuring five horizontal stripes of dark blue, white, wide crimson red, white, and dark blue. Clean studio-lit graphic style with sharp edges, accurate colors, and high-key neutral presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDywBC2c6u_gBK36CBCxml5BWfWQSR_O6ioTKFETbV5xWRgCKmmV5yZbuFH2h0tRSGu-q_4TV0Qt8unQEQziZ7fM4Ic1uMmDHFcb7gGQOGwS4asBo5o-aHD059LuZ9CBPY9rSRrbMtFNHTKpPueU7AczzM37JnaboU3EA6QFwUSljxmfBEzi4JS40fQGjc7yUU1aFDTAcGCG5hzlHBrnW2rnV7Zdn9tvQ13IPsLgq8-XFOfVla_MBX5Gw4tPHLoonw"/>
+<span class="text-base font-normal text-[#151515] truncate">Costa Rica</span>
+<span class="text-sm font-medium text-[#4f5963] shrink-0">+506</span>
+</span>
+</button>
+</li>
+<!-- España -->
+<li>
+<button aria-selected="false" class="w-full min-h-[48px] px-3 py-2 flex items-center justify-between gap-3 rounded-lg hover:bg-[#f3f5f6] text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515]" role="option" type="button">
+<span class="flex items-center gap-3 min-w-0">
+<img alt="Bandera de España" class="w-6 h-4 object-cover rounded-[2px] border border-[#dde2e5] shrink-0" data-alt="A crisp, flat rectangular national flag of Spain featuring three horizontal stripes of red, wide yellow, and red with the Spanish coat of arms positioned slightly left of center on the yellow band. Clean studio-lit graphic style with sharp edges, accurate colors, and high-key neutral presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmSlSETNVCv_0pCEBreMz5rcctNo9F4Ef3BFGxbG_slVTxYyxbgN7J6q25suWeBpH2XFcwDRSdKrlFd17pK9Y_1bQ5_NkhDr_yLv_6SengJdsSz0Tk9Lb-GioyenZOd3Jut18wcNtqsYaY7DeefLL1E3_Zyli9lbgFNXG-pEh2wa-63ACvQYN59UcdLQ7_vsIUdhTHrI9K_y8k0_L0jrrQiv_6RfPmG2NsWcTqaM1Jkkh1R8zz4aLYwqrTg2RKDIc"/>
+<span class="text-base font-normal text-[#151515] truncate">España</span>
+<span class="text-sm font-medium text-[#4f5963] shrink-0">+34</span>
+</span>
+</button>
+</li>
+<!-- México -->
+<li>
+<button aria-selected="false" class="w-full min-h-[48px] px-3 py-2 flex items-center justify-between gap-3 rounded-lg hover:bg-[#f3f5f6] text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515]" role="option" type="button">
+<span class="flex items-center gap-3 min-w-0">
+<img alt="Bandera de México" class="w-6 h-4 object-cover rounded-[2px] border border-[#dde2e5] shrink-0" data-alt="A crisp, flat rectangular national flag of Mexico featuring three vertical stripes of emerald green, pure white, and crimson red with the Mexican coat of arms centered in the white band. Clean studio-lit graphic style with sharp edges, accurate colors, and high-key neutral presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBSfBrGjZaufOsoWAOovkvvBVzRgtzn1xJJz5QVbYTWGINECq0uAEBbnATHPiHhWmOfZ3fHPFRyLh7C3HTSqCUnjk1U0WbmleDdifk5m47fCX6VU95TrbXt5-i38WI3hRCjLk3DF1aLuZIluju4wkuY8HHGltGPk6uQUAgq0yMWrMSgnYajRPRALbP3_khRxntAjWzQ9aLA59u7u8xCXvn5gwBv8tApgVQ81j58EaeSVaVfAJ0PqbiaQd5M4WtvsFw"/>
+<span class="text-base font-normal text-[#151515] truncate">México</span>
+<span class="text-sm font-medium text-[#4f5963] shrink-0">+52</span>
+</span>
+</button>
+</li>
+</ul>
+</div>
+</section>
+<!-- 3. Empty-Search State (small separate detail) -->
+<section aria-labelledby="sec-3-title" class="w-full max-w-[390px] mx-auto px-[20px]">
+<div class="mb-2.5">
+<h2 class="font-archivo text-xs font-bold uppercase tracking-wider text-[#4f5963]" id="sec-3-title">
+          3. Estado sin resultados
+        </h2>
+</div>
+<div class="bg-white border border-[#dde2e5] rounded-2xl p-4 shadow-sm">
+<label class="block text-xs font-semibold text-[#4f5963] mb-1.5" for="country-search-empty">
+          Buscar país o prefijo
+        </label>
+<div class="relative flex items-center">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#4f5963] absolute left-3 pointer-events-none">search</span>
+<input class="min-h-[48px] w-full pl-10 pr-3.5 bg-[#f3f5f6] border border-[#dde2e5] rounded-lg text-base text-[#151515] focus:outline-none focus:border-[#151515] focus:ring-2 focus:ring-primary" id="country-search-empty" readonly="" type="search" value="xyz"/>
+</div>
+<div class="mt-4 py-5 px-3 rounded-lg bg-[#f3f5f6] border border-dashed border-[#dde2e5] text-center">
+<span aria-hidden="true" class="material-symbols-outlined text-[24px] text-[#4f5963] mb-1 block">search_off</span>
+<p class="text-sm font-medium text-[#151515]">
+            No se encontraron países para tu búsqueda.
+          </p>
+</div>
+</div>
+</section>
+<!-- 4. Desktop Two-Column Form Detail (small compact preview) -->
+<section aria-labelledby="sec-4-title" class="w-full max-w-2xl mx-auto px-[20px]">
+<div class="mb-2.5 flex items-center justify-between">
+<h2 class="font-archivo text-xs font-bold uppercase tracking-wider text-[#4f5963]" id="sec-4-title">
+          4. Vista previa en formulario de escritorio (2 columnas)
+        </h2>
+</div>
+<div class="bg-white border border-[#dde2e5] rounded-xl p-5 shadow-sm">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+<!-- Neighboring Field: Nombre completo -->
+<div>
+<label class="block text-sm font-semibold text-[#151515] mb-1.5" for="desktop-name">
+              Nombre completo
+            </label>
+<input class="min-h-[48px] w-full px-3.5 bg-white border border-[#dde2e5] rounded-lg text-base text-[#151515] placeholder:text-[#4f5963]/70 focus:outline-none focus:border-[#151515] focus:ring-2 focus:ring-primary transition-shadow" id="desktop-name" placeholder="Ej. Carlos Mendoza" type="text"/>
+</div>
+<!-- Split Phone Field -->
+<div>
+<label class="block text-sm font-semibold text-[#151515] mb-1.5" for="desktop-phone">
+              WhatsApp o teléfono
+            </label>
+<div class="flex items-stretch gap-2">
+<button aria-label="Seleccionar país, actual Nicaragua +505" class="min-h-[48px] px-3 flex items-center gap-2 bg-[#f3f5f6] hover:bg-[#eaecef] border border-[#dde2e5] rounded-lg text-base font-medium text-[#151515] shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515]" type="button">
+<img alt="Bandera de Nicaragua" class="w-6 h-4 object-cover rounded-[2px] border border-[#dde2e5] shrink-0" data-alt="A crisp, flat rectangular national flag of Nicaragua featuring three horizontal stripes of cobalt blue, pure white, and cobalt blue with the detailed triangular coat of arms centered in the white band. Clean studio-lit graphic style with sharp edges, accurate colors, and high-key neutral presentation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcV5pi6omV6veNs9m87u2_Pp0Mg7uH1kT5-tZkJ2THzGjK46-Vi4QYdQgx4tMhVVEt2m3FNYLts5iItiJpta3zUruzXzI0kd-fJEzOlqgLzWwgvsdgm0FHlxRVG6_uMYtW04iGkEzpTEF7jnn6FL0fz5Fla2cHhUncCfOKUJAgdTIQv2BJgD3Y2-I2O-XfvinIW42_Y7Ermy-ETdNvISB8PqvgHCvf4gD06xthfIGsAQegiENxbP5InA34kRdR9AI"/>
+<span class="text-base font-medium text-[#151515]">+505</span>
+<span aria-hidden="true" class="material-symbols-outlined text-[20px] text-[#4f5963]">expand_more</span>
+</button>
+<input class="min-h-[48px] w-full px-3.5 bg-white border border-[#dde2e5] rounded-lg text-base text-[#151515] placeholder:text-[#4f5963]/70 focus:outline-none focus:border-[#151515] focus:ring-2 focus:ring-primary transition-shadow" id="desktop-phone" inputmode="numeric" placeholder="8888 0000" type="tel"/>
+</div>
+<p class="mt-1.5 text-xs text-[#4f5963]">
+              Escribe solo tu número de teléfono.
+            </p>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

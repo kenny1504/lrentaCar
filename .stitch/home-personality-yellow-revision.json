@@ -1,0 +1,75 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "L Rent A Car · Showroom · Aprobado",
+                "theme": {
+                  "bodyFont": "PUBLIC_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#f4e500",
+                  "labelFont": "PUBLIC_SANS",
+                  "overrideNeutralColor": "#4f5963",
+                  "overridePrimaryColor": "#f4e500",
+                  "overrideSecondaryColor": "#151515",
+                  "roundness": "ROUND_EIGHT"
+                }
+              },
+              "name": "assets/5541116542023207994",
+              "version": "1"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "HatterAgent",
+            "height": "6366",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/33393bf6fe3f4519aa690fc1693f2319:download",
+              "mimeType": "text/html",
+              "name": "projects/10043224681305327462/files/33393bf6fe3f4519aa690fc1693f2319"
+            },
+            "id": "d75727a0c200459d82be14998d4ecb30",
+            "name": "projects/10043224681305327462/screens/d75727a0c200459d82be14998d4ecb30",
+            "prompt": "Refine ONLY the 13-year story section on {{DATA:SCREEN:SCREEN_3}}. Do NOT alter the hero, filter dock, fleet cards, vehicle data, destinations, contact band, header, or footer.\n\nIn the 13-year story section:\n1. Replace the dull gray background with a full-width approved brand yellow (#F4E500) band.\n2. On the left: keep the giant black (#151515) typographic \"13\" extremely prominent with deliberate Barlow Condensed typography, and place \"años\" subordinate right beside/below it in black (#151515) with NO extra box or background rectangle around \"años\".\n3. On the right: keep the short black (#151515) editorial headline \"13 años acompañando tus viajes.\" and the brief brand story in black/dark-neutral text for high contrast on #F4E500.\n4. Social links (Instagram @l.rent.a.car.nic, Facebook L Rent A Car Nic, TikTok @l.rent.a.car.nic): render them as discreet underlined text links in black (#151515), removing the row of white pill cards.\n5. Below the story, on the SAME yellow (#F4E500) surface (do NOT use a white rounded nested panel), add a fine black translucent divider (e.g., border-top: 1px solid rgba(21, 21, 21, 0.18)) and integrate the concise, subordinate rental conditions (Mínimo según vehículo, Depósito en USD por vehículo, Seguro incluido) without any numbered list, plus the \"Consultar condiciones →\" link.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/923438a7085b46fb8901195871afd0a2:download",
+              "name": "projects/10043224681305327462/files/923438a7085b46fb8901195871afd0a2"
+            },
+            "theme": {
+              "bodyFont": "PUBLIC_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#f4e500",
+              "labelFont": "PUBLIC_SANS",
+              "overrideNeutralColor": "#4f5963",
+              "overridePrimaryColor": "#f4e500",
+              "overrideSecondaryColor": "#151515",
+              "roundness": "ROUND_EIGHT"
+            },
+            "title": "L Rent A Car — Inicio (Editorial Automotriz · 13 Años)",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "He refinado únicamente la sección de **«13 años»** en **L Rent A Car — Inicio (Editorial Automotriz · 13 Años)**, manteniendo intactos el hero abierto, el dock de filtros, las tarjetas de flota, los datos de vehículos, los destinos, la banda de contacto y el encabezado/pie de página de 65px:\n\n- **Banda amarilla de ancho completo (`#F4E500`)**: Reemplaza el fondo gris anterior para consolidar la firma visual de L Rent A Car.\n- **Tipografía «13 años» en negro (`#151515`)**: El «13» se mantiene con gran protagonismo tipográfico a la izquierda y «años» subordinado junto a él, sin caja ni recuadro adicional.\n- **Relato y enlaces sociales**: A la derecha se conserva el titular **«13 años acompañando tus viajes.»** y el texto breve en negro, con los enlaces a **Instagram**, **Facebook** y **TikTok** presentados como texto discreto subrayado en lugar de píldoras blancas.\n- **Condiciones integradas**: Debajo de un divisor fino negro translúcido sobre la misma superficie amarilla (sin panel blanco anidado), se muestran las condiciones de forma concisa y subordinada junto al enlace **«Consultar condiciones →»**."
+    },
+    {
+      "suggestion": "Crear la versión móvil (390px) de esta pantalla"
+    },
+    {
+      "suggestion": "Revisar el contraste o espaciado de la banda amarilla"
+    }
+  ],
+  "projectId": "10043224681305327462",
+  "sessionId": "10525798711660821446"
+}

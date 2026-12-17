@@ -1,0 +1,127 @@
+@page "/admin/reservas"
+@attribute [Authorize(Roles = "Administrator")]
+@attribute [StreamRendering]
+@layout AdminLayout
+@rendermode InteractiveServer
+@inject IAdminReservationService AdminReservations
+@inject ILogger<Reservations> Logger
+
+<PageTitle>@ReservationAdminText.Get("Reservations") · @ReservationAdminText.Get("Administration")</PageTitle>
+<div class="page-actions">
+    <div><h1 class="page-heading">@ReservationAdminText.Get("Reservations")</h1><p class="page-intro">@ReservationAdminText.Get("ListIntro")</p></div>
+    <div class="flex flex-wrap items-center gap-3"><a class="btn-primary" href="@RentalAdminText.Url("/admin/contrataciones/nueva")">@RentalAdminText.Get("NewRental")</a><div class="reservation-admin-language"><LanguageSelector /></div></div>
+</div>
+<form method="get" action="/admin/reservas" class="reservation-admin-search" data-enhance="false" role="search">
+    <input type="hidden" name="lang" value="@PublicText.Language" />
+    <div><label class="field-label" for="reservation-search">@ReservationAdminText.Get("SearchLabel")</label><input class="field" id="reservation-search" name="search" type="search" autocomplete="off" spellcheck="false" maxlength="@ReservationListFilter.MaximumSearchLength" value="@Search" placeholder="@ReservationAdminText.Get("SearchPlaceholder")" /></div>
+    <div class="reservation-admin-status-filter"><label class="field-label" for="reservation-status">@ReservationAdminText.Get("Status")</label><select id="reservation-status" name="status" class="field"><option value="" selected="@(string.IsNullOrWhiteSpace(Status))">@ReservationAdminText.Get("AllStatuses")</option>@foreach (var status in new[] { ReservationStatuses.Registered, ReservationStatuses.Reviewed, ReservationStatuses.Contracted, ReservationStatuses.Cancelled }) {<option value="@status" selected="@(Status == status)">@ReservationAdminText.Status(status)</option>}</select></div>
+    <button class="btn-primary" type="submit">@ReservationAdminText.Get("Search")</button>
+    @if (HasSearch)
+    {<a class="admin-text-action" href="@ReservationAdminText.ListUrl()">@ReservationAdminText.Get("ClearSearch")</a>}
+</form>
+<p class="mb-5 text-sm text-muted">@ReservationAdminText.Get("RequestHelp")</p>
+
+@if (_loadError is not null)
+{
+    <div class="admin-load-error" role="alert"><span class="admin-load-error-icon" aria-hidden="true">!</span><div><h2>@ReservationAdminText.Get("LoadError")</h2><p>@_loadError</p><button type="button" class="btn-secondary mt-4" @onclick="LoadAsync">@ReservationAdminText.Get("Retry")</button></div></div>
+}
+else if (_page is null)
+{
+    <LoadingSkeleton Kind="list" Count="4" Label="@ReservationAdminText.Get("LoadingList")" />
+}
+else if (_page.Items.Count == 0)
+{
+    <section class="admin-panel admin-entity-empty" aria-labelledby="reservation-empty-heading">
+        <AdminIcon Name="calendar" />
+        <h2 id="reservation-empty-heading">@ReservationAdminText.Get(HasSearch ? "NoResultsHeading" : "EmptyHeading")</h2>
+        <p>@ReservationAdminText.Get(HasSearch ? "NoResultsText" : "EmptyText")</p>
+        @if (HasSearch)
+        {<a class="btn-secondary mt-5" href="@ReservationAdminText.ListUrl()">@ReservationAdminText.Get("ClearSearch")</a>}
+    </section>
+}
+else
+{
+    <section class="admin-panel reservation-admin-results" aria-label="@ReservationAdminText.Get("Reservations")">
+        <table class="reservation-admin-table">
+            <caption class="sr-only">@ReservationAdminText.Get("ListCaption")</caption>
+            <thead><tr><th scope="col">@ReservationAdminText.Get("Reservation")</th><th scope="col">@ReservationAdminText.Get("Client")</th><th scope="col">@ReservationAdminText.Get("Vehicle")</th><th scope="col">@ReservationAdminText.Get("RentalDates")</th><th scope="col">@ReservationAdminText.Get("Total")</th><th scope="col">@ReservationAdminText.Get("Status")</th><th scope="col">@ReservationAdminText.Get("Actions")</th></tr></thead>
+            <tbody>
+                @foreach (var item in _page.Items)
+                {
+                    <tr @key="item.Id">
+                        <td><strong>@item.ReservationNumber</strong><span class="reservation-admin-meta" title="@ReservationAdminText.Get("CreatedInManagua", ReservationAdminText.CreatedAt(item.CreatedAtUtc))">@ReservationAdminText.CreatedAt(item.CreatedAtUtc)</span></td>
+                        <td><span>@ReservationAdminText.CustomerName(item.CustomerName)</span><span class="reservation-admin-meta">@item.MobilePhone</span></td>
+                        <td>@item.VehicleName</td>
+                        <td><span class="reservation-admin-date"><span>@ReservationAdminText.Get("Pickup")</span> @ReservationAdminText.Date(item.PickupDate)</span><span class="reservation-admin-date"><span>@ReservationAdminText.Get("Return")</span> @ReservationAdminText.Date(item.ReturnDate)</span></td>
+                        <td class="reservation-admin-amount">@CatalogDisplay.Price(item.Total, item.Currency)</td>
+                        <td><span class="admin-badge @ReservationAdminText.StatusClass(item.Status)">@ReservationAdminText.Status(item.Status)</span></td>
+                        <td><a class="admin-text-action admin-row-action" href="@DetailUrl(item.Id)" aria-label="@ReservationAdminText.Get("ViewDetailFor", item.ReservationNumber)">@ReservationAdminText.Get("ViewDetail")</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <ul class="reservation-admin-cards" aria-label="@ReservationAdminText.Get("Reservations")">
+            @foreach (var item in _page.Items)
+            {
+                <li @key="item.Id">
+                    <div class="reservation-admin-card-heading"><strong>@item.ReservationNumber</strong><span class="admin-badge @ReservationAdminText.StatusClass(item.Status)">@ReservationAdminText.Status(item.Status)</span></div>
+                    <p class="reservation-admin-meta">@ReservationAdminText.Get("CreatedInManagua", ReservationAdminText.CreatedAt(item.CreatedAtUtc))</p>
+                    <p class="reservation-admin-card-customer">@ReservationAdminText.CustomerName(item.CustomerName)<span>@item.MobilePhone</span></p>
+                    <p class="reservation-admin-card-vehicle">@item.VehicleName</p>
+                    <dl class="reservation-admin-card-dates"><div><dt>@ReservationAdminText.Get("Pickup")</dt><dd>@ReservationAdminText.Date(item.PickupDate)</dd></div><div><dt>@ReservationAdminText.Get("Return")</dt><dd>@ReservationAdminText.Date(item.ReturnDate)</dd></div></dl>
+                    <div class="reservation-admin-card-footer"><strong>@CatalogDisplay.Price(item.Total, item.Currency)</strong><a class="admin-text-action admin-row-action" href="@DetailUrl(item.Id)" aria-label="@ReservationAdminText.Get("ViewDetailFor", item.ReservationNumber)">@ReservationAdminText.Get("ViewDetail")</a></div>
+                </li>
+            }
+        </ul>
+        <div class="reservation-admin-pagination">
+            <p>@ReservationAdminText.Get("Showing", FirstResult, LastResult, _page.TotalCount)</p>
+            <nav aria-label="@ReservationAdminText.Get("Pagination")">
+                @if (_page.PageNumber > 1)
+                {<a class="btn-secondary" rel="prev" href="@ReservationAdminText.ListUrl(Search, _page.PageNumber - 1, Status)">@ReservationAdminText.Get("Previous")</a>}
+                else
+                {<span class="btn-secondary" aria-disabled="true">@ReservationAdminText.Get("Previous")</span>}
+                <span class="reservation-admin-page-count">@ReservationAdminText.Get("PageOf", _page.PageNumber, _page.TotalPages)</span>
+                @if (_page.PageNumber < _page.TotalPages)
+                {<a class="btn-secondary" rel="next" href="@ReservationAdminText.ListUrl(Search, _page.PageNumber + 1, Status)">@ReservationAdminText.Get("Next")</a>}
+                else
+                {<span class="btn-secondary" aria-disabled="true">@ReservationAdminText.Get("Next")</span>}
+            </nav>
+        </div>
+    </section>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "search")] public string? Search { get; set; }
+    [SupplyParameterFromQuery(Name = "page")] public int? Page { get; set; }
+    [SupplyParameterFromQuery(Name = "status")] public string? Status { get; set; }
+    private ReservationListPage? _page;
+    private string? _loadError;
+    private bool HasSearch => !string.IsNullOrWhiteSpace(Search) || !string.IsNullOrWhiteSpace(Status);
+    private int FirstResult => _page is null ? 0 : (_page.PageNumber - 1) * _page.PageSize + 1;
+    private int LastResult => _page is null ? 0 : Math.Min(FirstResult + _page.Items.Count - 1, _page.TotalCount);
+
+    protected override Task OnParametersSetAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _loadError = null;
+        _page = null;
+        if (Search?.Length > ReservationListFilter.MaximumSearchLength)
+        {
+            _loadError = ReservationAdminText.Get("SearchTooLong", ReservationListFilter.MaximumSearchLength);
+            return;
+        }
+        try
+        {
+            _page = await AdminReservations.GetReservationsAsync(new ReservationListFilter { Search = Search, Status = Status, Page = Math.Max(1, Page ?? 1) });
+        }
+        catch (CatalogValidationException ex) { _loadError = ex.Message; }
+        catch (Exception ex)
+        {
+            Logger.LogError("Reservation list could not be loaded ({ExceptionType}).", ex.GetType().Name);
+            _loadError = ReservationAdminText.Get("LoadListError");
+        }
+    }
+
+    private string DetailUrl(long id) => ReservationAdminText.DetailUrl(id, Search, _page?.PageNumber ?? 1, Status);
+}

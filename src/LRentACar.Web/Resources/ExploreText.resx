@@ -1,0 +1,360 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="NavExplore" xml:space="preserve">
+    <value>Explorar</value>
+  </data>
+  <data name="Explorar" xml:space="preserve">
+    <value>Explorar</value>
+  </data>
+  <data name="Explorar Nicaragua" xml:space="preserve">
+    <value>Explorar Nicaragua</value>
+  </data>
+  <data name="Descubre Managua y otros destinos para tu próximo viaje." xml:space="preserve">
+    <value>Descubre Managua y otros destinos para tu próximo viaje.</value>
+  </data>
+  <data name="Buscar lugar" xml:space="preserve">
+    <value>Buscar lugar</value>
+  </data>
+  <data name="Buscar" xml:space="preserve">
+    <value>Buscar</value>
+  </data>
+  <data name="Región" xml:space="preserve">
+    <value>Región</value>
+  </data>
+  <data name="Todas las regiones" xml:space="preserve">
+    <value>Todas las regiones</value>
+  </data>
+  <data name="Nombre o actividad…" xml:space="preserve">
+    <value>Nombre o actividad…</value>
+  </data>
+  <data name="Leer artículo" xml:space="preserve">
+    <value>Leer artículo</value>
+  </data>
+  <data name="{0} lugares para explorar" xml:space="preserve">
+    <value>{0} lugares para explorar</value>
+  </data>
+  <data name="No encontramos lugares" xml:space="preserve">
+    <value>No encontramos lugares</value>
+  </data>
+  <data name="Prueba otro nombre o elige todas las regiones." xml:space="preserve">
+    <value>Prueba otro nombre o elige todas las regiones.</value>
+  </data>
+  <data name="Limpiar filtros" xml:space="preserve">
+    <value>Limpiar filtros</value>
+  </data>
+  <data name="Cargando lugares…" xml:space="preserve">
+    <value>Cargando lugares…</value>
+  </data>
+  <data name="Volver a Explorar" xml:space="preserve">
+    <value>Volver a Explorar</value>
+  </data>
+  <data name="Qué hacer" xml:space="preserve">
+    <value>Qué hacer</value>
+  </data>
+  <data name="Galería de fotografías" xml:space="preserve">
+    <value>Galería de fotografías</value>
+  </data>
+  <data name="Ver fotografía completa" xml:space="preserve">
+    <value>Ver fotografía completa</value>
+  </data>
+  <data name="Fuente de información" xml:space="preserve">
+    <value>Fuente de información</value>
+  </data>
+  <data name="Fotografía original" xml:space="preserve">
+    <value>Fotografía original</value>
+  </data>
+  <data name="Este artículo utiliza contenido en español cuando aún no hay traducción al inglés." xml:space="preserve">
+    <value>Este artículo utiliza contenido en español cuando aún no hay traducción al inglés.</value>
+  </data>
+  <data name="Administración" xml:space="preserve">
+    <value>Administración</value>
+  </data>
+  <data name="Lugares para explorar" xml:space="preserve">
+    <value>Lugares para explorar</value>
+  </data>
+  <data name="Artículos, actividades y fotografías que se muestran en el sitio." xml:space="preserve">
+    <value>Artículos, actividades y fotografías que se muestran en el sitio.</value>
+  </data>
+  <data name="Agregar lugar" xml:space="preserve">
+    <value>Agregar lugar</value>
+  </data>
+  <data name="Editar lugar" xml:space="preserve">
+    <value>Editar lugar</value>
+  </data>
+  <data name="Nuevo lugar" xml:space="preserve">
+    <value>Nuevo lugar</value>
+  </data>
+  <data name="Volver a lugares" xml:space="preserve">
+    <value>Volver a lugares</value>
+  </data>
+  <data name="Guardar lugar" xml:space="preserve">
+    <value>Guardar lugar</value>
+  </data>
+  <data name="Guardar cambios" xml:space="preserve">
+    <value>Guardar cambios</value>
+  </data>
+  <data name="Guardando…" xml:space="preserve">
+    <value>Guardando…</value>
+  </data>
+  <data name="Publicado" xml:space="preserve">
+    <value>Publicado</value>
+  </data>
+  <data name="Borrador" xml:space="preserve">
+    <value>Borrador</value>
+  </data>
+  <data name="Cambios sin guardar" xml:space="preserve">
+    <value>Cambios sin guardar</value>
+  </data>
+  <data name="Editar" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="Eliminar" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="No hay lugares registrados." xml:space="preserve">
+    <value>No hay lugares registrados.</value>
+  </data>
+  <data name="Agrega el primer lugar para comenzar." xml:space="preserve">
+    <value>Agrega el primer lugar para comenzar.</value>
+  </data>
+  <data name="No se pudieron cargar los lugares. Intenta nuevamente." xml:space="preserve">
+    <value>No se pudieron cargar los lugares. Intenta nuevamente.</value>
+  </data>
+  <data name="Reintentar" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="El lugar no existe." xml:space="preserve">
+    <value>El lugar no existe.</value>
+  </data>
+  <data name="Información" xml:space="preserve">
+    <value>Información</value>
+  </data>
+  <data name="Contenido en español" xml:space="preserve">
+    <value>Contenido en español</value>
+  </data>
+  <data name="Contenido en inglés" xml:space="preserve">
+    <value>Contenido en inglés</value>
+  </data>
+  <data name="Título" xml:space="preserve">
+    <value>Título</value>
+  </data>
+  <data name="Resumen" xml:space="preserve">
+    <value>Resumen</value>
+  </data>
+  <data name="Artículo" xml:space="preserve">
+    <value>Artículo</value>
+  </data>
+  <data name="Actividades" xml:space="preserve">
+    <value>Actividades</value>
+  </data>
+  <data name="Escribe una actividad por línea." xml:space="preserve">
+    <value>Escribe una actividad por línea.</value>
+  </data>
+  <data name="Separa los párrafos con una línea en blanco. El contenido se publica como texto." xml:space="preserve">
+    <value>Separa los párrafos con una línea en blanco. El contenido se publica como texto.</value>
+  </data>
+  <data name="Enlace del artículo" xml:space="preserve">
+    <value>Enlace del artículo</value>
+  </data>
+  <data name="Se genera desde el título si lo dejas vacío. Cambiarlo modifica el enlace compartido." xml:space="preserve">
+    <value>Se genera desde el título si lo dejas vacío. Cambiarlo modifica el enlace compartido.</value>
+  </data>
+  <data name="Orden" xml:space="preserve">
+    <value>Orden</value>
+  </data>
+  <data name="Fuente (URL HTTPS)" xml:space="preserve">
+    <value>Fuente (URL HTTPS)</value>
+  </data>
+  <data name="Publicación" xml:space="preserve">
+    <value>Publicación</value>
+  </data>
+  <data name="Visible en Explorar" xml:space="preserve">
+    <value>Visible en Explorar</value>
+  </data>
+  <data name="Para publicar, completa el artículo, las actividades y al menos tres fotografías." xml:space="preserve">
+    <value>Para publicar, completa el artículo, las actividades y al menos tres fotografías.</value>
+  </data>
+  <data name="Ver artículo público" xml:space="preserve">
+    <value>Ver artículo público</value>
+  </data>
+  <data name="Si un campo en inglés está vacío, se muestra su contenido en español." xml:space="preserve">
+    <value>Si un campo en inglés está vacío, se muestra su contenido en español.</value>
+  </data>
+  <data name="Fotografías" xml:space="preserve">
+    <value>Fotografías</value>
+  </data>
+  <data name="Guarda primero el lugar como borrador para agregar fotografías." xml:space="preserve">
+    <value>Guarda primero el lugar como borrador para agregar fotografías.</value>
+  </data>
+  <data name="JPG, PNG o WebP; hasta {0} MB por archivo y {1} fotografías." xml:space="preserve">
+    <value>JPG, PNG o WebP; hasta {0} MB por archivo y {1} fotografías.</value>
+  </data>
+  <data name="Las fotografías y sus datos se guardan al instante. Guarda antes los cambios del artículo." xml:space="preserve">
+    <value>Las fotografías y sus datos se guardan al instante. Guarda antes los cambios del artículo.</value>
+  </data>
+  <data name="Agregar fotografías" xml:space="preserve">
+    <value>Agregar fotografías</value>
+  </data>
+  <data name="Subiendo fotografías…" xml:space="preserve">
+    <value>Subiendo fotografías…</value>
+  </data>
+  <data name="Texto alternativo (ES)" xml:space="preserve">
+    <value>Texto alternativo (ES)</value>
+  </data>
+  <data name="Texto alternativo (EN)" xml:space="preserve">
+    <value>Texto alternativo (EN)</value>
+  </data>
+  <data name="Autor o atribución" xml:space="preserve">
+    <value>Autor o atribución</value>
+  </data>
+  <data name="Licencia" xml:space="preserve">
+    <value>Licencia</value>
+  </data>
+  <data name="Guardar datos de fotografía" xml:space="preserve">
+    <value>Guardar datos de fotografía</value>
+  </data>
+  <data name="Portada" xml:space="preserve">
+    <value>Portada</value>
+  </data>
+  <data name="Subir" xml:space="preserve">
+    <value>Subir</value>
+  </data>
+  <data name="Bajar" xml:space="preserve">
+    <value>Bajar</value>
+  </data>
+  <data name="Eliminar fotografía" xml:space="preserve">
+    <value>Eliminar fotografía</value>
+  </data>
+  <data name="¿Eliminar esta fotografía?" xml:space="preserve">
+    <value>¿Eliminar esta fotografía?</value>
+  </data>
+  <data name="PhotoDeleteMessage" xml:space="preserve">
+    <value>La fotografía dejará de mostrarse en el artículo. El archivo puede permanecer en el almacenamiento si no se puede borrar. Para conservar tres fotos, despublica primero el artículo si es necesario.</value>
+  </data>
+  <data name="¿Eliminar este lugar?" xml:space="preserve">
+    <value>¿Eliminar este lugar?</value>
+  </data>
+  <data name="PlaceDeleteMessage" xml:space="preserve">
+    <value>Se eliminarán del sistema el artículo y sus fotografías. Los archivos pueden permanecer en el almacenamiento si no se pueden borrar. Esta acción no se puede deshacer.</value>
+  </data>
+  <data name="Cancelar" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="Lugar guardado." xml:space="preserve">
+    <value>Lugar guardado.</value>
+  </data>
+  <data name="Datos de fotografía guardados." xml:space="preserve">
+    <value>Datos de fotografía guardados.</value>
+  </data>
+  <data name="Fotografía eliminada." xml:space="preserve">
+    <value>Fotografía eliminada.</value>
+  </data>
+  <data name="Orden de fotografías actualizado." xml:space="preserve">
+    <value>Orden de fotografías actualizado.</value>
+  </data>
+  <data name="Se agregaron {0} fotografías." xml:space="preserve">
+    <value>Se agregaron {0} fotografías.</value>
+  </data>
+  <data name="Selecciona como máximo {0} fotografías más." xml:space="preserve">
+    <value>Selecciona como máximo {0} fotografías más.</value>
+  </data>
+  <data name="No se pudo cargar una fotografía. Comprueba el formato y el tamaño del archivo." xml:space="preserve">
+    <value>No se pudo cargar una fotografía. Comprueba el formato y el tamaño del archivo.</value>
+  </data>
+  <data name="Revisa los campos señalados antes de guardar." xml:space="preserve">
+    <value>Revisa los campos señalados antes de guardar.</value>
+  </data>
+  <data name="Fotografías del lugar" xml:space="preserve">
+    <value>Fotografías del lugar</value>
+  </data>
+  <data name="Acciones del lugar" xml:space="preserve">
+    <value>Acciones del lugar</value>
+  </data>
+  <data name="Ver sitio público" xml:space="preserve">
+    <value>Ver sitio público</value>
+  </data>
+  <data name="Sin fotografías" xml:space="preserve">
+    <value>Sin fotografías</value>
+  </data>
+  <data name="Lugar eliminado." xml:space="preserve">
+    <value>Lugar eliminado.</value>
+  </data>
+  <data name="Título (ES)" xml:space="preserve">
+    <value>Título (ES)</value>
+  </data>
+  <data name="Título (EN)" xml:space="preserve">
+    <value>Título (EN)</value>
+  </data>
+  <data name="Región (ES)" xml:space="preserve">
+    <value>Región (ES)</value>
+  </data>
+  <data name="Región (EN)" xml:space="preserve">
+    <value>Región (EN)</value>
+  </data>
+  <data name="Resumen (ES)" xml:space="preserve">
+    <value>Resumen (ES)</value>
+  </data>
+  <data name="Resumen (EN)" xml:space="preserve">
+    <value>Resumen (EN)</value>
+  </data>
+  <data name="Artículo (ES)" xml:space="preserve">
+    <value>Artículo (ES)</value>
+  </data>
+  <data name="Artículo (EN)" xml:space="preserve">
+    <value>Artículo (EN)</value>
+  </data>
+  <data name="Actividades (ES)" xml:space="preserve">
+    <value>Actividades (ES)</value>
+  </data>
+  <data name="Actividades (EN)" xml:space="preserve">
+    <value>Actividades (EN)</value>
+  </data>
+  <data name="Carrusel" xml:space="preserve">
+    <value>Carrusel</value>
+  </data>
+  <data name="Galería de {0}" xml:space="preserve">
+    <value>Galería de {0}</value>
+  </data>
+  <data name="Seleccionar fotografía" xml:space="preserve">
+    <value>Seleccionar fotografía</value>
+  </data>
+  <data name="Usa las flechas izquierda y derecha para cambiar de fotografía. Inicio y Fin seleccionan la primera y la última. En móvil puedes deslizar." xml:space="preserve">
+    <value>Usa las flechas izquierda y derecha para cambiar de fotografía. Inicio y Fin seleccionan la primera y la última. En móvil puedes deslizar.</value>
+  </data>
+  <data name="Conoce el lugar" xml:space="preserve">
+    <value>Conoce el lugar</value>
+  </data>
+  <data name="Destino destacado" xml:space="preserve">
+    <value>Destino destacado</value>
+  </data>
+  <data name="1 lugar para explorar" xml:space="preserve">
+    <value>1 lugar para explorar</value>
+  </data>
+  <data name="Todos los destinos" xml:space="preserve">
+    <value>Todos los destinos</value>
+  </data>
+  <data name="Planea tu visita" xml:space="preserve">
+    <value>Planea tu visita</value>
+  </data>
+  <data name="Consulta la información del lugar antes de organizar tu recorrido." xml:space="preserve">
+    <value>Consulta la información del lugar antes de organizar tu recorrido.</value>
+  </data>
+  <data name="Elige el auto para tu viaje" xml:space="preserve">
+    <value>Elige el auto para tu viaje</value>
+  </data>
+  <data name="Explora nuestra flota y consulta las tarifas y condiciones de renta." xml:space="preserve">
+    <value>Explora nuestra flota y consulta las tarifas y condiciones de renta.</value>
+  </data>
+  <data name="Me gustaría consultar un vehículo para visitar {0}." xml:space="preserve">
+    <value>Me gustaría consultar un vehículo para visitar {0}.</value>
+  </data>
+  <data name="Ver vehículos" xml:space="preserve">
+    <value>Ver vehículos</value>
+  </data>
+</root>

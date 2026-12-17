@@ -48,8 +48,15 @@ public sealed class Vehicle : IValidatableObject
 
     public bool IsPublished { get; set; }
 
-    [Range(1, 365, ErrorMessage = "La renta mínima debe estar entre 1 y 365 días.")]
-    public int? MinimumRentalDays { get; set; }
+    [Range(1, int.MaxValue, ErrorMessageResourceType = typeof(RentalManagementText), ErrorMessageResourceName = nameof(RentalManagementText.QuantityInvalid))]
+    public int Quantity { get; set; } = 1;
+
+    // Legacy storage only. Active rental policy belongs to BusinessSettings.
+    public int? MinimumRentalDays { get; set; } = 2;
+
+    [Required(ErrorMessageResourceType = typeof(RentalPolicyText), ErrorMessageResourceName = nameof(RentalPolicyText.DepositRequired))]
+    [Range(typeof(decimal), "0.01", "999999999.99", ErrorMessageResourceType = typeof(RentalPolicyText), ErrorMessageResourceName = nameof(RentalPolicyText.DepositRange))]
+    public decimal? DepositUsd { get; set; }
 
     [Range(typeof(decimal), "0.01", "999999999.99", ErrorMessage = "La tarifa debe ser mayor a cero.")]
     public decimal? DailyUsd { get; set; }
@@ -72,6 +79,9 @@ public sealed class Vehicle : IValidatableObject
     {
         if (CategoryId == Guid.Empty)
             yield return new ValidationResult("Selecciona una categoría.", [nameof(CategoryId)]);
+
+        if (DepositUsd is { } deposit && decimal.Round(deposit, 2) != deposit)
+            yield return new ValidationResult(RentalPolicyText.DepositDecimals, [nameof(DepositUsd)]);
 
         foreach (var (name, value) in new[]
                  {

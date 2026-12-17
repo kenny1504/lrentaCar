@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nueva contratación — Administración | L Rent A Car</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"],
+            "heading": ["Archivo", "sans-serif"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+      color: #151515;
+      background-color: #f3f5f6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Archivo', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex bg-[#f3f5f6] text-[#151515]">
+<!-- LEFT SIDEBAR (fixed 240px) -->
+<aside class="w-[240px] shrink-0 bg-white border-r border-[#dde2e5] flex flex-col justify-between min-h-screen sticky top-0 h-screen">
+<div>
+<!-- Top Brand -->
+<div class="px-5 py-5 border-b border-[#dde2e5] flex items-center gap-3">
+<div class="min-w-0">
+<p class="font-heading font-bold text-sm text-[#151515] leading-tight truncate">L Rent A Car</p>
+<p class="text-xs text-[#4f5963] leading-tight mt-0.5">Administración</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Navegación principal" class="px-3 py-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-[#4f5963] hover:bg-[#f3f5f6] hover:text-[#151515] transition-colors focus:outline-none focus:ring-2 focus:ring-[#151515]" href="#">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span>Reservas</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-semibold bg-primary text-[#151515] transition-colors focus:outline-none focus:ring-2 focus:ring-[#151515]" href="#">
+<span class="material-symbols-outlined text-[18px]">assignment</span>
+<span>Contrataciones</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-[#4f5963] hover:bg-[#f3f5f6] hover:text-[#151515] transition-colors focus:outline-none focus:ring-2 focus:ring-[#151515]" href="#">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span>Clientes</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-[#4f5963] hover:bg-[#f3f5f6] hover:text-[#151515] transition-colors focus:outline-none focus:ring-2 focus:ring-[#151515]" href="#">
+<span class="material-symbols-outlined text-[18px]">directions_car</span>
+<span>Vehículos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-[#4f5963] hover:bg-[#f3f5f6] hover:text-[#151515] transition-colors focus:outline-none focus:ring-2 focus:ring-[#151515]" href="#">
+<span class="material-symbols-outlined text-[18px]">storefront</span>
+<span>Negocio</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Links -->
+<div class="px-3 py-4 border-t border-[#dde2e5] space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-[#4f5963] hover:bg-[#f3f5f6] hover:text-[#151515] transition-colors focus:outline-none focus:ring-2 focus:ring-[#151515]" href="#">
+<span class="material-symbols-outlined text-[18px]">open_in_new</span>
+<span>Ver catálogo</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-[#4f5963] hover:bg-[#f3f5f6] hover:text-[#151515] transition-colors focus:outline-none focus:ring-2 focus:ring-[#151515]" href="#">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span>Cerrar sesión</span>
+</a>
+</div>
+</aside>
+<!-- MAIN WORKSPACE -->
+<main class="flex-1 min-w-0">
+<div class="max-w-[1160px] mx-auto px-8 py-7">
+<!-- Top Header -->
+<header class="flex flex-wrap items-end justify-between gap-4 pb-6 border-b border-[#dde2e5]">
+<div>
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-[#4f5963] hover:text-[#151515] transition-colors mb-2 focus:outline-none focus:underline" href="#">
+<span>← Volver a contrataciones</span>
+</a>
+<h1 class="font-heading font-bold text-2xl text-[#151515] tracking-tight">Nueva contratación</h1>
+<p class="text-sm text-[#4f5963] mt-1">
+            Desde solicitud de reserva · Referencia de origen: <span class="font-semibold text-[#151515]">LR-000000</span>
+</p>
+</div>
+<div>
+<button class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-primary text-[#151515] text-sm font-semibold hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-[#151515] focus:ring-offset-2" form="contract-form" type="submit">
+            Registrar contratación
+          </button>
+</div>
+</header>
+<!-- 2-Column Content Grid -->
+<div class="grid grid-cols-12 gap-7 pt-6 items-start">
+<!-- Left Form Column -->
+<form class="col-span-12 lg:col-span-8 bg-white border border-[#dde2e5] rounded-xl divide-y divide-[#dde2e5]" id="contract-form" novalidate="">
+<!-- 1. Section: Cliente -->
+<section class="p-6">
+<h2 class="font-heading font-semibold text-base text-[#151515] mb-4">Cliente</h2>
+<div class="flex flex-col sm:flex-row sm:items-end gap-4">
+<div class="flex-1">
+<label class="block text-sm font-medium text-[#151515] mb-1.5" for="client-select">
+                  Cliente existente
+                </label>
+<select class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="client-select" name="client">
+<option selected="" value="">Seleccionar cliente...</option>
+</select>
+</div>
+<div class="pb-2">
+<a class="inline-flex items-center text-sm font-medium text-[#151515] hover:underline focus:outline-none focus:ring-2 focus:ring-[#151515] rounded" href="#">
+                  Editar expediente →
+                </a>
+</div>
+</div>
+<!-- Document Readiness Status Box -->
+<div class="mt-4 rounded-lg border border-[#dde2e5] bg-[#f3f5f6] p-4">
+<div class="flex items-center justify-between gap-2 mb-2.5">
+<span class="text-sm font-semibold text-[#151515]">Estado del expediente: Pendiente</span>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-amber-100 text-[#92400e]">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                  Pendiente
+                </span>
+</div>
+<ul class="space-y-1.5 text-sm text-[#4f5963]">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-[#92400e]">radio_button_unchecked</span>
+<span>Identidad y dirección: <span class="font-medium text-[#151515]">Pendiente</span></span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-[#92400e]">radio_button_unchecked</span>
+<span>Licencia de conducir (frente / LicenseFront): <span class="font-medium text-[#151515]">Pendiente de carga</span></span>
+</li>
+</ul>
+</div>
+</section>
+<!-- 2. Section: Renta -->
+<section class="p-6 space-y-5">
+<h2 class="font-heading font-semibold text-base text-[#151515]">Renta</h2>
+<!-- Vehículo -->
+<div>
+<label class="block text-sm font-medium text-[#151515] mb-1.5" for="vehicle-select">
+                Vehículo
+              </label>
+<select class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="vehicle-select" name="vehicle">
+<option selected="" value="">Seleccionar vehículo...</option>
+</select>
+</div>
+<!-- Fechas (sin hora) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-[#151515] mb-1.5" for="pickup-date">
+                  Fecha de retiro
+                </label>
+<input class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="pickup-date" name="pickupDate" type="date"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-[#151515] mb-1.5" for="return-date">
+                  Fecha de devolución
+                </label>
+<input class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="return-date" name="returnDate" type="date"/>
+</div>
+</div>
+<!-- Lugares -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-[#151515] mb-1.5" for="pickup-location">
+                  Lugar de retiro
+                </label>
+<select class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="pickup-location" name="pickupLocation">
+<option selected="" value="">Seleccionar lugar...</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-[#151515] mb-1.5" for="return-location">
+                  Lugar de devolución
+                </label>
+<select class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="return-location" name="returnLocation">
+<option selected="" value="">Seleccionar lugar...</option>
+</select>
+</div>
+</div>
+<!-- Direcciones o indicaciones -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-[#151515] mb-1.5" for="pickup-address">
+                  Dirección o indicaciones de retiro <span class="text-[#4f5963] font-normal">(opcional)</span>
+</label>
+<input class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] placeholder:text-[#4f5963] focus:border-[#151515] focus:ring-[#151515]" id="pickup-address" name="pickupAddress" placeholder="Ej. Punto de entrega o referencia..." type="text"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-[#151515] mb-1.5" for="return-address">
+                  Dirección o indicaciones de devolución <span class="text-[#4f5963] font-normal">(opcional)</span>
+</label>
+<input class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] placeholder:text-[#4f5963] focus:border-[#151515] focus:ring-[#151515]" id="return-address" name="returnAddress" placeholder="Ej. Punto de devolución o referencia..." type="text"/>
+</div>
+</div>
+<!-- Moneda y Modalidad -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-[#151515] mb-1.5" for="currency-select">
+                  Moneda
+                </label>
+<select class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="currency-select" name="currency">
+<option selected="" value="USD">USD</option>
+<option value="NIO">NIO</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-[#151515] mb-1.5" for="period-select">
+                  Modalidad
+                </label>
+<select class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="period-select" name="period">
+<option selected="" value="day">Día</option>
+<option value="hour">Hora</option>
+</select>
+</div>
+</div>
+</section>
+<!-- 3. Section: Notas administrativas (opcional) -->
+<section class="p-6 space-y-4"><div><h2 class="font-heading font-semibold text-base text-[#151515]">Recargos adicionales</h2><p class="text-sm text-[#4f5963] mt-1">Agrega los costos adicionales acordados con el cliente. Puedes registrar varios conceptos, como entrega especial u objeto perdido.</p></div><div class="rounded-lg border border-[#dde2e5] bg-[#f3f5f6] px-4 py-3 text-sm text-[#4f5963]">Sin recargos adicionales</div><div><button class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#dde2e5] bg-white text-sm font-medium text-[#151515] hover:bg-[#f3f5f6] transition-colors focus:outline-none focus:ring-2 focus:ring-[#151515]" type="button"><span class="material-symbols-outlined text-[18px]">add</span><span>Agregar recargo</span></button></div></section><section class="p-6">
+<label class="block font-heading font-semibold text-base text-[#151515] mb-3" for="admin-notes">
+              Notas administrativas <span class="font-sans text-sm font-normal text-[#4f5963]">(opcional)</span>
+</label>
+<textarea class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] placeholder:text-[#4f5963] focus:border-[#151515] focus:ring-[#151515]" id="admin-notes" name="adminNotes" placeholder="Notas internas sobre la contratación..." rows="3"></textarea>
+</section>
+<!-- 4. Inline Conflict / Error Alert + 5. Lower Action Row -->
+<section class="p-6 space-y-5 bg-white rounded-b-xl">
+<div class="flex items-center justify-end gap-3 pt-1">
+<button class="px-4 py-2.5 rounded-lg border border-[#dde2e5] bg-white text-sm font-medium text-[#151515] hover:bg-[#f3f5f6] transition-colors focus:outline-none focus:ring-2 focus:ring-[#151515]" type="button">
+                Cancelar
+              </button>
+<button class="px-5 py-2.5 rounded-lg bg-primary text-[#151515] text-sm font-semibold hover:opacity-90 transition-opacity focus:outline-none focus:ring-2 focus:ring-[#151515] focus:ring-offset-2" type="submit">
+                Registrar contratación
+              </button>
+</div>
+</section>
+</form>
+<!-- Right Summary Rail (sticky card) -->
+<aside class="col-span-12 lg:col-span-4 sticky top-6">
+<div class="bg-white border border-[#dde2e5] rounded-xl divide-y divide-[#dde2e5]">
+<!-- Solicitud de origen -->
+<div class="p-5">
+<p class="text-xs font-medium uppercase tracking-wider text-[#4f5963] mb-1">Solicitud de origen</p>
+<p class="font-heading font-bold text-base text-[#151515]">LR-000000</p>
+<p class="text-xs text-[#4f5963] mt-1.5 flex items-center gap-1.5">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-[#075985]"></span>
+<span>Registrada / Revisada → Contratada (al guardar)</span>
+</p>
+</div>
+<!-- Resumen de importes -->
+<div class="p-5">
+<h2 class="font-heading font-semibold text-base text-[#151515] mb-4">Resumen de importes</h2>
+<dl class="space-y-2.5 text-sm">
+<div class="flex items-center justify-between">
+<dt class="text-[#4f5963]">Tarifa unitaria</dt>
+<dd class="font-medium text-[#151515]">US$ 0.00</dd>
+</div>
+<div class="flex items-center justify-between">
+<dt class="text-[#4f5963]">Duración</dt>
+<dd class="font-medium text-[#151515]">0 días</dd>
+</div>
+<div class="flex items-center justify-between">
+<dt class="text-[#4f5963]">Subtotal de renta</dt>
+<dd class="font-medium text-[#151515]">US$ 0.00</dd>
+</div><div class="flex items-center justify-between"><dt class="text-[#4f5963]">Total de recargos</dt><dd class="font-medium text-[#151515]">US$ 0.00</dd></div>
+<div class="flex items-center justify-between"><dt class="text-[#4f5963]">Depósito (USD)</dt><dd class="font-medium text-[#151515]">US$ 0.00</dd></div>
+</dl>
+<div class="border-t border-[#dde2e5] my-4"></div>
+<div class="flex items-baseline justify-between">
+<span class="font-heading font-semibold text-sm text-[#151515]">Total a pagar</span>
+<span class="font-heading font-bold text-lg text-[#151515]">US$ 0.00</span>
+</div>
+<p class="text-xs text-[#4f5963] mt-1.5 leading-relaxed">
+                Se muestra únicamente cuando la renta y el depósito están en la misma moneda (USD).
+              </p>
+</div>
+<!-- Validation checklist -->
+</div>
+</aside>
+</div>
+</div>
+</main>
+<div class="fixed inset-0 z-50 bg-[#151515]/50 flex items-center justify-center p-4 sm:p-6" role="presentation"><div aria-labelledby="nuevo-cliente-title" aria-modal="true" class="bg-white border border-[#dde2e5] rounded-xl w-full max-w-[780px] max-h-[88vh] flex flex-col overflow-hidden" role="dialog"><header class="px-6 py-4 border-b border-[#dde2e5] bg-white flex items-start justify-between gap-4 shrink-0"><div><div class="flex items-center gap-2.5"><h2 class="font-heading font-bold text-lg text-[#151515]" id="nuevo-cliente-title">Nuevo cliente</h2><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200"><span class="material-symbols-outlined text-[14px]">check_circle</span>Guardado</span></div><p class="text-xs text-[#4f5963] mt-0.5">Completa el expediente sin salir de la contratación</p></div><button aria-label="Cerrar diálogo" class="p-1.5 rounded-lg text-[#4f5963] hover:bg-[#f3f5f6] hover:text-[#151515] transition-colors focus:outline-none focus:ring-2 focus:ring-[#151515]" type="button"><span class="material-symbols-outlined text-[20px]">close</span></button></header><div class="px-6 py-2.5 bg-amber-50 border-b border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0"><span class="font-medium text-[#92400e]">Tienes cambios sin guardar. ¿Deseas descartarlos?</span><div class="flex items-center gap-2"><button class="px-2.5 py-1 rounded border border-[#dde2e5] bg-white font-medium text-[#151515] hover:bg-[#f3f5f6]" type="button">Seguir editando</button><button class="px-2.5 py-1 rounded bg-amber-100 font-semibold text-[#92400e] hover:bg-amber-200" type="button">Descartar</button></div></div><div class="flex-1 overflow-y-auto divide-y divide-[#dde2e5]"><section class="p-6 space-y-4"><h3 class="font-heading font-semibold text-sm text-[#151515]">Identidad y contacto</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label class="block text-xs font-medium text-[#151515] mb-1" for="nc-nombres">Nombres</label><input class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="nc-nombres" placeholder="Ingresa los nombres..." type="text"/></div><div><label class="block text-xs font-medium text-[#151515] mb-1" for="nc-apellidos">Apellidos</label><input class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="nc-apellidos" placeholder="Ingresa los apellidos..." type="text"/></div><div><label class="block text-xs font-medium text-[#151515] mb-1" for="nc-whatsapp">WhatsApp</label><div class="flex gap-2"><select aria-label="Código de país" class="w-24 shrink-0 rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]"><option selected="" value="+505">+505</option><option value="+506">+506</option><option value="+1">+1</option></select><input class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="nc-whatsapp" placeholder="Número de WhatsApp..." type="tel"/></div></div><div><label class="block text-xs font-medium text-[#151515] mb-1" for="nc-correo">Correo</label><input class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="nc-correo" placeholder="correo@ejemplo.com" type="email"/></div><div><label class="block text-xs font-medium text-[#151515] mb-1" for="nc-tipo-doc">Tipo de documento</label><select class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="nc-tipo-doc"><option selected="" value="">Seleccionar tipo...</option><option value="cedula">Cédula</option><option value="pasaporte">Pasaporte</option></select></div><div><label class="block text-xs font-medium text-[#151515] mb-1" for="nc-num-doc">Número de documento</label><input aria-invalid="true" class="w-full rounded-lg border-red-500 bg-white text-sm text-[#151515] focus:border-red-600 focus:ring-red-600" id="nc-num-doc" placeholder="Número de documento..." type="text"/><p class="text-xs text-red-600 mt-1">Ingresa un número de documento válido.</p></div><div><label class="block text-xs font-medium text-[#151515] mb-1" for="nc-nacimiento">Fecha de nacimiento</label><input class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="nc-nacimiento" type="date"/></div></div></section><section class="p-6 space-y-4"><h3 class="font-heading font-semibold text-sm text-[#151515]">Domicilio</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label class="block text-xs font-medium text-[#151515] mb-1" for="nc-ciudad">Ciudad</label><input class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="nc-ciudad" placeholder="Ciudad..." type="text"/></div><div><label class="block text-xs font-medium text-[#151515] mb-1" for="nc-direccion">Dirección</label><input class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="nc-direccion" placeholder="Dirección exacta..." type="text"/></div></div></section><section class="p-6 space-y-4"><h3 class="font-heading font-semibold text-sm text-[#151515]">Licencia de conducir</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label class="block text-xs font-medium text-[#151515] mb-1" for="nc-licencia">Número de licencia</label><input class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="nc-licencia" placeholder="Número de licencia..." type="text"/></div><div><label class="block text-xs font-medium text-[#151515] mb-1" for="nc-pais-emision">País de emisión</label><input class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="nc-pais-emision" placeholder="País de emisión..." type="text"/></div><div><label class="block text-xs font-medium text-[#151515] mb-1" for="nc-vencimiento">Vencimiento</label><input class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="nc-vencimiento" type="date"/></div></div></section><section class="p-6 space-y-4"><h3 class="font-heading font-semibold text-sm text-[#151515]">Contacto de emergencia</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div><label class="block text-xs font-medium text-[#151515] mb-1" for="nc-emerg-nombre">Nombre</label><input class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="nc-emerg-nombre" placeholder="Nombre completo..." type="text"/></div><div><label class="block text-xs font-medium text-[#151515] mb-1" for="nc-emerg-tel">Teléfono</label><input class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="nc-emerg-tel" placeholder="Teléfono de contacto..." type="tel"/></div></div></section><section class="p-6 space-y-3"><label class="block font-heading font-semibold text-sm text-[#151515]" for="nc-notas">Notas</label><textarea class="w-full rounded-lg border-[#dde2e5] bg-white text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="nc-notas" placeholder="Notas internas del cliente..." rows="2"></textarea></section><section class="p-6 space-y-4"><div><h3 class="font-heading font-semibold text-sm text-[#151515]">Documentos privados</h3><p class="text-xs text-[#4f5963] mt-1">Primero se guarda el perfil básico para habilitar la carga de documentos en este mismo diálogo sin salir de la contratación.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="rounded-lg border border-[#dde2e5] bg-[#f3f5f6] p-3.5 space-y-2 sm:col-span-2"><div class="flex items-center justify-between gap-2"><span class="text-xs font-semibold text-[#151515]">Foto frontal de licencia <span class="text-red-600">*</span></span><span class="text-xs font-medium text-[#075985]">Subiendo... 65%</span></div><div class="w-full bg-[#dde2e5] rounded-full h-1.5 overflow-hidden"><div class="bg-[#075985] h-1.5 rounded-full w-2/3"></div></div><p class="text-xs text-[#4f5963]">Requerida antes de formalizar la contratación.</p></div><div class="rounded-lg border border-dashed border-[#dde2e5] bg-white p-3.5 flex items-center justify-between gap-2"><div><p class="text-xs font-medium text-[#151515]">Foto reverso de licencia</p><p class="text-xs text-[#4f5963]">Opcional</p></div><button class="px-2.5 py-1.5 rounded-lg border border-[#dde2e5] text-xs font-medium text-[#151515] hover:bg-[#f3f5f6]" type="button">Subir</button></div><div class="rounded-lg border border-dashed border-[#dde2e5] bg-white p-3.5 flex items-center justify-between gap-2"><div><p class="text-xs font-medium text-[#151515]">Documento de identidad</p><p class="text-xs text-[#4f5963]">Opcional</p></div><button class="px-2.5 py-1.5 rounded-lg border border-[#dde2e5] text-xs font-medium text-[#151515] hover:bg-[#f3f5f6]" type="button">Subir</button></div></div></section></div><footer class="px-6 py-4 border-t border-[#dde2e5] bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0"><p class="text-xs text-[#4f5963]">Al guardar, el cliente quedará seleccionado en esta contratación.</p><div class="flex items-center justify-end gap-2.5"><button class="px-4 py-2 rounded-lg border border-[#dde2e5] bg-white text-sm font-medium text-[#151515] hover:bg-[#f3f5f6]" type="button">Cancelar</button><button class="px-4 py-2 rounded-lg bg-primary text-[#151515] text-sm font-semibold hover:opacity-90" type="button">Guardar y seleccionar</button></div></footer></div></div><div class="fixed bottom-4 right-4 z-50 hidden xl:flex flex-col gap-3 w-[390px]"><div class="bg-white border border-[#dde2e5] rounded-xl p-3 space-y-2"><p class="text-[11px] font-semibold uppercase tracking-wider text-[#4f5963]">Referencia: Cliente seleccionado</p><div class="rounded-lg border border-[#dde2e5] bg-[#f3f5f6] p-3 flex items-center justify-between gap-2"><div><p class="text-xs font-semibold text-[#151515]">Cliente seleccionado</p><p class="text-[11px] text-[#4f5963]">Expediente: Guardado · Licencia pendiente</p></div><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-50 text-emerald-800 border border-emerald-200">Guardado</span></div></div><div class="bg-white border border-[#dde2e5] rounded-xl overflow-hidden"><div class="px-3 py-2 border-b border-[#dde2e5] bg-[#f3f5f6] flex items-center justify-between"><span class="text-[11px] font-semibold uppercase tracking-wider text-[#4f5963]">Vista móvil (390px)</span><span class="text-[11px] text-[#4f5963]">1 columna</span></div><div class="p-3 space-y-2 text-xs"><div class="flex items-center justify-between border-b border-[#dde2e5] pb-2"><span class="font-heading font-bold text-[#151515]">Nuevo cliente</span><span class="material-symbols-outlined text-[16px] text-[#4f5963]">close</span></div><div class="space-y-1.5"><div class="h-7 rounded border border-[#dde2e5] bg-[#f3f5f6] px-2 flex items-center text-[#4f5963]">Nombres</div><div class="h-7 rounded border border-[#dde2e5] bg-[#f3f5f6] px-2 flex items-center text-[#4f5963]">Apellidos</div></div><div class="pt-2 border-t border-[#dde2e5] flex items-center justify-end gap-2"><span class="px-2.5 py-1 rounded border border-[#dde2e5] text-[#151515]">Cancelar</span><span class="px-2.5 py-1 rounded bg-primary font-semibold text-[#151515]">Guardar y seleccionar</span></div></div></div></div></body></html>

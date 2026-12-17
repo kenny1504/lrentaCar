@@ -1,0 +1,131 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "L Rent A Car · Showroom · Aprobado",
+                "theme": {
+                  "bodyFont": "PUBLIC_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#f4e500",
+                  "labelFont": "PUBLIC_SANS",
+                  "overrideNeutralColor": "#4f5963",
+                  "overridePrimaryColor": "#f4e500",
+                  "overrideSecondaryColor": "#151515",
+                  "roundness": "ROUND_EIGHT"
+                }
+              },
+              "name": "assets/5541116542023207994",
+              "version": "1"
+            },
+            "deviceType": "MOBILE",
+            "generatedBy": "figaro_agent",
+            "height": "5226",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/c90c955434f04b28b20993b65324ff04:download",
+              "mimeType": "text/html",
+              "name": "projects/10043224681305327462/files/c90c955434f04b28b20993b65324ff04"
+            },
+            "id": "344ce881ce604df79c86402c89b6ab35",
+            "name": "projects/10043224681305327462/screens/344ce881ce604df79c86402c89b6ab35",
+            "prompt": "Design the mobile 390px companion for the public destination ARTICLE DETAIL page of L Rent A Car using the approved design system (#151515, #F4E500, #FFFFFF, Archivo headings, Public Sans body/UI).\n1. Existing compact dark mobile header with L Rent A Car logo, ES/EN, and menu button.\n2. Editorial light opening: \"← Volver a Explorar\" back link, location outline icon + \"Granada\", H1 \"Granada y su centro histórico\" (32px Archivo), and summary \"Calles de color, iglesias y patios tradicionales para recorrer una de las ciudades patrimoniales más conocidas de Nicaragua.\" (16-18px).\n3. Hero photo gallery: 16:10 touch-friendly landscape frame showing authentic Granada cathedral photography, 44px circular previous/next buttons, bottom counter \"1 / 3\" and \"Ver fotografía completa\" button. Below: horizontally scrollable strip of 3 thumbnails (112x80px) stacked above the active caption and author/license/source metadata.\n4. Main reading: H2 \"Conoce el lugar\" with 3 readable prose paragraphs about Parque Colón, Catedral de Granada, La Calzada, espacios culturales, la costa del Lago Cocibolca, y verificar horarios de acceso antes de la visita.\n5. \"Qué hacer\": 4 restrained numbered activity tiles in a 1-column stack: \"01 Caminar por el Parque Colón y su entorno\", \"02 Recorrer La Calzada\", \"03 Conocer espacios culturales\", \"04 Contemplar la ciudad desde miradores autorizados\".\n6. Utility & action panels stacked below (no sticky on mobile):\n   - Light utility panel: \"Planea tu visita\", \"Granada\", \"Consulta la información del lugar antes de organizar tu recorrido.\", \"Fuente de información ↗\".\n   - Dark action panel (#151515): H2 \"Elige el auto para tu viaje\", \"Explora nuestra flota y consulta las tarifas y condiciones de renta.\", primary yellow button \"Ver vehículos\" (44px+ touch target), secondary button \"Cotizar por WhatsApp\".\n7. Existing shared dark closing CTA/footer (\"Tu próximo viaje empieza aquí.\" + L Rent A Car footer).",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/1b2b9358382749098e40930f47b75dfa:download",
+              "name": "projects/10043224681305327462/files/1b2b9358382749098e40930f47b75dfa"
+            },
+            "theme": {
+              "bodyFont": "PUBLIC_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#f4e500",
+              "labelFont": "PUBLIC_SANS",
+              "overrideNeutralColor": "#4f5963",
+              "overridePrimaryColor": "#f4e500",
+              "overrideSecondaryColor": "#151515",
+              "roundness": "ROUND_EIGHT"
+            },
+            "title": "Granada y su centro histórico (Móvil) — Explorar Nicaragua | L Rent A Car",
+            "width": "780"
+          },
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "L Rent A Car · Showroom · Aprobado",
+                "theme": {
+                  "bodyFont": "PUBLIC_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#f4e500",
+                  "labelFont": "PUBLIC_SANS",
+                  "overrideNeutralColor": "#4f5963",
+                  "overridePrimaryColor": "#f4e500",
+                  "overrideSecondaryColor": "#151515",
+                  "roundness": "ROUND_EIGHT"
+                }
+              },
+              "name": "assets/5541116542023207994",
+              "version": "1"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "figaro_agent",
+            "height": "4042",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/2a8dab34519142f4a756ab766650c899:download",
+              "mimeType": "text/html",
+              "name": "projects/10043224681305327462/files/2a8dab34519142f4a756ab766650c899"
+            },
+            "id": "297cd8dafd434d49b5310c392eb01aad",
+            "name": "projects/10043224681305327462/screens/297cd8dafd434d49b5310c392eb01aad",
+            "prompt": "Design the public destination ARTICLE DETAIL page for L Rent A Car (desktop 1440px) using the approved design system (#151515, #F4E500, #FFFFFF, Archivo headings, Public Sans body/UI).\n1. Existing compact 65px dark header with L Rent A Car logo, navigation links (Inicio, Catálogo, EXPLORAR active, Contacto), ES/EN toggle, and WhatsApp button.\n2. Editorial light opening on shared site background, max-width 1280px, 32px vertical padding, 24/32px gutters:\n   - \"← Volver a Explorar\" back link.\n   - 2-column grid (7/12 + 5/12): Left has location outline icon + \"Granada\", then H1 \"Granada y su centro histórico\" (48px Archivo). Right has summary \"Calles de color, iglesias y patios tradicionales para recorrer una de las ciudades patrimoniales más conocidas de Nicaragua.\" (18px). No eyebrow or badges.\n3. Hero photo gallery: 16:9 landscape frame, max-height 540px, showing authentic Granada cathedral and colorful colonial street photography. 44px circular previous/next overlay buttons, bottom counter \"1 / 3\" and \"Ver fotografía completa\" button. Below the frame: 112x80px row of 3 thumbnails on the left (first selected with #F4E500 border), active caption and author/license/source metadata on the right.\n4. Horizontal divider, then 7/12 main reading column + 5/12 sticky sidebar with 48px gap:\n   - Main reading: H2 \"Conoce el lugar\" followed by 3 concise, readable prose paragraphs about Parque Colón, Catedral de Granada, La Calzada, espacios culturales, la costa del Lago Cocibolca, y verificar horarios de acceso antes de la visita.\n   - Below prose: H2 \"Qué hacer\" with 4 restrained numbered activity tiles in a 2-column grid: \"01 Caminar por el Parque Colón y su entorno\", \"02 Recorrer La Calzada\", \"03 Conocer espacios culturales\", \"04 Contemplar la ciudad desde miradores autorizados\". No extra descriptions or icons.\n5. Sticky 5/12 sidebar:\n   - Light utility panel: \"Planea tu visita\", location \"Granada\", copy \"Consulta la información del lugar antes de organizar tu recorrido.\", and external link \"Fuente de información ↗\".\n   - Dark action panel (#151515): H2 \"Elige el auto para tu viaje\", copy \"Explora nuestra flota y consulta las tarifas y condiciones de renta.\", primary yellow button \"Ver vehículos\", secondary outline button \"Cotizar por WhatsApp\".\n6. Existing shared dark closing CTA/footer (\"Tu próximo viaje empieza aquí.\" + fleet link + L Rent A Car footer). Do not duplicate another closing band.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/cb841d9f74f343a9aaa328eade4cc447:download",
+              "name": "projects/10043224681305327462/files/cb841d9f74f343a9aaa328eade4cc447"
+            },
+            "theme": {
+              "bodyFont": "PUBLIC_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#f4e500",
+              "labelFont": "PUBLIC_SANS",
+              "overrideNeutralColor": "#4f5963",
+              "overridePrimaryColor": "#f4e500",
+              "overrideSecondaryColor": "#151515",
+              "roundness": "ROUND_EIGHT"
+            },
+            "title": "Granada y su centro histórico — Explorar Nicaragua | L Rent A Car",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "He diseñado la plantilla pública de detalle de destino (**«Granada y su centro histórico»**) para escritorio (`1440px`) y móvil (`390px`), manteniendo el sistema de diseño aprobado de **L Rent A Car** (`#151515`, `#F4E500`, `#FFFFFF`, tipografía **Archivo** y **Public Sans**) y el encabezado/pie de página compacto existente:\n\n### 1. Escritorio (`Granada y su centro histórico — Explorar Nicaragua | L Rent A Car`)\n- **Apertura editorial (`max-width: 1280px`)**: Incluye el enlace `← Volver a Explorar` y la retícula `7/12 + 5/12` con la ubicación **Granada**, el titular `48px` **«Granada y su centro histórico»** y el resumen `18px` a la derecha, sin *eyebrow* ni insignias inventadas.\n- **Galería fotográfica `16:9` (`max-height: 540px`)**: Controles circulares de `44px`, contador `1 / 3`, botón **«Ver fotografía completa»**, fila de 3 miniaturas (`112×80`) a la izquierda y pie de foto con autor, licencia y fuente a la derecha.\n- **Lectura y barra lateral fija (`7/12 + 5/12`, `48px` de separación)**:\n  - **«Conoce el lugar»**: Tres párrafos editoriales sobre el Parque Colón, la Catedral, La Calzada, los espacios culturales, la ribera del lago y la recomendación de verificar horarios.\n  - **«Qué hacer»**: Cuatro tarjetas numeradas en 2 columnas (`01` a `04`) sin descripciones ni íconos inventados.\n  - **Barra lateral fija**: Panel claro **«Planea tu visita»** con enlace externo **«Fuente de información ↗»** y panel oscuro **«Elige el auto para tu viaje»** con los botones **«Ver vehículos»** y **«Cotizar por WhatsApp»**.\n- **Cierre compartido**: Conserva la banda oscura **«Tu próximo viaje empieza aquí.»** y el pie de página de L Rent A Car sin duplicaciones.\n\n### 2. Móvil (`Granada y su centro histórico (Móvil) — Explorar Nicaragua | L Rent A Car`)\n- **Flujo en una columna (`390px`)**: Titular de `32px`, galería `16:10` con controles táctiles de `44px`, tira horizontal de miniaturas apilada sobre los créditos, lectura principal, mosaicos de actividades en 1 columna y los paneles de utilidad y acción apilados al final sin comportamiento *sticky*.\n\n*(Nota: En producción, el estado de pantalla completa de «Ver fotografía completa» utiliza un `<dialog>` nativo con `object-contain`, navegación previo/siguiente, cierre con `Escape`, retorno de foco y sin reproducción automática).*"
+    },
+    {
+      "suggestion": "Mostrar el estado del lightbox de fotografía completa"
+    },
+    {
+      "suggestion": "Ajustar algún detalle de la versión móvil"
+    },
+    {
+      "suggestion": "Aplicar esta plantilla a otro destino de Nicaragua"
+    }
+  ],
+  "projectId": "10043224681305327462",
+  "sessionId": "5901728919827535434"
+}

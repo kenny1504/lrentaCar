@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-15",
+  "projectId": "10043224681305327462",
+  "designSystem": "assets/5541116542023207994",
+  "scope": "Solicitudes de reserva, catálogo de clientes, expediente privado y contratación manual o desde solicitud.",
+  "status": "Implemented locally; browser and integration validation pending at design recording.",
+  "references": [
+    {
+      "slug": "customer-editor-2026-12-15",
+      "screen": "91391acf4b87447e859be14d64023d60",
+      "session": "601445016571069272",
+      "device": "DESKTOP",
+      "width": 2560,
+      "height": 3702,
+      "name": "projects/10043224681305327462/screens/91391acf4b87447e859be14d64023d60",
+      "html": "designs/customer-editor-2026-12-15.html",
+      "screenshot": "designs/customer-editor-2026-12-15.png"
+    },
+    {
+      "slug": "rental-editor-2026-12-15",
+      "screen": "7f3cae96198c4d278cdbde9c6e907140",
+      "session": "13714442846014101479",
+      "device": "DESKTOP",
+      "width": 2560,
+      "height": 2710,
+      "name": "projects/10043224681305327462/screens/7f3cae96198c4d278cdbde9c6e907140",
+      "html": "designs/rental-editor-2026-12-15.html",
+      "screenshot": "designs/rental-editor-2026-12-15.png"
+    },
+    {
+      "slug": "customers-requests-lists-2026-12-15",
+      "screen": "b81809557ec84bab9790ed7e365373e4",
+      "session": "9173353902716661123",
+      "device": "DESKTOP",
+      "width": 2560,
+      "height": 2048,
+      "name": "projects/10043224681305327462/screens/b81809557ec84bab9790ed7e365373e4",
+      "html": "designs/customers-requests-lists-2026-12-15.html",
+      "screenshot": "designs/customers-requests-lists-2026-12-15.png"
+    },
+    {
+      "slug": "customer-editor-mobile-2026-12-15",
+      "screen": "77cc1d65069d49698c8d25a82dd56063",
+      "session": "10278501900391344714",
+      "device": "MOBILE",
+      "width": 780,
+      "height": 4398,
+      "name": "projects/10043224681305327462/screens/77cc1d65069d49698c8d25a82dd56063",
+      "html": "designs/customer-editor-mobile-2026-12-15.html",
+      "screenshot": "designs/customer-editor-mobile-2026-12-15.png"
+    }
+  ],
+  "retained": "Existing production logo, approved admin tokens and 240px sidebar, localized resources, Blazor/C#/Tailwind.",
+  "adaptations": [
+    "Separate production routes instead of a two-reference board.",
+    "First and last name match the customer model; no nationality, residence country or licence category without a matching contract.",
+    "Document kinds are identity front/back and licence front/back; 8 MiB JPEG/PNG, immutable versions, authenticated downloads.",
+    "No static errors, invented availability, refund terms, technical enum names or fabricated progress.",
+    "Mobile form pairs begin at sm for legible fields at 320px; existing administration menu retained.",
+    "Save customer action precedes independent document uploads; documents are persisted immediately."
+  ]
+}

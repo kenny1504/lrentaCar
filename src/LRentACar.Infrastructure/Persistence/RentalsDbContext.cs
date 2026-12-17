@@ -13,6 +13,13 @@ public sealed class RentalsDbContext(DbContextOptions<RentalsDbContext> options)
     public DbSet<SocialLink> SocialLinks => Set<SocialLink>();
     public DbSet<AdminUser> AdminUsers => Set<AdminUser>();
     public DbSet<CatalogSeedImport> CatalogSeedImports => Set<CatalogSeedImport>();
+    public DbSet<Reservation> Reservations => Set<Reservation>();
+    public DbSet<Customer> Customers => Set<Customer>();
+    public DbSet<CustomerDocument> CustomerDocuments => Set<CustomerDocument>();
+    public DbSet<RentalServiceRecord> RentalServices => Set<RentalServiceRecord>();
+    public DbSet<ExplorePlace> ExplorePlaces => Set<ExplorePlace>();
+    public DbSet<ExplorePhoto> ExplorePhotos => Set<ExplorePhoto>();
+    public DbSet<ExploreSeedImport> ExploreSeedImports => Set<ExploreSeedImport>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -22,9 +29,14 @@ public sealed class RentalsDbContext(DbContextOptions<RentalsDbContext> options)
             entity.HasIndex(v => new { v.IsPublished, v.CategoryId });
             entity.HasOne<Category>().WithMany().HasForeignKey(v => v.CategoryId).OnDelete(DeleteBehavior.Restrict);
             entity.HasMany(v => v.Photos).WithOne().HasForeignKey(p => p.VehicleId).OnDelete(DeleteBehavior.Cascade);
+            entity.Property(v => v.Quantity).HasDefaultValue(1);
+            entity.ToTable(table => table.HasCheckConstraint("CK_Vehicles_Quantity", "[Quantity] >= 1"));
             // SQL Server stores explicit currency amounts as exact decimal values.
             foreach (var property in new[] { nameof(Vehicle.DailyUsd), nameof(Vehicle.DailyNio), nameof(Vehicle.HourlyUsd), nameof(Vehicle.HourlyNio) })
                 entity.Property<decimal?>(property).HasPrecision(18, 2);
+            // Nullable storage preserves legacy rows until their policies are configured.
+            entity.Property(v => v.MinimumRentalDays).IsRequired(false);
+            entity.Property(v => v.DepositUsd).HasPrecision(18, 2).IsRequired(false);
         });
 
         modelBuilder.Entity<Category>().HasIndex(c => c.Slug).IsUnique();
@@ -37,5 +49,8 @@ public sealed class RentalsDbContext(DbContextOptions<RentalsDbContext> options)
         modelBuilder.Entity<VehiclePhoto>().Property(p => p.Path).HasMaxLength(2048);
         modelBuilder.Entity<BusinessSettings>().Property(b => b.Id).ValueGeneratedNever();
         modelBuilder.Entity<CatalogSeedImport>().HasKey(import => import.VehicleId);
+        ReservationMapping.Configure(modelBuilder.Entity<Reservation>());
+        CustomerMapping.Configure(modelBuilder);
+        ExploreMapping.Configure(modelBuilder);
     }
 }

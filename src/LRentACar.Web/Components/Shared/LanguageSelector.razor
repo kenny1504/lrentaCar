@@ -1,0 +1,25 @@
+@rendermode InteractiveServer
+@implements IDisposable
+@inject NavigationManager Navigation
+
+<details class="language-selector relative shrink-0">
+    <summary class="language-toggle" aria-label="@PublicText.Get("Idioma de la página: {0}", PublicText.Language == "es" ? "Español" : "English")">
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg>
+        <span>@PublicText.Language.ToUpperInvariant()</span>
+        <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+    </summary>
+    <nav class="language-options" aria-label="@PublicText.Get("Seleccionar idioma")" data-enhance-nav="false">
+        <a href="@LanguageUrl("es")" lang="es" hreflang="es" aria-current="@(PublicText.Language == "es" ? "true" : null)">Español<span aria-hidden="true">@(PublicText.Language == "es" ? "✓" : "")</span></a>
+        <a href="@LanguageUrl("en")" lang="en" hreflang="en" aria-current="@(PublicText.Language == "en" ? "true" : null)">English<span aria-hidden="true">@(PublicText.Language == "en" ? "✓" : "")</span></a>
+    </nav>
+</details>
+
+@code {
+    protected override void OnInitialized() => Navigation.LocationChanged += OnLocationChanged;
+
+    private void OnLocationChanged(object? sender, LocationChangedEventArgs args) => _ = InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Navigation.LocationChanged -= OnLocationChanged;
+
+    private string LanguageUrl(string language) => Navigation.GetUriWithQueryParameter("lang", language);
+}

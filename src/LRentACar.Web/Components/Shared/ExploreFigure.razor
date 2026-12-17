@@ -1,0 +1,8 @@
+<figure class="explore-figure @(Hero ? "explore-figure-hero" : "")">
+    <a href="@Photo.Path" target="_blank" rel="noopener noreferrer" class="explore-figure-image" aria-label="@(ExploreText.Get("Ver fotografía completa") + ": " + ExploreText.Alt(Photo))"><img src="@Photo.Path" alt="@ExploreText.Alt(Photo)" width="@(Hero ? 1800 : 1000)" height="@(Hero ? 900 : 750)" loading="@(Hero ? "eager" : "lazy")" fetchpriority="@(Hero ? "high" : "auto")" /></a>
+    <figcaption><span>@ExploreText.Alt(Photo)</span>@if(ExploreText.Credit(Photo) is { Length: > 0 } credit){<span>@credit</span>}@if(!string.IsNullOrWhiteSpace(Photo.License)){@if(ExploreText.LicenseUrl(Photo) is {} licenseUrl){<a href="@licenseUrl" target="_blank" rel="noopener noreferrer">@Photo.License</a>}else{<span>@Photo.License</span>}}@if(!string.IsNullOrWhiteSpace(Photo.SourceUrl)){<a href="@Photo.SourceUrl" target="_blank" rel="noopener noreferrer">@ExploreText.Get("Fotografía original")</a>}</figcaption>
+</figure>
+@code {
+    [Parameter, EditorRequired] public ExplorePhoto Photo { get; set; } = default!;
+    [Parameter] public bool Hero { get; set; }
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="InvalidPlace" xml:space="preserve"><value>El lugar necesita un identificador y un enlace válidos.</value></data>
+  <data name="DuplicateSlug" xml:space="preserve"><value>Ya existe un lugar con ese enlace. Utiliza otro enlace.</value></data>
+  <data name="MinimumPhotos" xml:space="preserve"><value>Guarda el lugar como borrador y agrega al menos tres fotografías antes de publicarlo.</value></data>
+  <data name="IncompleteDelete" xml:space="preserve"><value>La eliminación quedó incompleta. El lugar permanece oculto con las fotografías pendientes. Revisa Amazon S3 y vuelve a intentar.</value></data>
+  <data name="MissingStoredPhoto" xml:space="preserve"><value>La fotografía no se encuentra en el almacenamiento Amazon S3 de este sitio.</value></data>
+  <data name="SaveFirst" xml:space="preserve"><value>Guarda el lugar antes de administrar sus fotografías.</value></data>
+  <data name="MaximumPhotos" xml:space="preserve"><value>Puedes agregar como máximo {0} fotografías por lugar.</value></data>
+  <data name="PhotoAlreadyUsed" xml:space="preserve"><value>Esta fotografía ya está asociada a otro registro del sitio.</value></data>
+  <data name="PhotoMissing" xml:space="preserve"><value>La fotografía ya no existe. Recarga el lugar.</value></data>
+  <data name="KeepMinimumPhotos" xml:space="preserve"><value>Un lugar publicado debe conservar al menos tres fotografías. Agrega otra fotografía u oculta el lugar antes de eliminarla.</value></data>
+  <data name="PhotoListChanged" xml:space="preserve"><value>La lista de fotografías cambió. Recarga el lugar e intenta nuevamente.</value></data>
+  <data name="InvalidCharacters" xml:space="preserve"><value>Retira los caracteres de control de los textos del lugar.</value></data>
+  <data name="InvalidUrl" xml:space="preserve"><value>Utiliza un enlace HTTPS completo sin credenciales ni puertos personalizados.</value></data>
+  <data name="RecordConflict" xml:space="preserve"><value>El registro cambió o entra en conflicto con otro. Recarga la página y revisa los datos.</value></data>
+</root>

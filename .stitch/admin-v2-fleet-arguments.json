@@ -1,0 +1,6 @@
+{
+  "deviceType": "DESKTOP",
+  "designSystem": "assets/5541116542023207994",
+  "projectId": "10043224681305327462",
+  "prompt": "Design one complete desktop administration fleet list for L Rent A Car, in Spanish, using the approved project design system. Operational premium interface, compact light navigation sidebar with existing brand logo area on charcoal, five destinations Vehículos, Negocio, Ubicaciones, Redes sociales, Categorías, and catalogue/logout links at bottom. Main workspace shows eyebrow Administración, heading Vehículos and short intro, dominant Agregar vehículo action, three real-data count placeholders labelled Vehículos/Publicados/Borradores (use dashes not invented statistics), search and publication select, compact aligned rows with neutral photo placeholders, name/category/year placeholders, published/draft text badge and Editar action. No commercial charts, no customers, no booking, no invented vehicle data. Use strong hierarchy, fine separators, whitespace and clear mobile adaptation. The screen is a visual reference only; preserve .NET Blazor architecture. One single screen, not a collage."
+}

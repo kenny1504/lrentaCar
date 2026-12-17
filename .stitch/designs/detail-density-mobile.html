@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Suzuki Baleno — L Rent A Car</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+    }
+    .font-archivo {
+      font-family: 'Archivo', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background-light text-neutral-900 antialiased min-h-screen flex flex-col">
+<!-- 1. COMPACT PUBLIC HEADER (64px height, dark) -->
+<header class="bg-neutral-900 text-white h-16 w-full sticky top-0 z-40">
+<div class="max-w-3xl mx-auto h-full px-4 flex items-center justify-between">
+<a class="flex items-center gap-2.5 min-h-[44px] pr-2 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-opacity duration-150 hover:opacity-90" href="#">
+<span class="flex items-center justify-center w-8 h-8 rounded bg-primary text-neutral-900">
+<span class="material-symbols-outlined text-xl">directions_car</span>
+</span>
+<span class="font-archivo text-lg font-bold tracking-tight text-white">L Rent A Car</span>
+</a>
+<div class="flex items-center gap-1">
+<button aria-label="Cambiar idioma" class="min-w-[44px] min-h-[44px] px-2.5 flex items-center justify-center text-xs font-semibold text-neutral-200 rounded-lg hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors" id="lang-toggle" type="button">
+          ES/EN
+        </button>
+<button aria-controls="mobile-drawer" aria-expanded="false" aria-label="Abrir menú" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-white rounded-lg hover:bg-neutral-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors" id="menu-open-btn" type="button">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Navigation Drawer (Hidden by default) -->
+<div aria-hidden="true" class="fixed inset-0 bg-neutral-900/60 z-50 hidden transition-opacity duration-150" id="mobile-drawer-backdrop"></div>
+<aside aria-label="Menú principal" class="fixed top-0 left-0 h-full w-72 bg-white text-neutral-900 z-50 rounded-r-xl border-r border-neutral-200 p-4 flex flex-col gap-2 -translate-x-full transition-transform duration-200 motion-reduce:transition-none" id="mobile-drawer">
+<div class="flex items-center justify-between pb-3 mb-1 border-b border-neutral-200">
+<span class="font-archivo text-xl font-bold text-neutral-900">L Rent A Car</span>
+<button aria-label="Cerrar menú" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-neutral-600 hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" id="menu-close-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 bg-primary/25 text-neutral-900 rounded-lg px-4 py-3 text-sm font-bold min-h-[44px] hover:bg-primary/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href="#">
+<span class="material-symbols-outlined text-xl">directions_car</span>
+<span>Nuestra flota</span>
+</a>
+<a class="flex items-center gap-3 text-neutral-700 rounded-lg px-4 py-3 text-sm font-medium min-h-[44px] hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href="#">
+<span class="material-symbols-outlined text-xl">description</span>
+<span>Condiciones</span>
+</a>
+<a class="flex items-center gap-3 text-neutral-700 rounded-lg px-4 py-3 text-sm font-medium min-h-[44px] hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href="#">
+<span class="material-symbols-outlined text-xl">call</span>
+<span>Contacto</span>
+</a>
+</nav>
+</aside>
+<!-- MAIN CONTENT -->
+<main class="flex-1 w-full max-w-3xl mx-auto px-4 pt-2 pb-6 flex flex-col gap-4">
+<!-- 2. TITLE -->
+<section aria-labelledby="vehicle-title" class="flex flex-col gap-1">
+<a class="inline-flex items-center gap-1.5 text-sm font-medium text-neutral-600 hover:text-neutral-900 min-h-[44px] self-start pr-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" href="#">
+<span aria-hidden="true">←</span>
+<span>Volver al catálogo</span>
+</a>
+<div class="flex flex-col gap-0.5">
+<span class="text-xs font-semibold tracking-wide text-neutral-600">Compacto</span>
+<h1 class="font-archivo text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight leading-tight" id="vehicle-title">
+          Suzuki Baleno
+        </h1>
+</div>
+</section>
+<!-- 3. MEDIA + FACTS STRIP -->
+<section aria-label="Fotografía y especificaciones principales" class="bg-white rounded-xl border border-neutral-200 overflow-hidden">
+<!-- Honest neutral frame -->
+<div class="relative bg-neutral-100 p-3 sm:p-4 flex flex-col items-center justify-center">
+<div class="w-full aspect-[16/10] flex items-center justify-center overflow-hidden rounded-lg bg-white border border-neutral-200">
+<img class="w-full h-full object-contain" data-alt="A clean, authentic promotional photograph of a silver Suzuki Baleno compact hatchback car parked in a bright, neutral-toned modern showroom. The entire vehicle is clearly visible from a three-quarter front angle on a smooth light gray floor, illuminated by soft, even studio lighting. The aesthetic is crisp, high-key, and realistic, matching a light-mode automotive rental catalogue with subtle neutral grays and clean white surfaces." id="vehicle-main-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbVaAXwWFOKkEk9Oi5wfzn-Yrgv2r4eZjJ_dQQheWx2tHkL7OAl_TdyavjFzC2bUvMIikCXj-DvHXBKtlEyP6dmYVNwnnvNnHygSDTaOm-eX2zxqiaYlFVaWoGTP0wXw-joIh_2NjquSwS6_xFsivwFwBG32_VsrOklvGAHRkA1B7y7NqFtgCFnTWF8Y-soZKT1N--uPWwaUXe8Id5alaIN_0jsLbwEHDtoNstsqbwhUcpipCQjwNedugWyWiIv_Y"/>
+</div>
+<div class="w-full flex items-center justify-between gap-2 mt-2">
+<span class="text-xs text-neutral-600">Fotografía original del vehículo</span>
+<button class="inline-flex items-center gap-1.5 text-xs font-semibold text-neutral-900 bg-white border border-neutral-200 rounded-lg px-3 min-h-[44px] hover:bg-neutral-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary transition-colors" id="zoom-btn" type="button">
+<span class="material-symbols-outlined text-base">zoom_in</span>
+<span>Ampliar</span>
+</button>
+</div>
+</div>
+<!-- Integrated 2x2 compact scannable specifications strip -->
+<div class="grid border-t border-neutral-200 divide-x divide-y divide-neutral-200 bg-white grid-cols-3">
+<div class="flex items-center gap-2.5 px-3 py-3 min-w-0">
+<span class="material-symbols-outlined text-neutral-600 text-xl shrink-0">group</span>
+<span class="text-xs sm:text-sm font-medium text-neutral-900 leading-snug">5 pasajeros</span>
+</div>
+<div class="flex items-center gap-2.5 px-3 py-3 min-w-0">
+<span class="material-symbols-outlined text-neutral-600 text-xl shrink-0">settings</span>
+<span class="text-xs sm:text-sm font-medium text-neutral-900 leading-snug">Manual</span>
+</div>
+<div class="flex items-center gap-2.5 px-3 py-3 min-w-0">
+<span class="material-symbols-outlined text-neutral-600 text-xl shrink-0">luggage</span>
+<span class="text-xs sm:text-sm font-medium text-neutral-900 leading-snug">6 piezas de equipaje</span>
+</div>
+</div>
+</section>
+<!-- 4. TARIFFS + CTA -->
+<section aria-labelledby="tariffs-heading" class="bg-white rounded-xl border border-neutral-200 p-4 flex flex-col gap-3.5">
+<div class="flex items-center justify-between gap-2 border-b border-neutral-200 pb-2.5">
+<h2 class="font-archivo text-lg font-bold text-neutral-900" id="tariffs-heading">Tarifas de renta</h2>
+<span class="text-xs font-semibold px-2 py-0.5 rounded bg-neutral-100 text-neutral-700 border border-neutral-200">USD</span>
+</div>
+<div class="flex items-baseline justify-between gap-3 flex-wrap">
+<div class="flex flex-col">
+<span class="text-sm font-medium text-neutral-700">Por día</span>
+<span class="text-xs text-neutral-600">Mínimo 2 días</span>
+</div>
+<div class="text-right">
+<span class="font-archivo text-2xl font-bold text-neutral-900">US$ 45.00</span>
+<p class="text-xs font-semibold text-neutral-700 mt-0.5">Total mínimo: US$ 90.00</p>
+</div>
+</div>
+<div class="bg-background-light rounded-lg border border-neutral-200 p-3 flex flex-col gap-1.5 text-xs text-neutral-700">
+<div class="flex items-center justify-between gap-2">
+<span>Depósito requerido</span>
+<span class="font-semibold text-neutral-900">US$ 100.00</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<span>Seguro</span>
+<span class="font-semibold text-neutral-900">Incluido, sin cargo adicional</span>
+</div>
+<p class="text-neutral-600 pt-1 border-t border-neutral-200 leading-relaxed">
+          El depósito se indica en USD y no está incluido en el total de renta.
+        </p>
+</div>
+<div class="flex flex-col gap-2 pt-1">
+<button class="w-full min-h-[48px] bg-primary text-neutral-900 font-archivo font-bold text-base rounded-lg px-4 py-3 flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.99] focus-visible:outline focus-visible:outline-2 focus-visible:outline-neutral-900 transition-all" id="reserve-btn" type="button">
+<span>Reservar</span>
+<span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+<p class="text-xs text-neutral-600 text-center leading-relaxed">
+          Elige las fechas y los lugares de retiro y devolución para registrar tu reserva.
+        </p>
+</div>
+</section>
+<!-- 5. SECONDARY SPECIFICATIONS -->
+<section aria-labelledby="vehicle-info-heading" class="bg-white rounded-xl border border-neutral-200 p-4">
+<h2 class="font-archivo text-base font-bold text-neutral-900 pb-2.5 border-b border-neutral-200" id="vehicle-info-heading">
+        Información del vehículo
+      </h2>
+<dl class="grid grid-cols-2 gap-x-4 gap-y-3 pt-3 text-sm">
+<div class="flex flex-col gap-0.5">
+<dt class="text-xs text-neutral-600">Marca</dt>
+<dd class="font-semibold text-neutral-900">Suzuki</dd>
+</div>
+<div class="flex flex-col gap-0.5">
+<dt class="text-xs text-neutral-600">Modelo</dt>
+<dd class="font-semibold text-neutral-900">Baleno</dd>
+</div>
+<div class="flex flex-col gap-0.5">
+<dt class="text-xs text-neutral-600">Año</dt>
+<dd class="font-medium text-neutral-700">Sin especificar</dd>
+</div>
+<div class="flex flex-col gap-0.5">
+<dt class="text-xs text-neutral-600">Combustible</dt>
+<dd class="font-medium text-neutral-700">Sin especificar</dd>
+</div>
+</dl>
+</section>
+</main>
+<!-- 6. FOOTER -->
+<footer class="relative bg-neutral-900 text-white mt-auto overflow-hidden">
+<div aria-hidden="true" class="absolute inset-0 bg-cover bg-center opacity-20" data-alt="A moody, atmospheric wide-angle photograph of an open coastal highway at dusk with warm golden horizon light and deep charcoal asphalt. Minimalist automotive travel aesthetic with dark shadows and subtle warm yellow highlights, designed as a subtle dark footer backdrop." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCCnHraqkSFYeE6VIsivVsGqmFc6dI1LJPpKVtecnoxNm7Ocwq_-JY2jWewNoA7AXlj9e0fcKQDOiQ7oSKT4vphSg_Pp_CHjj_kenc8YRyV_kEj8QogAY4odfyBqoXlxwfIIiR8KXNQvIdjQU7h4kVJth6ZosD5k84e2KNoQR4fMCwKGTRZ4n16dMgoW4S8HFgr_4XIjkMbjnngtaWtfJglDRXmuKE4T5pwkK4rwoPTFjvtSYTzcpnjFO1-cowman4')"></div>
+<div class="relative max-w-3xl mx-auto px-4 py-7 flex flex-col gap-5">
+<div class="flex flex-col gap-2">
+<p class="font-archivo text-xl font-bold text-white leading-snug">
+          Tu próximo viaje empieza aquí.
+        </p>
+<p class="text-xs text-neutral-300">L Rent A Car — Flota transparente y atención directa.</p>
+</div>
+<nav aria-label="Enlaces del pie de página" class="flex flex-wrap gap-x-5 gap-y-2 border-t border-neutral-800 pt-4 text-sm">
+<a class="text-neutral-200 hover:text-primary min-h-[44px] inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded" href="#">Nuestra flota</a>
+<a class="text-neutral-200 hover:text-primary min-h-[44px] inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded" href="#">Condiciones</a>
+<a class="text-neutral-200 hover:text-primary min-h-[44px] inline-flex items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded" href="#">Contacto</a>
+</nav>
+</div>
+</footer>
+<!-- Lightbox Modal for "Ampliar" -->
+<div aria-labelledby="modal-title" aria-modal="true" class="fixed inset-0 z-50 hidden bg-neutral-900/90 p-4 flex items-center justify-center" id="image-modal" role="dialog">
+<div class="relative w-full max-w-2xl max-h-[795px] bg-white rounded-xl overflow-hidden flex flex-col">
+<div class="flex items-center justify-between px-4 py-2 border-b border-neutral-200">
+<span class="font-archivo text-sm font-bold text-neutral-900" id="modal-title">Suzuki Baleno — Fotografía original del vehículo</span>
+<button aria-label="Cerrar imagen" class="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-neutral-700 hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary" id="modal-close-btn" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-3 bg-neutral-100 flex items-center justify-center overflow-auto">
+<img class="max-h-[663px] w-auto object-contain rounded-lg" data-alt="A clean, authentic promotional photograph of a silver Suzuki Baleno compact hatchback car parked in a bright, neutral-toned modern showroom. The entire vehicle is clearly visible from a three-quarter front angle on a smooth light gray floor, illuminated by soft, even studio lighting. The aesthetic is crisp, high-key, and realistic, matching a light-mode automotive rental catalogue with subtle neutral grays and clean white surfaces." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb4X9BNz2OjcrVCWqLDkfpVOxNMbYRnJUzRDSJffFq-AqcLXcBkCPSVp2wRw40S-8fZODaCwTsNSkBEHPZJLSdPkpbOZE6KkNPL2IOEs3YbKKhsSVPWiyS7N0yvspYKwGmrYhZQt4RNZrwgSoKjzG7OZgQX4qEUtD242V8PgUA_x5lVJqC7zdfgN7BTZKL2YNUKGSWrUlzwhrBOJiGgEACs5fmc48zzOdS3CftO_8SU31UR1vm2gXrZYmhkzmPbII"/>
+</div>
+</div>
+</div>
+<script>
+    (function () {
+      const openBtn = document.getElementById('menu-open-btn');
+      const closeBtn = document.getElementById('menu-close-btn');
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+
+      function openDrawer() {
+        drawer.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+        openBtn.setAttribute('aria-expanded', 'true');
+        closeBtn.focus();
+      }
+
+      function closeDrawer() {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+        openBtn.setAttribute('aria-expanded', 'false');
+        openBtn.focus();
+      }
+
+      openBtn.addEventListener('click', openDrawer);
+      closeBtn.addEventListener('click', closeDrawer);
+      backdrop.addEventListener('click', closeDrawer);
+
+      const zoomBtn = document.getElementById('zoom-btn');
+      const modal = document.getElementById('image-modal');
+      const modalCloseBtn = document.getElementById('modal-close-btn');
+
+      zoomBtn.addEventListener('click', function () {
+        modal.classList.remove('hidden');
+        modalCloseBtn.focus();
+      });
+
+      modalCloseBtn.addEventListener('click', function () {
+        modal.classList.add('hidden');
+        zoomBtn.focus();
+      });
+
+      modal.addEventListener('click', function (e) {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          zoomBtn.focus();
+        }
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          if (!modal.classList.contains('hidden')) {
+            modal.classList.add('hidden');
+            zoomBtn.focus();
+          } else if (!drawer.classList.contains('-translate-x-full')) {
+            closeDrawer();
+          }
+        }
+      });
+    })();
+  </script>
+</body></html>

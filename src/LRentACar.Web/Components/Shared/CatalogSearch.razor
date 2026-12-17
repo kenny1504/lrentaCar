@@ -1,0 +1,98 @@
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+
+<form id="catalog-search-form" action="/vehiculos#catalogo" method="get" data-enhance="false" data-navigation-loader class="catalog-search-workspace" aria-busy="@(_submitting ? "true" : null)" @onsubmit="Submit" @onsubmit:preventDefault>
+    @if(!_interactive)
+    {
+        @if(Settings.UsdEnabled && Settings.NioEnabled){<input type="hidden" name="currency" value="@_currency" />}
+        @if(Settings.DailyRentalEnabled && Settings.HourlyRentalEnabled){<input type="hidden" name="period" value="@_period" />}
+    }
+    <noscript>
+        @if(Settings.UsdEnabled && Settings.NioEnabled || Settings.DailyRentalEnabled && Settings.HourlyRentalEnabled)
+        {
+            <nav class="catalog-search-fallback-scope" aria-label="@PublicText.Get("Cambiar moneda o tarifa")">
+                @if(Settings.UsdEnabled && Settings.NioEnabled)
+                {<a href="@ScopeUrl("USD",_period)" aria-current="@(_currency=="USD" ? "true" : null)">USD</a><a href="@ScopeUrl("NIO",_period)" aria-current="@(_currency=="NIO" ? "true" : null)">NIO</a>}
+                @if(Settings.DailyRentalEnabled && Settings.HourlyRentalEnabled)
+                {<a href="@ScopeUrl(_currency,"day")" aria-current="@(_period=="day" ? "true" : null)">@PublicText.Get("Por día")</a><a href="@ScopeUrl(_currency,"hour")" aria-current="@(_period=="hour" ? "true" : null)">@PublicText.Get("Por hora")</a>}
+            </nav>
+        }
+    </noscript>
+    <input type="hidden" name="lang" value="@PublicText.Language" />
+    <input type="hidden" name="sort" value="@_sort" />
+    <input type="hidden" name="category" value="@Category" />
+    <input type="hidden" name="min" value="@_minimum" />
+    <input type="hidden" name="max" value="@_maximum" />
+    <div class="catalog-search-fields">
+        <div class="catalog-search-query">
+            <label for="catalog-search">@PublicText.Get("Marca o modelo")</label>
+            <div class="catalog-search-input-wrap">
+                <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+                <input id="catalog-search" name="search" type="search" autocomplete="off" @bind="_search" @bind:event="oninput" maxlength="140" placeholder="@PublicText.Get("Ej. Corolla, Hilux…")" disabled="@_submitting" />
+            </div>
+        </div>
+        <div class="catalog-search-scope">
+            @if(Settings.UsdEnabled && Settings.NioEnabled)
+            {
+                <label for="catalog-currency">@PublicText.Get("Moneda")
+                    <select id="catalog-currency" name="currency" value="@_currency" disabled="@(!_interactive || _submitting)" aria-describedby="catalog-scope-help" @onchange="ChangeCurrency"><option value="USD">USD</option><option value="NIO">NIO</option></select>
+                </label>
+            }
+            else
+            {
+                <div class="catalog-search-fixed"><span>@PublicText.Get("Moneda")</span><strong>@_currency</strong><input type="hidden" name="currency" value="@_currency" /></div>
+            }
+            @if(Settings.DailyRentalEnabled && Settings.HourlyRentalEnabled)
+            {
+                <label for="catalog-period">@PublicText.Get("Tarifa")
+                    <select id="catalog-period" name="period" value="@_period" disabled="@(!_interactive || _submitting)" aria-describedby="catalog-scope-help" @onchange="ChangePeriod"><option value="day">@PublicText.Get("Por día")</option><option value="hour">@PublicText.Get("Por hora")</option></select>
+                </label>
+            }
+            else
+            {
+                <div class="catalog-search-fixed"><span>@PublicText.Get("Tarifa")</span><strong>@PublicText.Get(_period=="day" ? "Por día" : "Por hora")</strong><input type="hidden" name="period" value="@_period" /></div>
+            }
+        </div>
+        <button type="submit" class="btn-primary catalog-search-submit" disabled="@_submitting">
+            @if(_submitting){<LoadingSpinner Visible="true" />}
+            else{<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>}
+            <span>@(_submitting ? PublicText.Get("Buscando…") : PublicText.Get("Buscar"))</span>
+        </button>
+    </div>
+    <p id="catalog-scope-help" class="catalog-search-scope-help @(ScopeChanged ? "" : "sr-only")">@PublicText.Get("Pulsa Buscar vehículos para aplicar la moneda o la tarifa. El presupuesto se reinicia al cambiarlas.")</p>
+</form>
+
+@code {
+    [Parameter,EditorRequired] public BusinessSettings Settings {get;set;}=default!;
+    [Parameter] public string? Search {get;set;}
+    [Parameter] public string? Category {get;set;}
+    [Parameter] public string Currency {get;set;}="USD";
+    [Parameter] public string Period {get;set;}="day";
+    [Parameter] public string? Minimum {get;set;}
+    [Parameter] public string? Maximum {get;set;}
+    [Parameter] public string? Sort {get;set;}
+    private string? _search, _minimum, _maximum;
+    private string _currency="USD", _period="day", _sort="recommended";
+    private bool _submitting, _interactive;
+    private bool ScopeChanged => _currency!=Currency || _period!=Period;
+    protected override void OnParametersSet()
+    {
+        _search=Search;_currency=CatalogDisplay.Currency(Settings,Currency);_period=CatalogDisplay.RentalPeriod(Settings,Period);
+        _minimum=Minimum;_maximum=Maximum;_sort=Sort is "price-asc" or "price-desc" or "name" ? Sort : "recommended";
+    }
+    private void ChangeCurrency(ChangeEventArgs args){_currency=CatalogDisplay.Currency(Settings,args.Value?.ToString());ResetRange();}
+    private void ChangePeriod(ChangeEventArgs args){_period=CatalogDisplay.RentalPeriod(Settings,args.Value?.ToString());ResetRange();}
+    private void ResetRange(){_minimum=null;_maximum=null;}
+    private string ScopeUrl(string currency,string period)=>Navigation.GetUriWithQueryParameters(Navigation.BaseUri+"vehiculos",new Dictionary<string,object?>{["lang"]=PublicText.Language,["search"]=Search,["category"]=Category,["currency"]=currency,["period"]=period,["sort"]=_sort})+"#catalogo";
+    private void Submit()
+    {
+        if(_submitting)return;
+        _submitting=true;
+        var values=new Dictionary<string,object?>{["lang"]=PublicText.Language,["search"]=_search,["category"]=Category,["currency"]=_currency,["period"]=_period,["min"]=_minimum,["max"]=_maximum,["sort"]=_sort};
+        Navigation.NavigateTo(Navigation.GetUriWithQueryParameters(Navigation.BaseUri+"vehiculos",values)+"#catalogo",forceLoad:true);
+    }
+    protected override void OnAfterRender(bool firstRender)
+    {
+        if(!_interactive){_interactive=true;StateHasChanged();}
+    }
+}

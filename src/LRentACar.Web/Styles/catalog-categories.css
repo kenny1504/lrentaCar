@@ -1,0 +1,6 @@
+/* Configured catalogue categories, composed like the user's EC reference. */
+@layer components {
+  .catalog-category-tabs { @apply flex min-w-0 flex-wrap items-center justify-center gap-2; }
+  .catalog-category-tab { @apply inline-flex min-h-11 min-w-0 max-w-full items-center justify-center gap-2 rounded-full border border-line bg-surface px-6 py-2.5 text-sm font-semibold leading-5 text-ink hover:border-muted hover:bg-soft; font-family: var(--font-catalog-body, var(--font-sans)); overflow-wrap: anywhere; }
+  .catalog-category-tab[aria-current=page] { @apply border-brand bg-brand text-ink; }
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CountryButton" xml:space="preserve"><value>País y prefijo: {0} {1}. Cambiar país.</value></data>
+  <data name="ChooseCountry" xml:space="preserve"><value>Selecciona tu país</value></data>
+  <data name="Close" xml:space="preserve"><value>Cerrar selector de país</value></data>
+  <data name="SearchLabel" xml:space="preserve"><value>Buscar país o prefijo</value></data>
+  <data name="SearchExample" xml:space="preserve"><value>Ej. Nicaragua o +505…</value></data>
+  <data name="NoResults" xml:space="preserve"><value>No se encontraron países para tu búsqueda.</value></data>
+  <data name="AvailableCountries" xml:space="preserve"><value>Países y prefijos disponibles</value></data>
+  <data name="ResultsCount" xml:space="preserve"><value>Países disponibles: {0}.</value></data>
+  <data name="NationalHint" xml:space="preserve"><value>Escribe solo tu número de teléfono.</value></data>
+  <data name="ExampleNicaragua" xml:space="preserve"><value>8888 0000…</value></data>
+  <data name="ExampleNational" xml:space="preserve"><value>Número local…</value></data>
+  <data name="InvalidNumber" xml:space="preserve"><value>Escribe un número de teléfono válido para {0}.</value></data>
+</root>

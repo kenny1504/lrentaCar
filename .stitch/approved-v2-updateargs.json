@@ -1,0 +1,15 @@
+{
+  "designSystem": {
+    "theme": {
+      "designMd": "APPROVED VISUAL DIRECTION: User accepted revision 2 on 2026-12-02 with 'me parece OK' and authorized autonomous implementation of all existing screens. Preserve the exact existing public header/hero: original L Rent A Car logo, original red Toyota cutout asset, dark #151515 background and existing soft yellow radial ambient gradient, sentence-case Barlow Condensed heading and original copy. Never replace the hero with a poster or generated vehicle. Public body/UI uses locally hosted Public Sans; Barlow Condensed only for selected headings, no massive all-caps blocks. Brand #f4e500 with #151515 text; white #ffffff content, soft #f3f5f6 surfaces, line #dde2e5, muted #4f5963. Success #166534, error #b91c1c, warning #92400e, info #075985, each accompanied by text. Vehicle cards have 16px corners and controls 8px; no nested tariff cards, heavy glass or shadows. Catalogue background may use CSS dot texture with opacity .055, point .7px and cadence20px, subtle natural depth and transform/opacity hover feedback. Respect reduced motion. Photos must be authentic. Non-destructive CSS crops on card images are permitted only after individually verifying the entire car remains visible; Alto, Swift and Baleno were reviewed. Other vehicles need individual review. Full gallery always preserves the original complete photo/poster. No generated vehicles, logos or customer data. Filters retain existing GET query contracts search/category/currency/period/min/max/sort. Price range is a shared track with two independently accessible 44px controls, keyboard/touch support, visible min/max values and optional precise numeric entry. Currency and period use independent registered rates; no automatic conversions. Unbounded min/max remain empty and must not exclude unknown tariffs. Keep explicit optional rental minimum and minimum total, including day-to-hour duration equivalence. Admin is quieter and productive: compact rows, contextual grouped forms, 14/16px UI type, fine rules, clear active navigation and reachable mobile save actions. No new dashboards, payments, reservations, guarantees or unimplemented functions. Preserve endpoints, authentication, roles, bindings, validation and business calculations. WCAG2.2AA target, visible focus, accessible errors, contextual loading/empty states, modal within dvh/safe areas. Implement in existing Blazor/C#/Tailwind architecture without new visual framework or unnecessary dependency.",
+      "headlineFont": "BARLOW_CONDENSED",
+      "bodyFont": "PUBLIC_SANS",
+      "customColor": "#f4e500",
+      "colorMode": "LIGHT",
+      "roundness": "ROUND_EIGHT"
+    },
+    "displayName": "L Rent A Car · Showroom · Aprobado"
+  },
+  "projectId": "10043224681305327462",
+  "name": "assets/5541116542023207994"
+}

@@ -1,0 +1,84 @@
+@page "/admin/clientes"
+@attribute [Authorize(Roles = "Administrator")]
+@attribute [StreamRendering]
+@layout AdminLayout
+@rendermode InteractiveServer
+@inject ICustomerService CustomersService
+@inject ILogger<Customers> Logger
+
+<PageTitle>@CustomerAdminText.Get("Customers") · @CustomerAdminText.Get("Administration")</PageTitle>
+<div class="page-actions">
+    <div><h1 class="page-heading">@CustomerAdminText.Get("Customers")</h1><p class="page-intro">@CustomerAdminText.Get("ListIntro")</p></div>
+    <div class="reservation-admin-language flex flex-wrap items-center gap-3"><LanguageSelector /><a class="btn-primary" href="@CustomerAdminText.EditorUrl()">@CustomerAdminText.Get("NewCustomer")</a></div>
+</div>
+<section class="admin-panel customer-list" aria-label="@CustomerAdminText.Get("Customers")">
+    <form method="get" action="/admin/clientes" class="customer-filter" role="search">
+        <input type="hidden" name="lang" value="@CustomerAdminText.Language" />
+        <div><label class="field-label" for="customer-search">@CustomerAdminText.Get("SearchLabel")</label><input id="customer-search" name="search" class="field" type="search" maxlength="120" value="@Search" placeholder="@CustomerAdminText.Get("SearchPlaceholder")" autocomplete="off" /></div>
+        <button class="btn-primary" type="submit">@CustomerAdminText.Get("Search")</button>
+        @if (HasSearch) { <a class="admin-text-action" href="@CustomerAdminText.ListUrl()">@CustomerAdminText.Get("ClearSearch")</a> }
+    </form>
+    @if (_error is not null)
+    {
+        <div class="p-5"><AdminLoadError Message="@_error" OnRetry="LoadAsync" /></div>
+    }
+    else if (_page is null)
+    {
+        <LoadingSkeleton Kind="list" Count="4" Label="@CustomerAdminText.Get("LoadingList")" />
+    }
+    else if (_page.TotalCount == 0)
+    {
+        <div class="admin-entity-empty"><h2>@CustomerAdminText.Get(HasSearch ? "NoResults" : "NoCustomers")</h2><p>@CustomerAdminText.Get(HasSearch ? "NoResultsHelp" : "NoCustomersHelp")</p></div>
+    }
+    else
+    {
+        <table class="customer-table">
+            <caption class="sr-only">@CustomerAdminText.Get("ListCaption")</caption>
+            <thead><tr><th scope="col">@CustomerAdminText.Get("Customer")</th><th scope="col">@CustomerAdminText.Get("WhatsApp")</th><th scope="col">@CustomerAdminText.Get("IdentityDocument")</th><th scope="col">@CustomerAdminText.Get("License")</th><th scope="col">@CustomerAdminText.Get("City")</th><th scope="col">@CustomerAdminText.Get("Actions")</th></tr></thead>
+            <tbody>
+                @foreach (var item in _page.Items)
+                {
+                    <tr @key="item.Id"><th scope="row">@item.Name</th><td>@item.MobilePhone</td><td>@CustomerAdminText.Value(item.IdentityDocumentNumber)</td><td>@CustomerAdminText.Value(item.LicenseNumber)</td><td>@CustomerAdminText.Value(item.City)</td><td><a class="admin-text-action admin-row-action" href="@CustomerAdminText.EditorUrl(item.Id)" aria-label="@CustomerAdminText.Get("EditFileFor", item.Name)">@CustomerAdminText.Get("EditFile")</a></td></tr>
+                }
+            </tbody>
+        </table>
+        <ul class="customer-cards" aria-label="@CustomerAdminText.Get("Customers")">
+            @foreach (var item in _page.Items)
+            {
+                <li @key="item.Id"><h2>@item.Name</h2><p class="customer-card-phone">@item.MobilePhone</p><dl><div><dt>@CustomerAdminText.Get("IdentityDocument")</dt><dd>@CustomerAdminText.Value(item.IdentityDocumentNumber)</dd></div><div><dt>@CustomerAdminText.Get("License")</dt><dd>@CustomerAdminText.Value(item.LicenseNumber)</dd></div><div><dt>@CustomerAdminText.Get("City")</dt><dd>@CustomerAdminText.Value(item.City)</dd></div></dl><a class="admin-text-action admin-row-action" href="@CustomerAdminText.EditorUrl(item.Id)" aria-label="@CustomerAdminText.Get("EditFileFor", item.Name)">@CustomerAdminText.Get("EditFile")</a></li>
+            }
+        </ul>
+        <div class="reservation-admin-pagination">
+            <p>@CustomerAdminText.Get("Showing", FirstResult, LastResult, _page.TotalCount)</p>
+            <nav aria-label="@CustomerAdminText.Get("Pagination")">
+                @if (_page.PageNumber > 1) {<a class="btn-secondary" rel="prev" href="@CustomerAdminText.ListUrl(Search, _page.PageNumber - 1)">@CustomerAdminText.Get("Previous")</a>}
+                else {<span class="btn-secondary" aria-disabled="true">@CustomerAdminText.Get("Previous")</span>}
+                <span class="reservation-admin-page-count">@CustomerAdminText.Get("PageOf", _page.PageNumber, _page.TotalPages)</span>
+                @if (_page.PageNumber < _page.TotalPages) {<a class="btn-secondary" rel="next" href="@CustomerAdminText.ListUrl(Search, _page.PageNumber + 1)">@CustomerAdminText.Get("Next")</a>}
+                else {<span class="btn-secondary" aria-disabled="true">@CustomerAdminText.Get("Next")</span>}
+            </nav>
+        </div>
+    }
+</section>
+
+@code {
+    [SupplyParameterFromQuery(Name = "search")] public string? Search { get; set; }
+    [SupplyParameterFromQuery(Name = "page")] public int? Page { get; set; }
+    private CustomerListPage? _page;
+    private string? _error;
+    private bool HasSearch => !string.IsNullOrWhiteSpace(Search);
+    private int FirstResult => _page is null ? 0 : (_page.PageNumber - 1) * _page.PageSize + 1;
+    private int LastResult => _page is null ? 0 : Math.Min(FirstResult + _page.Items.Count - 1, _page.TotalCount);
+    protected override Task OnParametersSetAsync() => LoadAsync();
+    private async Task LoadAsync()
+    {
+        _page = null; _error = null;
+        if (Search?.Length > 120) { _error = CustomerAdminText.Get("SearchTooLong"); return; }
+        try { _page = await CustomersService.GetCustomersAsync(new CustomerListFilter { Search = Search, Page = Math.Max(1, Page ?? 1) }); }
+        catch (Exception ex)
+        {
+            Logger.LogError("Customer list could not be loaded ({ExceptionType}).", ex.GetType().Name);
+            _error = CustomerAdminText.Get("LoadListError");
+        }
+    }
+}

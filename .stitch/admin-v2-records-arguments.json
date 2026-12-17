@@ -1,0 +1,6 @@
+{
+  "deviceType": "DESKTOP",
+  "designSystem": "assets/5541116542023207994",
+  "projectId": "10043224681305327462",
+  "prompt": "Design one complete desktop administration category list and editor screen for L Rent A Car in Spanish using approved project design system. This composition also defines the shared family for Ubicaciones and Redes sociales CRUD. Same compact light sidebar shell. Heading Categorías, explanatory subtitle, Agregar categoría. Master list left with compact rows, neutral category names as placeholder not invented actual records, identifier/order metadata, Editar and Eliminar actions, active record clearly labelled Editando. Contextual editor right: heading Nueva categoría or Editar categoría, Name, filter identifier help, sort order fields, Guardar categoría and Cancelar edición. On narrow screens editor moves above list when editing and receives focus. Include unsaved edits confirmation pattern, inline validation and loading/empty/error states as short annotated marginal guidance without creating mini-screen collage. 44px target minimum, no charts, no business feature additions. One legible screen."
+}

@@ -1,23 +1,56 @@
-        <form action="/vehiculos" method="get" data-enhance="false" data-navigation-loader class="catalog-filters">
-            <div class="grid items-end gap-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[1.3fr_1fr_0.8fr_0.85fr_0.7fr_0.7fr_auto]">
-                <div><label for="@Id("search")" class="field-label">Buscar vehículo</label><input id="@Id("search")" name="search" type="search" autocomplete="off" value="@Search" maxlength="140" placeholder="Marca o modelo…" class="field" /></div>
-                <div><label for="@Id("category")" class="field-label">Categoría</label><select id="@Id("category")" name="category" class="field"><option value="">Todas</option>@foreach(var category in Categories){<option value="@category.Slug" selected="@(Category == category.Slug)">@category.Name</option>}</select></div>
-                <div><label for="@Id("currency")" class="field-label">Moneda</label><select id="@Id("currency")" name="currency" class="field">@if(Settings.UsdEnabled){<option value="USD" selected="@(Currency == "USD")">USD</option>}@if(Settings.NioEnabled){<option value="NIO" selected="@(Currency == "NIO")">NIO</option>}</select></div>
-                <div><label for="@Id("period")" class="field-label">Tarifa</label><select id="@Id("period")" name="period" class="field">@if(Settings.DailyRentalEnabled){<option value="day" selected="@(Period == "day")">Por día</option>}@if(Settings.HourlyRentalEnabled){<option value="hour" selected="@(Period == "hour")">Por hora</option>}</select></div>
-                <div><label for="@Id("min")" class="field-label">Precio desde</label><input id="@Id("min")" name="min" value="@Minimum" type="number" min="0" max="999999999.99" step="0.01" inputmode="decimal" placeholder="0" class="field" /></div>
-                <div><label for="@Id("max")" class="field-label">Precio hasta</label><input id="@Id("max")" name="max" value="@Maximum" type="number" min="0" max="999999999.99" step="0.01" inputmode="decimal" placeholder="Sin límite" class="field" /></div>
-                <button type="submit" class="btn-primary">Buscar</button>
-            </div>
-            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
-                <p class="text-sm text-gray-500">El rango se aplica en @Currency, @CatalogDisplay.Period(Period).</p>
-                <div class="flex flex-wrap items-center gap-3"><label for="@Id("sort")" class="text-sm text-muted">Ordenar</label><select id="@Id("sort")" name="sort" class="min-h-11 max-w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink"><option value="recommended" selected="@(Sort != "price-asc" && Sort != "price-desc" && Sort != "name")">Destacados</option><option value="price-asc" selected="@(Sort == "price-asc")">Menor precio</option><option value="price-desc" selected="@(Sort == "price-desc")">Mayor precio</option><option value="name" selected="@(Sort == "name")">Nombre</option></select><a href="/vehiculos" class="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">Limpiar</a></div>
-            </div>
-        </form>
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+@implements IAsyncDisposable
+
+<div class="catalog-filter-panel">
+    <div class="catalog-filter-heading">
+        <h2 id="catalog-filters-title">
+            <span class="catalog-filter-desktop-title">@PublicText.Get("Presupuesto")</span>
+            <button type="button" class="catalog-filter-toggle" aria-controls="catalog-filter-fields" aria-expanded="@(FieldsVisible ? "true" : "false")" disabled="@(!_interactive)" @onclick="ToggleFilters">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18M8 3v6m8 0v6M8 15v6"/></svg>
+                @PublicText.Get("Presupuesto")
+                <svg class="catalog-filter-chevron @(FieldsVisible ? "is-expanded" : "")" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+        </h2>
+        <a href="@ClearFiltersUrl" class="catalog-filter-clear">@PublicText.Get("Limpiar")</a>
+    </div>
+    <form id="catalog-filter-form" action="/vehiculos#catalogo" method="get" novalidate data-enhance="false" data-navigation-loader class="catalog-sidebar-filters" aria-busy="@(_submitting ? "true" : null)" @onsubmit="Submit" @onsubmit:preventDefault>
+        <input type="hidden" name="search" value="@Search" />
+        <input type="hidden" name="currency" value="@_currency" />
+        <input type="hidden" name="period" value="@_period" />
+        <input type="hidden" name="category" value="@Category" />
+        <input type="hidden" name="lang" value="@PublicText.Language" />
+        <div id="catalog-filter-fields" class="catalog-filter-fields @(!FieldsVisible ? "is-collapsed" : "")">
+            <fieldset class="catalog-budget-inline" disabled="@_submitting">
+                <legend class="sr-only">@PublicText.Get("Presupuesto")</legend>
+                <p id="catalog-budget-context" class="catalog-budget-context">@PublicText.Get("Tarifas en {0}" ,_currency) · @CatalogDisplay.Period(_period)</p>
+                <p id="price-range-readout" class="catalog-budget-readout" aria-live="polite" aria-atomic="true">@BudgetSummary</p>
+                    <div class="dual-range-wrap" style="@RangeStyle">
+                        <div class="dual-range-track" aria-hidden="true"><div class="dual-range-fill"></div></div>
+                        <input id="range-min" class="dual-range-input range-min" type="range" min="@Number(LowerBound)" max="@Number(UpperBound)" step="0.01" value="@Number(LowerValue)" disabled="@(!_interactive || !CanSlide)" aria-label="@PublicText.Get("Precio mínimo")" aria-valuemax="@Number(UpperValue)" aria-valuetext="@CatalogDisplay.Price(LowerValue,_currency)" aria-describedby="catalog-budget-context price-range-readout range-help" @oninput="MoveMinimum" />
+                        <span class="dual-range-thumb-visual thumb-min" aria-hidden="true"></span>
+                        <input id="range-max" class="dual-range-input range-max" type="range" min="@Number(LowerBound)" max="@Number(UpperBound)" step="0.01" value="@Number(UpperValue)" disabled="@(!_interactive || !CanSlide)" aria-label="@PublicText.Get("Precio máximo")" aria-valuemin="@Number(LowerValue)" aria-valuetext="@CatalogDisplay.Price(UpperValue,_currency)" aria-describedby="catalog-budget-context price-range-readout range-help" @oninput="MoveMaximum" />
+                        <span class="dual-range-thumb-visual thumb-max" aria-hidden="true"></span>
+                    </div>
+                <div class="catalog-budget-exacts">
+                    <div><label for="catalog-min">@PublicText.Get("Mínimo")</label><input id="catalog-min" name="min" type="number" min="0" max="999999999.99" step="0.01" inputmode="decimal" value="@_minimum" @oninput="EditMinimum" placeholder="@PublicText.Get("Sin límite")" class="field" aria-invalid="@(MinimumInvalid ? "true" : null)" aria-describedby="@(_error is not null ? "range-help range-error" : "range-help")" /></div>
+                    <div><label for="catalog-max">@PublicText.Get("Máximo")</label><input id="catalog-max" name="max" type="number" min="0" max="999999999.99" step="0.01" inputmode="decimal" value="@_maximum" @oninput="EditMaximum" placeholder="@PublicText.Get("Sin límite")" class="field" aria-invalid="@(MaximumInvalid ? "true" : null)" aria-describedby="@(_error is not null ? "range-help range-error" : "range-help")" /></div>
+                </div>
+                <p id="range-help" class="catalog-budget-help">@PublicText.Get("Arrastra ambos extremos o escribe un monto exacto.")</p>
+                @if(_interactive)
+                {<button type="button" class="catalog-budget-reset" @onclick="ResetRange">@PublicText.Get("Sin límite")</button>}
+                @if(_error is not null)
+                {<p id="range-error" role="alert" class="catalog-budget-error">@_error</p>}
+            </fieldset>
+            <button type="submit" class="btn-primary catalog-filter-submit" disabled="@_submitting"><LoadingSpinner Visible="_submitting" />@(_submitting ? PublicText.Get("Aplicando…") : PublicText.Get("Aplicar filtros"))</button>
+        </div>
+    </form>
+</div>
 
 @code {
     [Parameter,EditorRequired] public BusinessSettings Settings {get;set;}=default!;
-    [Parameter,EditorRequired] public IReadOnlyList<Category> Categories {get;set;}=[];
-    [Parameter] public string IdPrefix {get;set;}="filters";
+    [Parameter] public IReadOnlyList<CatalogPriceRange> PriceRanges {get;set;}=[];
     [Parameter] public string? Search {get;set;}
     [Parameter] public string? Category {get;set;}
     [Parameter] public string Currency {get;set;}="USD";
@@ -25,5 +58,90 @@
     [Parameter] public string? Minimum {get;set;}
     [Parameter] public string? Maximum {get;set;}
     [Parameter] public string? Sort {get;set;}
-    private string Id(string name)=>$"{IdPrefix}-{name}";
+    [Parameter] public string? Error {get;set;}
+    private string? _minimum, _maximum, _error;
+    private string _currency="USD", _period="day", _sort="recommended";
+    private bool _submitting, _interactive, _expanded, _focusInvalid;
+    private decimal _lowerBound, _upperBound;
+    private IJSObjectReference? _focusModule;
+    private bool FieldsVisible => !_interactive || _expanded;
+    private CatalogPriceRange? Available => PriceRanges.FirstOrDefault(range=>range.Currency==_currency && range.Period==_period);
+    private decimal LowerBound => _lowerBound;
+    private decimal UpperBound => _upperBound;
+    private decimal LowerValue => Math.Clamp(ValidPrice(_minimum) ?? LowerBound,LowerBound,UpperBound);
+    private decimal UpperValue => Math.Clamp(ValidPrice(_maximum) ?? UpperBound,LowerBound,UpperBound);
+    private bool CanSlide => Available is not null && UpperBound>LowerBound;
+    private bool ReversedRange => ValidPrice(_minimum) is {} min && ValidPrice(_maximum) is {} max && min>max;
+    private bool MinimumInvalid => _error is not null && (ReversedRange || !string.IsNullOrWhiteSpace(_minimum) && ValidPrice(_minimum) is null);
+    private bool MaximumInvalid => _error is not null && (ReversedRange || !string.IsNullOrWhiteSpace(_maximum) && ValidPrice(_maximum) is null);
+    private decimal Position(decimal value) => UpperBound>LowerBound ? (value-LowerBound)/(UpperBound-LowerBound)*100 : 0;
+    private string RangeStyle => $"--min-z:{(LowerValue>=UpperValue ? 4 : 3)};--range-min:{Number(Position(LowerValue))}%;--range-max:{Number(Position(UpperValue))}%;--thumb-min:calc({Number(Position(LowerValue))}% + {Number(22-Position(LowerValue)*.44m)}px);--thumb-max:calc({Number(Position(UpperValue))}% + {Number(22-Position(UpperValue)*.44m)}px)";
+    private string BudgetSummary => ValidPrice(_minimum) is {} min && ValidPrice(_maximum) is {} max ? $"{CatalogDisplay.Price(min,_currency)} – {CatalogDisplay.Price(max,_currency)}" :
+        ValidPrice(_minimum) is {} lower ? PublicText.Get("Desde {0}",CatalogDisplay.Price(lower,_currency)) :
+        ValidPrice(_maximum) is {} upper ? PublicText.Get("Hasta {0}",CatalogDisplay.Price(upper,_currency)) : PublicText.Get("Sin límite");
+    private string ClearFiltersUrl => Navigation.GetUriWithQueryParameters(Navigation.BaseUri+"vehiculos",new Dictionary<string,object?>{["lang"]=PublicText.Language,["currency"]=_currency,["period"]=_period,["sort"]=_sort=="recommended" ? null : _sort})+"#catalogo";
+    protected override void OnParametersSet()
+    {
+        _currency=CatalogDisplay.Currency(Settings,Currency);_period=CatalogDisplay.RentalPeriod(Settings,Period);
+        _minimum=Minimum;_maximum=Maximum;_sort=Sort is "price-asc" or "price-desc" or "name" ? Sort : "recommended";
+        _error=Error;_expanded=Error is not null;_focusInvalid=Error is not null;SetBounds();
+    }
+    private static string Number(decimal value)=>value.ToString("0.##",CultureInfo.InvariantCulture);
+    private static decimal? ValidPrice(string? text)=>decimal.TryParse(text,NumberStyles.AllowDecimalPoint,CultureInfo.InvariantCulture,out var value) && value>=0 && value<=999999999.99m && decimal.Round(value,2)==value ? value : null;
+    private static string? ValidatePrices(string? minimum,string? maximum)
+    {
+        var min=ValidPrice(minimum);var max=ValidPrice(maximum);
+        if((!string.IsNullOrWhiteSpace(minimum) && min is null) || (!string.IsNullOrWhiteSpace(maximum) && max is null))
+            return PublicText.Get("Escribe un precio válido, cero o mayor, con un máximo de dos decimales.");
+        return min>max ? PublicText.Get("El precio hasta debe ser igual o mayor que el precio desde.") : null;
+    }
+    private void SetBounds()
+    {
+        _lowerBound=Available?.Minimum ?? 0;_upperBound=Available?.Maximum ?? 0;ExpandBounds();
+    }
+    private void ExpandBounds()
+    {
+        foreach(var text in new[]{_minimum,_maximum})
+            if(ValidPrice(text) is {} value){_lowerBound=Math.Min(_lowerBound,value);_upperBound=Math.Max(_upperBound,value);}
+    }
+    private void ToggleFilters()=>_expanded=!_expanded;
+    private void ResetRange(){_minimum=null;_maximum=null;_error=null;SetBounds();}
+    private void EditMinimum(ChangeEventArgs args){_minimum=args.Value?.ToString();_error=null;ExpandBounds();}
+    private void EditMaximum(ChangeEventArgs args){_maximum=args.Value?.ToString();_error=null;ExpandBounds();}
+    private void MoveMinimum(ChangeEventArgs args)
+    {
+        if(ValidPrice(args.Value?.ToString()) is not {} value)return;
+        _minimum=Number(Math.Min(value,UpperValue));_maximum ??=Number(UpperValue);_error=null;
+    }
+    private void MoveMaximum(ChangeEventArgs args)
+    {
+        if(ValidPrice(args.Value?.ToString()) is not {} value)return;
+        _maximum=Number(Math.Max(value,LowerValue));_minimum ??=Number(LowerValue);_error=null;
+    }
+    private void Submit()
+    {
+        if(_submitting)return;
+        _error=ValidatePrices(_minimum,_maximum);
+        if(_error is not null){_expanded=true;_focusInvalid=true;return;}
+        _submitting=true;
+        var values=new Dictionary<string,object?>{["lang"]=PublicText.Language,["search"]=Search,["category"]=Category,["currency"]=_currency,["period"]=_period,["min"]=ValidPrice(_minimum),["max"]=ValidPrice(_maximum),["sort"]=_sort};
+        Navigation.NavigateTo(Navigation.GetUriWithQueryParameters(Navigation.BaseUri+"vehiculos",values)+"#catalogo",forceLoad:true);
+    }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if(!_interactive){_interactive=true;StateHasChanged();return;}
+        if(!_focusInvalid)return;
+        _focusInvalid=false;
+        try
+        {
+            _focusModule ??=await JS.InvokeAsync<IJSObjectReference>("import","./js/ui-accessibility.js");
+            await _focusModule.InvokeVoidAsync("focusFirstInvalid","catalog-filter-form");
+        }
+        catch(JSDisconnectedException){}
+    }
+    public async ValueTask DisposeAsync()
+    {
+        try{if(_focusModule is not null)await _focusModule.DisposeAsync();}
+        catch(JSDisconnectedException){}
+    }
 }

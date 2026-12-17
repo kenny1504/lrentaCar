@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LRentACar.Core;
 
@@ -48,6 +49,21 @@ public sealed class BusinessSettings : IValidatableObject
     public bool NioEnabled { get; set; } = true;
     public bool DailyRentalEnabled { get; set; } = true;
     public bool HourlyRentalEnabled { get; set; } = true;
+    public bool InsuranceIncluded { get; set; } = true;
+
+    [Range(1, 365, ErrorMessageResourceType = typeof(RentalPolicyText), ErrorMessageResourceName = nameof(RentalPolicyText.MinimumRange))]
+    public int MinimumRentalDays { get; set; } = 2;
+
+    [Range(0, 1000, ErrorMessageResourceType = typeof(RentalPolicyText), ErrorMessageResourceName = nameof(RentalPolicyText.YearsInBusinessRange))]
+    public int YearsInBusiness { get; set; } = 13;
+
+    [Range(1, 9999, ErrorMessageResourceType = typeof(RentalPolicyText), ErrorMessageResourceName = nameof(RentalPolicyText.ReferenceYearRange))]
+    public int YearsInBusinessReferenceYear { get; set; } = BusinessCalendar.CurrentYear;
+
+    [NotMapped]
+    public int CurrentYearsInBusiness => GetYearsInBusiness(BusinessCalendar.CurrentYear);
+
+    public int GetYearsInBusiness(int year) => YearsInBusiness + Math.Max(0, year - YearsInBusinessReferenceYear);
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {

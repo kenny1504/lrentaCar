@@ -1,0 +1,1246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name=" ({0} horas)" xml:space="preserve">
+    <value> ({0} hours)</value>
+  </data>
+  <data name="¿Cotización rápida?" xml:space="preserve">
+    <value>Need a quick quote?</value>
+  </data>
+  <data name="¿Deseas continuar?" xml:space="preserve">
+    <value>Would you like to continue?</value>
+  </data>
+  <data name="{0} día" xml:space="preserve">
+    <value>{0} day</value>
+  </data>
+  <data name="{0} días" xml:space="preserve">
+    <value>{0} days</value>
+  </data>
+  <data name="{0} hora" xml:space="preserve">
+    <value>{0} hour</value>
+  </data>
+  <data name="{0} horas" xml:space="preserve">
+    <value>{0} hours</value>
+  </data>
+  <data name="{0} pasajero" xml:space="preserve">
+    <value>{0} passenger</value>
+  </data>
+  <data name="{0} pasajeros" xml:space="preserve">
+    <value>{0} passengers</value>
+  </data>
+  <data name="{0} pieza de equipaje" xml:space="preserve">
+    <value>{0} bag</value>
+  </data>
+  <data name="{0} piezas" xml:space="preserve">
+    <value>{0} pieces</value>
+  </data>
+  <data name="{0} piezas de equipaje" xml:space="preserve">
+    <value>{0} bags</value>
+  </data>
+  <data name="{0} vehículo" xml:space="preserve">
+    <value>{0} vehicle</value>
+  </data>
+  <data name="{0} vehículos" xml:space="preserve">
+    <value>{0} vehicles</value>
+  </data>
+  <data name="{0}, inicio" xml:space="preserve">
+    <value>{0}, home</value>
+  </data>
+  <data name="Abrimos WhatsApp Web con el resumen preparado. Envía el mensaje para coordinar con la rentadora." xml:space="preserve">
+    <value>We opened WhatsApp Web with your summary ready. Send the message to coordinate with the rental company.</value>
+  </data>
+  <data name="Abrir WhatsApp Web" xml:space="preserve">
+    <value>Open WhatsApp Web</value>
+  </data>
+  <data name="Administración" xml:space="preserve">
+    <value>Administration</value>
+  </data>
+  <data name="Al guardar, registraremos la reserva y tus datos de contacto. Después se abrirá WhatsApp Web con el número y el resumen de tu reserva para que envíes el mensaje." xml:space="preserve">
+    <value>When you save, we will record your booking and contact details. WhatsApp Web will then open with your booking number and summary so you can send the message.</value>
+  </data>
+  <data name="Alquiler de vehículos en Nicaragua" xml:space="preserve">
+    <value>Vehicle rentals in Nicaragua</value>
+  </data>
+  <data name="Amplía con dos dedos o con +. Arrastra para ver los detalles." xml:space="preserve">
+    <value>Pinch or use + to zoom in. Drag to see details.</value>
+  </data>
+  <data name="Ampliar" xml:space="preserve">
+    <value>Enlarge</value>
+  </data>
+  <data name="Ampliar fotografía de {0}" xml:space="preserve">
+    <value>Enlarge photo of {0}</value>
+  </data>
+  <data name="Año" xml:space="preserve">
+    <value>Year</value>
+  </data>
+  <data name="Apellidos" xml:space="preserve">
+    <value>Last name</value>
+  </data>
+  <data name="Aplicando…" xml:space="preserve">
+    <value>Applying…</value>
+  </data>
+  <data name="Aplicar filtros" xml:space="preserve">
+    <value>Apply filters</value>
+  </data>
+  <data name="Arrastra ambos extremos o escribe un monto exacto." xml:space="preserve">
+    <value>Drag both ends or enter an exact amount.</value>
+  </data>
+  <data name="Aumentar zoom" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="Automática" xml:space="preserve">
+    <value>Automatic</value>
+  </data>
+  <data name="Buscando…" xml:space="preserve">
+    <value>Searching…</value>
+  </data>
+  <data name="Buscar" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="Cada unidad muestra su mínimo, cuando aplica." xml:space="preserve">
+    <value>Each vehicle shows its minimum rental period, when applicable.</value>
+  </data>
+  <data name="Calculando…" xml:space="preserve">
+    <value>Calculating…</value>
+  </data>
+  <data name="Cambiar moneda o tarifa" xml:space="preserve">
+    <value>Change currency or rate</value>
+  </data>
+  <data name="Cancelar" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Cargando catálogo…" xml:space="preserve">
+    <value>Loading catalogue…</value>
+  </data>
+  <data name="Cargando contacto y ubicaciones…" xml:space="preserve">
+    <value>Loading contact details and locations…</value>
+  </data>
+  <data name="Cargando fotografía…" xml:space="preserve">
+    <value>Loading photo…</value>
+  </data>
+  <data name="Cargando información del vehículo…" xml:space="preserve">
+    <value>Loading vehicle information…</value>
+  </data>
+  <data name="Cargando página…" xml:space="preserve">
+    <value>Loading page…</value>
+  </data>
+  <data name="Cargando…" xml:space="preserve">
+    <value>Loading…</value>
+  </data>
+  <data name="Catálogo" xml:space="preserve">
+    <value>Catalogue</value>
+  </data>
+  <data name="Catálogo de vehículos" xml:space="preserve">
+    <value>Vehicle catalogue</value>
+  </data>
+  <data name="Categoría" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Categoría no disponible" xml:space="preserve">
+    <value>Category unavailable</value>
+  </data>
+  <data name="Cerrar galería" xml:space="preserve">
+    <value>Close gallery</value>
+  </data>
+  <data name="Ciudad" xml:space="preserve">
+    <value>City</value>
+  </data>
+  <data name="Combustible" xml:space="preserve">
+    <value>Fuel</value>
+  </data>
+  <data name="Compacto" xml:space="preserve">
+    <value>Compact</value>
+  </data>
+  <data name="Completa tus datos" xml:space="preserve">
+    <value>Enter your details</value>
+  </data>
+  <data name="Confirmar" xml:space="preserve">
+    <value>Confirm</value>
+  </data>
+  <data name="Confirmar reserva" xml:space="preserve">
+    <value>Confirm booking</value>
+  </data>
+  <data name="Conoce {0}" xml:space="preserve">
+    <value>About {0}</value>
+  </data>
+  <data name="Consulta con nosotros para encontrar el vehículo que necesitas." xml:space="preserve">
+    <value>Contact us to find the vehicle you need.</value>
+  </data>
+  <data name="Consulta los importes de cada vehículo." xml:space="preserve">
+    <value>Check the rates for each vehicle.</value>
+  </data>
+  <data name="Consulta nuestra flota, las tarifas y las condiciones de renta." xml:space="preserve">
+    <value>Explore our fleet, rates and rental terms.</value>
+  </data>
+  <data name="Consulta por el vehículo que necesitas, las tarifas y las condiciones de renta." xml:space="preserve">
+    <value>Ask about the vehicle you need, rates and rental terms.</value>
+  </data>
+  <data name="Escríbenos por WhatsApp" xml:space="preserve">
+    <value>Message us on WhatsApp</value>
+  </data>
+  <data name="Consultar por WhatsApp" xml:space="preserve">
+    <value>Contact us on WhatsApp</value>
+  </data>
+  <data name="Consultar tarifa" xml:space="preserve">
+    <value>Enquire about rates</value>
+  </data>
+  <data name="Consultar vehículos" xml:space="preserve">
+    <value>Ask about vehicles</value>
+  </data>
+  <data name="Contactar" xml:space="preserve">
+    <value>Contact us</value>
+  </data>
+  <data name="Contacto" xml:space="preserve">
+    <value>Contact</value>
+  </data>
+  <data name="Contacto y ubicaciones" xml:space="preserve">
+    <value>Contact and locations</value>
+  </data>
+  <data name="Conversemos sobre el vehículo que necesitas." xml:space="preserve">
+    <value>Let’s talk about the vehicle you need.</value>
+  </data>
+  <data name="Conversemos sobre tu próximo viaje." xml:space="preserve">
+    <value>Let’s talk about your next trip.</value>
+  </data>
+  <data name="Correo electrónico" xml:space="preserve">
+    <value>Email address</value>
+  </data>
+  <data name="Datos del cliente" xml:space="preserve">
+    <value>Customer details</value>
+  </data>
+  <data name="Datos del viaje" xml:space="preserve">
+    <value>Trip details</value>
+  </data>
+  <data name="Datos personales" xml:space="preserve">
+    <value>Personal details</value>
+  </data>
+  <data name="Descripción" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Desde {0}" xml:space="preserve">
+    <value>From {0}</value>
+  </data>
+  <data name="Desliza para cambiar de foto. " xml:space="preserve">
+    <value>Swipe to change photos. </value>
+  </data>
+  <data name="Destacados" xml:space="preserve">
+    <value>Featured</value>
+  </data>
+  <data name="Devolución" xml:space="preserve">
+    <value>Return</value>
+  </data>
+  <data name="Días de renta" xml:space="preserve">
+    <value>Rental days</value>
+  </data>
+  <data name="Diésel" xml:space="preserve">
+    <value>Diesel</value>
+  </data>
+  <data name="Dirección de residencia" xml:space="preserve">
+    <value>Home address</value>
+  </data>
+  <data name="Duración" xml:space="preserve">
+    <value>Duration</value>
+  </data>
+  <data name="Editar viaje" xml:space="preserve">
+    <value>Edit trip</value>
+  </data>
+  <data name="Ej. Corolla, Hilux…" xml:space="preserve">
+    <value>E.g. Corolla, Hilux…</value>
+  </data>
+  <data name="El correo admite hasta 254 caracteres." xml:space="preserve">
+    <value>Email address must be 254 characters or fewer.</value>
+  </data>
+  <data name="El negocio debe configurar su WhatsApp de contacto antes de recibir reservas." xml:space="preserve">
+    <value>The rental company needs to configure its WhatsApp contact number before accepting bookings.</value>
+  </data>
+  <data name="El nombre admite hasta 100 caracteres." xml:space="preserve">
+    <value>First name must be 100 characters or fewer.</value>
+  </data>
+  <data name="El período seleccionado supera el importe que puede registrarse. Reduce el período de renta." xml:space="preserve">
+    <value>The selected period exceeds the amount that can be recorded. Shorten the rental period.</value>
+  </data>
+  <data name="El precio hasta debe ser igual o mayor que el precio desde." xml:space="preserve">
+    <value>The maximum price must be equal to or greater than the minimum price.</value>
+  </data>
+  <data name="El teléfono admite hasta 40 caracteres." xml:space="preserve">
+    <value>Phone number must be 40 characters or fewer.</value>
+  </data>
+  <data name="El total utiliza la tarifa registrada del vehículo. La rentadora coordinará contigo la disponibilidad y las condiciones." xml:space="preserve">
+    <value>The total uses the vehicle’s listed rate. The rental company will coordinate availability and terms with you.</value>
+  </data>
+  <data name="El vehículo no tiene una tarifa disponible en esta moneda y modalidad." xml:space="preserve">
+    <value>This vehicle has no available rate for this currency and rental period.</value>
+  </data>
+  <data name="Elige la modalidad de renta que necesitas." xml:space="preserve">
+    <value>Choose the rental period you need.</value>
+  </data>
+  <data name="Elige las fechas y los lugares de retiro y devolución para registrar tu reserva." xml:space="preserve">
+    <value>Choose dates and pickup and return locations to register your reservation.</value>
+  </data>
+  <data name="Elige tu categoría y presupuesto." xml:space="preserve">
+    <value>Choose your category and budget.</value>
+  </data>
+  <data name="empieza aquí." xml:space="preserve">
+    <value>starts here.</value>
+  </data>
+  <data name="Empresa" xml:space="preserve">
+    <value>Company</value>
+  </data>
+  <data name="Encuentra el vehículo que va contigo. Explora nuestra flota y consulta tu tarifa." xml:space="preserve">
+    <value>Find the vehicle that suits you. Explore our fleet and check your rate.</value>
+  </data>
+  <data name="Encuentra tu vehículo." xml:space="preserve">
+    <value>Find your vehicle.</value>
+  </data>
+  <data name="Entrar" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
+  <data name="Equipaje" xml:space="preserve">
+    <value>Luggage</value>
+  </data>
+  <data name="Error 404" xml:space="preserve">
+    <value>Error 404</value>
+  </data>
+  <data name="Escribe tu ciudad de residencia." xml:space="preserve">
+    <value>Enter your home city.</value>
+  </data>
+  <data name="Escribe tu correo electrónico." xml:space="preserve">
+    <value>Enter your email address.</value>
+  </data>
+  <data name="Escribe tu dirección de residencia." xml:space="preserve">
+    <value>Enter your home address.</value>
+  </data>
+  <data name="Escribe tu nombre." xml:space="preserve">
+    <value>Enter your first name.</value>
+  </data>
+  <data name="Escribe tu teléfono móvil." xml:space="preserve">
+    <value>Enter your mobile phone number.</value>
+  </data>
+  <data name="Escribe tus apellidos." xml:space="preserve">
+    <value>Enter your last name.</value>
+  </data>
+  <data name="Escribe un correo electrónico válido." xml:space="preserve">
+    <value>Enter a valid email address.</value>
+  </data>
+  <data name="Escribe un precio válido, cero o mayor, con un máximo de dos decimales." xml:space="preserve">
+    <value>Enter a valid price of zero or more, with no more than two decimal places.</value>
+  </data>
+  <data name="Escribe un teléfono móvil válido, con entre 8 y 15 dígitos." xml:space="preserve">
+    <value>Enter a valid mobile phone number with 8 to 15 digits.</value>
+  </data>
+  <data name="Esta solicitud ya fue registrada con otros datos. Inicia una nueva reserva desde el catálogo." xml:space="preserve">
+    <value>This request has already been saved with different details. Start a new booking from the catalogue.</value>
+  </data>
+  <data name="Estamos actualizando nuestras ubicaciones." xml:space="preserve">
+    <value>We are updating our locations.</value>
+  </data>
+  <data name="Estamos preparando nuestra flota" xml:space="preserve">
+    <value>We are preparing our fleet</value>
+  </data>
+  <data name="Este camino no lleva a ningún vehículo." xml:space="preserve">
+    <value>This road does not lead to a vehicle.</value>
+  </data>
+  <data name="Este vehículo requiere un mínimo de {0} día completo ({1} horas)." xml:space="preserve">
+    <value>This vehicle requires a minimum of {0} full day ({1} hours).</value>
+  </data>
+  <data name="Este vehículo requiere un mínimo de {0} días completos ({1} horas)." xml:space="preserve">
+    <value>This vehicle requires a minimum of {0} full days ({1} hours).</value>
+  </data>
+  <data name="Este vehículo ya no está publicado. Selecciona otro del catálogo." xml:space="preserve">
+    <value>This vehicle is no longer listed. Select another vehicle from the catalogue.</value>
+  </data>
+  <data name="Explora el catálogo de L Rent A Car. Consulta vehículos y tarifas por categoría, moneda y modalidad de renta." xml:space="preserve">
+    <value>Explore the L Rent A Car catalogue. Browse vehicles and rates by category, currency and rental period.</value>
+  </data>
+  <data name="Explorar categorías de vehículos" xml:space="preserve">
+    <value>Browse vehicle categories</value>
+  </data>
+  <data name="Explorar el catálogo" xml:space="preserve">
+    <value>Explore the catalogue</value>
+  </data>
+  <data name="Fecha de devolución" xml:space="preserve">
+    <value>Return date</value>
+  </data>
+  <data name="Fecha de retiro" xml:space="preserve">
+    <value>Pickup date</value>
+  </data>
+  <data name="Filtrar flota por categoría" xml:space="preserve">
+    <value>Filter fleet by category</value>
+  </data>
+  <data name="Filtros" xml:space="preserve">
+    <value>Filters</value>
+  </data>
+  <data name="Filtros de flota" xml:space="preserve">
+    <value>Fleet filters</value>
+  </data>
+  <data name="Fotografía {0} de {1}" xml:space="preserve">
+    <value>Photo {0} of {1}</value>
+  </data>
+  <data name="Fotografía ampliada. Usa las flechas para cambiar de foto o desplazarla al ampliar." xml:space="preserve">
+    <value>Enlarged photo. Use the arrow keys to change photos or pan while zoomed in.</value>
+  </data>
+  <data name="Fotografía anterior" xml:space="preserve">
+    <value>Previous photo</value>
+  </data>
+  <data name="Fotografía de {0}" xml:space="preserve">
+    <value>Photo of {0}</value>
+  </data>
+  <data name="Fotografía por agregar" xml:space="preserve">
+    <value>Photo coming soon</value>
+  </data>
+  <data name="Fotografía siguiente" xml:space="preserve">
+    <value>Next photo</value>
+  </data>
+  <data name="Fotografías del vehículo" xml:space="preserve">
+    <value>Vehicle photos</value>
+  </data>
+  <data name="Fotografías pendientes" xml:space="preserve">
+    <value>Photos coming soon</value>
+  </data>
+  <data name="Gasolina" xml:space="preserve">
+    <value>Petrol</value>
+  </data>
+  <data name="Guardando…" xml:space="preserve">
+    <value>Saving…</value>
+  </data>
+  <data name="Guardar reserva" xml:space="preserve">
+    <value>Save booking</value>
+  </data>
+  <data name="Hasta {0}" xml:space="preserve">
+    <value>Up to {0}</value>
+  </data>
+  <data name="Hola, quisiera información sobre sus vehículos en renta." xml:space="preserve">
+    <value>Hello, I would like information about your rental vehicles.</value>
+  </data>
+  <data name="Hora de devolución" xml:space="preserve">
+    <value>Return time</value>
+  </data>
+  <data name="Hora de retiro" xml:space="preserve">
+    <value>Pickup time</value>
+  </data>
+  <data name="Horario de atención" xml:space="preserve">
+    <value>Opening hours</value>
+  </data>
+  <data name="Horarios de Nicaragua." xml:space="preserve">
+    <value>Nicaragua local time.</value>
+  </data>
+  <data name="Horas de renta" xml:space="preserve">
+    <value>Rental hours</value>
+  </data>
+  <data name="Idioma de la página: {0}" xml:space="preserve">
+    <value>Page language: {0}</value>
+  </data>
+  <data name="Información de tarifas" xml:space="preserve">
+    <value>Rate information</value>
+  </data>
+  <data name="Información de vuelo o solicitudes para tu viaje…" xml:space="preserve">
+    <value>Flight information or requests for your trip…</value>
+  </data>
+  <data name="Información del vehículo" xml:space="preserve">
+    <value>Vehicle information</value>
+  </data>
+  <data name="Inicia sesión para administrar el catálogo." xml:space="preserve">
+    <value>Sign in to manage the catalogue.</value>
+  </data>
+  <data name="Inicio" xml:space="preserve">
+    <value>Home</value>
+  </data>
+  <data name="Intenta de nuevo en un momento o comunícate con nosotros." xml:space="preserve">
+    <value>Try again in a moment or contact us.</value>
+  </data>
+  <data name="Kilometraje" xml:space="preserve">
+    <value>Mileage</value>
+  </data>
+  <data name="La ciudad admite hasta 120 caracteres." xml:space="preserve">
+    <value>City must be 120 characters or fewer.</value>
+  </data>
+  <data name="La devolución debe ser posterior al retiro." xml:space="preserve">
+    <value>Return must be after pickup.</value>
+  </data>
+  <data name="La dirección admite hasta 500 caracteres." xml:space="preserve">
+    <value>Address must be 500 characters or fewer.</value>
+  </data>
+  <data name="La disponibilidad y las condiciones se coordinan con la rentadora." xml:space="preserve">
+    <value>Availability and terms are arranged with the rental company.</value>
+  </data>
+  <data name="La fecha y hora de retiro deben ser futuras, según la hora de Nicaragua." xml:space="preserve">
+    <value>The pickup date and time must be in the future, using Nicaragua local time.</value>
+  </data>
+  <data name="La página no existe o el vehículo ya no está publicado." xml:space="preserve">
+    <value>The page does not exist or the vehicle is no longer listed.</value>
+  </data>
+  <data name="La rentadora debe configurar los lugares de retiro y devolución y su número de WhatsApp." xml:space="preserve">
+    <value>The rental company needs to configure its pickup and return locations and WhatsApp number.</value>
+  </data>
+  <data name="La rentadora debe configurar los lugares de retiro y devolución." xml:space="preserve">
+    <value>The rental company needs to configure its pickup and return locations.</value>
+  </data>
+  <data name="La rentadora debe configurar su número de WhatsApp." xml:space="preserve">
+    <value>The rental company needs to configure its WhatsApp number.</value>
+  </data>
+  <data name="La tarifa cambió. Vuelve al resumen para revisar el importe actualizado antes de confirmar." xml:space="preserve">
+    <value>The rate has changed. Return to the summary to review the updated amount before confirming.</value>
+  </data>
+  <data name="Las notas admiten hasta 2000 caracteres." xml:space="preserve">
+    <value>Notes must be 2000 characters or fewer.</value>
+  </data>
+  <data name="Las reservas en línea aún no están disponibles." xml:space="preserve">
+    <value>Online bookings are not available yet.</value>
+  </data>
+  <data name="Limpiar" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Los apellidos admiten hasta 100 caracteres." xml:space="preserve">
+    <value>Last name must be 100 characters or fewer.</value>
+  </data>
+  <data name="Los detalles de tu viaje" xml:space="preserve">
+    <value>Your trip details</value>
+  </data>
+  <data name="Lugar de devolución" xml:space="preserve">
+    <value>Return location</value>
+  </data>
+  <data name="Lugar de retiro" xml:space="preserve">
+    <value>Pickup location</value>
+  </data>
+  <data name="Manual" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="Marca" xml:space="preserve">
+    <value>Make</value>
+  </data>
+  <data name="Marca o modelo" xml:space="preserve">
+    <value>Make or model</value>
+  </data>
+  <data name="Máximo" xml:space="preserve">
+    <value>Maximum</value>
+  </data>
+  <data name="Mayor precio" xml:space="preserve">
+    <value>Highest price</value>
+  </data>
+  <data name="Mecánica" xml:space="preserve">
+    <value>Manual</value>
+  </data>
+  <data name="Menor precio" xml:space="preserve">
+    <value>Lowest price</value>
+  </data>
+  <data name="Menú" xml:space="preserve">
+    <value>Menu</value>
+  </data>
+  <data name="Microbús" xml:space="preserve">
+    <value>Minibus</value>
+  </data>
+  <data name="Mín. {0} día" xml:space="preserve">
+    <value>Min. {0} day</value>
+  </data>
+  <data name="Mín. {0} días" xml:space="preserve">
+    <value>Min. {0} days</value>
+  </data>
+  <data name="Mínimo" xml:space="preserve">
+    <value>Minimum</value>
+  </data>
+  <data name="Mínimo {0} día" xml:space="preserve">
+    <value>Minimum {0} day</value>
+  </data>
+  <data name="Mínimo {0} días" xml:space="preserve">
+    <value>Minimum {0} days</value>
+  </data>
+  <data name="Mínimo {0} horas" xml:space="preserve">
+    <value>Minimum {0} hours</value>
+  </data>
+  <data name="Mínimo de renta" xml:space="preserve">
+    <value>Minimum rental</value>
+  </data>
+  <data name="Mínimo de renta: {0} día." xml:space="preserve">
+    <value>Minimum rental: {0} day.</value>
+  </data>
+  <data name="Mínimo de renta: {0} días." xml:space="preserve">
+    <value>Minimum rental: {0} days.</value>
+  </data>
+  <data name="Mínimo por vehículo" xml:space="preserve">
+    <value>Minimum per vehicle</value>
+  </data>
+  <data name="Modalidad" xml:space="preserve">
+    <value>Rental period</value>
+  </data>
+  <data name="Modelo" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Moneda" xml:space="preserve">
+    <value>Currency</value>
+  </data>
+  <data name="Navegación móvil" xml:space="preserve">
+    <value>Mobile navigation</value>
+  </data>
+  <data name="Navegación principal" xml:space="preserve">
+    <value>Main navigation</value>
+  </data>
+  <data name="Nicaragua, a tu ritmo." xml:space="preserve">
+    <value>Nicaragua, at your own pace.</value>
+  </data>
+  <data name="NIO · Córdobas" xml:space="preserve">
+    <value>NIO · Nicaraguan córdobas</value>
+  </data>
+  <data name="No encontramos vehículos con estos filtros" xml:space="preserve">
+    <value>No vehicles match these filters</value>
+  </data>
+  <data name="No hay fotografías publicadas de {0}." xml:space="preserve">
+    <value>No photos have been published for {0}.</value>
+  </data>
+  <data name="No hay una tarifa disponible para esta moneda y modalidad. Selecciona otra opción o contacta a la rentadora." xml:space="preserve">
+    <value>No rate is available for this currency and rental period. Choose another option or contact the rental company.</value>
+  </data>
+  <data name="No pudimos calcular la reserva. Tus datos se conservan; intenta de nuevo." xml:space="preserve">
+    <value>We couldn’t calculate the booking. Your details have been kept; please try again.</value>
+  </data>
+  <data name="No pudimos cargar la página" xml:space="preserve">
+    <value>We could not load the page</value>
+  </data>
+  <data name="No pudimos cargar la reserva. Recarga la página para intentarlo de nuevo." xml:space="preserve">
+    <value>We couldn’t load the booking. Reload the page to try again.</value>
+  </data>
+  <data name="No pudimos completar la operación." xml:space="preserve">
+    <value>We couldn't complete the operation.</value>
+  </data>
+  <data name="No pudimos confirmar el guardado. Intenta de nuevo desde esta pantalla; no se duplicará tu solicitud." xml:space="preserve">
+    <value>We couldn’t confirm that your booking was saved. Try again from this screen; your request will not be duplicated.</value>
+  </data>
+  <data name="No se pudo cargar la fotografía. Intenta de nuevo." xml:space="preserve">
+    <value>The photo could not be loaded. Try again.</value>
+  </data>
+  <data name="Nombre" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Notas adicionales (opcional)" xml:space="preserve">
+    <value>Additional notes (optional)</value>
+  </data>
+  <data name="Nuestra flota" xml:space="preserve">
+    <value>Our fleet</value>
+  </data>
+  <data name="Nuestras ubicaciones" xml:space="preserve">
+    <value>Our locations</value>
+  </data>
+  <data name="Ordenar" xml:space="preserve">
+    <value>Sort by</value>
+  </data>
+  <data name="Página no encontrada" xml:space="preserve">
+    <value>Page not found</value>
+  </data>
+  <data name="Pasajeros" xml:space="preserve">
+    <value>Passengers</value>
+  </data>
+  <data name="Pickup" xml:space="preserve">
+    <value>Pickup</value>
+  </data>
+  <data name="Pie de página" xml:space="preserve">
+    <value>Footer</value>
+  </data>
+  <data name="RentalPeriodPerDay" xml:space="preserve">
+    <value>per day</value>
+  </data>
+  <data name="Por día" xml:space="preserve">
+    <value>Per day</value>
+  </data>
+  <data name="RentalPeriodPerHour" xml:space="preserve">
+    <value>per hour</value>
+  </data>
+  <data name="Por hora" xml:space="preserve">
+    <value>Per hour</value>
+  </data>
+  <data name="Precio desde" xml:space="preserve">
+    <value>Price from</value>
+  </data>
+  <data name="Precio hasta" xml:space="preserve">
+    <value>Price to</value>
+  </data>
+  <data name="Precio máximo" xml:space="preserve">
+    <value>Maximum price</value>
+  </data>
+  <data name="Precio mínimo" xml:space="preserve">
+    <value>Minimum price</value>
+  </data>
+  <data name="Presupuesto" xml:space="preserve">
+    <value>Budget</value>
+  </data>
+  <data name="Presupuesto: {0} – {1} {2} {3}" xml:space="preserve">
+    <value>Budget: {0} – {1} {2} {3}</value>
+  </data>
+  <data name="Procesando la acción. Espera un momento." xml:space="preserve">
+    <value>Processing your request. Please wait.</value>
+  </data>
+  <data name="Procesando tu reserva. Espera un momento." xml:space="preserve">
+    <value>Processing your booking. Please wait.</value>
+  </data>
+  <data name="Procesando…" xml:space="preserve">
+    <value>Processing…</value>
+  </data>
+  <data name="Progreso de reserva" xml:space="preserve">
+    <value>Booking progress</value>
+  </data>
+  <data name="Pronto compartiremos nuestros canales de atención." xml:space="preserve">
+    <value>We will share our contact details soon.</value>
+  </data>
+  <data name="Prueba otra categoría o amplía el rango de precio." xml:space="preserve">
+    <value>Try another category or a wider price range.</value>
+  </data>
+  <data name="Pulsa Buscar vehículos para aplicar la moneda o la tarifa. El presupuesto se reinicia al cambiarlas." xml:space="preserve">
+    <value>Select Search to apply the currency or rate. Changing either resets your budget.</value>
+  </data>
+  <data name="Recarga la página para iniciar una reserva válida." xml:space="preserve">
+    <value>Reload the page to start a valid booking.</value>
+  </data>
+  <data name="Recargar página" xml:space="preserve">
+    <value>Reload page</value>
+  </data>
+  <data name="Redes sociales" xml:space="preserve">
+    <value>Social media</value>
+  </data>
+  <data name="Reducir zoom" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+  <data name="Reintentar" xml:space="preserve">
+    <value>Retry</value>
+  </data>
+  <data name="Reserva registrada" xml:space="preserve">
+    <value>Booking saved</value>
+  </data>
+  <data name="Reserva tu vehículo" xml:space="preserve">
+    <value>Book your vehicle</value>
+  </data>
+  <data name="Reservar" xml:space="preserve">
+    <value>Reserve</value>
+  </data>
+  <data name="Reservar {0}" xml:space="preserve">
+    <value>Book {0}</value>
+  </data>
+  <data name="Restablecer zoom al 100 %" xml:space="preserve">
+    <value>Reset zoom to 100%</value>
+  </data>
+  <data name="Resumen" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="Resumen de reserva" xml:space="preserve">
+    <value>Booking summary</value>
+  </data>
+  <data name="Retiro" xml:space="preserve">
+    <value>Pickup</value>
+  </data>
+  <data name="Retiro y devolución" xml:space="preserve">
+    <value>Pickup and return</value>
+  </data>
+  <data name="Revisa los datos del cliente y retira los caracteres de control." xml:space="preserve">
+    <value>Review the customer details and remove control characters.</value>
+  </data>
+  <data name="Revisa tu reserva" xml:space="preserve">
+    <value>Review your booking</value>
+  </data>
+  <data name="Revisar presupuesto" xml:space="preserve">
+    <value>Review budget</value>
+  </data>
+  <data name="Saltar al contenido" xml:space="preserve">
+    <value>Skip to content</value>
+  </data>
+  <data name="Sedán" xml:space="preserve">
+    <value>Sedan</value>
+  </data>
+  <data name="Selecciona días completos de 24 horas, con la misma hora de retiro y devolución." xml:space="preserve">
+    <value>Select full 24-hour days, with the same pickup and return time.</value>
+  </data>
+  <data name="Selecciona días completos de renta, con la misma hora de retiro y devolución." xml:space="preserve">
+    <value>Select whole rental days, with the same pickup and return time.</value>
+  </data>
+  <data name="Selecciona horas completas de renta, con los mismos minutos de retiro y devolución." xml:space="preserve">
+    <value>Select whole rental hours, with the same pickup and return minutes.</value>
+  </data>
+  <data name="Selecciona horas completas para calcular la tarifa." xml:space="preserve">
+    <value>Select whole hours to calculate the rate.</value>
+  </data>
+  <data name="Selecciona un lugar de devolución configurado en el negocio." xml:space="preserve">
+    <value>Select one of the rental company’s return locations.</value>
+  </data>
+  <data name="Selecciona un lugar de retiro configurado en el negocio." xml:space="preserve">
+    <value>Select one of the rental company’s pickup locations.</value>
+  </data>
+  <data name="Selecciona una modalidad de renta habilitada." xml:space="preserve">
+    <value>Select an enabled rental period.</value>
+  </data>
+  <data name="Selecciona una moneda habilitada para la renta." xml:space="preserve">
+    <value>Select an enabled rental currency.</value>
+  </data>
+  <data name="Seleccionar idioma" xml:space="preserve">
+    <value>Select language</value>
+  </data>
+  <data name="Seleccionar ubicación" xml:space="preserve">
+    <value>Select a location</value>
+  </data>
+  <data name="Síguenos" xml:space="preserve">
+    <value>Follow us</value>
+  </data>
+  <data name="Sin especificar" xml:space="preserve">
+    <value>Not specified</value>
+  </data>
+  <data name="Sin límite" xml:space="preserve">
+    <value>No limit</value>
+  </data>
+  <data name="BudgetWithoutMaximum" xml:space="preserve">
+    <value>no maximum</value>
+  </data>
+  <data name="Sin máximo" xml:space="preserve">
+    <value>No maximum</value>
+  </data>
+  <data name="BudgetWithoutMinimum" xml:space="preserve">
+    <value>no minimum</value>
+  </data>
+  <data name="Sin mínimo" xml:space="preserve">
+    <value>No minimum</value>
+  </data>
+  <data name="Tarifa" xml:space="preserve">
+    <value>Rate</value>
+  </data>
+  <data name="Tarifas de renta" xml:space="preserve">
+    <value>Rental rates</value>
+  </data>
+  <data name="Tarifas en {0}" xml:space="preserve">
+    <value>Rates in {0}</value>
+  </data>
+  <data name="Tarifas en NIO" xml:space="preserve">
+    <value>Rates in NIO</value>
+  </data>
+  <data name="Tarifas en USD" xml:space="preserve">
+    <value>Rates in USD</value>
+  </data>
+  <data name="Tarifas por día" xml:space="preserve">
+    <value>Daily rates</value>
+  </data>
+  <data name="Tarifas por día y hora" xml:space="preserve">
+    <value>Daily and hourly rates</value>
+  </data>
+  <data name="Tarifas por hora" xml:space="preserve">
+    <value>Hourly rates</value>
+  </data>
+  <data name="Teléfono" xml:space="preserve">
+    <value>Phone</value>
+  </data>
+  <data name="Teléfono móvil" xml:space="preserve">
+    <value>Mobile phone</value>
+  </data>
+  <data name="Tipo de vehículo" xml:space="preserve">
+    <value>Vehicle type</value>
+  </data>
+  <data name="Todas las categorías" xml:space="preserve">
+    <value>All categories</value>
+  </data>
+  <data name="Todos" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Todos los campos son obligatorios, excepto las notas." xml:space="preserve">
+    <value>All fields are required except notes.</value>
+  </data>
+  <data name="Todos los modelos" xml:space="preserve">
+    <value>All models</value>
+  </data>
+  <data name="Total de renta" xml:space="preserve">
+    <value>Rental total</value>
+  </data>
+  <data name="Total mínimo" xml:space="preserve">
+    <value>Minimum total</value>
+  </data>
+  <data name="Total mínimo: {0}" xml:space="preserve">
+    <value>Minimum total: {0}</value>
+  </data>
+  <data name="Tracción" xml:space="preserve">
+    <value>Drivetrain</value>
+  </data>
+  <data name="Transmisión" xml:space="preserve">
+    <value>Transmission</value>
+  </data>
+  <data name="Tu próximo viaje" xml:space="preserve">
+    <value>Your next trip</value>
+  </data>
+  <data name="Tu reserva se guardó correctamente." xml:space="preserve">
+    <value>Your booking was saved successfully.</value>
+  </data>
+  <data name="Tu viaje" xml:space="preserve">
+    <value>Your trip</value>
+  </data>
+  <data name="Tus datos" xml:space="preserve">
+    <value>Your details</value>
+  </data>
+  <data name="Ubicaciones" xml:space="preserve">
+    <value>Locations</value>
+  </data>
+  <data name="Un vehículo para cada plan." xml:space="preserve">
+    <value>A vehicle for every plan.</value>
+  </data>
+  <data name="USD · Dólares" xml:space="preserve">
+    <value>USD · US dollars</value>
+  </data>
+  <data name="USD y NIO" xml:space="preserve">
+    <value>USD and NIO</value>
+  </data>
+  <data name="VehicleLowercase" xml:space="preserve">
+    <value>vehicle</value>
+  </data>
+  <data name="Vehículo" xml:space="preserve">
+    <value>Vehicle</value>
+  </data>
+  <data name="Vehículo de L Rent A Car" xml:space="preserve">
+    <value>L Rent A Car vehicle</value>
+  </data>
+  <data name="vehículos" xml:space="preserve">
+    <value>vehicles</value>
+  </data>
+  <data name="Vehículos en renta en Nicaragua. Explora la flota y consulta sus tarifas." xml:space="preserve">
+    <value>Car rentals in Nicaragua. Explore our fleet and check our rates.</value>
+  </data>
+  <data name="Ver catálogo" xml:space="preserve">
+    <value>View catalogue</value>
+  </data>
+  <data name="Ver contacto" xml:space="preserve">
+    <value>View contact details</value>
+  </data>
+  <data name="Ver en el mapa" xml:space="preserve">
+    <value>View on map</value>
+  </data>
+  <data name="Ver fotografía {0} de {1}" xml:space="preserve">
+    <value>View photo {0} of {1}</value>
+  </data>
+  <data name="Ver información de contacto" xml:space="preserve">
+    <value>View contact details</value>
+  </data>
+  <data name="Ver resumen" xml:space="preserve">
+    <value>View summary</value>
+  </data>
+  <data name="Ver toda la flota" xml:space="preserve">
+    <value>View the full fleet</value>
+  </data>
+  <data name="Ver todo el catálogo" xml:space="preserve">
+    <value>View the full catalogue</value>
+  </data>
+  <data name="Ver ubicaciones" xml:space="preserve">
+    <value>View locations</value>
+  </data>
+  <data name="Ver vehículo" xml:space="preserve">
+    <value>View vehicle</value>
+  </data>
+  <data name="Volver al catálogo" xml:space="preserve">
+    <value>Back to catalogue</value>
+  </data>
+  <data name="Volver al inicio" xml:space="preserve">
+    <value>Back to home</value>
+  </data>
+  <data name="Volver al resumen" xml:space="preserve">
+    <value>Back to summary</value>
+  </data>
+  <data name="Volver al vehículo" xml:space="preserve">
+    <value>Back to vehicle</value>
+  </data>
+  <data name="Zoom {0}" xml:space="preserve">
+    <value>Zoom {0}</value>
+  </data>
+  <data name="Zoom de la fotografía" xml:space="preserve">
+    <value>Photo zoom</value>
+  </data>
+  <data name="En local" xml:space="preserve">
+    <value>At our office</value>
+  </data>
+  <data name="Departamentos" xml:space="preserve">
+    <value>Departments</value>
+  </data>
+  <data name="Regiones autónomas" xml:space="preserve">
+    <value>Autonomous regions</value>
+  </data>
+  <data name="Puedes revisar tu reserva. El guardado estará disponible al configurar el contacto." xml:space="preserve">
+    <value>You can review your booking. Saving will be available once the contact number is configured.</value>
+  </data>
+  <data name="Selecciona «En local» o el departamento de retiro y devolución. Coordinaremos contigo la dirección exacta." xml:space="preserve">
+    <value>Select our office or the department for pickup and return. We will arrange the exact address with you.</value>
+  </data>
+  <data name="Región Autónoma de la Costa Caribe Norte" xml:space="preserve">
+    <value>North Caribbean Coast Autonomous Region</value>
+  </data>
+  <data name="Región Autónoma de la Costa Caribe Sur" xml:space="preserve">
+    <value>South Caribbean Coast Autonomous Region</value>
+  </data>
+  <data name="Selecciona En local o un departamento o región de Nicaragua para el retiro." xml:space="preserve">
+    <value>Select our office or a Nicaraguan department or region for pickup.</value>
+  </data>
+  <data name="Selecciona En local o un departamento o región de Nicaragua para la devolución." xml:space="preserve">
+    <value>Select our office or a Nicaraguan department or region for return.</value>
+  </data>
+  <data name="CustomerFirstName">
+    <value>First name</value>
+  </data>
+  <data name="Paginación de vehículos" xml:space="preserve">
+    <value>Vehicle pagination</value>
+  </data>
+  <data name="Página anterior" xml:space="preserve">
+    <value>Previous page</value>
+  </data>
+  <data name="Página siguiente" xml:space="preserve">
+    <value>Next page</value>
+  </data>
+  <data name="Página {0} de {1}" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="La renta se calcula por días completos según las fechas seleccionadas." xml:space="preserve">
+    <value>The rental is calculated in full days based on the selected dates.</value>
+  </data>
+  <data name="La tarifa por hora se calcula sobre días completos de 24 horas." xml:space="preserve">
+    <value>The hourly rate is calculated over full 24-hour days.</value>
+  </data>
+  <data name="Conoce L Rent A Car, alquiler de vehículos en Nicaragua. Explora nuestra flota y consulta las opciones para tu próximo viaje." xml:space="preserve">
+    <value>Discover L Rent A Car, vehicle rental in Nicaragua. Explore our fleet and find options for your next trip.</value>
+  </data>
+  <data name="Alquila un vehículo en Nicaragua con L Rent A Car. Conoce nuestras opciones y elige cómo quieres moverte." xml:space="preserve">
+    <value>Rent a vehicle in Nicaragua with L Rent A Car. Discover our options and choose how you want to travel.</value>
+  </data>
+  <data name="Explorar la flota" xml:space="preserve">
+    <value>Explore the fleet</value>
+  </data>
+  <data name="Conócenos" xml:space="preserve">
+    <value>About us</value>
+  </data>
+  <data name="Tu viaje comienza con L Rent A Car." xml:space="preserve">
+    <value>Your journey begins with L Rent A Car.</value>
+  </data>
+  <data name="Somos una rentadora de vehículos en Nicaragua. Te ayudamos a encontrar una opción para tus recorridos, viajes y planes." xml:space="preserve">
+    <value>We are a vehicle rental business in Nicaragua. We help you find an option for your journeys, trips and plans.</value>
+  </data>
+  <data name="Explora las categorías de nuestra flota, consulta las tarifas publicadas y conversemos sobre lo que necesitas." xml:space="preserve">
+    <value>Explore our fleet categories, check the published rates and talk to us about what you need.</value>
+  </data>
+  <data name="Catedral de Granada, Nicaragua" xml:space="preserve">
+    <value>Granada Cathedral, Nicaragua</value>
+  </data>
+  <data name="Así de fácil es comenzar." xml:space="preserve">
+    <value>Getting started is easy.</value>
+  </data>
+  <data name="Explora la flota" xml:space="preserve">
+    <value>Explore the fleet</value>
+  </data>
+  <data name="Compara categorías, características y tarifas." xml:space="preserve">
+    <value>Compare categories, features and rates.</value>
+  </data>
+  <data name="Cuéntanos tu plan" xml:space="preserve">
+    <value>Tell us your plans</value>
+  </data>
+  <data name="Elige un vehículo e indica los lugares y las fechas de tu viaje." xml:space="preserve">
+    <value>Choose a vehicle and enter your pickup and return locations and travel dates.</value>
+  </data>
+  <data name="Coordinemos tu viaje" xml:space="preserve">
+    <value>Arrange your trip with us</value>
+  </data>
+  <data name="Completa tu solicitud y consulta los detalles por WhatsApp." xml:space="preserve">
+    <value>Complete your request and discuss the details on WhatsApp.</value>
+  </data>
+  <data name="La solicitud está sujeta a coordinación de disponibilidad." xml:space="preserve">
+    <value>Availability must be confirmed when arranging your request.</value>
+  </data>
+  <data name="Elegir un vehículo" xml:space="preserve">
+    <value>Choose a vehicle</value>
+  </data>
+  <data name="Revisa esta información" xml:space="preserve">
+    <value>Review this information</value>
+  </data>
+  <data name="Información" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="Operación completada" xml:space="preserve">
+    <value>Action completed</value>
+  </data>
+  <data name="Cerrar notificación" xml:space="preserve">
+    <value>Dismiss notification</value>
+  </data>
+  <data name="No se pudo cargar la información" xml:space="preserve">
+    <value>The information could not be loaded</value>
+  </data>
+  <data name="Volver a intentar" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="¿Descartar los cambios sin guardar?" xml:space="preserve">
+    <value>Discard unsaved changes?</value>
+  </data>
+  <data name="Los cambios pendientes de este formulario se perderán. Puedes seguir editando para conservarlos." xml:space="preserve">
+    <value>Unsaved changes in this form will be lost. You can keep editing to preserve them.</value>
+  </data>
+  <data name="Descartar cambios" xml:space="preserve">
+    <value>Discard changes</value>
+  </data>
+  <data name="Seguir editando" xml:space="preserve">
+    <value>Keep editing</value>
+  </data>
+  <data name="Mapa de {0}" xml:space="preserve">
+    <value>Map of {0}</value>
+  </data>
+  <data name="RentalMinimumDaysLabel" xml:space="preserve">
+    <value>Minimum rental days</value>
+  </data>
+  <data name="RentalMinimumDaysHelp" xml:space="preserve"><value>Applies to all vehicles and new reservations. Set 1 to 365 days; each day equals 24 hours for hourly rentals.</value></data>
+  <data name="RentalDepositUsdLabel" xml:space="preserve">
+    <value>Required deposit (USD)</value>
+  </data>
+  <data name="RentalDepositAdminHelp" xml:space="preserve">
+    <value>Set this vehicle's deposit in USD. Each vehicle keeps its own amount, independent of its category and separate from the rental.</value>
+  </data>
+  <data name="RentalDepositRequired" xml:space="preserve">
+    <value>Required deposit</value>
+  </data>
+  <data name="RentalDepositToConfirm" xml:space="preserve">
+    <value>Confirm the amount</value>
+  </data>
+  <data name="RentalInsurance" xml:space="preserve">
+    <value>Insurance</value>
+  </data>
+  <data name="RentalInsuranceIncluded" xml:space="preserve">
+    <value>Included, at no extra charge</value>
+  </data>
+  <data name="RentalInsuranceToConfirm" xml:space="preserve">
+    <value>Confirm the terms</value>
+  </data>
+  <data name="RentalDepositSeparate" xml:space="preserve">
+    <value>The deposit is stated in USD and is separate from the rental total.</value>
+  </data>
+  <data name="RentalInsuranceAdminLabel" xml:space="preserve">
+    <value>Insurance included in the rate</value>
+  </data>
+  <data name="RentalInsuranceAdminHelp" xml:space="preserve">
+    <value>Indicates that insurance is included in the rental price at no extra charge. Coverage is coordinated with the rental company.</value>
+  </data>
+  <data name="Tu auto ideal" xml:space="preserve">
+    <value>Your ideal car</value>
+  </data>
+  <data name="te espera aquí." xml:space="preserve">
+    <value>is waiting here.</value>
+  </data>
+  <data name="Alquila y conduce con libertad. Tu viaje, a tu ritmo." xml:space="preserve">
+    <value>Rent and drive with freedom. Your journey, at your own pace.</value>
+  </data>
+  <data name="Recibir asesoría" xml:space="preserve">
+    <value>Get personal advice</value>
+  </data>
+  <data name="¿Cómo quieres moverte?" xml:space="preserve">
+    <value>How would you like to travel?</value>
+  </data>
+  <data name="Elige tu vehículo y cuéntanos tu plan." xml:space="preserve">
+    <value>Choose your vehicle and tell us your plans.</value>
+  </data>
+  <data name="Una opción para cada viaje." xml:space="preserve">
+    <value>An option for every journey.</value>
+  </data>
+  <data name="Renta de vehículos para tus viajes de placer y negocios en Nicaragua." xml:space="preserve">
+    <value>Vehicle rental for your leisure and business trips in Nicaragua.</value>
+  </data>
+  <data name="Explorar catálogo" xml:space="preserve">
+    <value>Explore the catalogue</value>
+  </data>
+  <data name="Viajes de placer y negocios" xml:space="preserve">
+    <value>Leisure and business trips</value>
+  </data>
+  <data name="Muévete con libertad y disfruta el camino a tu ritmo." xml:space="preserve">
+    <value>Travel freely and enjoy the journey at your own pace.</value>
+  </data>
+  <data name="Opciones para tu presupuesto" xml:space="preserve">
+    <value>Options for your budget</value>
+  </data>
+  <data name="Explora las categorías y compara las tarifas publicadas." xml:space="preserve">
+    <value>Explore the categories and compare published rates.</value>
+  </data>
+  <data name="Asesoría personalizada" xml:space="preserve">
+    <value>Personal advice</value>
+  </data>
+  <data name="Cuéntanos qué necesitas para tu viaje. Conversemos sobre tus opciones." xml:space="preserve">
+    <value>Tell us what you need for your trip. Talk to us about your options.</value>
+  </data>
+  <data name="Así se vive L Rent A Car." xml:space="preserve">
+    <value>Experience L Rent A Car.</value>
+  </data>
+  <data name="Conoce L Rent A Car en {0}" xml:space="preserve">
+    <value>Discover L Rent A Car on {0}</value>
+  </data>
+  <data name="Imagen de marca de L Rent A Car publicada en sus redes sociales" xml:space="preserve">
+    <value>L Rent A Car brand image published on its social profiles</value>
+  </data>
+  <data name="Conoce más de nosotros en nuestras redes." xml:space="preserve">
+    <value>Discover more about us on social media.</value>
+  </data>
+  <data name="Conoce nuestros vehículos y encuentra inspiración para tu próximo viaje." xml:space="preserve">
+    <value>Discover our vehicles and find inspiration for your next trip.</value>
+  </data>
+  <data name="Nicaragua te espera." xml:space="preserve">
+    <value>Nicaragua is waiting for you.</value>
+  </data>
+  <data name="Ideas para tu próxima ruta, desde nuestra guía de Nicaragua." xml:space="preserve">
+    <value>Ideas for your next journey, from our guide to Nicaragua.</value>
+  </data>
+  <data name="Visítanos y conversemos." xml:space="preserve">
+    <value>Visit us and talk about your trip.</value>
+  </data>
+  <data name="Contacto y ubicación" xml:space="preserve">
+    <value>Contact and location</value>
+  </data>
+  <data name="RentalNumberInvalid" xml:space="preserve">
+    <value>Enter a valid number.</value>
+  </data>
+  <data name="Ver vehículos" xml:space="preserve"><value>View vehicles</value></data>
+  <data name="WhatsApp" xml:space="preserve"><value>WhatsApp</value></data>
+  <data name="Solo el WhatsApp es obligatorio. Los demás datos son opcionales." xml:space="preserve"><value>Only WhatsApp is required. All other details are optional.</value></data>
+  <data name="Total a pagar" xml:space="preserve"><value>Total payable</value></data>
+  <data name="BusinessRentalPolicy" xml:space="preserve"><value>Minimum rental period</value></data>
+  <data name="BusinessYearsLabel" xml:space="preserve"><value>Years in business</value></data>
+  <data name="BusinessYearsHelp" xml:space="preserve"><value>Years in business in {0}. This increases automatically every January 1, using Nicaragua time.</value></data>
+  <data name="BusinessMinimumDayCurrent" xml:space="preserve"><value>Business minimum: {0} day</value></data>
+  <data name="BusinessMinimumDaysCurrent" xml:space="preserve"><value>Business minimum: {0} days</value></data>
+  <data name="BusinessMinimumVehicleHelp" xml:space="preserve"><value>This minimum applies to the entire fleet and is managed in</value></data>
+  <data name="BusinessSettingsLink" xml:space="preserve"><value>Business settings</value></data>
+  <data name="Continuar con mis datos" xml:space="preserve"><value>Continue with my details</value></data>
+  <data name="Datos opcionales" xml:space="preserve"><value>Optional details</value></data>
+  <data name="RentalMinimumDaysAmount" xml:space="preserve"><value>Minimum {0}-day rental: {1}</value></data>
+  <data name="RentalMinimumDayAmount" xml:space="preserve"><value>Minimum 1-day rental: {0}</value></data>
+  <data name="RentalMinimumHoursAmount" xml:space="preserve"><value>Minimum {0}-hour rental: {1}</value></data>
+  <data name="RentalDepositSeparateShort" xml:space="preserve"><value>Deposit charged separately</value></data>
+  <data name="Aeropuerto" xml:space="preserve"><value>Airport</value></data>
+  <data name="ReservationPickupAddressLabel" xml:space="preserve"><value>Pickup address or instructions (optional)</value></data>
+  <data name="ReservationReturnAddressLabel" xml:space="preserve"><value>Return address or instructions (optional)</value></data>
+  <data name="ReservationAirportAddressPlaceholder" xml:space="preserve"><value>Airport, flight and meeting point…</value></data>
+  <data name="ReservationAddressPlaceholder" xml:space="preserve"><value>Neighborhood, street, house number and landmarks…</value></data>
+  <data name="ReservationAddressHelp" xml:space="preserve"><value>Up to {0} characters.</value></data>
+  <data name="ReservationPlacesHelp" xml:space="preserve"><value>Tell us where you would like to pick up and return the vehicle. The rental company will coordinate the exact meeting point and availability with you.</value></data>
+  <data name="Selecciona En local, Aeropuerto o un departamento o región de Nicaragua para el retiro." xml:space="preserve"><value>Select At our office, Airport, or a department or region of Nicaragua for pickup.</value></data>
+  <data name="Selecciona En local, Aeropuerto o un departamento o región de Nicaragua para la devolución." xml:space="preserve"><value>Select At our office, Airport, or a department or region of Nicaragua for return.</value></data>
+  <data name="La dirección de retiro admite hasta 500 caracteres." xml:space="preserve"><value>The pickup address must be 500 characters or fewer.</value></data>
+  <data name="La dirección de devolución admite hasta 500 caracteres." xml:space="preserve"><value>The return address must be 500 characters or fewer.</value></data>
+  <data name="Revisa las direcciones de retiro y devolución y retira los caracteres de control." xml:space="preserve"><value>Review the pickup and return addresses and remove control characters.</value></data>
+  <data name="Cerrar sesión" xml:space="preserve"><value>Sign out</value></data>
+  <data name="Administración móvil" xml:space="preserve"><value>Mobile administration</value></data>
+  <data name="Negocio" xml:space="preserve"><value>Business</value></data>
+  <data name="Categorías" xml:space="preserve"><value>Categories</value></data>
+  <data name="ReservationLocationChargeNotice" xml:space="preserve"><value>Vehicle delivery or collection away from our office may incur an additional charge based on the requested location. The company will assess the charge and confirm its amount, if applicable, when arranging the rental agreement.</value></data>
+  <data name="ReservationLocationCharge" xml:space="preserve"><value>Location costs</value></data>
+  <data name="ReservationLocationChargePending" xml:space="preserve"><value>To be assessed by the company</value></data>
+  <data name="ReservationTotalBeforeLocationCharge" xml:space="preserve"><value>Total before possible extra charges</value></data>
+  <data name="ReservationLocationChargeTotalHelp" xml:space="preserve"><value>This total excludes possible location costs. The company will assess them when arranging the rental agreement.</value></data>
+  <data name="VehicleQuantityLabel" xml:space="preserve"><value>Total number of vehicles</value></data>
+  <data name="VehicleQuantityHelp" xml:space="preserve"><value>Units of this model with the same specifications and rates. The default is 1. Availability is calculated from confirmed rentals that overlap the selected dates.</value></data>
+  <data name="VehicleQuantityInvalid" xml:space="preserve"><value>Enter a whole number of vehicles, at least 1.</value></data>
+  <data name="VehicleAvailabilityDatesHelp" xml:space="preserve"><value>Select your dates to check available units and register your request.</value></data>
+  <data name="VehicleAvailabilityChecking" xml:space="preserve"><value>Checking availability…</value></data>
+  <data name="VehicleAvailabilityCheckFailed" xml:space="preserve"><value>We could not check availability. Try again before continuing.</value></data>
+  <data name="VehicleAvailabilityRetry" xml:space="preserve"><value>Check again</value></data>
+  <data name="VehicleUnavailableForDates" xml:space="preserve"><value>Unavailable for these dates. All units are booked during part or all of this period; choose different dates.</value></data>
+  <data name="VehicleOneUnitAvailable" xml:space="preserve"><value>{0} unit available for these dates.</value></data>
+  <data name="VehicleUnitsAvailable" xml:space="preserve"><value>{0} units available for these dates.</value></data>
+  <data name="VehicleAvailabilityRequestHelp" xml:space="preserve"><value>A request does not hold a unit. The company checks availability again when confirming the rental.</value></data>
+  <data name="VehicleAvailabilitySelectDates" xml:space="preserve"><value>Select valid pickup and return dates to check availability.</value></data>
+  <data name="AdminVehicleDeleteTitle" xml:space="preserve"><value>Delete this vehicle?</value></data>
+  <data name="AdminVehicleDeleteConfirm" xml:space="preserve"><value>Delete vehicle</value></data>
+  <data name="AdminVehicleDeleteHelp" xml:space="preserve"><value>Its information and photographs will be removed from the system. This action requires confirmation.</value></data>
+  <data name="AdminVehicleDeleteMessage" xml:space="preserve"><value>The vehicle and its photographs will be removed from the system. The files may remain in storage if they cannot be deleted. This action cannot be undone.</value></data>
+  <data name="AdminPhotoDeleteTitle" xml:space="preserve"><value>Delete this photograph?</value></data>
+  <data name="AdminPhotoDeleteConfirm" xml:space="preserve"><value>Delete photograph</value></data>
+  <data name="AdminPhotoDeleteMessage" xml:space="preserve"><value>The photograph will no longer appear in the system or catalogue. The file may remain in storage if it cannot be deleted.</value></data>
+</root>

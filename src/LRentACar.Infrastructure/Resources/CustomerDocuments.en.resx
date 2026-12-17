@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PublicDirectoryRejected" xml:space="preserve"><value>The document folder must be outside wwwroot to keep access private.</value></data>
+  <data name="InvalidKind" xml:space="preserve"><value>Select a valid document type.</value></data>
+  <data name="InvalidFormat" xml:space="preserve"><value>Use JPG or PNG photos for customer documents.</value></data>
+  <data name="FileTooLarge" xml:space="preserve"><value>Each document must contain a photo up to 8 MB.</value></data>
+  <data name="CustomerMissing" xml:space="preserve"><value>Save the customer before uploading documents.</value></data>
+  <data name="InvalidContent" xml:space="preserve"><value>The file content or size does not match a valid JPG or PNG photo.</value></data>
+  <data name="MetadataSaveFailed" xml:space="preserve"><value>The document could not be linked to the customer. The file remains in the private folder. Check the database before uploading it again.</value></data>
+  <data name="InvalidStoredDocument" xml:space="preserve"><value>The stored private document could not be verified. Check storage before trying again.</value></data>
+  <data name="StorageFailed" xml:space="preserve"><value>The private document folder could not be accessed. Check free space and the process read/write permissions, then try again.</value></data>
+</root>

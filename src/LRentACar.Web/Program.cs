@@ -3,6 +3,7 @@ using System.Security.Claims;
 using System.Threading.RateLimiting;
 using LRentACar.Infrastructure;
 using LRentACar.Web.Components;
+using LRentACar.Web.Presentation;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
@@ -11,11 +12,18 @@ using Microsoft.AspNetCore.RateLimiting;
 
 var migrateOnly = args.Contains("--migrate", StringComparer.Ordinal);
 var seedCatalogue = args.Contains("--seed-catalogue", StringComparer.Ordinal);
-var builder = WebApplication.CreateBuilder(args.Where(argument => argument is not ("--migrate" or "--seed-catalogue")).ToArray());
+var seedExplore = args.Contains("--seed-explore", StringComparer.Ordinal);
+var builder = WebApplication.CreateBuilder(args.Where(argument => argument is not ("--migrate" or "--seed-catalogue" or "--seed-explore")).ToArray());
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 builder.Services.AddRentalInfrastructure(builder.Configuration, builder.Environment.ContentRootPath);
+builder.Services.AddCustomerDocuments();
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+builder.Services.AddPublicLocalization();
+builder.Services.AddMemoryCache();
+builder.Services.AddSingleton<RentalDraftStore>();
+builder.Services.AddHttpClient<LocationMap>(client => client.Timeout = TimeSpan.FromSeconds(5))
+    .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddAuthorization();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(options =>
@@ -59,14 +67,22 @@ using (var scope = app.Services.CreateScope())
         app.Logger.LogInformation("Semilla completada: {Created} vehículos creados, {Completed} completados, {Skipped} omitidos y {Uploaded} fotos cargadas.",
             result.CreatedVehicles, result.CompletedVehicles, result.SkippedVehicles, result.UploadedPhotos);
     }
+    if (seedExplore)
+    {
+        var manifestPath = Path.Combine(app.Environment.ContentRootPath, "Seed", "explore.json");
+        var result = await scope.ServiceProvider.GetRequiredService<ExploreSeedImporter>().ImportAsync(manifestPath);
+        app.Logger.LogInformation("Explorar: {Created} lugares creados, {Completed} completados, {Skipped} omitidos y {Uploaded} fotos cargadas.",
+            result.CreatedPlaces, result.CompletedPlaces, result.SkippedPlaces, result.UploadedPhotos);
+    }
 }
-if (migrateOnly || seedCatalogue)
+if (migrateOnly || seedCatalogue || seedExplore)
 {
     app.Logger.LogInformation("Migraciones y configuración inicial de rentacar completadas.");
     await app.DisposeAsync();
     return;
 }
 app.UseForwardedHeaders();
+app.UsePublicLocalization();
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/error", createScopeForErrors: true);
@@ -77,7 +93,8 @@ app.Use(async (context, next) =>
 {
     context.Response.Headers.XContentTypeOptions = "nosniff";
     context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
-    if (context.Request.Path.StartsWithSegments("/admin") || context.Request.Path.StartsWithSegments("/auth"))
+    if (context.Request.Path.StartsWithSegments("/admin") || context.Request.Path.StartsWithSegments("/auth")
+        || context.Request.Path.Value?.EndsWith("/reservar", StringComparison.OrdinalIgnoreCase) == true)
     {
         context.Response.Headers.CacheControl = "no-cache, no-store";
         context.Response.Headers.Pragma = "no-cache";
@@ -114,5 +131,6 @@ app.MapPost("/auth/logout", async (HttpContext context, IAntiforgery antiforgery
     await context.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
     return Results.LocalRedirect("/admin/iniciar-sesion");
 }).RequireAuthorization();
+app.MapCustomerDocuments();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 app.Run();

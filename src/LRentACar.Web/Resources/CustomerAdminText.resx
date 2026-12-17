@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Customers" xml:space="preserve"><value>Clientes</value></data>
+  <data name="Administration" xml:space="preserve"><value>Administración</value></data>
+  <data name="ListIntro" xml:space="preserve"><value>Expedientes reutilizables para las reservas confirmadas y contrataciones.</value></data>
+  <data name="NewCustomer" xml:space="preserve"><value>Nuevo cliente</value></data>
+  <data name="EditCustomer" xml:space="preserve"><value>Editar cliente</value></data>
+  <data name="EditorIntro" xml:space="preserve"><value>Completa los datos y documentos del cliente para contratar una renta.</value></data>
+  <data name="SearchLabel" xml:space="preserve"><value>Buscar clientes</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Nombre, documento, WhatsApp o licencia…</value></data>
+  <data name="Search" xml:space="preserve"><value>Buscar</value></data>
+  <data name="ClearSearch" xml:space="preserve"><value>Limpiar búsqueda</value></data>
+  <data name="SearchTooLong" xml:space="preserve"><value>La búsqueda admite hasta 120 caracteres.</value></data>
+  <data name="LoadingList" xml:space="preserve"><value>Cargando clientes…</value></data>
+  <data name="LoadListError" xml:space="preserve"><value>No se pudieron cargar los clientes. Vuelve a intentarlo.</value></data>
+  <data name="LoadingDetail" xml:space="preserve"><value>Cargando el expediente…</value></data>
+  <data name="LoadDetailError" xml:space="preserve"><value>No se pudo cargar el expediente. Vuelve a intentarlo.</value></data>
+  <data name="NoCustomers" xml:space="preserve"><value>Todavía no hay clientes registrados</value></data>
+  <data name="NoCustomersHelp" xml:space="preserve"><value>Registra el primer cliente para preparar su expediente y contratar una renta.</value></data>
+  <data name="NoResults" xml:space="preserve"><value>No se encontraron clientes</value></data>
+  <data name="NoResultsHelp" xml:space="preserve"><value>Prueba con otro nombre, documento, teléfono o número de licencia.</value></data>
+  <data name="Customer" xml:space="preserve"><value>Cliente</value></data>
+  <data name="WhatsApp" xml:space="preserve"><value>WhatsApp</value></data>
+  <data name="IdentityDocument" xml:space="preserve"><value>Documento de identidad</value></data>
+  <data name="License" xml:space="preserve"><value>Licencia</value></data>
+  <data name="City" xml:space="preserve"><value>Ciudad</value></data>
+  <data name="Actions" xml:space="preserve"><value>Acciones</value></data>
+  <data name="EditFile" xml:space="preserve"><value>Editar expediente</value></data>
+  <data name="EditFileFor" xml:space="preserve"><value>Editar el expediente de {0}</value></data>
+  <data name="ListCaption" xml:space="preserve"><value>Clientes registrados y sus datos de identificación.</value></data>
+  <data name="Showing" xml:space="preserve"><value>Mostrando {0}–{1} de {2} clientes</value></data>
+  <data name="Pagination" xml:space="preserve"><value>Paginación de clientes</value></data>
+  <data name="Previous" xml:space="preserve"><value>Anterior</value></data>
+  <data name="Next" xml:space="preserve"><value>Siguiente</value></data>
+  <data name="PageOf" xml:space="preserve"><value>Página {0} de {1}</value></data>
+  <data name="BackToCustomers" xml:space="preserve"><value>Volver a clientes</value></data>
+  <data name="SaveCustomer" xml:space="preserve"><value>Guardar cliente</value></data>
+  <data name="Saving" xml:space="preserve"><value>Guardando…</value></data>
+  <data name="Saved" xml:space="preserve"><value>Cliente guardado. Ya puedes completar sus documentos o continuar con la contratación.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>No se pudo guardar el cliente. Vuelve a intentarlo.</value></data>
+  <data name="InvalidForm" xml:space="preserve"><value>Revisa los campos señalados antes de guardar.</value></data>
+  <data name="NotFound" xml:space="preserve"><value>El cliente no existe.</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Unspecified" xml:space="preserve"><value>Sin especificar</value></data>
+  <data name="IdentityContact" xml:space="preserve"><value>Identidad y contacto</value></data>
+  <data name="BasicHelp" xml:space="preserve"><value>Para guardar el cliente bastan nombre, apellidos y WhatsApp. Para contratar se requieren además identificación, dirección, ciudad, licencia vigente hasta la devolución y su fotografía frontal.</value></data>
+  <data name="FirstName" xml:space="preserve"><value>Nombre *</value></data>
+  <data name="LastName" xml:space="preserve"><value>Apellidos *</value></data>
+  <data name="Email" xml:space="preserve"><value>Correo electrónico</value></data>
+  <data name="BirthDate" xml:space="preserve"><value>Fecha de nacimiento</value></data>
+  <data name="IdentityType" xml:space="preserve"><value>Tipo de documento</value></data>
+  <data name="NationalId" xml:space="preserve"><value>Cédula</value></data>
+  <data name="Passport" xml:space="preserve"><value>Pasaporte</value></data>
+  <data name="IdentityNumber" xml:space="preserve"><value>Número de documento</value></data>
+  <data name="Residence" xml:space="preserve"><value>Domicilio</value></data>
+  <data name="Address" xml:space="preserve"><value>Dirección</value></data>
+  <data name="AddressHelp" xml:space="preserve"><value>Completa dirección y ciudad antes de registrar una contratación.</value></data>
+  <data name="DrivingLicense" xml:space="preserve"><value>Licencia de conducir</value></data>
+  <data name="LicenseNumber" xml:space="preserve"><value>Número de licencia</value></data>
+  <data name="LicenseCountry" xml:space="preserve"><value>País emisor</value></data>
+  <data name="LicenseExpiry" xml:space="preserve"><value>Fecha de vencimiento</value></data>
+  <data name="LicenseHelp" xml:space="preserve"><value>La licencia debe estar vigente hasta la devolución del vehículo.</value></data>
+  <data name="EmergencyContact" xml:space="preserve"><value>Contacto de emergencia</value></data>
+  <data name="EmergencyName" xml:space="preserve"><value>Nombre del contacto</value></data>
+  <data name="EmergencyPhone" xml:space="preserve"><value>Teléfono del contacto</value></data>
+  <data name="Notes" xml:space="preserve"><value>Notas administrativas</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>Cambios sin guardar</value></data>
+  <data name="FileStatus" xml:space="preserve"><value>Estado del expediente</value></data>
+  <data name="FileHelp" xml:space="preserve"><value>Este cliente puede vincularse a varias contrataciones. Cada contratación conserva los datos y documentos utilizados en ese momento.</value></data>
+  <data name="FilePending" xml:space="preserve"><value>Expediente pendiente</value></data>
+  <data name="FileReady" xml:space="preserve"><value>Datos preparados</value></data>
+  <data name="ReadyHelp" xml:space="preserve"><value>Revisa la información y la vigencia de la licencia antes de continuar.</value></data>
+  <data name="ContractRequirements" xml:space="preserve"><value>Para contratar</value></data>
+  <data name="RequirementIdentity" xml:space="preserve"><value>Cédula o pasaporte y domicilio.</value></data>
+  <data name="RequirementLicense" xml:space="preserve"><value>Número, país emisor y vigencia de licencia.</value></data>
+  <data name="RequirementPhoto" xml:space="preserve"><value>Fotografía del frente de licencia.</value></data>
+  <data name="PrivateDocuments" xml:space="preserve"><value>Documentos privados</value></data>
+  <data name="PrivateAccess" xml:space="preserve"><value>Acceso exclusivo de administración</value></data>
+  <data name="DocumentsHelp" xml:space="preserve"><value>JPEG o PNG, máximo 8 MiB por archivo. Las cargas se guardan de inmediato como nuevas versiones.</value></data>
+  <data name="SaveBeforeDocuments" xml:space="preserve"><value>Guarda primero el cliente para adjuntar sus documentos.</value></data>
+  <data name="IdentityFront" xml:space="preserve"><value>Identidad: frente</value></data>
+  <data name="IdentityBack" xml:space="preserve"><value>Identidad: reverso</value></data>
+  <data name="LicenseFront" xml:space="preserve"><value>Licencia: frente</value></data>
+  <data name="LicenseBack" xml:space="preserve"><value>Licencia: reverso</value></data>
+  <data name="NoDocument" xml:space="preserve"><value>Sin archivo adjunto</value></data>
+  <data name="UploadedAt" xml:space="preserve"><value>Cargado el {0}</value></data>
+  <data name="ChooseDocument" xml:space="preserve"><value>Seleccionar fotografía para {0}</value></data>
+  <data name="UploadHint" xml:space="preserve"><value>Selecciona una fotografía para cargarla.</value></data>
+  <data name="Uploading" xml:space="preserve"><value>Subiendo fotografía…</value></data>
+  <data name="Uploaded" xml:space="preserve"><value>Documento guardado.</value></data>
+  <data name="UploadError" xml:space="preserve"><value>No se pudo subir el documento. Vuelve a seleccionarlo para intentarlo de nuevo.</value></data>
+  <data name="InvalidFile" xml:space="preserve"><value>Selecciona una fotografía JPEG o PNG de hasta 8 MiB.</value></data>
+  <data name="Download" xml:space="preserve"><value>Descargar</value></data>
+  <data name="DownloadFor" xml:space="preserve"><value>Descargar {0}</value></data>
+  <data name="VersionHistory" xml:space="preserve"><value>Versiones anteriores ({0})</value></data>
+  <data name="ContinueRental" xml:space="preserve"><value>Volver a la contratación</value></data>
+  <data name="NewRental" xml:space="preserve"><value>Nueva contratación</value></data>
+  <data name="SaveBeforeContinue" xml:space="preserve"><value>Guarda los cambios antes de volver a la contratación.</value></data>
+  <data name="SourceReservation" xml:space="preserve"><value>Datos iniciales tomados de la solicitud {0}. Comprueba y completa el expediente.</value></data>
+  <data name="RentalHistory" xml:space="preserve"><value>Historial de contrataciones</value></data>
+  <data name="NoRentals" xml:space="preserve"><value>Este cliente todavía no tiene contrataciones.</value></data>
+  <data name="RentalNumber" xml:space="preserve"><value>Contratación</value></data>
+  <data name="Vehicle" xml:space="preserve"><value>Vehículo</value></data>
+  <data name="RentalDates" xml:space="preserve"><value>Fechas</value></data>
+  <data name="Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="RentalTotal" xml:space="preserve"><value>Total de renta</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>Confirmada</value></data>
+  <data name="Completed" xml:space="preserve"><value>Completada</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Cancelada</value></data>
+  <data name="ViewRental" xml:space="preserve"><value>Ver contratación</value></data>
+  <data name="ViewRentalFor" xml:space="preserve"><value>Ver contratación {0}</value></data>
+  <data name="InvalidDate" xml:space="preserve"><value>Introduce una fecha válida.</value></data>
+  <data name="PendingDocument" xml:space="preserve"><value>Pendiente de guardar: {0}</value></data>
+  <data name="DeferredUploadHint" xml:space="preserve"><value>Selecciona una fotografía para adjuntarla al guardar el cliente.</value></data>
+  <data name="RemovePendingDocument" xml:space="preserve"><value>Quitar</value></data>
+  <data name="RemovePendingDocumentFor" xml:space="preserve"><value>Quitar fotografía pendiente de {0}</value></data>
+  <data name="PendingUploadError" xml:space="preserve"><value>No se pudo subir el documento. El archivo sigue pendiente; vuelve a guardar para reintentarlo o quítalo para elegir otro.</value></data>
+  <data name="ModalIntro" xml:space="preserve"><value>Completa el expediente sin salir de la contratación.</value></data>
+  <data name="SaveAndSelect" xml:space="preserve"><value>Guardar y seleccionar</value></data>
+  <data name="CustomerSelected" xml:space="preserve"><value>Cliente guardado y seleccionado.</value></data>
+  <data name="ModalSavedHelp" xml:space="preserve"><value>Los datos del cliente ya están guardados. Puedes reintentar los documentos pendientes sin duplicarlo.</value></data>
+  <data name="ModalDocumentsHelp" xml:space="preserve"><value>Los documentos seleccionados se cargarán al guardar. La fotografía frontal de la licencia es necesaria para confirmar la contratación.</value></data>
+  <data name="CloseCustomer" xml:space="preserve"><value>Cerrar registro de cliente</value></data>
+  <data name="ModalSelectionHelp" xml:space="preserve"><value>Al guardar, el cliente quedará seleccionado en esta contratación.</value></data>
+</root>

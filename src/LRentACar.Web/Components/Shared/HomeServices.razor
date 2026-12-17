@@ -1,0 +1,26 @@
+<section class="content-shell home-section home-services" aria-labelledby="home-services-title">
+    <div class="home-section-heading">
+        <div><h2 id="home-services-title">@PublicText.Get("Una opción para cada viaje.")</h2><p>@PublicText.Get("Renta de vehículos para tus viajes de placer y negocios en Nicaragua.")</p></div>
+        <a href="/vehiculos" class="home-text-link">@PublicText.Get("Explorar catálogo") <ArrowIcon /></a>
+    </div>
+    <div class="home-service-grid">
+        <a href="/vehiculos" class="home-service home-service-feature" aria-labelledby="home-travel-title">
+            @if (TravelVehicle is { } travel) { <div class="home-service-media"><HomeVehicleImage Vehicle="travel" /></div> }
+            <div class="home-service-copy"><h3 id="home-travel-title">@PublicText.Get("Viajes de placer y negocios")</h3><p>@PublicText.Get("Muévete con libertad y disfruta el camino a tu ritmo.")</p><span class="home-service-arrow"><ArrowIcon /></span></div>
+        </a>
+        <a href="/vehiculos" class="home-service home-service-budget" aria-labelledby="home-budget-title">
+            <div class="home-service-copy"><h3 id="home-budget-title">@PublicText.Get("Opciones para tu presupuesto")</h3><p>@PublicText.Get("Explora las categorías y compara las tarifas publicadas.")</p><span class="home-service-arrow"><ArrowIcon /></span></div>
+            @if (BudgetVehicle is { } budget) { <div class="home-service-media"><HomeVehicleImage Vehicle="budget" /></div> }
+        </a>
+        <a href="@(WhatsAppUrl ?? "/contacto")" class="home-service home-service-advice" target="@(WhatsAppUrl is null ? null : "_blank")" rel="@(WhatsAppUrl is null ? null : "noopener noreferrer")" aria-labelledby="home-advice-title">
+            <div class="home-service-copy"><h3 id="home-advice-title">@PublicText.Get("Asesoría personalizada")</h3><p>@PublicText.Get("Cuéntanos qué necesitas para tu viaje. Conversemos sobre tus opciones.")</p><span class="home-service-arrow"><ArrowIcon /></span></div>
+        </a>
+    </div>
+</section>
+
+@code {
+    [Parameter] public IReadOnlyList<Vehicle> Vehicles { get; set; } = [];
+    [Parameter] public string? WhatsAppUrl { get; set; }
+    private Vehicle? TravelVehicle => Vehicles.FirstOrDefault(v => v.Slug == "toyota-hilux" && v.Photos.Count > 0) ?? Vehicles.FirstOrDefault(v => v.Photos.Count > 0);
+    private Vehicle? BudgetVehicle => Vehicles.FirstOrDefault(v => v.Slug == "suzuki-swift" && v.Photos.Count > 0) ?? Vehicles.FirstOrDefault(v => v.Id != TravelVehicle?.Id && v.Photos.Count > 0);
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="MinimumRequired" xml:space="preserve"><value>Enter the minimum rental days.</value></data>
+  <data name="MinimumRange" xml:space="preserve"><value>The minimum rental must be between 1 and 365 days.</value></data>
+  <data name="YearsInBusinessRange" xml:space="preserve"><value>Years in business must be between 0 and 1000.</value></data>
+  <data name="ReferenceYearRange" xml:space="preserve"><value>The reference year must be between 1 and 9999.</value></data>
+  <data name="DepositRequired" xml:space="preserve"><value>Enter the required deposit in USD.</value></data>
+  <data name="DepositRange" xml:space="preserve"><value>The deposit in USD must be greater than zero and no more than 999999999.99.</value></data>
+  <data name="DepositDecimals" xml:space="preserve"><value>Use no more than two decimal places for the deposit.</value></data>
+  <data name="SeedDepositState" xml:space="preserve"><value>The seed must provide a USD deposit or explicitly mark it as pending, without combining both options.</value></data>
+</root>

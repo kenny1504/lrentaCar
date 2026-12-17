@@ -1,0 +1,198 @@
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<section class="contact-quote-card" aria-labelledby="quote-heading">
+    <header class="contact-quote-header">
+        <h2 id="quote-heading">@ContactText.Get("Solicita tu cotización")</h2>
+        <p>@ContactText.Get("Cuéntanos qué vehículo buscas y las fechas de tu viaje. Prepara tu consulta para compartirla con el negocio.")</p>
+    </header>
+    @if (HasChannel)
+    {
+        <EditForm id="quote-form" EditContext="_editContext" OnSubmit="PrepareInquiry" FormName="contact-quote" class="contact-quote-form" novalidate>
+            <div class="contact-form-grid">
+                <div class="contact-form-field">
+                    <label class="field-label" for="contact-name">@ContactText.Get("Nombre completo")</label>
+                    <InputText id="contact-name" name="name" autocomplete="name" class="field" maxlength="120" placeholder="@ContactText.Get("Ej. Carlos Mendoza…")" aria-describedby="contact-name-error" @bind-Value="_inquiry.Name" />
+                    <span id="contact-name-error" class="contact-form-error">@Error(nameof(Inquiry.Name))</span>
+                </div>
+                <div class="contact-form-field">
+                    <label class="field-label" for="contact-phone">@ContactText.Get("WhatsApp o teléfono") <span aria-hidden="true">*</span></label>
+                    <PhoneInput id="contact-phone" name="phone" required aria-required="true" aria-describedby="contact-phone-error" @bind-Value="_inquiry.Phone" />
+                    <span id="contact-phone-error" class="contact-form-error">@Error(nameof(Inquiry.Phone))</span>
+                </div>
+                <div class="contact-form-field">
+                    <label class="field-label" for="contact-email">@ContactText.Get("Correo electrónico")</label>
+                    <InputText id="contact-email" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" class="field" maxlength="254" placeholder="@ContactText.Get("tu@correo.com…")" aria-describedby="contact-email-error" @bind-Value="_inquiry.Email" />
+                    <span id="contact-email-error" class="contact-form-error">@Error(nameof(Inquiry.Email))</span>
+                </div>
+                <div class="contact-form-field">
+                    <label class="field-label" for="contact-vehicle">@ContactText.Get("Tipo de vehículo")</label>
+                    <InputSelect id="contact-vehicle" name="vehicle" class="field" aria-describedby="contact-vehicle-error" @bind-Value="_inquiry.CategoryId">
+                        <option value="">@ContactText.Get("Sin preferencia")</option>
+                        @foreach (var category in Categories)
+                        { <option value="@category.Id">@PublicText.Category(category.Name)</option> }
+                    </InputSelect>
+                    <span id="contact-vehicle-error" class="contact-form-error">@Error(nameof(Inquiry.CategoryId))</span>
+                </div>
+                <div class="contact-form-field">
+                    <label class="field-label" for="pickup-date">@ContactText.Get("Fecha de retiro")</label>
+                    <InputDate id="pickup-date" name="pickupDate" class="field" ParsingErrorMessage="@ContactText.Get("Escribe una fecha válida.")" aria-describedby="pickup-date-error" @bind-Value="_inquiry.PickupDate" />
+                    <span id="pickup-date-error" class="contact-form-error">@Error(nameof(Inquiry.PickupDate))</span>
+                </div>
+                <div class="contact-form-field">
+                    <label class="field-label" for="return-date">@ContactText.Get("Fecha de devolución")</label>
+                    <InputDate id="return-date" name="returnDate" class="field" ParsingErrorMessage="@ContactText.Get("Escribe una fecha válida.")" aria-describedby="return-date-error" @bind-Value="_inquiry.ReturnDate" />
+                    <span id="return-date-error" class="contact-form-error">@Error(nameof(Inquiry.ReturnDate))</span>
+                </div>
+            </div>
+            <div class="contact-form-field">
+                <label class="field-label" for="contact-message">@ContactText.Get("Detalles del recorrido o consulta")</label>
+                <InputTextArea id="contact-message" name="message" rows="4" class="field" maxlength="2000" placeholder="@ContactText.Get("Cuéntanos sobre tu recorrido o lo que necesitas consultar…")" aria-describedby="contact-message-error" @bind-Value="_inquiry.Message" />
+                <span id="contact-message-error" class="contact-form-error">@Error(nameof(Inquiry.Message))</span>
+            </div>
+            <div class="contact-form-actions">
+                <p id="contact-form-note" class="contact-form-note">@ContactText.Get("Solo el teléfono es obligatorio. La consulta no confirma disponibilidad ni una reserva.")</p>
+                <button type="submit" class="contact-submit" aria-describedby="contact-form-note">
+                    @ContactText.Get("Preparar consulta")
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13" /></svg>
+                </button>
+            </div>
+            @if (_submitted && _editContext.GetValidationMessages().Any())
+            { <p class="contact-form-error" role="alert">@ContactText.Get("Revisa los campos señalados para preparar tu consulta.")</p> }
+            @if (_preparedUrl is not null)
+            {
+                <div class="contact-form-feedback" role="status" tabindex="-1" @ref="_feedback">
+                    <p>@ContactText.Get("Tu mensaje está preparado. Todavía no se ha enviado.")</p>
+                    <a class="btn-primary" href="@_preparedUrl" target="_blank" rel="noopener noreferrer">@ContactText.Get(_preparedForWhatsApp ? "Continuar en WhatsApp" : "Continuar en correo")<ArrowIcon /></a>
+                </div>
+            }
+        </EditForm>
+    }
+    else
+    {
+        <p class="contact-form-note">@ContactText.Get("Pronto podrás preparar tu consulta. Por ahora, utiliza los canales de contacto publicados.")</p>
+        <a class="btn-secondary" href="/vehiculos">@ContactText.Get("Explorar el catálogo")<ArrowIcon /></a>
+    }
+</section>
+
+@code {
+    [Parameter, EditorRequired] public BusinessSettings Settings { get; set; } = new();
+    [Parameter] public IReadOnlyList<Category> Categories { get; set; } = [];
+    private readonly Inquiry _inquiry = new();
+    private EditContext _editContext = default!;
+    private ValidationMessageStore _messages = default!;
+    private IJSObjectReference? _accessibility;
+    private ElementReference _feedback;
+    private string? _preparedUrl;
+    private bool _preparedForWhatsApp, _submitted, _focusInvalid, _focusFeedback;
+    private bool HasChannel => CatalogDisplay.WhatsApp(Settings) is not null || ValidEmail(Settings.Email);
+
+    protected override void OnInitialized()
+    {
+        _editContext = new(_inquiry);
+        _messages = new(_editContext);
+        _editContext.OnFieldChanged += FieldChanged;
+    }
+
+    private void FieldChanged(object? sender, FieldChangedEventArgs args)
+    {
+        _preparedUrl = null;
+        _messages.Clear(args.FieldIdentifier);
+        if (args.FieldIdentifier.FieldName is nameof(Inquiry.PickupDate) or nameof(Inquiry.ReturnDate))
+            _messages.Clear(_editContext.Field(nameof(Inquiry.ReturnDate)));
+        _editContext.NotifyValidationStateChanged();
+    }
+
+    private void PrepareInquiry(EditContext context)
+    {
+        _preparedUrl = null;
+        _submitted = true;
+        _messages.Clear();
+        CheckLength(nameof(Inquiry.Name), _inquiry.Name, 120);
+        CheckLength(nameof(Inquiry.Phone), _inquiry.Phone, 40);
+        CheckLength(nameof(Inquiry.Email), _inquiry.Email, 254);
+        CheckLength(nameof(Inquiry.Message), _inquiry.Message, 2000);
+        var phone = _inquiry.Phone.Trim();
+        var phoneParts = PhoneNumbers.Split(phone);
+        if (phone.Length == 0 || !PhoneNumbers.IsPossible(phoneParts.Country, phoneParts.NationalNumber))
+            AddError(nameof(Inquiry.Phone), PhoneInputText.Get("InvalidNumber", phoneParts.Country.DisplayName));
+        if (!string.IsNullOrWhiteSpace(_inquiry.Email) && !ValidEmail(_inquiry.Email.Trim()))
+            AddError(nameof(Inquiry.Email), "Escribe un correo electrónico válido.");
+        if (_inquiry.PickupDate is { } pickup && _inquiry.ReturnDate is { } returned && returned <= pickup)
+            AddError(nameof(Inquiry.ReturnDate), "La devolución debe ser posterior al retiro.");
+        if (!string.IsNullOrEmpty(_inquiry.CategoryId) && !Categories.Any(category => category.Id.ToString() == _inquiry.CategoryId))
+            AddError(nameof(Inquiry.CategoryId), "Selecciona una categoría disponible.");
+        context.NotifyValidationStateChanged();
+        if (context.GetValidationMessages().Any()) { _focusInvalid = true; return; }
+        if (!HasChannel) return;
+        var message = BuildMessage();
+        _preparedUrl = CatalogDisplay.WhatsApp(Settings, message);
+        _preparedForWhatsApp = _preparedUrl is not null;
+        _preparedUrl ??= $"mailto:{Uri.EscapeDataString(Settings.Email.Trim())}?subject={Uri.EscapeDataString(ContactText.Get("Consulta de renta"))}&body={Uri.EscapeDataString(message)}";
+        _focusFeedback = true;
+    }
+
+    private string BuildMessage()
+    {
+        var lines = new List<string> { ContactText.Get("Hola, quisiera una cotización de renta.") };
+        AddLine(lines, "Nombre completo", _inquiry.Name);
+        AddLine(lines, "WhatsApp o teléfono", _inquiry.Phone);
+        AddLine(lines, "Correo electrónico", _inquiry.Email);
+        var category = Categories.FirstOrDefault(category => category.Id.ToString() == _inquiry.CategoryId);
+        if (category is not null) AddLine(lines, "Tipo de vehículo", PublicText.Category(category.Name));
+        if (_inquiry.PickupDate is { } pickup) AddLine(lines, "Fecha de retiro", pickup.ToString("d", CultureInfo.CurrentCulture));
+        if (_inquiry.ReturnDate is { } returned) AddLine(lines, "Fecha de devolución", returned.ToString("d", CultureInfo.CurrentCulture));
+        AddLine(lines, "Detalles del recorrido o consulta", _inquiry.Message);
+        lines.Add(ContactText.Get("La consulta no confirma disponibilidad ni una reserva."));
+        return string.Join(Environment.NewLine, lines);
+    }
+
+    private static void AddLine(List<string> lines, string label, string value)
+    {
+        if (!string.IsNullOrWhiteSpace(value)) lines.Add($"{ContactText.Get(label)}: {value.Trim()}");
+    }
+
+    private static bool ValidEmail(string? value) => !string.IsNullOrWhiteSpace(value) && new EmailAddressAttribute().IsValid(value);
+    private string? Error(string field) => _editContext.GetValidationMessages(_editContext.Field(field)).FirstOrDefault();
+    private void AddError(string field, string message) => _messages.Add(_editContext.Field(field), ContactText.Get(message));
+    private void CheckLength(string field, string value, int limit)
+    {
+        if (value.Length > limit) _messages.Add(_editContext.Field(field), ContactText.Get("Este campo admite hasta {0} caracteres.", limit));
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        try
+        {
+            if (_focusInvalid)
+            {
+                _focusInvalid = false;
+                _accessibility ??= await JS.InvokeAsync<IJSObjectReference>("import", "./js/ui-accessibility.js");
+                await _accessibility.InvokeVoidAsync("focusFirstInvalid", "quote-form");
+            }
+            if (_focusFeedback) { _focusFeedback = false; await _feedback.FocusAsync(); }
+        }
+        catch (JSDisconnectedException) { }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        _editContext.OnFieldChanged -= FieldChanged;
+        if (_accessibility is not null)
+        {
+            try { await _accessibility.DisposeAsync(); }
+            catch (JSDisconnectedException) { }
+        }
+    }
+
+    private sealed class Inquiry
+    {
+        public string Name { get; set; } = string.Empty;
+        public string Phone { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string CategoryId { get; set; } = string.Empty;
+        public DateOnly? PickupDate { get; set; }
+        public DateOnly? ReturnDate { get; set; }
+        public string Message { get; set; } = string.Empty;
+    }
+}

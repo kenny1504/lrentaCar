@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Explorar Nicaragua — L Rent A Car</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: "Public Sans", sans-serif;
+    }
+    .font-archivo {
+      font-family: "Archivo", sans-serif;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#FFFFFF] text-[#151515] antialiased selection:bg-[#F4E500] selection:text-[#151515] flex flex-col min-h-screen">
+<!-- Existing Compact Dark Header -->
+<header class="bg-[#151515] text-white sticky top-0 z-40">
+<div class="max-w-7xl mx-auto px-5 py-3.5 flex items-center justify-between">
+<a class="text-xl font-archivo font-bold tracking-tight text-white hover:text-[#F4E500] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded px-1 py-1 min-h-[44px] inline-flex items-center" href="#">
+        L Rent A Car
+      </a>
+<!-- Desktop Navigation -->
+<nav aria-label="Navegación principal" class="hidden md:flex items-center gap-8 text-sm font-medium">
+<a class="text-white/80 hover:text-[#F4E500] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded px-1" href="#">Inicio</a>
+<a class="text-white/80 hover:text-[#F4E500] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded px-1" href="#">Catálogo</a>
+<a aria-current="page" class="text-[#F4E500] font-bold border-b-2 border-[#F4E500] pb-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded px-1" href="#">EXPLORAR</a>
+<a class="text-white/80 hover:text-[#F4E500] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded px-1" href="#">Ubicaciones</a>
+<a class="text-white/80 hover:text-[#F4E500] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded px-1" href="#">Contacto</a>
+</nav>
+<!-- Language Selector & Mobile Menu Button -->
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5 text-xs font-semibold tracking-wide">
+<button class="text-[#F4E500] underline underline-offset-4 min-h-[44px] min-w-[32px] inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded" type="button">ES</button>
+<span class="text-white/40">/</span>
+<button class="text-white/75 hover:text-white transition-colors min-h-[44px] min-w-[32px] inline-flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded" type="button">EN</button>
+</div>
+<button aria-expanded="false" aria-label="Abrir menú" class="md:hidden text-white hover:text-[#F4E500] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded min-h-[44px] min-w-[44px] inline-flex items-center justify-center" id="mobile-menu-btn" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+<!-- Mobile Navigation -->
+<nav aria-label="Navegación móvil" class="hidden md:hidden bg-[#151515] border-t border-white/10 px-5 py-4 space-y-1 text-sm font-medium" id="mobile-menu">
+<a class="block text-white/85 hover:text-[#F4E500] py-2.5 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded px-2" href="#">Inicio</a>
+<a class="block text-white/85 hover:text-[#F4E500] py-2.5 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded px-2" href="#">Catálogo</a>
+<a aria-current="page" class="block text-[#F4E500] font-bold py-2.5 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded px-2" href="#">EXPLORAR</a>
+<a class="block text-white/85 hover:text-[#F4E500] py-2.5 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded px-2" href="#">Ubicaciones</a>
+<a class="block text-white/85 hover:text-[#F4E500] py-2.5 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded px-2" href="#">Contacto</a>
+</nav>
+</header>
+<!-- Main Content -->
+<main class="flex-1 bg-[#FFFFFF]">
+<!-- 2. Compact Dark Opening Band (#151515) -->
+<section class="bg-[#151515] text-white px-5 pt-8 pb-10 md:py-14">
+<div class="max-w-7xl mx-auto">
+<h1 class="font-archivo text-[36px] leading-[1.1] md:text-5xl font-bold tracking-tight text-white mb-4">
+          Explora Nicaragua <span class="text-[#F4E500]">a tu ritmo.</span>
+</h1>
+<p class="text-base md:text-lg text-white/80 leading-relaxed max-w-xl mb-7">
+          Descubre Managua y otros destinos para tu próximo viaje.
+        </p>
+<div class="flex flex-col sm:flex-row gap-3">
+<a class="bg-[#F4E500] text-[#151515] font-semibold text-sm px-6 min-h-[44px] rounded-lg inline-flex items-center justify-center hover:opacity-90 active:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515]" href="#lugares-explorar">
+            Ver destinos
+          </a>
+<a class="border border-white/30 text-white font-semibold text-sm px-6 min-h-[44px] rounded-lg inline-flex items-center justify-center hover:border-[#F4E500] hover:text-[#F4E500] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] focus-visible:ring-offset-2 focus-visible:ring-offset-[#151515]" href="#">
+            Ver vehículos
+          </a>
+</div>
+</div>
+</section>
+<!-- 3. White Search Band Stacked Cleanly Below -->
+<section aria-label="Filtrar destinos" class="bg-[#FFFFFF] border-b border-neutral-200 px-5 py-6">
+<div class="max-w-7xl mx-auto">
+<form class="flex flex-col md:flex-row items-stretch md:items-end gap-4" id="filter-form">
+<div class="flex-1">
+<label class="block text-xs font-semibold text-[#151515] mb-1.5" for="search-place">
+              Buscar lugar
+            </label>
+<input class="w-full min-h-[44px] rounded-lg border-neutral-300 text-sm text-[#151515] placeholder:text-neutral-500 focus:border-[#151515] focus:ring-[#151515]" id="search-place" placeholder="Ej. Granada, Ometepe, Tiscapa..." type="search"/>
+</div>
+<div class="w-full md:w-56">
+<label class="block text-xs font-semibold text-[#151515] mb-1.5" for="filter-region">
+              Región
+            </label>
+<select class="w-full min-h-[44px] rounded-lg border-neutral-300 text-sm text-[#151515] focus:border-[#151515] focus:ring-[#151515]" id="filter-region">
+<option value="Todas">Todas</option>
+<option value="Managua">Managua</option>
+<option value="Granada">Granada</option>
+<option value="León">León</option>
+<option value="Rivas">Rivas</option>
+<option value="Masaya">Masaya</option>
+<option value="Madriz">Madriz</option>
+</select>
+</div>
+<button class="w-full md:w-auto bg-[#F4E500] text-[#151515] font-semibold text-sm px-6 min-h-[44px] rounded-lg hover:opacity-90 active:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] focus-visible:ring-offset-2" type="submit">
+            Buscar
+          </button>
+</form>
+</div>
+</section>
+<!-- 4. Featured Destination Card -->
+<section aria-label="Destino destacado" class="bg-[#F3F5F6] px-5 py-8 md:py-12">
+<div class="max-w-7xl mx-auto">
+<article class="bg-[#FFFFFF] border border-neutral-200 rounded-xl overflow-hidden flex flex-col lg:grid lg:grid-cols-12">
+<a class="block aspect-[16/10] lg:aspect-auto lg:col-span-7 bg-[#F3F5F6] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#151515]" href="#">
+<img alt="Puerto Salvador Allende y malecón en Managua" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDibYnfCCkGN_dgZsKluJ7eDtxDWXASsvMxxXmuhjHlugr6qMCCDrDQOFlSRZajTrE_or3PsjaB-8Wjka_ZWEet5uwEyVjG_FAe85e9rUK8vSWMZGFCZsV0epq1XqBqB6WVqAlNss2S6PAgRwK490WK7Dmf5MB0qnyxw7jSlEXruHAxOmrAGIJ-E7HuXBPVqKSMDCnWsWOIw37uIapfLNoVEByRu--JArU45z5ug2Rl9t0XUkqMMWLlU_zKoyldXp0"/>
+</a>
+<div class="p-5 md:p-8 lg:col-span-5 flex flex-col justify-center">
+<div class="flex items-center gap-2 mb-2.5">
+<span class="inline-block bg-[#F4E500] text-[#151515] text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded">
+                Destino destacado
+              </span>
+<span class="text-xs font-medium text-neutral-600">Managua</span>
+</div>
+<h2 class="font-archivo text-2xl font-bold text-[#151515] mb-2.5">
+<a class="hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded" href="#">
+                Puerto Salvador Allende y malecón
+              </a>
+</h2>
+<p class="text-sm text-neutral-700 leading-relaxed mb-5">
+              Un paseo junto al Xolotlán para descubrir el paisaje de la capital, su gastronomía y los colores del atardecer.
+            </p>
+<div class="pt-4 border-t border-neutral-200">
+<a class="inline-flex items-center text-sm font-semibold text-[#151515] min-h-[44px] hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded px-1" href="#">
+                Leer artículo →
+              </a>
+</div>
+</div>
+</article>
+</div>
+</section>
+<!-- 5. Section "Lugares para explorar" -->
+<section aria-label="Lugares para explorar" class="bg-[#FFFFFF] px-5 py-10 md:py-14" id="lugares-explorar">
+<div class="max-w-7xl mx-auto">
+<div class="flex items-baseline justify-between gap-4 mb-6">
+<h2 class="font-archivo text-2xl md:text-3xl font-bold text-[#151515]">
+            Lugares para explorar
+          </h2>
+<span class="text-sm font-medium text-neutral-600 shrink-0" id="results-count">
+            9 lugares
+          </span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="destinations-grid">
+<!-- Card 1: Loma y laguna de Tiscapa -->
+<article class="destination-card bg-[#FFFFFF] border border-neutral-200 rounded-xl overflow-hidden flex flex-col" data-region="Managua" data-title="loma y laguna de tiscapa">
+<a class="block aspect-[16/10] bg-[#F3F5F6] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#151515]" href="#">
+<img alt="Loma y laguna de Tiscapa en Managua" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHumVxCj2gJxOfHHliFkHgANfI0zo-h_GuqZ3TD1VwK7Woc5Rt-SobDIGeagHoXqZ3nnwWe5Hry1vJRmaBwkHmwYY8nouyRrpIScIkto1WuBMfPtEQxn2vxN2k6IBTJBK0L2U4_jo30MqqxCPRbdK-D0uS7hj2-XYwNT0sE4WMlwpRyC80_FEN3thCU-J4BjW00Nn-K9PlAp4Rls4cmTFnq4gWzE3T63NiNHDUBkXyOIl6KgSS_gLfqwL9eaYWy4c"/>
+</a>
+<div class="p-5 flex-1 flex flex-col">
+<span class="text-xs font-medium text-neutral-600 mb-1">Managua</span>
+<h3 class="font-archivo text-xl font-bold text-[#151515] mb-2">
+<a class="hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded" href="#">Loma y laguna de Tiscapa</a>
+</h3>
+<p class="text-sm text-neutral-700 leading-relaxed line-clamp-2 mb-4">
+                Parque histórico nacional con vistas panorámicas de la capital, senderos arbolados y la laguna cratérica de Tiscapa.
+              </p>
+<div class="mt-auto pt-3 border-t border-neutral-200">
+<a class="inline-flex items-center text-sm font-semibold text-[#151515] min-h-[44px] hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded px-1" href="#">
+                  Leer artículo →
+                </a>
+</div>
+</div>
+</article>
+<!-- Card 2: Centro histórico de Managua -->
+<article class="destination-card bg-[#FFFFFF] border border-neutral-200 rounded-xl overflow-hidden flex flex-col" data-region="Managua" data-title="centro histórico de managua">
+<a class="block aspect-[16/10] bg-[#F3F5F6] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#151515]" href="#">
+<img alt="Centro histórico de Managua" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBX3ypLeeXKbiGsWbcGDwOx10WdwupfgjwWO8IUIuRfjQrdkY2122_S8EEQZeGUvP2Wq-55bt0jb00PvacmRlCg8izd5wAE1wI6JkuP7xB0QXa7KEzr52p20OXzTb3wpXL2rcZZSC5uZalqdALlr4iGSPCa__B_83u5E4QyKyyOwk29MDgz8giKN8o37qR_ofYN93jf5BS5DB4sD1YWujArPjvhyUP6acN9h_fbB_5hZHNZXyRBDdKIBNn-o_7I_70"/>
+</a>
+<div class="p-5 flex-1 flex flex-col">
+<span class="text-xs font-medium text-neutral-600 mb-1">Managua</span>
+<h3 class="font-archivo text-xl font-bold text-[#151515] mb-2">
+<a class="hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded" href="#">Centro histórico de Managua</a>
+</h3>
+<p class="text-sm text-neutral-700 leading-relaxed line-clamp-2 mb-4">
+                Recorrido por la Plaza de la Revolución, el Palacio Nacional de la Cultura y la Antigua Catedral de Santiago.
+              </p>
+<div class="mt-auto pt-3 border-t border-neutral-200">
+<a class="inline-flex items-center text-sm font-semibold text-[#151515] min-h-[44px] hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded px-1" href="#">
+                  Leer artículo →
+                </a>
+</div>
+</div>
+</article>
+<!-- Card 3: Granada y sus isletas -->
+<article class="destination-card bg-[#FFFFFF] border border-neutral-200 rounded-xl overflow-hidden flex flex-col" data-region="Granada" data-title="granada y sus isletas">
+<a class="block aspect-[16/10] bg-[#F3F5F6] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#151515]" href="#">
+<img alt="Granada y sus isletas" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg2JAgWjukzrKddvvqEide25JkxBsydygWdSb8GDPP0cwPUyNlsMMUsF-ghgjsrI39iq10TbjybfzblbTgE8A47U7UE0q3Z7wJYZIzzinaFCE0ZP4byAkM7GsGWix6YCvmuaLJ2CMS5Qab8BEhksKMpNRWtHl47AEaDH98QHNBpzQWWAF3usQywiaOuVLb8qbCRmKb7RUxhXTpZBnLvmpFnYP7EdejwA8MpWspnqO0WlHIRjJ0fUI7a1iAjrs5GiY"/>
+</a>
+<div class="p-5 flex-1 flex flex-col">
+<span class="text-xs font-medium text-neutral-600 mb-1">Granada</span>
+<h3 class="font-archivo text-xl font-bold text-[#151515] mb-2">
+<a class="hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded" href="#">Granada y sus isletas</a>
+</h3>
+<p class="text-sm text-neutral-700 leading-relaxed line-clamp-2 mb-4">
+                Arquitectura colonial preservada, calles empedradas y un archipiélago de islas volcánicas en el Gran Lago.
+              </p>
+<div class="mt-auto pt-3 border-t border-neutral-200">
+<a class="inline-flex items-center text-sm font-semibold text-[#151515] min-h-[44px] hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded px-1" href="#">
+                  Leer artículo →
+                </a>
+</div>
+</div>
+</article>
+<!-- Card 4: Laguna de Apoyo -->
+<article class="destination-card bg-[#FFFFFF] border border-neutral-200 rounded-xl overflow-hidden flex flex-col" data-region="Masaya" data-title="laguna de apoyo">
+<a class="block aspect-[16/10] bg-[#F3F5F6] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#151515]" href="#">
+<img alt="Laguna de Apoyo en Masaya" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_KLzqisimjlyn_6S3W8424ckDvqM3k0GxFhebA0AfOMyKhUggJ0MOm8jvDuXuQrZJmdFjzlKcO3bRVKFO1dUuHksOn9XzuJjkHI4XiMqpxNCM81aP2e5pNTHakZxzDqUJojSO4tNRxcI6rkmFaiW_cQhlfRDsCL5cfI6wXZ4FjixXBrWDKyAfA11abqWJl6MsR2P0L023x0nC3NonTYUOeCipKVCrlTTo5475eDyR6JH578VQbzLOVtYOo1CTXus"/>
+</a>
+<div class="p-5 flex-1 flex flex-col">
+<span class="text-xs font-medium text-neutral-600 mb-1">Masaya</span>
+<h3 class="font-archivo text-xl font-bold text-[#151515] mb-2">
+<a class="hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded" href="#">Laguna de Apoyo</a>
+</h3>
+<p class="text-sm text-neutral-700 leading-relaxed line-clamp-2 mb-4">
+                Reserva natural de origen volcánico con aguas tibias y cristalinas rodeadas de bosque seco tropical.
+              </p>
+<div class="mt-auto pt-3 border-t border-neutral-200">
+<a class="inline-flex items-center text-sm font-semibold text-[#151515] min-h-[44px] hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded px-1" href="#">
+                  Leer artículo →
+                </a>
+</div>
+</div>
+</article>
+<!-- Card 5: León -->
+<article class="destination-card bg-[#FFFFFF] border border-neutral-200 rounded-xl overflow-hidden flex flex-col" data-region="León" data-title="león">
+<a class="block aspect-[16/10] bg-[#F3F5F6] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#151515]" href="#">
+<img alt="Catedral de León en Nicaragua" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0NK3XkKsy47P-SmF35RKDAxlnuZb6pCuG_kW-BsFhfwMzTnYvjtzDwtnLintZDHvgYZVJmQnLe0thkd9fwaXsmbDdZSKgwWLN7WvFD2BHZukNLMLCL2zZgk3tVQlXh-GDxhda2HZP_89MCzasa-l6FV4v5a32NlxNp6yz94ftN0RKoKvFzlmxBGubDifioWmnq8fypelWdfrkxTVi4fnngeEouAH7IbZLTQygIGwBDbcP38GllR3Y46vdvUr7mYM"/>
+</a>
+<div class="p-5 flex-1 flex flex-col">
+<span class="text-xs font-medium text-neutral-600 mb-1">León</span>
+<h3 class="font-archivo text-xl font-bold text-[#151515] mb-2">
+<a class="hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded" href="#">León</a>
+</h3>
+<p class="text-sm text-neutral-700 leading-relaxed line-clamp-2 mb-4">
+                Ciudad universitaria de gran riqueza cultural, conocida por su catedral blanca, museos de arte y cercanía a volcanes.
+              </p>
+<div class="mt-auto pt-3 border-t border-neutral-200">
+<a class="inline-flex items-center text-sm font-semibold text-[#151515] min-h-[44px] hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded px-1" href="#">
+                  Leer artículo →
+                </a>
+</div>
+</div>
+</article>
+<!-- Card 6: San Juan del Sur -->
+<article class="destination-card bg-[#FFFFFF] border border-neutral-200 rounded-xl overflow-hidden flex flex-col" data-region="Rivas" data-title="san juan del sur">
+<a class="block aspect-[16/10] bg-[#F3F5F6] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#151515]" href="#">
+<img alt="Bahía de San Juan del Sur en Rivas" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwS9irqx3RzKBmX8GnNWpmc-IytooIsiNUz0wtoQw2gor7NjNyCjF6IvFLgMnV4D18EtzI2OZ_hxP3hZ94kKjk5vCslZvcrmMU2mDYIpNe4f6KfFkjAINBW9oFl75quxblxz3pdU1a-cuf92NiMaOQBYWNMjA0aQtmJm3MftUFvP8_DBk6oicuAru5iA4Yh16DNhBp1Q82gYSznYW9U7959E24N1GfT4J5SznnjMf8_35Rwpui1UBfoQSnp1PpC_Q"/>
+</a>
+<div class="p-5 flex-1 flex flex-col">
+<span class="text-xs font-medium text-neutral-600 mb-1">Rivas</span>
+<h3 class="font-archivo text-xl font-bold text-[#151515] mb-2">
+<a class="hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded" href="#">San Juan del Sur</a>
+</h3>
+<p class="text-sm text-neutral-700 leading-relaxed line-clamp-2 mb-4">
+                Bahía costera en el Pacífico sur con playas cercanas para surf, miradores elevados y ambiente relajado frente al mar.
+              </p>
+<div class="mt-auto pt-3 border-t border-neutral-200">
+<a class="inline-flex items-center text-sm font-semibold text-[#151515] min-h-[44px] hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded px-1" href="#">
+                  Leer artículo →
+                </a>
+</div>
+</div>
+</article>
+<!-- Card 7: Volcán Masaya -->
+<article class="destination-card bg-[#FFFFFF] border border-neutral-200 rounded-xl overflow-hidden flex flex-col" data-region="Masaya" data-title="volcán masaya">
+<a class="block aspect-[16/10] bg-[#F3F5F6] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#151515]" href="#">
+<img alt="Parque Nacional Volcán Masaya" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfx59nJDW6kQj55hE-Qzu6dsox_y0sMvJsrlgri1GpmY23w18Xo3TszBMCq0j7bPxXxACA-UxVjkcTKu_OwJaQSmp0pcQkrbLPMy6w6snc-C1pkd8u7KUwccQybnLfQcRKktCoRBfqb3nDtd38sLHotxIGgPUPwfh24SxB4QQoMD8FqI9OjL2g36aJoLh7lNwBwg0LIxjyYDlOmMZ7Jvl0Dv9z-brkYNqqu14I7bw5OGnYA5wruUsn3IsVWfiYEqs"/>
+</a>
+<div class="p-5 flex-1 flex flex-col">
+<span class="text-xs font-medium text-neutral-600 mb-1">Masaya</span>
+<h3 class="font-archivo text-xl font-bold text-[#151515] mb-2">
+<a class="hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded" href="#">Volcán Masaya</a>
+</h3>
+<p class="text-sm text-neutral-700 leading-relaxed line-clamp-2 mb-4">
+                Parque nacional con miradores al cráter Santiago, senderos volcánicos y vistas de lava incandescente al caer la noche.
+              </p>
+<div class="mt-auto pt-3 border-t border-neutral-200">
+<a class="inline-flex items-center text-sm font-semibold text-[#151515] min-h-[44px] hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded px-1" href="#">
+                  Leer artículo →
+                </a>
+</div>
+</div>
+</article>
+<!-- Card 8: Isla de Ometepe -->
+<article class="destination-card bg-[#FFFFFF] border border-neutral-200 rounded-xl overflow-hidden flex flex-col" data-region="Rivas" data-title="isla de ometepe">
+<a class="block aspect-[16/10] bg-[#F3F5F6] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#151515]" href="#">
+<img alt="Isla de Ometepe en el Lago de Nicaragua" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTFLPLqD_A9iPLUyf8TIAqp4t9np2KIkl9QBEDuB2P_dnBMORhOlgYrSWhw8J0gRnZ1Vn1QP6BIq0K9pCztjva6OCuDk9Zd6Ng7hUW6YFvpnxStJh8OrXzVfM1EUlkCIDf9uDzl4VSwhF_8Q0gcN_gQs8ouJnktuXJHyc7A6CVzfy9u1VC7EktEpoL8xjPRC2fRnTgK1ab0L2GZA5kUNBSFREAqkSZJ1pWSfm-tPgPgjP1wvSHJLCFhgjq1sH5wxw"/>
+</a>
+<div class="p-5 flex-1 flex flex-col">
+<span class="text-xs font-medium text-neutral-600 mb-1">Rivas</span>
+<h3 class="font-archivo text-xl font-bold text-[#151515] mb-2">
+<a class="hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded" href="#">Isla de Ometepe</a>
+</h3>
+<p class="text-sm text-neutral-700 leading-relaxed line-clamp-2 mb-4">
+                Isla formada por los volcanes Concepción y Maderas, ideal para explorar reservas naturales, ojos de agua y petroglifos.
+              </p>
+<div class="mt-auto pt-3 border-t border-neutral-200">
+<a class="inline-flex items-center text-sm font-semibold text-[#151515] min-h-[44px] hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded px-1" href="#">
+                  Leer artículo →
+                </a>
+</div>
+</div>
+</article>
+<!-- Card 9: Cañón de Somoto -->
+<article class="destination-card bg-[#FFFFFF] border border-neutral-200 rounded-xl overflow-hidden flex flex-col" data-region="Madriz" data-title="cañón de somoto">
+<a class="block aspect-[16/10] bg-[#F3F5F6] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#151515]" href="#">
+<img alt="Cañón de Somoto en Madriz, Nicaragua" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_KLzqisimjlyn_6S3W8424ckDvqM3k0GxFhebA0AfOMyKhUggJ0MOm8jvDuXuQrZJmdFjzlKcO3bRVKFO1dUuHksOn9XzuJjkHI4XiMqpxNCM81aP2e5pNTHakZxzDqUJojSO4tNRxcI6rkmFaiW_cQhlfRDsCL5cfI6wXZ4FjixXBrWDKyAfA11abqWJl6MsR2P0L023x0nC3NonTYUOeCipKVCrlTTo5475eDyR6JH578VQbzLOVtYOo1CTXus"/>
+</a>
+<div class="p-5 flex-1 flex flex-col">
+<span class="text-xs font-medium text-neutral-600 mb-1">Madriz</span>
+<h3 class="font-archivo text-xl font-bold text-[#151515] mb-2">
+<a class="hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded" href="#">Cañón de Somoto</a>
+</h3>
+<p class="text-sm text-neutral-700 leading-relaxed line-clamp-2 mb-4">
+                Monumento nacional en el norte del país con paredes rocosas milenarias, aguas tranquilas y recorridos guiados por el río Coco.
+              </p>
+<div class="mt-auto pt-3 border-t border-neutral-200">
+<a class="inline-flex items-center text-sm font-semibold text-[#151515] min-h-[44px] hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] rounded px-1" href="#">
+                  Leer artículo →
+                </a>
+</div>
+</div>
+</article>
+</div>
+<!-- Empty State -->
+<div class="hidden py-12 px-5 text-center border border-neutral-200 rounded-xl bg-[#F3F5F6] mt-6" id="empty-state">
+<p class="text-base font-semibold text-[#151515] mb-1">No se encontraron destinos</p>
+<p class="text-sm text-neutral-700">Intenta con otro término de búsqueda o selecciona todas las regiones.</p>
+</div>
+</div>
+</section>
+<!-- 6. Simple Concluding Band -->
+<section class="bg-[#F3F5F6] border-t border-neutral-200 px-5 py-10 md:py-12">
+<div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+<h2 class="font-archivo text-2xl font-bold text-[#151515]">
+          Tu próximo destino empieza aquí.
+        </h2>
+<a class="bg-[#F4E500] text-[#151515] font-semibold text-sm px-6 min-h-[44px] rounded-lg inline-flex items-center justify-center hover:opacity-90 active:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#151515] focus-visible:ring-offset-2 shrink-0" href="#">
+          Ver vehículos
+        </a>
+</div>
+</section>
+</main>
+<!-- Existing Compact Dark Footer -->
+<footer class="bg-[#151515] text-white">
+<div class="max-w-7xl mx-auto px-5 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3 text-sm">
+<span class="font-archivo font-bold text-white">L Rent A Car</span>
+<span class="text-white/40">·</span>
+<span class="text-white/75">Nicaragua</span>
+</div>
+<nav aria-label="Navegación del pie de página" class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-white/80">
+<a class="hover:text-[#F4E500] transition-colors duration-150 min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded px-1" href="#">Inicio</a>
+<a class="hover:text-[#F4E500] transition-colors duration-150 min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded px-1" href="#">Catálogo</a>
+<a class="text-[#F4E500] font-medium min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded px-1" href="#">Explorar</a>
+<a class="hover:text-[#F4E500] transition-colors duration-150 min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded px-1" href="#">Ubicaciones</a>
+<a class="hover:text-[#F4E500] transition-colors duration-150 min-h-[44px] inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F4E500] rounded px-1" href="#">Contacto</a>
+</nav>
+</div>
+</footer>
+<script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+    }
+
+    const filterForm = document.getElementById('filter-form');
+    const searchInput = document.getElementById('search-place');
+    const regionSelect = document.getElementById('filter-region');
+    const cards = document.querySelectorAll('.destination-card');
+    const emptyState = document.getElementById('empty-state');
+    const resultsCount = document.getElementById('results-count');
+
+    function filterDestinations() {
+      const query = searchInput.value.trim().toLowerCase();
+      const region = regionSelect.value;
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const title = card.dataset.title || '';
+        const cardRegion = card.dataset.region || '';
+        const matchesQuery = !query || title.includes(query) || cardRegion.toLowerCase().includes(query);
+        const matchesRegion = region === 'Todas' || cardRegion === region;
+
+        if (matchesQuery && matchesRegion) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      if (resultsCount) {
+        resultsCount.textContent = visibleCount === 1 ? '1 lugar' : `${visibleCount} lugares`;
+      }
+
+      if (visibleCount === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+    }
+
+    filterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      filterDestinations();
+    });
+    regionSelect.addEventListener('change', filterDestinations);
+    searchInput.addEventListener('input', filterDestinations);
+  </script>
+</body></html>

@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <data name="Rentals" xml:space="preserve">
+    <value>Rentals</value>
+  </data>
+  <data name="NewRental" xml:space="preserve">
+    <value>New rental</value>
+  </data>
+  <data name="ConvertReservation" xml:space="preserve">
+    <value>Convert to rental</value>
+  </data>
+  <data name="RentalIntro" xml:space="preserve">
+    <value>Confirmed services and their customer and vehicle history.</value>
+  </data>
+  <data name="NewRentalIntro" xml:space="preserve">
+    <value>Review the customer details, service summary and availability before confirming the rental.</value>
+  </data>
+  <data name="FromReservation" xml:space="preserve">
+    <value>From request {0}</value>
+  </data>
+  <data name="SourceSnapshot" xml:space="preserve">
+    <value>The dates, rate and terms recorded in the request are preserved.</value>
+  </data>
+  <data name="ManualRental" xml:space="preserve">
+    <value>Manual entry</value>
+  </data>
+  <data name="Client" xml:space="preserve">
+    <value>Customer</value>
+  </data>
+  <data name="ChooseCustomer" xml:space="preserve">
+    <value>Select a customer…</value>
+  </data>
+  <data name="CustomerSearch" xml:space="preserve">
+    <value>Find a customer by name, ID or phone</value>
+  </data>
+  <data name="Search" xml:space="preserve">
+    <value>Search</value>
+  </data>
+  <data name="CustomerHelp" xml:space="preserve">
+    <value>Select a customer from the directory. Their file must include identification, address, a valid driving licence and its photo to confirm a rental.</value>
+  </data>
+  <data name="NewCustomer" xml:space="preserve">
+    <value>Add customer</value>
+  </data>
+  <data name="EditCustomer" xml:space="preserve">
+    <value>Complete customer file</value>
+  </data>
+  <data name="CustomerRequired" xml:space="preserve">
+    <value>Select a customer to confirm a rental.</value>
+  </data>
+  <data name="CustomerNoResults" xml:space="preserve">
+    <value>No customers found. Add one or change your search.</value>
+  </data>
+  <data name="Vehicle" xml:space="preserve">
+    <value>Vehicle</value>
+  </data>
+  <data name="ChooseVehicle" xml:space="preserve">
+    <value>Select a vehicle…</value>
+  </data>
+  <data name="Trip" xml:space="preserve">
+    <value>Service and dates</value>
+  </data>
+  <data name="PickupDate" xml:space="preserve">
+    <value>Pickup date</value>
+  </data>
+  <data name="ReturnDate" xml:space="preserve">
+    <value>Return date</value>
+  </data>
+  <data name="PickupPlace" xml:space="preserve">
+    <value>Pickup location</value>
+  </data>
+  <data name="ReturnPlace" xml:space="preserve">
+    <value>Return location</value>
+  </data>
+  <data name="PickupAddress" xml:space="preserve">
+    <value>Pickup directions (optional)</value>
+  </data>
+  <data name="ReturnAddress" xml:space="preserve">
+    <value>Return directions (optional)</value>
+  </data>
+  <data name="Currency" xml:space="preserve">
+    <value>Currency</value>
+  </data>
+  <data name="Period" xml:space="preserve">
+    <value>Billing period</value>
+  </data>
+  <data name="Day" xml:space="preserve">
+    <value>Per day</value>
+  </data>
+  <data name="Hour" xml:space="preserve">
+    <value>Per hour</value>
+  </data>
+  <data name="ReviewQuote" xml:space="preserve">
+    <value>Review rate and availability</value>
+  </data>
+  <data name="ReviewHelp" xml:space="preserve">
+    <value>Complete the rental details and review the rate and availability. You can then confirm with the customer's complete file.</value>
+  </data>
+  <data name="Summary" xml:space="preserve">
+    <value>Service summary</value>
+  </data>
+  <data name="Rate" xml:space="preserve">
+    <value>Rate</value>
+  </data>
+  <data name="Units" xml:space="preserve">
+    <value>Rental units</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Rental subtotal</value>
+  </data>
+  <data name="Deposit" xml:space="preserve">
+    <value>Deposit (USD)</value>
+  </data>
+  <data name="Insurance" xml:space="preserve">
+    <value>Insurance</value>
+  </data>
+  <data name="Included" xml:space="preserve">
+    <value>Included</value>
+  </data>
+  <data name="NotIncluded" xml:space="preserve">
+    <value>Not included</value>
+  </data>
+  <data name="Unspecified" xml:space="preserve">
+    <value>To be confirmed</value>
+  </data>
+  <data name="ConfirmRental" xml:space="preserve">
+    <value>Confirm rental</value>
+  </data>
+  <data name="ConfirmTitle" xml:space="preserve">
+    <value>Confirm this rental?</value>
+  </data>
+  <data name="ConfirmMessage" xml:space="preserve">
+    <value>The confirmed service will be saved and the vehicle checked for overlapping rentals. The source request will be marked as contracted.</value>
+  </data>
+  <data name="ConfirmManualMessage" xml:space="preserve">
+    <value>The confirmed service will be saved and the vehicle checked for overlapping rentals.</value>
+  </data>
+  <data name="Confirming" xml:space="preserve">
+    <value>Confirming…</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Loading information…</value>
+  </data>
+  <data name="LoadError" xml:space="preserve">
+    <value>Could not load the information. Try again.</value>
+  </data>
+  <data name="SaveError" xml:space="preserve">
+    <value>Could not save the rental. Try again.</value>
+  </data>
+  <data name="Retry" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Back to rentals</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Service notes (optional)</value>
+  </data>
+  <data name="Empty" xml:space="preserve">
+    <value>No rentals yet</value>
+  </data>
+  <data name="EmptyHelp" xml:space="preserve">
+    <value>Convert a reviewed request or register a service directly.</value>
+  </data>
+  <data name="SearchLabel" xml:space="preserve">
+    <value>Search rentals</value>
+  </data>
+  <data name="SearchPlaceholder" xml:space="preserve">
+    <value>Number, customer or vehicle…</value>
+  </data>
+  <data name="AllStatuses" xml:space="preserve">
+    <value>All statuses</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Confirmed" xml:space="preserve">
+    <value>Confirmed</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>Completed</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Cancelled</value>
+  </data>
+  <data name="UnknownStatus" xml:space="preserve">
+    <value>Unknown status</value>
+  </data>
+  <data name="Detail" xml:space="preserve">
+    <value>View rental</value>
+  </data>
+  <data name="RentalHeading" xml:space="preserve">
+    <value>Rental {0}</value>
+  </data>
+  <data name="NoResults" xml:space="preserve">
+    <value>No rentals match these filters.</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Clear filters</value>
+  </data>
+  <data name="Source" xml:space="preserve">
+    <value>Source request</value>
+  </data>
+  <data name="CustomerSnapshot" xml:space="preserve">
+    <value>Customer details at confirmation</value>
+  </data>
+  <data name="SnapshotHelp" xml:space="preserve">
+    <value>This record preserves the customer details used to confirm the service. Editing the customer directory does not change this history.</value>
+  </data>
+  <data name="Identity" xml:space="preserve">
+    <value>Identification</value>
+  </data>
+  <data name="Licence" xml:space="preserve">
+    <value>Driving licence</value>
+  </data>
+  <data name="LicenceExpiry" xml:space="preserve">
+    <value>Licence expiry</value>
+  </data>
+  <data name="Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Phone" xml:space="preserve">
+    <value>WhatsApp</value>
+  </data>
+  <data name="Email" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Documents" xml:space="preserve">
+    <value>Documents at confirmation</value>
+  </data>
+  <data name="ViewDocument" xml:space="preserve">
+    <value>View private document</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>Mark completed</value>
+  </data>
+  <data name="CancelRental" xml:space="preserve">
+    <value>Cancel rental</value>
+  </data>
+  <data name="CompleteTitle" xml:space="preserve">
+    <value>Complete this service?</value>
+  </data>
+  <data name="CompleteMessage" xml:space="preserve">
+    <value>The service will be marked completed, preserving its file and amounts.</value>
+  </data>
+  <data name="CancelTitle" xml:space="preserve">
+    <value>Cancel this rental?</value>
+  </data>
+  <data name="CancelMessage" xml:space="preserve">
+    <value>The service will be cancelled and the vehicle dates released. Its history is preserved.</value>
+  </data>
+  <data name="StatusUpdated" xml:space="preserve">
+    <value>Status updated.</value>
+  </data>
+  <data name="StatusError" xml:space="preserve">
+    <value>Could not update the status. Try again.</value>
+  </data>
+  <data name="NotFound" xml:space="preserve">
+    <value>This rental was not found.</value>
+  </data>
+  <data name="ReservationUnavailable" xml:space="preserve">
+    <value>This request can no longer be converted. Return to its details to check its status.</value>
+  </data>
+  <data name="Previous" xml:space="preserve">
+    <value>Previous</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="PageOf" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="Showing" xml:space="preserve">
+    <value>Rentals: {0}</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="SaveFirst" xml:space="preserve">
+    <value>Save the customer file before confirming.</value>
+  </data>
+  <data name="ClientDirectory" xml:space="preserve">
+    <value>Customers</value>
+  </data>
+  <data name="InvalidDate" xml:space="preserve">
+    <value>Enter a valid date.</value>
+  </data>
+  <data name="LicenseFront" xml:space="preserve">
+    <value>Driving licence · front</value>
+  </data>
+  <data name="LicenseBack" xml:space="preserve">
+    <value>Driving licence · back</value>
+  </data>
+  <data name="IdentityFront" xml:space="preserve">
+    <value>Identification · front</value>
+  </data>
+  <data name="IdentityBack" xml:space="preserve">
+    <value>Identification · back</value>
+  </data>
+  <data name="BirthDate" xml:space="preserve">
+    <value>Date of birth</value>
+  </data>
+  <data name="EmergencyContact" xml:space="preserve">
+    <value>Emergency contact</value>
+  </data>
+  <data name="NationalId" xml:space="preserve">
+    <value>National ID</value>
+  </data>
+  <data name="Passport" xml:space="preserve">
+    <value>Passport</value>
+  </data>
+  <data name="ServiceTotal" xml:space="preserve">
+    <value>Service total</value>
+  </data>
+  <data name="AdditionalChargesTotal" xml:space="preserve">
+    <value>Total additional charges</value>
+  </data>
+  <data name="ConfirmAdditionalChargesTitle" xml:space="preserve">
+    <value>Save the service charges?</value>
+  </data>
+  <data name="ConfirmAdditionalChargesMessage" xml:space="preserve">
+    <value>The charges will be updated and the service total will be {0}. The deposit remains separate. Confirm that the descriptions and amounts have been agreed with the customer.</value>
+  </data>
+  <data name="AddAdditionalCharge" xml:space="preserve">
+    <value>Add charge</value>
+  </data>
+  <data name="AdditionalChargesSaveError" xml:space="preserve">
+    <value>The charges could not be saved. Please try again.</value>
+  </data>
+  <data name="AdditionalChargesSaved" xml:space="preserve">
+    <value>Charges and service total updated.</value>
+  </data>
+  <data name="SaveChargesBeforeStatus" xml:space="preserve">
+    <value>Save or discard charge changes before changing the service status.</value>
+  </data>
+  <data name="AdditionalChargesHelp" xml:space="preserve">
+    <value>Add the items agreed with the customer: delivery, lost items or other charges. They are optional, entered in {0} and added to the service once.</value>
+  </data>
+  <data name="InvalidAdditionalChargeAmount" xml:space="preserve">
+    <value>Enter a valid charge amount.</value>
+  </data>
+  <data name="AdditionalChargesAfterContractHelp" xml:space="preserve">
+    <value>You can add or adjust charges after contracting, including when the vehicle is returned. Changes preserve the original rental and deposit.</value>
+  </data>
+  <data name="AdditionalChargeDescription" xml:space="preserve">
+    <value>Charge description</value>
+  </data>
+  <data name="AdditionalCharges" xml:space="preserve">
+    <value>Additional charges</value>
+  </data>
+  <data name="SaveAdditionalCharges" xml:space="preserve">
+    <value>Save charges</value>
+  </data>
+  <data name="RemoveAdditionalChargeNumber" xml:space="preserve">
+    <value>Remove charge {0}</value>
+  </data>
+  <data name="ReviewAdditionalCharges" xml:space="preserve">
+    <value>Review the charge descriptions and amounts before continuing.</value>
+  </data>
+  <data name="RemoveAdditionalCharge" xml:space="preserve">
+    <value>Remove charge</value>
+  </data>
+  <data name="DiscardChargeChanges" xml:space="preserve">
+    <value>Discard charge changes</value>
+  </data>
+  <data name="AdditionalChargeAmount" xml:space="preserve">
+    <value>Amount ({0})</value>
+  </data>
+  <data name="NoAdditionalCharges" xml:space="preserve">
+    <value>No additional charges.</value>
+  </data>
+  <data name="ReviewAndSaveCharges" xml:space="preserve">
+    <value>Review and save charges</value>
+  </data>
+  <data name="ReservationCustomerHelp" xml:space="preserve">
+    <value>The customer's reservation details are already loaded. Complete their file using these details or select an existing customer. Contracting requires identification, an address, a valid driving licence and its photo.</value>
+  </data>
+  <data name="CompleteReservationCustomer" xml:space="preserve">
+    <value>Complete customer file with these details</value>
+  </data>
+  <data name="ReservationCustomerRequired" xml:space="preserve">
+    <value>Complete the customer file with the reservation details or select an existing customer before contracting.</value>
+  </data>
+  <data name="ViewCustomerFile" xml:space="preserve"><value>View customer file</value></data>
+  <data name="CustomerReadyHelp" xml:space="preserve"><value>The customer file is complete and the driving licence is valid through the return date. You can continue with the rental.</value></data>
+  <data name="SummaryPendingCharges" xml:space="preserve"><value>The summary preserves the rental and deposit. Complete the pending additional charges to include them in the total and review the service.</value></data>
+  <data name="ChangeCurrencyTitle" xml:space="preserve"><value>Change the rental currency?</value></data>
+  <data name="ChangeCurrencyMessage" xml:space="preserve"><value>The additional charge amounts in {0} will be cleared so you can enter them again in {1}. Their descriptions will be kept. No automatic conversion will be applied.</value></data>
+  <data name="ChangeCurrencyConfirm" xml:space="preserve"><value>Change currency and clear amounts</value></data>
+  <data name="AdditionalChargesPreview" xml:space="preserve"><value>Preview includes pending additional charges. Save the changes to apply them to the rental.</value></data>
+  <data name="ChargesPreviewUnavailable" xml:space="preserve"><value>Review the pending additional charges. The summary keeps the saved amounts.</value></data>
+  <data name="AdditionalChargesCompactHelp" xml:space="preserve"><value>Optional, in {0}. Added to the service once.</value></data>
+  <data name="ChargeConcept" xml:space="preserve"><value>Description</value></data>
+  <data name="ChargeActions" xml:space="preserve"><value>Actions</value></data>
+  <data name="EditAdditionalCharge" xml:space="preserve"><value>Edit additional charge</value></data>
+  <data name="EditChargeNumber" xml:space="preserve"><value>Edit additional charge {0}</value></data>
+  <data name="EditCharge" xml:space="preserve"><value>Edit</value></data>
+  <data name="DeleteCharge" xml:space="preserve"><value>Delete</value></data>
+  <data name="SaveCharge" xml:space="preserve"><value>Save additional charge</value></data>
+  <data name="ChargeAmountPending" xml:space="preserve"><value>Amount required</value></data>
+  <data name="ChargeConceptPending" xml:space="preserve"><value>Description required</value></data>
+  <data name="ChargesSubtotalPending" xml:space="preserve"><value>Complete the missing amounts</value></data>
+  <data name="ChargeTableCaption" xml:space="preserve"><value>Service additional charges in {0}</value></data>
+  <data name="DeleteChargeTitle" xml:space="preserve"><value>Delete this additional charge?</value></data>
+  <data name="DeleteChargeMessage" xml:space="preserve"><value>“{0}” will be removed from the list. The change will be applied when you save the rental.</value></data>
+  <data name="DiscardChargeDraftTitle" xml:space="preserve"><value>Discard changes to this additional charge?</value></data>
+  <data name="DiscardChargeDraftMessage" xml:space="preserve"><value>The list will keep its previous information. Changes in this dialog have not been added to the service.</value></data>
+  <data name="KeepEditingCharge" xml:space="preserve"><value>Keep editing</value></data>
+  <data name="DiscardChargeDraft" xml:space="preserve"><value>Discard changes</value></data>
+  <data name="CloseChargeDialog" xml:space="preserve"><value>Close additional charge editor</value></data>
+  <data name="ChargeAdded" xml:space="preserve"><value>Additional charge added to the list.</value></data>
+  <data name="ChargeUpdated" xml:space="preserve"><value>Additional charge updated in the list.</value></data>
+  <data name="ChargeRemoved" xml:space="preserve"><value>Additional charge removed from the list.</value></data>
+  <data name="ChargeLimitHelp" xml:space="preserve"><value>You can add up to {0} additional charges.</value></data>
+  <data name="QuoteNotReviewed" xml:space="preserve"><value>Review the rate to see the rental, additional charge and deposit breakdown.</value></data>
+  <data name="ChargesNeedReview" xml:space="preserve"><value>Additional charges changed. Review the amounts before confirming the rental.</value></data>
+</root>

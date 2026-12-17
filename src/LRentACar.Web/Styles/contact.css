@@ -1,0 +1,64 @@
+@layer components {
+  .contact-shell { @apply grid gap-10 pt-9 pb-12 sm:gap-12 sm:pt-12 sm:pb-16; }
+  .contact-intro { @apply grid items-end gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]; }
+  .contact-intro h1 { @apply max-w-3xl text-[2rem] leading-[1.15] font-bold tracking-tight text-balance sm:text-5xl; font-family: var(--font-catalog-heading); }
+  .contact-intro p { @apply mt-3 max-w-2xl text-base leading-7 text-pretty text-muted sm:text-lg; }
+  .contact-intro .contact-catalog-link { @apply w-fit rounded-full bg-soft px-6 lg:justify-self-end; }
+  .contact-grid { @apply grid min-w-0 items-start gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]; }
+  .contact-sidebar { @apply grid min-w-0 gap-6; }
+  .contact-panel { @apply min-w-0 rounded-2xl border border-line p-5 sm:p-6; background: color-mix(in srgb, var(--color-soft) 55%, var(--color-surface)); }
+  .contact-panel h2, .contact-quote-header h2 { @apply text-2xl leading-8 font-bold tracking-tight; font-family: var(--font-catalog-heading); }
+  .contact-panel-heading p { @apply mt-1 text-sm leading-6 text-muted; }
+  .contact-panel .contact-whatsapp { @apply mt-6 flex w-full rounded-full; }
+  .contact-channel-list { @apply mt-6 grid gap-3 border-t border-line pt-4; }
+  .contact-channel-list > div { @apply relative min-w-0 pl-14; }
+  .contact-channel-icon { @apply absolute top-3 left-0 flex size-10 shrink-0 items-center justify-center rounded-full border border-line bg-white; }
+  .contact-channel-icon svg { @apply size-[18px]; }
+  .contact-channel-list dt { @apply text-xs leading-5 font-medium text-muted; }
+  .contact-channel-list dd { @apply break-words text-sm leading-6 font-medium; overflow-wrap: anywhere; }
+  .contact-channel-list dd a { @apply inline-flex min-h-11 max-w-full items-center rounded-sm hover:underline; overflow-wrap: anywhere; }
+  .contact-channel-list dd.contact-hours { @apply whitespace-pre-line font-normal; }
+  .contact-socials { @apply mt-5 border-t border-line pt-4; }
+  .contact-socials h3 { @apply text-xs leading-5 font-medium text-muted; }
+  .contact-socials > div { @apply mt-2 flex flex-wrap gap-2; }
+  .contact-socials a { @apply inline-flex min-h-11 items-center rounded-full border border-line bg-white px-4 text-xs font-medium transition-colors hover:border-ink; }
+  .contact-location-heading { @apply flex items-start justify-between gap-3; }
+  .contact-location-heading > svg { @apply mt-1 shrink-0; }
+  .contact-location { @apply mt-4 min-w-0 border-t border-line pt-5 first-of-type:mt-2 first-of-type:border-0 first-of-type:pt-0; }
+  .contact-location h3 { @apply break-words text-base leading-6 font-semibold; }
+  .contact-location > p { @apply mt-3 break-words whitespace-pre-line text-sm leading-6 text-muted; }
+  .contact-location-phone { @apply mt-2 inline-flex min-h-11 max-w-full items-center gap-2 rounded-sm text-sm font-semibold hover:underline; overflow-wrap: anywhere; }
+  .contact-location-phone svg { @apply size-4 shrink-0; }
+  .contact-map { @apply mt-4 block aspect-video h-auto w-full rounded-xl border border-line bg-white; }
+  .contact-location .contact-map-link { @apply mt-4 flex w-full rounded-full bg-white; }
+  .contact-map-link > svg { @apply size-[18px]; }
+  .contact-empty-copy { @apply py-4 text-sm leading-6 text-muted; }
+  .contact-quote-card { @apply min-w-0 rounded-2xl border border-line bg-white p-5 sm:p-8; }
+  .contact-quote-header { @apply border-b border-line pb-5; }
+  .contact-quote-header p { @apply mt-2 text-sm leading-6 text-pretty text-muted sm:text-base; }
+  .contact-quote-form { @apply mt-6 grid gap-5; }
+  .contact-form-grid { @apply grid min-w-0 gap-5 sm:grid-cols-2; }
+  .contact-form-field { @apply grid min-w-0 content-start gap-2; }
+  .contact-form-field .field-label { @apply mb-0 text-sm leading-5 font-semibold; }
+  .contact-form-field .field { @apply mt-0 min-h-12 w-full min-w-0 bg-soft/45 px-3 text-base; }
+  .contact-form-field textarea.field { @apply min-h-32 resize-y py-3; }
+  .contact-form-field input[type=date] { @apply max-w-full appearance-none; }
+  .contact-form-field .invalid { @apply border-error; }
+  .contact-form-error { @apply text-sm leading-5 text-error; }
+  .contact-form-error:empty { display: none; }
+  .contact-form-actions { @apply flex flex-col gap-4 border-t border-line pt-5 xl:flex-row xl:items-center xl:justify-between; }
+  .contact-form-note { @apply max-w-xs text-xs leading-5 text-muted; }
+  .contact-submit { @apply inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink/85; }
+  .contact-submit:disabled { @apply cursor-not-allowed opacity-60; }
+  .contact-form-feedback { @apply grid gap-3 rounded-lg border border-line bg-soft p-4 text-sm leading-6; }
+  .contact-form-feedback a { @apply w-fit; }
+  .contact-about { @apply grid items-center gap-7 border-t border-line pt-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8 sm:pt-12; }
+  .contact-tenure { @apply mb-2 text-xs leading-5 font-semibold tracking-wide text-muted uppercase; }
+  .contact-about h2 { @apply text-3xl leading-tight font-bold tracking-tight sm:text-4xl; font-family: var(--font-catalog-heading); }
+  .contact-about-description { @apply mt-3 max-w-lg break-words whitespace-pre-line text-sm leading-6 text-muted; }
+  .contact-about-links { @apply grid min-w-0 gap-4 sm:grid-cols-3; }
+  .contact-about-links > a { @apply flex min-w-0 flex-col items-start rounded-xl border border-line p-4 transition-colors hover:border-ink; background: color-mix(in srgb, var(--color-soft) 55%, var(--color-surface)); }
+  .contact-about-links > a > svg:first-child { @apply mb-3 text-ink; }
+  .contact-about-links h3 { @apply text-sm leading-5 font-semibold; }
+  .contact-about-links p { @apply mt-2 text-sm leading-6 text-muted; }
+}

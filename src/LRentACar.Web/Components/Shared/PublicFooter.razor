@@ -1,0 +1,92 @@
+@inject NavigationManager Navigation
+
+<footer class="site-footer public-footer on-dark" aria-label="@PublicText.Get("Pie de página")">
+    <div class="public-footer-backdrop" aria-hidden="true"><img src="/images/granada.jpg" alt="" width="1000" height="667" loading="lazy" /></div>
+    <div class="content-shell public-footer-shell">
+        <section class="public-footer-cta" aria-labelledby="public-footer-cta-title">
+            <div>
+                <h2 id="public-footer-cta-title">@PublicText.Get("Tu próximo viaje")<br /><span>@PublicText.Get("empieza aquí.")</span></h2>
+                <p>@PublicText.Get("Consulta nuestra flota, las tarifas y las condiciones de renta.")</p>
+            </div>
+            <a href="/vehiculos" class="btn-primary public-footer-cta-link">@PublicText.Get("Consultar vehículos") <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
+        </section>
+        <div class="public-footer-columns">
+            <section class="public-footer-brand" aria-label="@Settings.Name">
+                <a href="/" class="public-footer-logo" aria-label="@PublicText.Get("{0}, inicio", Settings.Name)"><img src="@Logo" alt="" width="1774" height="887" loading="lazy" /></a>
+                <p>@BusinessText.Tagline(Settings)</p>
+                @if (Content.SocialLinks.Count > 0)
+                {
+                    <div class="public-footer-socials" aria-label="@PublicText.Get("Redes sociales")">
+                        @foreach (var social in Content.SocialLinks)
+                        {
+                            <a href="@social.Url" target="_blank" rel="noopener noreferrer" aria-label="@social.Platform" title="@social.Platform">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                                    @if (social.Platform.Contains("instagram", StringComparison.OrdinalIgnoreCase))
+                                    {<rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none" />}
+                                    else if (social.Platform.Contains("facebook", StringComparison.OrdinalIgnoreCase))
+                                    {<path d="M14 21v-8h3l.5-3H14V8.5c0-.9.3-1.5 1.6-1.5H18V4.2A25 25 0 0 0 15.3 4C12.6 4 11 5.6 11 8.3V10H8v3h3v8Z" fill="currentColor" stroke="none" />}
+                                    else if (social.Platform.Contains("whatsapp", StringComparison.OrdinalIgnoreCase))
+                                    {<path d="M21 11.5a9 9 0 0 1-13.3 8L3 21l1.5-4.7A9 9 0 1 1 21 11.5Z" /><path d="m8 7 2 3-1 1c1 2 2 3 4 4l1-1 3 2c-1 2-2 2-3 2-4-1-7-4-8-8 0-1 0-2 2-3Z" />}
+                                    else
+                                    {<path d="M14 3h7v7m0-7L10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" />}
+                                </svg>
+                            </a>
+                        }
+                    </div>
+                }
+            </section>
+            <nav class="public-footer-links" aria-labelledby="public-footer-locations-title">
+                <h3 id="public-footer-locations-title">@PublicText.Get("Ubicaciones")</h3>
+                @if (Content.Locations.Count > 0)
+                {
+                    @foreach (var location in Content.Locations)
+                    {<a href="/ubicaciones"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg><span>@location.Name</span></a>}
+                }
+                else
+                {<a href="/ubicaciones">@PublicText.Get("Ver ubicaciones")</a>}
+            </nav>
+            <nav class="public-footer-links" aria-labelledby="public-footer-fleet-title">
+                <h3 id="public-footer-fleet-title">@PublicText.Get("Nuestra flota")</h3>
+                @foreach (var category in Categories)
+                {<a href="@CategoryUrl(category.Slug)">@PublicText.Category(category.Name)</a>}
+                @if (Categories.Count == 0)
+                {<a href="/vehiculos">@PublicText.Get("Ver catálogo")</a>}
+            </nav>
+            <nav class="public-footer-links" aria-labelledby="public-footer-company-title">
+                <h3 id="public-footer-company-title">@PublicText.Get("Empresa")</h3>
+                <a href="/">@PublicText.Get("Inicio")</a>
+                <a href="/vehiculos">@PublicText.Get("Catálogo")</a>
+                <a href="/explorar">@ExploreText.Get("Explorar")</a>
+                <a href="/contacto">@PublicText.Get("Contacto")</a>
+            </nav>
+            <section class="public-footer-contact" aria-labelledby="public-footer-contact-title">
+                <h3 id="public-footer-contact-title">@PublicText.Get("¿Cotización rápida?")</h3>
+                <p>@PublicText.Get("Conversemos sobre el vehículo que necesitas.")</p>
+                @if (!string.IsNullOrWhiteSpace(Settings.Phone))
+                {<a class="public-footer-contact-value" href="@("tel:"+Settings.Phone)"><span class="public-footer-contact-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m5 3 4 4-2 3c2 3 4 5 7 7l3-2 4 4c-1 3-3 3-5 2C9 18 6 15 3 8 2 6 2 4 5 3Z" /></svg></span><span>@Settings.Phone</span></a>}
+                @if (!string.IsNullOrWhiteSpace(Settings.Email))
+                {<a class="public-footer-contact-value" href="@("mailto:"+Settings.Email)"><span class="public-footer-contact-icon is-neutral"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 6 9 7 9-7" /></svg></span><span>@Settings.Email</span></a>}
+                @if (CatalogDisplay.WhatsApp(Settings) is {} whatsapp)
+                {<a class="public-footer-contact-link" href="@whatsapp" target="_blank" rel="noopener noreferrer">@PublicText.Get("Consultar por WhatsApp") <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3h7v7m0-7L10 14M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5" /></svg></a>}
+                <a href="/contacto" class="public-footer-contact-link">@PublicText.Get("Ver contacto") <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m-6-6 6 6-6 6" /></svg></a>
+                @if (!string.IsNullOrWhiteSpace(Settings.OpeningHours))
+                {<p class="public-footer-hours">@Settings.OpeningHours</p>}
+            </section>
+        </div>
+        <div class="public-footer-bottom"><p>© @DateTime.UtcNow.Year @Settings.Name</p><a href="/admin">@PublicText.Get("Administración")</a></div>
+    </div>
+</footer>
+
+@code {
+    [Parameter, EditorRequired] public BusinessContent Content { get; set; } = default!;
+    [Parameter] public IReadOnlyList<Category> Categories { get; set; } = [];
+    private BusinessSettings Settings => Content.Settings;
+    private string Logo => string.IsNullOrWhiteSpace(Settings.LogoPath) ? "/images/logo.png" : Settings.LogoPath;
+    private string CategoryUrl(string slug)
+    {
+        var current = new Uri(Navigation.Uri);
+        var query = current.AbsolutePath.StartsWith("/explorar", StringComparison.OrdinalIgnoreCase) ? string.Empty : current.Query;
+        return Navigation.GetUriWithQueryParameters(Navigation.BaseUri + "vehiculos" + query,
+            new Dictionary<string, object?> { ["category"] = slug, ["page"] = null }) + "#catalogo";
+    }
+}

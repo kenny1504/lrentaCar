@@ -1,0 +1,78 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "L Rent A Car · Showroom · Aprobado",
+                "theme": {
+                  "bodyFont": "PUBLIC_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#f4e500",
+                  "labelFont": "PUBLIC_SANS",
+                  "overrideNeutralColor": "#4f5963",
+                  "overridePrimaryColor": "#f4e500",
+                  "overrideSecondaryColor": "#151515",
+                  "roundness": "ROUND_EIGHT"
+                }
+              },
+              "name": "assets/5541116542023207994",
+              "version": "1"
+            },
+            "deviceType": "MOBILE",
+            "generatedBy": "figaro_agent",
+            "height": "2102",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/cad8cc7fbc8840c190e0a983558c850e:download",
+              "mimeType": "text/html",
+              "name": "projects/10043224681305327462/files/cad8cc7fbc8840c190e0a983558c850e"
+            },
+            "id": "0be3e9271315436f8fd3864e1bdf4e56",
+            "name": "projects/10043224681305327462/screens/0be3e9271315436f8fd3864e1bdf4e56",
+            "prompt": "Standalone mobile web component screen (390px wide, reflows cleanly at 320px) rendering ONLY the complete shared footer of L Rent A Car from its opening CTA to the bottom copyright bar. No header, no hero, no page body above the footer. Dark surface (#151515) with #F4E500 yellow primary accents, crisp white/light-neutral text for accessible contrast, 20px horizontal gutters, condensed vertical rhythm, content-driven height, no tall background photography, no sticky elements, and 44px minimum touch targets with visible keyboard focus states on all links and buttons.\n\n1. Opening CTA: Compact section with moderate-size Archivo heading \"Tu próximo viaje empieza aquí.\", supporting sentence \"Consulta nuestra flota, las tarifas y las condiciones de renta.\", and a #F4E500 primary button \"Consultar vehículos\" (min-height 44px). Followed by a subtle horizontal divider.\n2. Brand: Plain text / existing \"L Rent A Car\" logo treatment (do not invent a new logo), short two-line description \"Vehículos en renta en Nicaragua. Explora la flota y consulta sus tarifas.\", and three social links (Instagram, Facebook, TikTok) arranged in a clean row with 44px touch targets.\n3. Grouped Full-Width Navigation (no equal-height two-column grid, no accordions, no clipped text):\n   - Group \"Empresa\": Inicio, Catálogo, Explorar, Contacto (wrapping into natural inline rows with 44px hit areas).\n   - Group \"Nuestra flota\": SUV, 4x4, Sedán, Compacto, Microbús, Pickup (wrapping into natural inline rows with 44px hit areas).\n   - Group \"Ubicaciones\": Ver ubicaciones (44px hit area).\n4. Compact Contact Block (no giant nested card): Heading \"¿Cotización rápida?\", supporting line \"Conversemos sobre el vehículo que necesitas.\", dynamic placeholders labeled \"Teléfono\" and \"Correo electrónico\" (wrapping cleanly), followed by \"Consultar por WhatsApp\" and \"Ver contacto\" actions with 44px touch targets.\n5. Bottom Bar: Thin horizontal divider, copyright \"© 2026 L Rent A Car\" and \"Administración\" link wrapping naturally.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/51ea4c4c72434008b58854c3f7f4e60c:download",
+              "name": "projects/10043224681305327462/files/51ea4c4c72434008b58854c3f7f4e60c"
+            },
+            "theme": {
+              "bodyFont": "PUBLIC_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#f4e500",
+              "labelFont": "PUBLIC_SANS",
+              "overrideNeutralColor": "#4f5963",
+              "overridePrimaryColor": "#f4e500",
+              "overrideSecondaryColor": "#151515",
+              "roundness": "ROUND_EIGHT"
+            },
+            "title": "Pie de página compartido (Móvil) — L Rent A Car",
+            "width": "780"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "He creado la propuesta de reparación responsiva del pie de página compartido en **Pie de página compartido (Móvil) — L Rent A Car** (`390px`, adaptable a `320px`), manteniendo el sistema de diseño aprobado (`#151515`, `#F4E500`, tipografía **Archivo** y **Public Sans**) y toda la arquitectura de información existente:\n\n- **Apertura compacta**: Titular moderado **«Tu próximo viaje empieza aquí.»**, texto de apoyo *«Consulta nuestra flota, las tarifas y las condiciones de renta.»* y botón **«Consultar vehículos»** sobre un divisor horizontal sutil, sin fotografía de fondo alta.\n- **Marca y redes**: Tratamiento tipográfico **L Rent A Car**, descripción breve de dos líneas y enlaces a **Instagram**, **Facebook** y **TikTok** con áreas táctiles de `44px`.\n- **Navegación agrupada de ancho completo**: Se eliminó la cuadrícula de dos columnas de igual altura para evitar espacios vacíos. Los grupos **Empresa** (`Inicio`, `Catálogo`, `Explorar`, `Contacto`), **Nuestra flota** (`SUV`, `4x4`, `Sedán`, `Compacto`, `Microbús`, `Pickup`) y **Ubicaciones** (`Ver ubicaciones`) se muestran completos, sin acordeones y con enlaces en filas naturales de `44px` de altura táctil.\n- **Contacto compacto y cierre**: Bloque **«¿Cotización rápida?»** sin tarjetas anidadas pesadas, con espacios dinámicos para **Teléfono** y **Correo electrónico**, acciones **«Consultar por WhatsApp»** y **«Ver contacto»**, y barra inferior con `© 2026 L Rent A Car` y `Administración`."
+    },
+    {
+      "suggestion": "Ajustar espaciado entre grupos de navegación"
+    },
+    {
+      "suggestion": "Verificar contraste y estados de foco"
+    },
+    {
+      "suggestion": "Aplicar este pie de página a las vistas móviles existentes"
+    }
+  ],
+  "projectId": "10043224681305327462",
+  "sessionId": "16133770464265435294"
+}

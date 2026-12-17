@@ -1,0 +1,78 @@
+{
+  "outputComponents": [
+    {
+      "design": {
+        "screens": [
+          {
+            "designSystem": {
+              "designSystem": {
+                "displayName": "L Rent A Car · Showroom · Aprobado",
+                "theme": {
+                  "bodyFont": "PUBLIC_SANS",
+                  "colorMode": "LIGHT",
+                  "colorVariant": "FIDELITY",
+                  "customColor": "#f4e500",
+                  "labelFont": "PUBLIC_SANS",
+                  "overrideNeutralColor": "#4f5963",
+                  "overridePrimaryColor": "#f4e500",
+                  "overrideSecondaryColor": "#151515",
+                  "roundness": "ROUND_EIGHT"
+                }
+              },
+              "name": "assets/5541116542023207994",
+              "version": "1"
+            },
+            "deviceType": "DESKTOP",
+            "generatedBy": "HatterAgent",
+            "height": "3806",
+            "htmlCode": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/cfc1382a86394914a1f0366284174d7a:download",
+              "mimeType": "text/html",
+              "name": "projects/10043224681305327462/files/cfc1382a86394914a1f0366284174d7a"
+            },
+            "id": "fd9084eb6ecc4148beb5c4eda07bb5f8",
+            "name": "projects/10043224681305327462/screens/fd9084eb6ecc4148beb5c4eda07bb5f8",
+            "prompt": "FIDELITY CORRECTION on this exact screen ({{DATA:SCREEN:SCREEN_3}}). Preserve the existing real L Rent A Car logo, real red Toyota cutout, and real Granada background photo. Do NOT invent media, cars, or claims.\n\n1. TYPOGRAPHY & PALETTE:\n- Keep palette: black #151515, brand yellow #f4e500, white #ffffff, soft #f3f5f6, secondary #4f5963, line #dde2e5.\n- Typography: Load Google Fonts 'Archivo' (headings: 44px/50px hero, 28px/34px h2, 18px/24px vehicle titles), 'Recursive' (body 14px/20px, labels 12px/16px), and 'Source Code Pro' (counts/numeric readouts).\n\n2. HEADER & HERO (1440px, max-w-[1280px] px-6):\n- Header: 64px height, logo left, navigation centered (Catálogo, Ubicaciones, Contacto), and conditional real Contact/currency utility on the right.\n- Hero: Compact dark hero (#151515), headline 'Nicaragua, a tu ritmo.' single line at top (Archivo 44px/50px), supporting copy 'Encuentra el vehículo que va contigo. Explora nuestra flota y consulta tu tarifa.', compact red Toyota + Granada scene on the right (not dominant).\n- White search panel (~145px total height, radius 12px, padding 16px):\n  - Top scope row: functional simple budget reset 'Sin límite' on the left, and Moneda (USD / NIO) + Tarifa (Por día / Por hora) on the right.\n  - Bottom search row: FIVE cells in a 12-column grid (3/3/2/2/2):\n    1. 'Precio desde' (numeric input)\n    2. 'Precio hasta' (numeric input)\n    3. 'Categoría' (select)\n    4. 'Marca o modelo' (text input)\n    5. Yellow 'Buscar' button.\n  - No pickup/dropoff/dates/transmission/availability.\n\n3. UTILITY STRIP:\n- Restrained 3-cell utility strip below hero: 'Tarifas por día y hora', 'USD y NIO', 'Mínimo por vehículo'.\n\n4. MAIN CATALOGUE (max-w-[1280px] px-6):\n- Left sidebar (~284px) + 32px gap + right results (~916px) with two 444px cards per row.\n- Sidebar: 'Filtros', Categoría select, Presupuesto inline double-ended slider with exact min/max numeric inputs, yellow 'Aplicar filtros', 'Limpiar' link.\n- Results header: 'Nuestra flota', real count '9 vehículos' (Source Code Pro), 'Ordenar: Destacados'.\n- HORIZONTAL PILL CATEGORY FILTERS: Centered/wrapping horizontal rounded-pill filters between the results header and the 2-column grid. 44px touch height, white with fine border and neutral text, selected pill in brand yellow #f4e500 with ink #151515 text. Real configured categories (Todos, Sedán, Compacto, SUV, 4x4, Microbús) with real counts.\n- COMPACT 2-COLUMN CARDS (444px wide, compact ~440px rhythm):\n  - Category + vehicle name (Archivo 18px/24px) above the original 3:2 verified car photo in a 16:9 stage.\n  - Spec strip (pasajeros, transmisión), divider.\n  - Bottom footer block: price 22px + CTA 'Ver vehículo' (40-44px height, yellow #f4e500) on the same row, with secondary currency (C$) and optional minimum/total compactly in the same footer block (no extra 70px policy band). No fake promo badges or AC claims.\n\n5. SUBSTANTIAL IMAGE-BACKED DARK FOOTER:\n- Dark #151515 footer with muted original Granada background image behind it.\n- Top CTA row: 'Tu próximo viaje empieza aquí.' on the left, yellow 'Consultar vehículos' button on the right.\n- Separator line.\n- Columns: original L Rent A Car brand + socials, configured Ubicaciones, real Categorías, navigation Empresa (Catálogo, Ubicaciones, Contacto), and a contrast contact panel '¿Cotización rápida?' using actual configured contact links only.\n- Lower copyright bar. No invented addresses, phones, or competitor assets.",
+            "screenMetadata": {
+              "agentType": "PRO_AGENT",
+              "status": "COMPLETE"
+            },
+            "screenType": "DESIGN",
+            "screenshot": {
+              "downloadUrl": "https://stitch.googleapis.com/v1/projects/10043224681305327462/files/f5956fb9eadc4e899f5cecc4d63cc8ff:download",
+              "name": "projects/10043224681305327462/files/f5956fb9eadc4e899f5cecc4d63cc8ff"
+            },
+            "theme": {
+              "bodyFont": "PUBLIC_SANS",
+              "colorMode": "LIGHT",
+              "colorVariant": "FIDELITY",
+              "customColor": "#f4e500",
+              "labelFont": "PUBLIC_SANS",
+              "overrideNeutralColor": "#4f5963",
+              "overridePrimaryColor": "#f4e500",
+              "overrideSecondaryColor": "#151515",
+              "roundness": "ROUND_EIGHT"
+            },
+            "title": "L Rent A Car — Inicio y Catálogo (Composición Estructurada · Corregido)",
+            "width": "2560"
+          }
+        ],
+        "theme": {}
+      }
+    },
+    {
+      "text": "He aplicado la corrección de fidelidad en **L Rent A Car — Inicio y Catálogo (Composición Estructurada · Corregido)** (`L Rent A Car — Inicio y Catálogo (Composición Estructurada · Corregido)`), conservando la paleta oficial (`#151515`, `#f4e500`, `#ffffff`, `#f3f5f6`), el logotipo original, el Toyota rojo y la fotografía de Granada:\n\n1. **Tipografía exacta**:\n   - Encabezados en **Archivo** (`44/50` en el hero, `28/34` en subtítulos, `18/24` en títulos de vehículos), cuerpo y etiquetas en **Recursive** (`14/20` y `12/16`) y contadores/lecturas numéricas en **Source Code Pro**.\n\n2. **Encabezado y barra de búsqueda de 5 celdas**:\n   - Encabezado de `64px` con logotipo a la izquierda, navegación centrada (`Catálogo`, `Ubicaciones`, `Contacto`) y utilidad de moneda/contacto a la derecha.\n   - Panel de búsqueda blanco (`~145px` de alto) con fila superior (`Sin límite` a la izquierda; `Moneda` y `Tarifa` a la derecha) y fila inferior de **5 celdas** (`3/3/2/2/2`): `Precio desde`, `Precio hasta`, `Categoría`, `Marca o modelo` y botón amarillo `Buscar`.\n\n3. **Filtros de categoría en píldoras y tarjetas compactas**:\n   - Píldoras horizontales redondeadas (`44px` de alto) entre el encabezado de resultados y la cuadrícula de 2 columnas (`Todos`, `Sedán`, `Compacto`, `SUV`, `4x4`, `Microbús`) con conteos reales.\n   - Tarjetas compactas de 2 columnas con categoría y nombre arriba, fotografía en `16:9`, especificaciones, divisor y bloque inferior unificado con tarifa principal, equivalente en córdobas, mínimo de renta y botón `Ver vehículo`.\n\n4. **Pie de página oscuro con respaldo de Granada**:\n   - Cierre en `#151515` con la fotografía de Granada atenuada al fondo, fila superior con *«Tu próximo viaje empieza aquí.»* y botón `Consultar vehículos`, columnas de marca, `Ubicaciones`, `Categorías`, `Empresa` y panel de contraste `¿Cotización rápida?`."
+    },
+    {
+      "suggestion": "Crear la versión móvil de esta pantalla"
+    },
+    {
+      "suggestion": "Revisar el detalle de vehículo con esta misma línea"
+    },
+    {
+      "suggestion": "Ajustar algún espaciado o texto específico"
+    }
+  ],
+  "projectId": "10043224681305327462",
+  "sessionId": "11875457350190579487"
+}
