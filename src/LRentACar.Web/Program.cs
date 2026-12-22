@@ -18,11 +18,13 @@ builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 builder.Services.AddRentalInfrastructure(builder.Configuration, builder.Environment.ContentRootPath);
 builder.Services.AddCustomerDocuments();
+builder.Services.AddRentalEvidence();
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 builder.Services.AddPublicLocalization();
 builder.Services.AddPublicSeo();
 builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<RentalDraftStore>();
+builder.Services.AddScoped<RateCalculatorState>();
 builder.Services.AddHttpClient<LocationMap>(client => client.Timeout = TimeSpan.FromSeconds(5))
     .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddCascadingAuthenticationState();
@@ -132,5 +134,6 @@ app.MapPost("/auth/logout", async (HttpContext context, IAntiforgery antiforgery
     return Results.LocalRedirect("/admin/iniciar-sesion");
 }).RequireAuthorization();
 app.MapCustomerDocuments();
+app.MapRentalEvidence();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 app.Run();

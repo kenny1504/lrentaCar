@@ -1246,4 +1246,8 @@
   <data name="Editar" xml:space="preserve"><value>Edit</value></data>
   <data name="Eliminar" xml:space="preserve"><value>Delete</value></data>
   <data name="Usar de portada" xml:space="preserve"><value>Use as cover</value></data>
+  <data name="VehicleSaveNew" xml:space="preserve"><value>Save vehicle</value></data>
+  <data name="VehicleSaveChanges" xml:space="preserve"><value>Save changes</value></data>
+  <data name="VehicleUnsavedChanges" xml:space="preserve"><value>You have unsaved changes.</value></data>
+  <data name="VehicleSaveHelp" xml:space="preserve"><value>Form changes are applied when you save.</value></data>
 </root>

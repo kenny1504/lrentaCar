@@ -435,4 +435,43 @@
   <data name="ReviewCompletedHelp" xml:space="preserve"><value>Total reviewed. Check the customer file and confirm the rental.</value></data>
   <data name="VehicleRequired" xml:space="preserve"><value>Select a vehicle to review availability and the total.</value></data>
   <data name="RentalUnitCount" xml:space="preserve"><value>{0} rental units</value></data>
+  <data name="HandoverCondition" xml:space="preserve"><value>Vehicle condition at handover</value></data>
+  <data name="Optional" xml:space="preserve"><value>Optional</value></data>
+  <data name="HandoverOdometer" xml:space="preserve"><value>Handover odometer (km)</value></data>
+  <data name="HandoverFuel" xml:space="preserve"><value>Handover fuel (%)</value></data>
+  <data name="WholeNumberRequired" xml:space="preserve"><value>Enter a whole number or leave the field blank.</value></data>
+  <data name="OdometerRange" xml:space="preserve"><value>The odometer must be zero or greater.</value></data>
+  <data name="FuelRangeHelp" xml:space="preserve"><value>From 0 to 100: 0 = empty · 50 = half a tank · 100 = full.</value></data>
+  <data name="FuelRange" xml:space="preserve"><value>Enter a level from 0 to 100 or leave the field blank.</value></data>
+  <data name="HandoverPhotos" xml:space="preserve"><value>Handover photographs</value></data>
+  <data name="EvidenceHelp" xml:space="preserve"><value>Up to {0} optional photographs · JPG, PNG or WebP · {1} MB per photo. We recommend at least 3 views.</value></data>
+  <data name="ChooseEvidence" xml:space="preserve"><value>Choose photographs</value></data>
+  <data name="EvidenceExpired" xml:space="preserve"><value>The 2-month period has expired. Photographs are no longer available.</value></data>
+  <data name="EvidenceRetention" xml:space="preserve"><value>Available for 2 months from rental registration; then automatically deleted.</value></data>
+  <data name="EvidenceExpiresOn" xml:space="preserve"><value>Expires: {0}.</value></data>
+  <data name="ViewEvidence" xml:space="preserve"><value>Enlarge handover photograph (opens in another tab)</value></data>
+  <data name="HandoverPhoto" xml:space="preserve"><value>Photograph of the vehicle condition at handover</value></data>
+  <data name="DeleteEvidence" xml:space="preserve"><value>Delete photograph</value></data>
+  <data name="DeleteEvidenceMessage" xml:space="preserve"><value>This photograph will be permanently deleted from local storage. Do you want to continue?</value></data>
+  <data name="RemoveEvidence" xml:space="preserve"><value>Remove</value></data>
+  <data name="PendingEvidence" xml:space="preserve"><value>Photographs waiting to be saved</value></data>
+  <data name="UploadEvidence" xml:space="preserve"><value>Save pending photographs</value></data>
+  <data name="NoEvidence" xml:space="preserve"><value>No handover photographs were recorded.</value></data>
+  <data name="PendingEvidenceHelp" xml:space="preserve"><value>Files upload when the rental is confirmed. To change the selection, remove the pending photographs first. If you leave this page, you will need to select them again.</value></data>
+  <data name="UploadingEvidence" xml:space="preserve"><value>Saving photographs…</value></data>
+  <data name="EvidenceLoadError" xml:space="preserve"><value>Photographs could not be loaded. Try again.</value></data>
+  <data name="EvidenceCountError" xml:space="preserve"><value>You can save up to {0} photographs per rental.</value></data>
+  <data name="EvidenceFileError" xml:space="preserve"><value>Choose JPG, PNG or WebP files up to {0} MB per photograph.</value></data>
+  <data name="EvidenceSaved" xml:space="preserve"><value>Photographs saved.</value></data>
+  <data name="EvidenceUploadError" xml:space="preserve"><value>A photograph could not be saved. Saved photos are kept; retry pending files or remove and select them again.</value></data>
+  <data name="EvidenceDeleted" xml:space="preserve"><value>Photograph deleted.</value></data>
+  <data name="EvidenceDeleteError" xml:space="preserve"><value>The photograph could not be deleted. Try again.</value></data>
+  <data name="RentalSavedPhotosPending" xml:space="preserve"><value>The rental has been registered. Some photographs are pending; retry the upload or open the rental.</value></data>
+  <data name="RetryEvidence" xml:space="preserve"><value>Retry pending photographs</value></data>
+  <data name="OpenSavedRental" xml:space="preserve"><value>Open saved rental</value></data>
+  <data name="KmValue" xml:space="preserve"><value>{0} km</value></data>
+  <data name="PercentValue" xml:space="preserve"><value>{0} %</value></data>
+  <data name="HandoverReferenceHelp" xml:space="preserve"><value>Use these recorded handover readings as a reference when inspecting the vehicle.</value></data>
+  <data name="NotRecorded" xml:space="preserve"><value>Not recorded</value></data>
+  <data name="SaveEvidenceBeforeStatus" xml:space="preserve"><value>Save or remove pending photographs before changing the status.</value></data>
 </root>

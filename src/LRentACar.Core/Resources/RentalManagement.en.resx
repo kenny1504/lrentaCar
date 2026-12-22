@@ -33,6 +33,8 @@
   <data name="ReservationNotConvertible" xml:space="preserve"><value>The request was already contracted or cancelled. Reload its details to review its status.</value></data>
   <data name="VehicleNotFound" xml:space="preserve"><value>The requested vehicle is no longer in the catalogue.</value></data>
   <data name="PickupDatePast" xml:space="preserve"><value>The pickup date has passed. Create a rental with current dates.</value></data>
+  <data name="ReservationPickupDatePast" xml:space="preserve"><value>This reservation's pickup date ({0:d MMM yyyy}) has passed. Pickup must be today ({1:d MMM yyyy}, Nicaragua's date) or later. Create a new rental with valid dates.</value></data>
+  <data name="ReservationDatesInvalid" xml:space="preserve"><value>This reservation's date range is invalid: return must be after pickup. Create a new rental with valid dates.</value></data>
   <data name="HistoricalConditionsMissing" xml:space="preserve"><value>This historical request is missing required conditions. Create a manual rental and review its amounts.</value></data>
   <data name="VehicleUnavailable" xml:space="preserve"><value>No units of this vehicle are available for the selected dates. Choose other dates or another vehicle.</value></data>
   <data name="CustomerIncomplete" xml:space="preserve"><value>Complete first and last names, WhatsApp, national ID or passport, address, city, licence number and country, and its expiry date before confirming a rental.</value></data>
@@ -59,4 +61,6 @@
   <data name="ChargesUpdateNotAllowed" xml:space="preserve"><value>Additional charges cannot be changed for a cancelled rental.</value></data>
   <data name="QuantityInvalid" xml:space="preserve"><value>The vehicle quantity must be a whole number of 1 or more.</value></data>
   <data name="QuantityBelowCommitments" xml:space="preserve"><value>You cannot reduce the quantity below {0}: confirmed rentals need that many units on the same dates.</value></data>
+  <data name="OdometerInvalid" xml:space="preserve"><value>The odometer reading must be a whole number of zero or greater.</value></data>
+  <data name="FuelLevelInvalid" xml:space="preserve"><value>The fuel level must be a whole number between 0 and 100%.</value></data>
 </root>

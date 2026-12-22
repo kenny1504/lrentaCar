@@ -1,0 +1,139 @@
+@inject IRentalEvidenceService EvidenceService
+@inject ILogger<RentalEvidence> Logger
+
+<div aria-busy="@_busy">
+    <div class="rental-group-header"><h3 id="rental-evidence-heading" class="text-sm font-semibold">@RentalAdminText.Get("HandoverPhotos")</h3><span class="text-xs text-muted">@RentalAdminText.Get("Optional")</span></div>
+    @if (_loadError is not null)
+    {
+        <AdminLoadError Message="@_loadError" OnRetry="LoadAsync" />
+    }
+    else if (Expired)
+    {
+        <p class="admin-note" role="status">@RentalAdminText.Get("EvidenceExpired")</p>
+    }
+    else
+    {
+        <p id="rental-evidence-help" class="mb-3 text-sm text-muted">@RentalAdminText.Get("EvidenceHelp", EvidenceService.MaximumPhotos, EvidenceService.MaximumFileSizeBytes / (1024 * 1024))</p>
+        @if (!RentalId.HasValue || AllowUpload)
+        {
+            <label class="field-label" for="rental-evidence-files">@RentalAdminText.Get("ChooseEvidence")</label>
+            <InputFile @key="_inputRevision" id="rental-evidence-files" name="rental-evidence-files" class="customer-file-input max-w-full" multiple accept="image/jpeg,image/png,image/webp" OnChange="SelectFilesAsync" disabled="@(_busy || _pending.Count > 0 || _photos.Count >= EvidenceService.MaximumPhotos || !RendererInfo.IsInteractive)" aria-describedby="rental-evidence-help rental-evidence-retention" />
+        }
+        @if (_photos.Count > 0)
+        {
+            <ul class="rental-evidence-grid mt-4" aria-labelledby="rental-evidence-heading">
+                @foreach (var photo in _photos)
+                {
+                    <li @key="photo.Id" class="min-w-0">
+                        <a class="rental-evidence-image" href="@(PhotoUrl(photo.Id) + "/preview")" target="_blank" rel="noopener noreferrer" aria-label="@RentalAdminText.Get("ViewEvidence")"><img src="@(PhotoUrl(photo.Id) + "/preview")" alt="@RentalAdminText.Get("HandoverPhoto")" width="180" height="120" loading="lazy" /></a>
+                        @if (AllowUpload) {<button type="button" class="admin-delete-action mt-2 w-full" disabled="@_busy" @onclick="() => _pendingDelete = photo.Id">@RentalAdminText.Get("DeleteEvidence")</button>}
+                    </li>
+                }
+            </ul>
+        }
+        @if (_pending.Count > 0)
+        {
+            <ul class="mt-4 divide-y divide-line" aria-label="@RentalAdminText.Get("PendingEvidence")">
+                @foreach (var pending in _pending)
+                {
+                    <li @key="pending.Id" class="flex min-w-0 items-center justify-between gap-3 py-2"><span class="min-w-0 break-words text-sm">@pending.File.Name</span><button class="admin-text-action admin-row-action shrink-0" type="button" disabled="@_busy" @onclick="() => RemovePendingAsync(pending)">@RentalAdminText.Get("RemoveEvidence")</button></li>
+                }
+            </ul>
+            @if (RentalId is { } savedId) {<button class="btn-secondary mt-3" type="button" disabled="@_busy" @onclick="() => SavePendingAsync(savedId)">@RentalAdminText.Get("UploadEvidence")</button>}
+        }
+        else if (RentalId.HasValue && _photos.Count == 0) {<p class="mt-3 text-sm text-muted">@RentalAdminText.Get("NoEvidence")</p>}
+        <p id="rental-evidence-retention" class="mt-3 text-xs leading-relaxed text-muted">@RentalAdminText.Get("EvidenceRetention")</p>
+        @if (ExpiresAtUtc is { } expiry) {<p class="mt-1 text-xs text-muted">@RentalAdminText.Get("EvidenceExpiresOn", ReservationAdminText.CreatedAt(expiry))</p>}
+        @if (!RentalId.HasValue && _pending.Count > 0) {<p class="mt-2 text-xs text-muted">@RentalAdminText.Get("PendingEvidenceHelp")</p>}
+    }
+    @if (_busy) {<p class="mt-3 flex items-center gap-2 text-sm" role="status"><LoadingSpinner Visible="true" />@RentalAdminText.Get("UploadingEvidence")</p>}
+    @if (_message is not null) {<p @ref="_messageElement" tabindex="-1" class="mt-3 text-sm @(_error ? "text-error" : "text-success")" role="@(_error ? "alert" : "status")">@_message</p>}
+</div>
+<ConfirmationDialog IsOpen="@(_pendingDelete is not null)" Title="@RentalAdminText.Get("DeleteEvidence")" Message="@RentalAdminText.Get("DeleteEvidenceMessage")" ConfirmText="@RentalAdminText.Get("DeleteEvidence")" CancelText="@RentalAdminText.Get("Cancel")" IsBusy="_busy" OnConfirm="DeleteAsync" OnCancel="() => _pendingDelete = null" />
+
+@code {
+    [Parameter] public Guid? RentalId { get; set; }
+    [Parameter] public DateTime? ExpiresAtUtc { get; set; }
+    [Parameter] public bool AllowUpload { get; set; } = true;
+    [Parameter] public EventCallback<bool> PendingChanged { get; set; }
+    [Parameter] public EventCallback<bool> BusyChanged { get; set; }
+    public bool HasPending => _pending.Count > 0;
+    private sealed record PendingPhoto(Guid Id, IBrowserFile File);
+    private readonly List<PendingPhoto> _pending = [];
+    private IReadOnlyList<RentalEvidenceInfo> _photos = [];
+    private Guid? _loadedId, _pendingDelete;
+    private bool _busy, _error, _focusMessage;
+    private int _inputRevision;
+    private string? _message, _loadError;
+    private ElementReference _messageElement;
+    private bool Expired => ExpiresAtUtc.HasValue && DateTime.UtcNow >= ExpiresAtUtc.Value;
+    private string PhotoUrl(Guid id) => $"/admin/contrataciones/{RentalId}/evidencias/{id}";
+    protected override async Task OnParametersSetAsync()
+    {
+        if (!_busy && RentalId.HasValue && RentalId != _loadedId) await LoadAsync();
+    }
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_focusMessage && _message is not null) { _focusMessage = false; await _messageElement.FocusAsync(); }
+    }
+    private async Task LoadAsync()
+    {
+        if (RentalId is not { } id) return;
+        _loadError = null;
+        try { _photos = await EvidenceService.ListAsync(id); _loadedId = id; }
+        catch (Exception ex) { Logger.LogError("Rental evidence could not load ({ExceptionType}).", ex.GetType().Name); _loadError = RentalAdminText.Get("EvidenceLoadError"); }
+    }
+    private async Task SelectFilesAsync(InputFileChangeEventArgs args)
+    {
+        if (_busy || _pending.Count > 0 || Expired) return;
+        _message = null;
+        if (args.FileCount > EvidenceService.MaximumPhotos - _photos.Count)
+        { SetError(RentalAdminText.Get("EvidenceCountError", EvidenceService.MaximumPhotos)); ++_inputRevision; return; }
+        var files = args.GetMultipleFiles(EvidenceService.MaximumPhotos);
+        if (files.Any(file => file.Size <= 0 || file.Size > EvidenceService.MaximumFileSizeBytes || file.ContentType is not ("image/jpeg" or "image/png" or "image/webp")))
+        { SetError(RentalAdminText.Get("EvidenceFileError", EvidenceService.MaximumFileSizeBytes / (1024 * 1024))); ++_inputRevision; return; }
+        _pending.AddRange(files.Select(file => new PendingPhoto(Guid.NewGuid(), file)));
+        await PendingChanged.InvokeAsync(HasPending);
+        if (RentalId is { } id) await SavePendingAsync(id);
+    }
+    private async Task RemovePendingAsync(PendingPhoto photo)
+    {
+        _pending.Remove(photo);
+        if (!HasPending) ++_inputRevision;
+        await PendingChanged.InvokeAsync(HasPending);
+    }
+    public async Task<bool> SavePendingAsync(Guid id)
+    {
+        if (_busy) return false;
+        if (!HasPending) return true;
+        _busy = true; _message = null; _loadedId = id;
+        await BusyChanged.InvokeAsync(true);
+        await InvokeAsync(StateHasChanged);
+        try
+        {
+            foreach (var photo in _pending.ToArray())
+            {
+                await using var stream = photo.File.OpenReadStream(EvidenceService.MaximumFileSizeBytes);
+                var saved = await EvidenceService.UploadAsync(id, stream, photo.File.ContentType, photo.File.Size, uploadId: photo.Id);
+                _photos = _photos.Where(existing => existing.Id != saved.Id).Append(saved).ToArray();
+                _pending.Remove(photo);
+                await PendingChanged.InvokeAsync(HasPending);
+            }
+            ++_inputRevision; _message = RentalAdminText.Get("EvidenceSaved"); _error = false;
+            return true;
+        }
+        catch (CatalogValidationException ex) { SetError(ex.Message); return false; }
+        catch (Exception ex) { Logger.LogError("Rental evidence upload failed ({ExceptionType}).", ex.GetType().Name); SetError(RentalAdminText.Get("EvidenceUploadError")); return false; }
+        finally { _busy = false; _focusMessage = true; await BusyChanged.InvokeAsync(false); await InvokeAsync(StateHasChanged); }
+    }
+    private void SetError(string message) { _message = message; _error = true; _focusMessage = true; }
+    private async Task DeleteAsync()
+    {
+        if (_busy || RentalId is not { } id || _pendingDelete is not { } photoId) return;
+        _busy = true; _message = null; await BusyChanged.InvokeAsync(true);
+        try { await EvidenceService.DeleteAsync(id, photoId); _photos = _photos.Where(p => p.Id != photoId).ToArray(); _error = false; _message = RentalAdminText.Get("EvidenceDeleted"); }
+        catch (CatalogValidationException ex) { SetError(ex.Message); }
+        catch (Exception ex) { Logger.LogError("Rental evidence deletion failed ({ExceptionType}).", ex.GetType().Name); SetError(RentalAdminText.Get("EvidenceDeleteError")); }
+        finally { _busy = false; _pendingDelete = null; _focusMessage = true; await BusyChanged.InvokeAsync(false); }
+    }
+}

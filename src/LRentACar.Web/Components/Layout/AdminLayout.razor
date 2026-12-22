@@ -34,6 +34,7 @@
         <main id="contenido" class="admin-content motion-enter">@Body</main>
     </div>
 </div>
+<RateCalculatorHost @rendermode="InteractiveServer" />
 @code {
     private BusinessSettings _settings = new();
     private string Logo => string.IsNullOrWhiteSpace(_settings.LogoPath) ? "/images/logo.png" : _settings.LogoPath;

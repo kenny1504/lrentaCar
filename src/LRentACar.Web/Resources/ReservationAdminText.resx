@@ -255,4 +255,6 @@
   <data name="RequestHelp" xml:space="preserve">
     <value>Abrir el detalle marca únicamente las solicitudes registradas como revisadas. La contratación se confirma por separado.</value>
   </data>
+  <data name="CannotConvertTitle" xml:space="preserve"><value>No se puede contratar esta reserva</value></data>
+  <data name="BackToReservation" xml:space="preserve"><value>Volver a la reserva</value></data>
 </root>

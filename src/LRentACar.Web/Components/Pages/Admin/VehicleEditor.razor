@@ -14,11 +14,8 @@
 <p class="admin-eyebrow"><a href="/admin" class="inline-flex min-h-11 items-center gap-2 hover:text-ink hover:underline"><span aria-hidden="true">←</span>Volver a vehículos</a></p>
 <div class="page-actions">
     <div><h1 class="page-heading">@(Id.HasValue ? "Editar vehículo" : "Agregar vehículo")</h1><p class="page-intro">Información, fotografías y tarifas de tu flota.</p></div>
-    <div class="flex flex-wrap items-center gap-3">
-        @if (Id.HasValue && _vehicle is not null)
-        { <button type="button" class="btn-secondary" disabled="@_busy" @onclick="() => _availabilityDialog!.OpenAsync(Id.Value, _vehicle.Name)"><AdminIcon Name="calendar" />@VehicleAvailabilityText.Get("CheckAvailability")</button> }
-        <button type="submit" form="vehicle-form" class="btn-primary admin-header-save" disabled="@(_busy || _vehicle is null)" aria-busy="@_busy"><LoadingSpinner Visible="_busy" />@(_busy ? "Guardando…" : Id.HasValue ? "Guardar cambios" : "Guardar vehículo")</button>
-    </div>
+    @if (Id.HasValue && _vehicle is not null)
+    { <div><button type="button" class="btn-secondary" disabled="@_busy" @onclick="() => _availabilityDialog!.OpenAsync(Id.Value, _vehicle.Name)"><AdminIcon Name="calendar" />@VehicleAvailabilityText.Get("CheckAvailability")</button></div> }
 </div>
 <AdminFeedback Message="@_message" IsError="@_isError" Revision="_feedbackRevision" />
 @if (_vehicle is null || _editContext is null || _settings is null)
@@ -32,7 +29,7 @@
 }
 else
 {
-    <EditForm EditContext="_editContext" OnValidSubmit="SaveAsync" OnInvalidSubmit="InvalidSubmit" FormName="vehicle-editor" id="vehicle-form" novalidate>
+    <EditForm EditContext="_editContext" OnValidSubmit="SaveAsync" OnInvalidSubmit="InvalidSubmit" FormName="vehicle-editor" id="vehicle-form" class="vehicle-editor-form" novalidate>
         <UnsavedChangesGuard @ref="_changesGuard" />
         <AdminValidationFocus @ref="_validationFocus" FormId="vehicle-form" />
         <DataAnnotationsValidator />
@@ -125,7 +122,14 @@ else
             </div>
         </div>
         </fieldset>
-        <div class="admin-form-footer"><p>@(_hasChanges ? "Tienes cambios sin guardar." : "Los cambios del formulario se aplican al guardar.")</p><div class="admin-footer-actions">@if(_hasChanges){<button type="button" class="btn-secondary" @onclick="DiscardChangesAsync" disabled="@_busy">Descartar cambios</button>}<button type="submit" class="btn-primary" disabled="@_busy" aria-busy="@_busy"><LoadingSpinner Visible="_busy" />@(_busy ? "Guardando…" : Id.HasValue ? "Guardar cambios" : "Guardar vehículo")</button></div></div>
+        <div class="admin-form-footer admin-vehicle-save">
+            <p>@PublicText.Get(_hasChanges ? "VehicleUnsavedChanges" : "VehicleSaveHelp")</p>
+            <div class="admin-footer-actions">
+                @if (_hasChanges)
+                { <button type="button" class="btn-secondary" @onclick="DiscardChangesAsync" disabled="@_busy">@PublicText.Get("Descartar cambios")</button> }
+                <button type="submit" class="btn-primary" disabled="@(_busy || !RendererInfo.IsInteractive)" aria-busy="@_busy"><LoadingSpinner Visible="_busy" />@PublicText.Get(_busy ? "Guardando…" : Id.HasValue ? "VehicleSaveChanges" : "VehicleSaveNew")</button>
+            </div>
+        </div>
     </EditForm>
     @if(Id.HasValue)
     {

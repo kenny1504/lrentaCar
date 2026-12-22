@@ -1,0 +1,49 @@
+@implements IDisposable
+
+<div class="rental-fields-grid">
+    <div>
+        <label class="field-label" for="@(IdPrefix + "-km")">@RentalAdminText.Get("HandoverOdometer")</label>
+        <InputNumber id="@(IdPrefix + "-km")" name="@(IdPrefix + "-km")" class="field" min="0" step="1" inputmode="numeric" autocomplete="off" @bind-Value="Value.OdometerKm" ParsingErrorMessage="@RentalAdminText.Get("WholeNumberRequired")" aria-describedby="@(IdPrefix + "-km-error")" />
+        <div id="@(IdPrefix + "-km-error")"><ValidationMessage For="() => Value.OdometerKm" /></div>
+    </div>
+    <div>
+        <label class="field-label" for="@(IdPrefix + "-fuel")">@RentalAdminText.Get("HandoverFuel")</label>
+        <InputNumber id="@(IdPrefix + "-fuel")" name="@(IdPrefix + "-fuel")" class="field" min="0" max="100" step="1" inputmode="numeric" autocomplete="off" @bind-Value="Value.FuelPercent" ParsingErrorMessage="@RentalAdminText.Get("WholeNumberRequired")" aria-describedby="@(IdPrefix + "-fuel-help " + IdPrefix + "-fuel-error")" />
+        <p id="@(IdPrefix + "-fuel-help")" class="rental-group-help">@RentalAdminText.Get("FuelRangeHelp")</p>
+        <div id="@(IdPrefix + "-fuel-error")"><ValidationMessage For="() => Value.FuelPercent" /></div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public RentalConditionInput Value { get; set; } = default!;
+    [Parameter] public string IdPrefix { get; set; } = "rental-handover";
+    [CascadingParameter] private EditContext Context { get; set; } = default!;
+    private bool _validate;
+    private EditContext? _observed;
+    private ValidationMessageStore _messages = default!;
+    protected override void OnParametersSet()
+    {
+        if (_observed == Context) return;
+        if (_observed is not null) _observed.OnFieldChanged -= FieldChanged;
+        _observed = Context;
+        _messages = new ValidationMessageStore(Context);
+        Context.OnFieldChanged += FieldChanged;
+    }
+    private void FieldChanged(object? sender, FieldChangedEventArgs args)
+    { if (_validate && ReferenceEquals(args.FieldIdentifier.Model, Value)) Validate(); }
+    public bool Validate()
+    {
+        _validate = true;
+        _messages.Clear();
+        var odometer = FieldIdentifier.Create(() => Value.OdometerKm);
+        var fuel = FieldIdentifier.Create(() => Value.FuelPercent);
+        if (Value.OdometerKm is < 0) _messages.Add(odometer, RentalAdminText.Get("OdometerRange"));
+        if (Value.FuelPercent is < 0 or > 100) _messages.Add(fuel, RentalAdminText.Get("FuelRange"));
+        Context.NotifyValidationStateChanged();
+        var valid = !Context.GetValidationMessages(odometer).Any() && !Context.GetValidationMessages(fuel).Any();
+        StateHasChanged();
+        return valid;
+    }
+    public void Dispose()
+    { if (_observed is not null) _observed.OnFieldChanged -= FieldChanged; }
+}

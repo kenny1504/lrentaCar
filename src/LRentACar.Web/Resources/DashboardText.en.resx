@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Title" xml:space="preserve"><value>Business overview</value></data>
+  <data name="Intro" xml:space="preserve"><value>Current availability, rental activity and demand to support decisions.</value></data>
+  <data name="Year" xml:space="preserve"><value>Year</value></data>
+  <data name="Month" xml:space="preserve"><value>Month</value></data>
+  <data name="Currency" xml:space="preserve"><value>Currency</value></data>
+  <data name="Apply" xml:space="preserve"><value>View</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading the business overview…</value></data>
+  <data name="Error" xml:space="preserve"><value>The dashboard could not be loaded. Try refreshing the information.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Try again</value></data>
+  <data name="FleetToday" xml:space="preserve"><value>Fleet today</value></data>
+  <data name="AsOf" xml:space="preserve"><value>As of {0} · Nicaragua</value></data>
+  <data name="Available" xml:space="preserve"><value>Available units</value></data>
+  <data name="Rented" xml:space="preserve"><value>Rented units</value></data>
+  <data name="Occupancy" xml:space="preserve"><value>Current occupancy</value></data>
+  <data name="ReturnsSoon" xml:space="preserve"><value>Upcoming returns</value></data>
+  <data name="NextDays" xml:space="preserve"><value>In the next 7 days</value></data>
+  <data name="FleetTotal" xml:space="preserve"><value>{0} units across {1} models</value></data>
+  <data name="AvailabilityNote" xml:space="preserve"><value>Availability is for today. A rental occupies its unit from pickup until the day before its scheduled return. Reservation requests do not occupy units.</value></data>
+  <data name="Unregistered" xml:space="preserve"><value>{0} units do not have a registered plate yet. Capacity includes all vehicle listings, including unpublished ones.</value></data>
+  <data name="MonthValue" xml:space="preserve"><value>Monthly contracted value</value></data>
+  <data name="MonthContracts" xml:space="preserve"><value>Rentals this month</value></data>
+  <data name="ComparedMonth" xml:space="preserve"><value>Previous month: {0}</value></data>
+  <data name="FinancialNote" xml:space="preserve"><value>Rental value and additional charges, excluding deposits. Assigned to the service start month; includes confirmed and completed rentals. This is not a record of collected payments. USD and NIO are viewed separately.</value></data>
+  <data name="MonthlyTitle" xml:space="preserve"><value>Rentals by month</value></data>
+  <data name="YearContext" xml:space="preserve"><value>{0} · {1}</value></data>
+  <data name="Contracted" xml:space="preserve"><value>Contracted value</value></data>
+  <data name="Contracts" xml:space="preserve"><value>Rentals</value></data>
+  <data name="DataTable" xml:space="preserve"><value>View all 12 months</value></data>
+  <data name="BestMonth" xml:space="preserve"><value>Highest-value month</value></data>
+  <data name="BestMonthHelp" xml:space="preserve"><value>Based on contracted value in {0}.</value></data>
+  <data name="NoSales" xml:space="preserve"><value>No rentals in this currency and period.</value></data>
+  <data name="YearTotal" xml:space="preserve"><value>Year total</value></data>
+  <data name="Attention" xml:space="preserve"><value>Needs attention</value></data>
+  <data name="PendingClosure" xml:space="preserve"><value>Pending closure</value></data>
+  <data name="PendingClosureHelp" xml:space="preserve"><value>Scheduled return date has passed; confirm the status of these units.</value></data>
+  <data name="Unreviewed" xml:space="preserve"><value>Unreviewed requests</value></data>
+  <data name="ReviewRequests" xml:space="preserve"><value>Review requests</value></data>
+  <data name="ReviewRentals" xml:space="preserve"><value>Review rentals</value></data>
+  <data name="Pickups" xml:space="preserve"><value>Pickups in the next 7 days</value></data>
+  <data name="TopVehicles" xml:space="preserve"><value>Most rented vehicles</value></data>
+  <data name="RankingHelp" xml:space="preserve"><value>By number of rentals starting in {0}, in {1}.</value></data>
+  <data name="Vehicle" xml:space="preserve"><value>Vehicle</value></data>
+  <data name="NoRanking" xml:space="preserve"><value>There are no rentals to display for this year and currency yet.</value></data>
+  <data name="UpcomingReturns" xml:space="preserve"><value>Upcoming returns</value></data>
+  <data name="ReturnsHelp" xml:space="preserve"><value>Scheduled dates for confirmed rentals, from today over the next 7 days.</value></data>
+  <data name="NoReturns" xml:space="preserve"><value>No returns scheduled in the next 7 days.</value></data>
+  <data name="View" xml:space="preserve"><value>View rental {0}</value></data>
+  <data name="Plate" xml:space="preserve"><value>Plate</value></data>
+  <data name="LegacyPlate" xml:space="preserve"><value>No historical plate</value></data>
+  <data name="ReturnDate" xml:space="preserve"><value>Scheduled return</value></data>
+  <data name="AllRentals" xml:space="preserve"><value>View rentals</value></data>
+  <data name="AllVehicles" xml:space="preserve"><value>View fleet</value></data>
+  <data name="Generated" xml:space="preserve"><value>Updated at {0} · Nicaragua</value></data>
+  <data name="AllCurrencies" xml:space="preserve"><value>Entire fleet · both currencies</value></data>
+  <data name="NoFleet" xml:space="preserve"><value>Add vehicle units to view fleet occupancy.</value></data>
+  <data name="ZeroValue" xml:space="preserve"><value>No contracted value</value></data>
+  <data name="InvalidFilters" xml:space="preserve"><value>Select a year between 2000 and {0}, a valid month, and USD or NIO.</value></data>
+</root>
+

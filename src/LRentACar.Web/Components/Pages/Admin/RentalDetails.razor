@@ -9,6 +9,7 @@
 
 <PageTitle>@(_detail is null ? RentalAdminText.Get("Rentals") : RentalAdminText.Get("RentalHeading", _detail.Number)) · @ReservationAdminText.Get("Administration")</PageTitle>
 <div class="reservation-admin-detail-toolbar"><a class="secondary-back-link" href="@BackUrl">← @(FromCustomerHistory ? CustomerAdminText.Get("BackToHistory") : RentalAdminText.Get("Back"))</a><div class="reservation-admin-language"><LanguageSelector /></div></div>
+<UnsavedChangesGuard AdditionalChanges="@(_chargesDirty || _evidencePending)" />
 @if (_loading) {<LoadingSkeleton Kind="form" Count="4" Label="@RentalAdminText.Get("Loading")" />}
 else if (_loadError is not null) {<div class="admin-note" role="alert">@_loadError <button type="button" class="btn-secondary mt-3" @onclick="LoadAsync">@RentalAdminText.Get("Retry")</button></div>}
 else if (_detail is null) {<h1 class="page-heading">@RentalAdminText.Get("NotFound")</h1>}
@@ -36,13 +37,22 @@ else
                 <a class="admin-text-action mt-3" href="@RentalAdminText.Url($"/admin/clientes/{_detail.CustomerId}")">@RentalAdminText.Get("EditCustomer")</a>
             </section>
             <section class="admin-panel admin-form-section" aria-labelledby="rental-documents-heading"><h2 id="rental-documents-heading" class="panel-heading">@RentalAdminText.Get("Documents")</h2><ul class="rental-document-links">@foreach (var document in _detail.Documents) {<li @key="document.Id"><span>@RentalAdminText.Get(document.Kind.ToString())</span><a class="admin-text-action admin-row-action admin-icon-action" href="@($"/admin/clientes/documentos/{document.Id}")" target="_blank" rel="noopener noreferrer" title="@RentalAdminText.Get("ViewDocument")" aria-label="@(RentalAdminText.Get("ViewDocument") + ": " + RentalAdminText.Get(document.Kind.ToString()))"><AdminIcon Name="view" /></a></li>}</ul></section>
+            <section class="admin-panel admin-form-section" aria-labelledby="rental-handover-reference-heading">
+                <h2 id="rental-handover-reference-heading" class="panel-heading">@RentalAdminText.Get("HandoverCondition")</h2>
+                <p class="mt-3 text-sm text-muted">@RentalAdminText.Get("HandoverReferenceHelp")</p>
+                <dl class="reservation-admin-data tabular-nums">
+                    <div><dt>@RentalAdminText.Get("HandoverOdometer")</dt><dd>@(_detail.HandoverOdometerKm is { } km ? RentalAdminText.Get("KmValue", km.ToString("N0", CultureInfo.CurrentCulture)) : RentalAdminText.Get("NotRecorded"))</dd></div>
+                    <div><dt>@RentalAdminText.Get("HandoverFuel")</dt><dd>@(_detail.HandoverFuelPercent is { } fuel ? RentalAdminText.Get("PercentValue", fuel.ToString("N0", CultureInfo.CurrentCulture)) : RentalAdminText.Get("NotRecorded"))</dd></div>
+                </dl>
+            </section>
+            <section class="admin-panel admin-form-section"><RentalEvidence @key="_detail.Id" RentalId="_detail.Id" ExpiresAtUtc="@DateTime.SpecifyKind(_detail.CreatedAtUtc.AddMonths(2), DateTimeKind.Utc)" AllowUpload="@(_detail.Status != RentalStatuses.Cancelled)" PendingChanged="value => _evidencePending = value" BusyChanged="value => _evidenceBusy = value" /></section>
             @if (_detail.Status is RentalStatuses.Confirmed or RentalStatuses.Completed)
             {
                 <section class="admin-panel admin-form-section" aria-labelledby="rental-charges-heading">
                     <p class="mt-3 text-sm text-muted">@RentalAdminText.Get("AdditionalChargesAfterContractHelp")</p>
                     <EditForm @key="_chargesContext" EditContext="_chargesContext" OnSubmit="ReviewChargesAsync" FormName="rental-additional-charges">
-                        <UnsavedChangesGuard @ref="_chargesGuard" AdditionalChanges="_chargeDialogDirty" OnDirtyChanged="value => _chargesDirty = value" />
-                        <fieldset disabled="@(_busy || !RendererInfo.IsInteractive)" class="min-w-0">
+                        <UnsavedChangesGuard @ref="_chargesGuard" HandlesNavigation="false" AdditionalChanges="_chargeDialogDirty" OnDirtyChanged="value => _chargesDirty = value" />
+                        <fieldset disabled="@(_busy || _evidenceBusy || !RendererInfo.IsInteractive)" class="min-w-0">
                             <RentalAdditionalChargesEditor @ref="_chargesEditor" Charges="_charges" Currency="@_detail.Quote.Currency" Changed="ChargesChanged" PendingChanged="value => _chargeDialogDirty = value" />
                             <div class="mt-5 flex flex-wrap gap-3">
                                 <button @ref="_saveChargesButton" class="btn-primary" type="submit" disabled="@(!_chargesDirty)">@RentalAdminText.Get("ReviewAndSaveCharges")</button>
@@ -54,8 +64,9 @@ else
             }
             @if (!string.IsNullOrWhiteSpace(_detail.Notes)) {<section class="admin-panel admin-form-section"><h2 class="panel-heading">@RentalAdminText.Get("Notes")</h2><p class="mt-4 whitespace-pre-wrap break-words text-sm">@_detail.Notes</p></section>}
             @if (_detail.Status == "Confirmed")
-            {<div class="flex flex-wrap gap-3"><button @ref="_completeButton" type="button" class="btn-secondary" disabled="@(_busy || _chargesDirty)" @onclick="() => OpenStatus(RentalStatuses.Completed)">@RentalAdminText.Get("Complete")</button><button @ref="_cancelButton" type="button" class="admin-delete-action" disabled="@(_busy || _chargesDirty)" @onclick="() => OpenStatus(RentalStatuses.Cancelled)">@RentalAdminText.Get("CancelRental")</button></div>}
+            {<div class="flex flex-wrap gap-3"><button @ref="_completeButton" type="button" class="btn-secondary" disabled="@(_busy || _chargesDirty || _evidenceBusy || _evidencePending)" @onclick="() => OpenStatus(RentalStatuses.Completed)">@RentalAdminText.Get("Complete")</button><button @ref="_cancelButton" type="button" class="admin-delete-action" disabled="@(_busy || _chargesDirty || _evidenceBusy || _evidencePending)" @onclick="() => OpenStatus(RentalStatuses.Cancelled)">@RentalAdminText.Get("CancelRental")</button></div>}
             @if (_chargesDirty && _detail.Status == RentalStatuses.Confirmed) {<p class="text-sm text-muted">@RentalAdminText.Get("SaveChargesBeforeStatus")</p>}
+            @if (_evidencePending && _detail.Status == RentalStatuses.Confirmed) {<p class="text-sm text-muted">@RentalAdminText.Get("SaveEvidenceBeforeStatus")</p>}
         </div>
         <aside class="rental-summary-sidebar min-w-0 space-y-6">
             @{ var summaryCharges = GetSummaryCharges(); }
@@ -83,6 +94,7 @@ else
     private RentalDetail? _detail;
     private string? _error, _loadError, _message, _pendingStatus;
     private bool _loading = true, _busy;
+    private bool _evidenceBusy, _evidencePending;
     private bool _chargesDirty, _focusError, _chargeDialogDirty;
     private List<RentalChargeInput> _charges = [];
     private IReadOnlyList<RentalAdditionalCharge>? _pendingCharges;

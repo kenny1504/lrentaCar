@@ -1,0 +1,11 @@
+@implements IDisposable
+@inject RateCalculatorState CalculatorState
+
+<RateCalculatorDialog @ref="_dialog" />
+
+@code {
+    private RateCalculatorDialog? _dialog;
+    protected override void OnInitialized() => CalculatorState.OpenRequested += OpenAsync;
+    private Task OpenAsync() => InvokeAsync(() => _dialog?.OpenAsync() ?? Task.CompletedTask);
+    public void Dispose() => CalculatorState.OpenRequested -= OpenAsync;
+}

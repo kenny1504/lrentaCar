@@ -1246,4 +1246,8 @@
   <data name="Editar" xml:space="preserve"><value>Editar</value></data>
   <data name="Eliminar" xml:space="preserve"><value>Eliminar</value></data>
   <data name="Usar de portada" xml:space="preserve"><value>Usar de portada</value></data>
+  <data name="VehicleSaveNew" xml:space="preserve"><value>Guardar vehículo</value></data>
+  <data name="VehicleSaveChanges" xml:space="preserve"><value>Guardar cambios</value></data>
+  <data name="VehicleUnsavedChanges" xml:space="preserve"><value>Tienes cambios sin guardar.</value></data>
+  <data name="VehicleSaveHelp" xml:space="preserve"><value>Los cambios del formulario se aplican al guardar.</value></data>
 </root>

@@ -18,6 +18,7 @@ public sealed class RentalsDbContext(DbContextOptions<RentalsDbContext> options)
     public DbSet<Customer> Customers => Set<Customer>();
     public DbSet<CustomerDocument> CustomerDocuments => Set<CustomerDocument>();
     public DbSet<RentalServiceRecord> RentalServices => Set<RentalServiceRecord>();
+    public DbSet<RentalEvidencePhoto> RentalEvidencePhotos => Set<RentalEvidencePhoto>();
     public DbSet<ExplorePlace> ExplorePlaces => Set<ExplorePlace>();
     public DbSet<ExplorePhoto> ExplorePhotos => Set<ExplorePhoto>();
     public DbSet<ExploreSeedImport> ExploreSeedImports => Set<ExploreSeedImport>();
@@ -62,6 +63,16 @@ public sealed class RentalsDbContext(DbContextOptions<RentalsDbContext> options)
         modelBuilder.Entity<CatalogSeedImport>().HasKey(import => import.VehicleId);
         ReservationMapping.Configure(modelBuilder.Entity<Reservation>());
         CustomerMapping.Configure(modelBuilder);
+        modelBuilder.Entity<RentalEvidencePhoto>(entity =>
+        {
+            entity.HasOne<RentalServiceRecord>().WithMany().HasForeignKey(photo => photo.RentalId).OnDelete(DeleteBehavior.Restrict);
+            entity.Property(photo => photo.StorageKey).HasMaxLength(64).IsRequired();
+            entity.Property(photo => photo.ContentType).HasMaxLength(32).IsRequired();
+            entity.HasIndex(photo => photo.StorageKey).IsUnique();
+            entity.HasIndex(photo => new { photo.RentalId, photo.UploadedAtUtc });
+            entity.HasIndex(photo => photo.ExpiresAtUtc);
+            entity.ToTable(table => table.HasCheckConstraint("CK_RentalEvidencePhotos_Length", "[Length] > 0 AND [Length] <= 5242880"));
+        });
         ExploreMapping.Configure(modelBuilder);
     }
 }

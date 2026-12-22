@@ -13,10 +13,12 @@
 @import "./explore.css";
 @import "./explore-carousel.css";
 @import "./admin.css";
+@import "./admin-dashboard.css";
 @import "./admin-reservations.css";
 @import "./admin-rentals.css";
 @import "./admin-rental-charges.css";
 @import "./admin-vehicle-availability.css";
+@import "./admin-rate-calculator.css";
 @import "./admin-customers.css";
 @import "./phone-input.css";
 @import "./searchable-select.css";

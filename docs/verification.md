@@ -1,5 +1,33 @@
 # Verificación del incremento inicial
 
+## Referencia de entrega y evidencia local — 22 de diciembre de 2026
+
+La contratación incorpora únicamente kilometraje y combustible de entrega opcionales; el detalle los conserva como referencia de solo lectura. Evidencia opcional de hasta seis fotografías locales privadas, 5 MiB por archivo, con vencimiento a dos meses del registro y limpieza al iniciar/cada hora. Se retiró el alcance inicial de captura de devolución y comparaciones conforme a la aclaración del usuario.
+
+La compilación Release, Tailwind, revisión estática, almacenamiento local manual y navegador con Razor real/memoria se verificaron por separado. ES/EN y 320/390/1440 px, campos vacíos/cero, límite de combustible, foco, tres imágenes, consulta y vencimiento. Las dos migraciones se aplicaron en `rentacar` después de respaldos verificados; sin pendientes, datos de 17 tablas conservados, sin crear contrataciones o fotos de muestra en SQL. Pendientes reinicio/recompilación de Rider, publicación y validación del volumen/limpieza en servidor. [Detalle y límites](rental-evidence.md).
+
+## Guardado flotante de vehículos — 22 de diciembre de 2026
+
+El alta y la edición comparten una única acción de guardado persistente al pie del formulario, con los mismos eventos y validaciones existentes. Estilos limitados a esta vista, área segura móvil, márgenes para el foco y textos de la barra localizados en ES/EN. Sin cambios de servicios, esquema, dependencias ni archivos de pruebas.
+
+- Solución completa Release con SDK local 10.0.404: **20,33 s, 0 errores y 0 advertencias**; Tailwind **294 ms**. El primer intento fue cancelado por el entorno; la compilación completa pasó con servidores de compilación deshabilitados y un único proceso MSBuild, sin suprimir advertencias. Host auxiliar existente con Razor real: **11,70 s, 0/0**; actualización de sus recursos estáticos y compilación incremental final **2,02 s, 0/0**.
+- Navegador sobre el host de memoria en loopback: capturas inspeccionadas a **320/390/768/1440 px**, sin desbordamiento horizontal observado. Guardar permanece visible y recibe clic al inicio, durante el desplazamiento y al final del formulario; al editar, también se comprobó el acceso por teclado a Eliminar vehículo, después del formulario. Los botones conservan un único submit y foco visible; las etiquetas pueden ocupar dos líneas a 320 px.
+- Alta de un vehículo sintético mediante la barra móvil y posterior edición guardada con Enter; el valor actualizado se comprobó al abrir una vista nueva. Un envío incompleto muestra las validaciones y no crea el registro. Se comprobó la apertura de la confirmación al descartar, la navegación por Tab, campos enfocados por encima de la barra y los textos Save vehicle / Save changes / Discard changes. Se revisó la disposición con movimiento reducido emulado y se restauró esa preferencia.
+- Revisión estática con [Web Interface Guidelines](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md): botones semánticos, submit vinculado al formulario existente, estado de carga, márgenes de foco, áreas seguras y recursos localizados. No se añadió JavaScript ni se modificó la contratación.
+
+Los guardados de revisión afectan únicamente memoria y se descartan al detener el host; no acreditan persistencia SQL ni operaciones S3. Pestañas de revisión cerradas, viewport restaurado y host temporal detenido. Sin migraciones, datos reales, reinicio de Rider, Docker ni publicación. La comprobación responsive no equivale a una revisión en dispositivos físicos.
+
+## Aviso de reservas con fechas inválidas — 22 de diciembre de 2026
+
+Aviso prominente en el detalle y bloqueo del acceso directo a conversión para retiro pasado o devolución no posterior al retiro. Mensajes ES/EN con fecha de retiro y fecha actual de Nicaragua cuando corresponde; botón Contratar deshabilitado y enlace para regresar desde el acceso directo. Regla compartida entre Core, Razor y servidor. Conserva solicitudes, snapshots y estados; sin cambios de esquema.
+
+- Web/Core/Infrastructure Release final: **12,70 s, 0 errores y 2 avisos NU1900** por falta de acceso al índice de NuGet para su auditoría de vulnerabilidades. Tailwind **276 ms**. SDK local 10.0.404 y salida aislada `.tools/reservation-conversion-build`; no se suprimieron avisos. Helper existente con Razor y recursos reales: **1,60 s, 0 errores y 1 aviso NU1900**, salida `.tools/reservation-conversion-preview`.
+- Navegador sobre semilla sintética en memoria: retiro pasado, retiro hoy, rango futuro, devolución igual al retiro, devolución anterior, solicitud cancelada y ya contratada, ES/EN. Las tres variantes inválidas muestran el motivo y deshabilitan convertir; hoy y futuro mantienen el acceso al formulario. La ya contratada conserva Abrir contratación y la cancelada no muestra un aviso de conversión.
+- Acceso directo inválido en ES/EN: aviso y regreso a la reserva, sin formulario ni selector de placa. Contratación manual y acceso desde reserva vigente conservan el formulario. Doce comprobaciones de disposición entre detalle/acceso directo, ES/EN y **320/390/1440 px**, sin overflow horizontal observado; capturas inspeccionadas de escritorio, móvil ES y acceso directo EN a 320 px. Tab/Shift+Tab y Enter permiten volver al detalle, con foco visible de 2 px y conservación de idioma.
+- Revisión estática con [Web Interface Guidelines](https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/main/command.md): alerta con título, motivo y siguiente paso, control deshabilitado asociado al mensaje, enlaces de navegación y recursos localizados. Sin nuevos estilos ni animaciones; reutiliza los componentes existentes. Revisión independiente de los casos límite y de las validaciones al revisar/confirmar.
+
+No se crearon archivos ni proyectos de pruebas. La vista previa no registra Infrastructure ni ejecuta el inicializador real: sin SQL, migraciones, S3, clientes o contrataciones reales. Host temporal detenido y viewport restaurado. No acredita publicación, reinicio de Rider, Docker ni validación de persistencia en producción.
+
 ## SEO técnico y dominio público — 17 de diciembre de 2026
 
 Origen confirmado por el negocio: `https://lrentacar.com`. Metadatos compartidos ES/EN en SSR, canonical por idioma, alternancias, Open Graph/Twitter, datos estructurados y sitemap dinámico implementados. Las rutas administrativas, autenticación, solicitudes de reserva y errores conservan `noindex`; los slugs ausentes devuelven 404 y `/error` devuelve 500. No se crearon archivos ni proyectos de pruebas, dependencias o migraciones.

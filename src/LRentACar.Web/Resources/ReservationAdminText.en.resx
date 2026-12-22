@@ -255,4 +255,6 @@
   <data name="RequestHelp" xml:space="preserve">
     <value>Opening the details marks registered requests as reviewed. A rental is confirmed separately.</value>
   </data>
+  <data name="CannotConvertTitle" xml:space="preserve"><value>Cannot create a rental from this reservation</value></data>
+  <data name="BackToReservation" xml:space="preserve"><value>Back to reservation</value></data>
 </root>

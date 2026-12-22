@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Calculadora de tarifa</value></data>
+  <data name="Description" xml:space="preserve"><value>Consulta el costo de una renta</value></data>
+  <data name="Close" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Loading" xml:space="preserve"><value>Cargando vehículos y condiciones…</value></data>
+  <data name="Retry" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="NoVehicles" xml:space="preserve"><value>Agrega un vehículo para consultar su tarifa.</value></data>
+  <data name="Vehicle" xml:space="preserve"><value>Vehículo</value></data>
+  <data name="ChooseVehicle" xml:space="preserve"><value>Seleccionar vehículo</value></data>
+  <data name="Currency" xml:space="preserve"><value>Moneda</value></data>
+  <data name="Period" xml:space="preserve"><value>Modalidad</value></data>
+  <data name="Daily" xml:space="preserve"><value>Por día</value></data>
+  <data name="Hourly" xml:space="preserve"><value>Por hora</value></data>
+  <data name="Pickup" xml:space="preserve"><value>Fecha de entrega</value></data>
+  <data name="Return" xml:space="preserve"><value>Fecha de retorno</value></data>
+  <data name="Minimum" xml:space="preserve"><value>Mínimo de renta: {0} días.</value></data>
+  <data name="MinimumDay" xml:space="preserve"><value>Mínimo de renta: {0} día.</value></data>
+  <data name="Calendar" xml:space="preserve"><value>Seleccionar período de renta</value></data>
+  <data name="SelectPickup" xml:space="preserve"><value>Selecciona la fecha de entrega</value></data>
+  <data name="SelectReturn" xml:space="preserve"><value>Selecciona la fecha de retorno</value></data>
+  <data name="CalendarHelp" xml:space="preserve"><value>Selecciona primero la entrega y luego el retorno. También puedes escribir las fechas en los campos.</value></data>
+  <data name="Summary" xml:space="preserve"><value>Resumen de tarifa</value></data>
+  <data name="Calculating" xml:space="preserve"><value>Calculando tarifa…</value></data>
+  <data name="Duration" xml:space="preserve"><value>Duración</value></data>
+  <data name="Rate" xml:space="preserve"><value>Tarifa</value></data>
+  <data name="OneDay" xml:space="preserve"><value>{0} día</value></data>
+  <data name="Days" xml:space="preserve"><value>{0} días</value></data>
+  <data name="BilledHours" xml:space="preserve"><value>Horas de renta</value></data>
+  <data name="Rental" xml:space="preserve"><value>Renta</value></data>
+  <data name="Deposit" xml:space="preserve"><value>Depósito</value></data>
+  <data name="Total" xml:space="preserve"><value>Total a entregar</value></data>
+  <data name="ToConfirm" xml:space="preserve"><value>Por confirmar</value></data>
+  <data name="SeparateCurrencies" xml:space="preserve"><value>La renta se expresa en NIO y el depósito en USD, sin conversión.</value></data>
+  <data name="InsuranceIncluded" xml:space="preserve"><value>Seguro incluido en la tarifa.</value></data>
+  <data name="ChooseDates" xml:space="preserve"><value>Selecciona un vehículo y las fechas para consultar el importe.</value></data>
+  <data name="Notice" xml:space="preserve"><value>Consulta informativa. No aparta el vehículo. Los recargos adicionales se valoran al contratar.</value></data>
+  <data name="LoadError" xml:space="preserve"><value>No se pudo cargar la calculadora. Inténtalo de nuevo.</value></data>
+  <data name="CalculationError" xml:space="preserve"><value>No se pudo calcular la tarifa. Inténtalo de nuevo.</value></data>
+  <data name="PastPickup" xml:space="preserve"><value>La fecha de entrega no puede ser anterior a hoy.</value></data>
+  <data name="InvalidDates" xml:space="preserve"><value>El retorno debe ser posterior a la entrega.</value></data>
+  <data name="MinimumError" xml:space="preserve"><value>Selecciona un período de al menos {0} día(s), según el mínimo del negocio.</value></data>
+  <data name="SelectedRange" xml:space="preserve"><value>Período seleccionado</value></data>
+</root>

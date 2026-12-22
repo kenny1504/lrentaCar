@@ -1,3 +1,7 @@
+@layer base {
+  html:has(.vehicle-editor-form) { scroll-padding-bottom: calc(7rem + env(safe-area-inset-bottom)); }
+}
+
 @layer components {
   .admin-shell { @apply min-h-screen bg-white text-ink; }
   .admin-sidebar { @apply fixed inset-y-0 left-0 hidden w-60 flex-col overflow-y-auto border-r border-line bg-soft lg:flex; }
@@ -77,6 +81,11 @@
   .admin-form-footer > p { @apply min-w-0 text-sm text-muted; }
   .admin-footer-actions { @apply flex min-w-0 flex-col gap-3 sm:flex-row sm:flex-wrap; }
   .admin-workspace .admin-header-save { @apply hidden sm:inline-flex; }
+  .admin-form-footer.admin-vehicle-save { @apply sticky z-20 bg-white p-3 shadow-popover sm:p-4; bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .admin-vehicle-save > p { @apply hidden sm:block; }
+  .admin-vehicle-save .admin-footer-actions { @apply grid w-full auto-cols-fr grid-flow-col gap-2 sm:flex sm:w-auto sm:gap-3; }
+  .admin-vehicle-save button { @apply min-w-0 px-3 text-xs sm:text-sm; }
+  .vehicle-editor-form :is(input, select, textarea, .admin-form-section) { scroll-margin-bottom: calc(7rem + env(safe-area-inset-bottom)); }
   .admin-note { @apply rounded-lg border border-line bg-soft p-4 text-sm leading-relaxed text-muted; }
   .admin-photo-grid { @apply grid min-w-0 gap-4; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
   .admin-rate-grid { @apply grid min-w-0 gap-4; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
@@ -100,3 +109,7 @@
   .admin-form-section { scroll-margin-top: 1.5rem; }
   .admin-form-section [id], .admin-editor-heading h2 { scroll-margin-top: 1.5rem; }
 }
+.rental-evidence-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.rental-evidence-image { display: flex; min-height: 5rem; overflow: hidden; align-items: center; justify-content: center; border: 1px solid var(--color-line); border-radius: 0.5rem; background: var(--color-surface); }
+.rental-evidence-image img { display: block; width: 100%; height: 7.5rem; object-fit: contain; }
+@media (max-width: 479px) { .rental-evidence-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

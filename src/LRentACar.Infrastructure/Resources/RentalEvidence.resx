@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PublicDirectoryRejected" xml:space="preserve"><value>La carpeta de evidencia debe estar fuera de wwwroot para conservar su acceso privado.</value></data>
+  <data name="InvalidFormat" xml:space="preserve"><value>Utiliza fotografías JPG, PNG o WebP para la evidencia del vehículo.</value></data>
+  <data name="FileTooLarge" xml:space="preserve"><value>Cada fotografía de evidencia debe tener un tamaño de hasta 5 MB.</value></data>
+  <data name="InvalidContent" xml:space="preserve"><value>El contenido o tamaño del archivo no coincide con una fotografía JPG, PNG o WebP válida.</value></data>
+  <data name="RentalMissing" xml:space="preserve"><value>Guarda la contratación antes de cargar las fotografías de evidencia.</value></data>
+  <data name="Expired" xml:space="preserve"><value>El plazo de evidencia de esta contratación ya venció. Las fotografías solo están disponibles durante dos meses desde su registro.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>No se pueden añadir fotografías a una contratación cancelada.</value></data>
+  <data name="MaximumPhotos" xml:space="preserve"><value>Esta contratación ya tiene seis fotografías de evidencia. Elimina una antes de añadir otra.</value></data>
+  <data name="InvalidUploadId" xml:space="preserve"><value>No se pudo identificar esta carga de evidencia. Selecciona nuevamente la fotografía.</value></data>
+  <data name="InvalidStoredPhoto" xml:space="preserve"><value>No se pudo verificar la fotografía de evidencia guardada. Revisa el almacenamiento antes de intentar nuevamente.</value></data>
+  <data name="StorageFailed" xml:space="preserve"><value>No se pudo acceder a la carpeta privada de evidencia. Revisa el espacio y los permisos de lectura y escritura del proceso e intenta nuevamente.</value></data>
+  <data name="MetadataSaveFailed" xml:space="preserve"><value>No se pudo vincular la fotografía con la contratación. Intenta nuevamente la misma carga; la contratación ya guardada se conserva.</value></data>
+  <data name="MetadataDeleteFailed" xml:space="preserve"><value>El archivo se eliminó, pero no se pudo actualizar su registro. Intenta nuevamente; la limpieza automática también revisará el registro cuando venza.</value></data>
+</root>

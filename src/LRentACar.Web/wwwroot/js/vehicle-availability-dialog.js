@@ -8,8 +8,8 @@ export function create(dialog, component) {
     }, { signal: events.signal });
     dialog.addEventListener("keydown", event => {
         if (event.key === "Tab" && !event.altKey && !event.ctrlKey && !event.metaKey) {
-            const controls = [...dialog.querySelectorAll("a[href], button:not(:disabled), input:not(:disabled)")]
-                .filter(control => control.getClientRects().length > 0);
+            const controls = [...dialog.querySelectorAll("a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled)")]
+                .filter(control => control.tabIndex >= 0 && control.getClientRects().length > 0);
             const first = controls[0], last = controls.at(-1);
             if (event.shiftKey && (document.activeElement === first || document.activeElement.matches("[data-dialog-title]"))) {
                 event.preventDefault();
@@ -22,7 +22,7 @@ export function create(dialog, component) {
         }
         const day = event.target.closest(".availability-day");
         if (!day || event.altKey || event.ctrlKey || event.metaKey) return;
-        const days = [...dialog.querySelectorAll(".availability-day")];
+        const days = [...dialog.querySelectorAll(".availability-day:not(:disabled)")];
         const index = days.indexOf(day);
         const offset = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[event.key];
         if (offset === undefined) return;

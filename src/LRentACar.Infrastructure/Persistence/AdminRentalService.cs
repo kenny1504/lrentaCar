@@ -74,6 +74,7 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
         var notes = submission.Notes?.Trim() ?? string.Empty;
         if (notes.Length > 2000 || notes.Any(c => char.IsControl(c) && c is not ('\r' or '\n' or '\t')))
             throw Error("NotesInvalid");
+        RentalVehicleCondition.Validate(submission.HandoverOdometerKm, submission.HandoverFuelPercent);
         var additionalCharges = RentalAdditionalCharges.Validate(submission.AdditionalCharges);
         submission = submission with { Notes = notes, AdditionalCharges = additionalCharges };
         var fingerprint = Fingerprint(submission);
@@ -115,7 +116,8 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
             AdditionalChargesTotal = RentalAdditionalCharges.Total(additionalCharges), AdditionalChargesJson = JsonSerializer.Serialize(additionalCharges),
             QuoteSnapshotJson = JsonSerializer.Serialize(quote), CustomerSnapshotJson = JsonSerializer.Serialize(RentalRecordMapping.CustomerSnapshot(customer)),
             DocumentsSnapshotJson = JsonSerializer.Serialize(latestDocuments.Select(d => new RentalDocumentSnapshot(d.Id, d.Kind, d.UploadedAtUtc))),
-            Notes = submission.Notes
+            Notes = submission.Notes,
+            HandoverOdometerKm = submission.HandoverOdometerKm, HandoverFuelPercent = submission.HandoverFuelPercent
         };
         if (submission.ReservationId is { } reservationId)
         {
@@ -182,7 +184,8 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
             throw Error("ReservationNotConvertible");
         if (!await db.Vehicles.AnyAsync(v => v.Id == reservation.VehicleId, ct)) throw Error("VehicleNotFound");
         var quote = ReservationSnapshots.Quote(reservation);
-        if (DateOnly.FromDateTime(quote.PickupAt) < BusinessCalendar.Today) throw Error("PickupDatePast");
+        if (ReservationRentalConversion.GetDateErrorMessage(quote) is { } dateError)
+            throw new CatalogValidationException(dateError);
         if (quote.DepositUsd is not > 0 || quote.MinimumRentalDays is null) throw Error("HistoricalConditionsMissing");
         return quote;
     }
@@ -225,8 +228,16 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
 
     private static string Fingerprint(RentalSubmission submission)
     {
-        if (submission.VehicleUnitId.HasValue)
+        if (submission.HandoverOdometerKm.HasValue || submission.HandoverFuelPercent.HasValue)
             return Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(submission)));
+        // Preserve fingerprints made before optional handover readings were introduced.
+        if (submission.VehicleUnitId.HasValue)
+            return Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(new
+            {
+                submission.SubmissionId, submission.CustomerId, submission.ReservationId, submission.Selection,
+                submission.ExpectedUnitPrice, submission.ExpectedTotal, submission.ExpectedDepositUsd,
+                submission.ExpectedInsuranceIncluded, submission.Notes, submission.AdditionalCharges, submission.VehicleUnitId
+            })));
         // An empty list has the same meaning and ordered JSON fingerprint as the original contract.
         var payload = submission.AdditionalCharges is null or { Count: 0 }
             ? JsonSerializer.SerializeToUtf8Bytes(new

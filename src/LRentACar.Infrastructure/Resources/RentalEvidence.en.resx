@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="PublicDirectoryRejected" xml:space="preserve"><value>The evidence directory must be outside wwwroot to keep access private.</value></data>
+  <data name="InvalidFormat" xml:space="preserve"><value>Use JPG, PNG or WebP photos for vehicle evidence.</value></data>
+  <data name="FileTooLarge" xml:space="preserve"><value>Each evidence photo must be no larger than 5 MB.</value></data>
+  <data name="InvalidContent" xml:space="preserve"><value>The file content or size does not match a valid JPG, PNG or WebP photo.</value></data>
+  <data name="RentalMissing" xml:space="preserve"><value>Save the rental before uploading evidence photos.</value></data>
+  <data name="Expired" xml:space="preserve"><value>The evidence period for this rental has expired. Photos are only available for two months after registration.</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Photos cannot be added to a cancelled rental.</value></data>
+  <data name="MaximumPhotos" xml:space="preserve"><value>This rental already has six evidence photos. Delete one before adding another.</value></data>
+  <data name="InvalidUploadId" xml:space="preserve"><value>This evidence upload could not be identified. Select the photo again.</value></data>
+  <data name="InvalidStoredPhoto" xml:space="preserve"><value>The saved evidence photo could not be verified. Check the storage before trying again.</value></data>
+  <data name="StorageFailed" xml:space="preserve"><value>The private evidence directory could not be accessed. Check disk space and the application's read and write permissions, then try again.</value></data>
+  <data name="MetadataSaveFailed" xml:space="preserve"><value>The photo could not be linked to the rental. Retry the same upload; the saved rental is preserved.</value></data>
+  <data name="MetadataDeleteFailed" xml:space="preserve"><value>The file was deleted, but its record could not be updated. Try again; automatic cleanup will also review the record after expiry.</value></data>
+</root>

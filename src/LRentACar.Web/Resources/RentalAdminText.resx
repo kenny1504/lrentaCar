@@ -435,4 +435,43 @@
   <data name="ReviewCompletedHelp" xml:space="preserve"><value>Total revisado. Comprueba el expediente del cliente y confirma la contratación.</value></data>
   <data name="VehicleRequired" xml:space="preserve"><value>Selecciona un vehículo para revisar disponibilidad y total.</value></data>
   <data name="RentalUnitCount" xml:space="preserve"><value>{0} unidades de renta</value></data>
+  <data name="HandoverCondition" xml:space="preserve"><value>Estado del vehículo al entregar</value></data>
+  <data name="Optional" xml:space="preserve"><value>Opcional</value></data>
+  <data name="HandoverOdometer" xml:space="preserve"><value>Kilometraje de entrega (km)</value></data>
+  <data name="HandoverFuel" xml:space="preserve"><value>Combustible de entrega (%)</value></data>
+  <data name="WholeNumberRequired" xml:space="preserve"><value>Introduce un número entero o deja el campo vacío.</value></data>
+  <data name="OdometerRange" xml:space="preserve"><value>El kilometraje debe ser cero o mayor.</value></data>
+  <data name="FuelRangeHelp" xml:space="preserve"><value>De 0 a 100: 0 = vacío · 50 = medio tanque · 100 = lleno.</value></data>
+  <data name="FuelRange" xml:space="preserve"><value>Introduce un nivel entre 0 y 100 o deja el campo vacío.</value></data>
+  <data name="HandoverPhotos" xml:space="preserve"><value>Fotografías de entrega</value></data>
+  <data name="EvidenceHelp" xml:space="preserve"><value>Hasta {0} fotografías opcionales · JPG, PNG o WebP · {1} MB por foto. Recomendamos al menos 3 vistas.</value></data>
+  <data name="ChooseEvidence" xml:space="preserve"><value>Seleccionar fotografías</value></data>
+  <data name="EvidenceExpired" xml:space="preserve"><value>El plazo de 2 meses ha vencido. Las fotografías ya no están disponibles.</value></data>
+  <data name="EvidenceRetention" xml:space="preserve"><value>Disponibles durante 2 meses desde el registro de la contratación; después se eliminan automáticamente.</value></data>
+  <data name="EvidenceExpiresOn" xml:space="preserve"><value>Vencimiento: {0}.</value></data>
+  <data name="ViewEvidence" xml:space="preserve"><value>Ampliar fotografía de entrega (abre en otra pestaña)</value></data>
+  <data name="HandoverPhoto" xml:space="preserve"><value>Fotografía del estado del vehículo al entregar</value></data>
+  <data name="DeleteEvidence" xml:space="preserve"><value>Eliminar fotografía</value></data>
+  <data name="DeleteEvidenceMessage" xml:space="preserve"><value>Esta fotografía se eliminará definitivamente del almacenamiento local. ¿Deseas continuar?</value></data>
+  <data name="RemoveEvidence" xml:space="preserve"><value>Quitar</value></data>
+  <data name="PendingEvidence" xml:space="preserve"><value>Fotografías pendientes de guardar</value></data>
+  <data name="UploadEvidence" xml:space="preserve"><value>Guardar fotografías pendientes</value></data>
+  <data name="NoEvidence" xml:space="preserve"><value>No se registraron fotografías de entrega.</value></data>
+  <data name="PendingEvidenceHelp" xml:space="preserve"><value>Se cargarán al confirmar la contratación. Para cambiar la selección, quita primero las fotografías pendientes. Si abandonas esta pantalla, tendrás que seleccionarlas otra vez.</value></data>
+  <data name="UploadingEvidence" xml:space="preserve"><value>Guardando fotografías…</value></data>
+  <data name="EvidenceLoadError" xml:space="preserve"><value>No se pudieron cargar las fotografías. Intenta de nuevo.</value></data>
+  <data name="EvidenceCountError" xml:space="preserve"><value>Puedes guardar hasta {0} fotografías por contratación.</value></data>
+  <data name="EvidenceFileError" xml:space="preserve"><value>Selecciona archivos JPG, PNG o WebP de hasta {0} MB por fotografía.</value></data>
+  <data name="EvidenceSaved" xml:space="preserve"><value>Fotografías guardadas.</value></data>
+  <data name="EvidenceUploadError" xml:space="preserve"><value>No se pudo guardar una fotografía. Las guardadas se conservan; reintenta las pendientes o quítalas y selecciónalas de nuevo.</value></data>
+  <data name="EvidenceDeleted" xml:space="preserve"><value>Fotografía eliminada.</value></data>
+  <data name="EvidenceDeleteError" xml:space="preserve"><value>No se pudo eliminar la fotografía. Intenta de nuevo.</value></data>
+  <data name="RentalSavedPhotosPending" xml:space="preserve"><value>La contratación ya quedó registrada. Hay fotografías pendientes; puedes reintentar la carga o abrir la contratación.</value></data>
+  <data name="RetryEvidence" xml:space="preserve"><value>Reintentar fotografías pendientes</value></data>
+  <data name="OpenSavedRental" xml:space="preserve"><value>Abrir contratación guardada</value></data>
+  <data name="KmValue" xml:space="preserve"><value>{0} km</value></data>
+  <data name="PercentValue" xml:space="preserve"><value>{0} %</value></data>
+  <data name="HandoverReferenceHelp" xml:space="preserve"><value>Consulta estos datos como referencia del estado en que se entregó el vehículo al cliente.</value></data>
+  <data name="NotRecorded" xml:space="preserve"><value>No registrado</value></data>
+  <data name="SaveEvidenceBeforeStatus" xml:space="preserve"><value>Guarda o quita las fotografías pendientes antes de cambiar el estado.</value></data>
 </root>

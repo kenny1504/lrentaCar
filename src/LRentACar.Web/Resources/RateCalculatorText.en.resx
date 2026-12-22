@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Rate calculator</value></data>
+  <data name="Description" xml:space="preserve"><value>Check the cost of a rental</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading vehicles and rental terms…</value></data>
+  <data name="Retry" xml:space="preserve"><value>Retry</value></data>
+  <data name="NoVehicles" xml:space="preserve"><value>Add a vehicle to check its rental rate.</value></data>
+  <data name="Vehicle" xml:space="preserve"><value>Vehicle</value></data>
+  <data name="ChooseVehicle" xml:space="preserve"><value>Select a vehicle</value></data>
+  <data name="Currency" xml:space="preserve"><value>Currency</value></data>
+  <data name="Period" xml:space="preserve"><value>Billing period</value></data>
+  <data name="Daily" xml:space="preserve"><value>Per day</value></data>
+  <data name="Hourly" xml:space="preserve"><value>Per hour</value></data>
+  <data name="Pickup" xml:space="preserve"><value>Pickup date</value></data>
+  <data name="Return" xml:space="preserve"><value>Return date</value></data>
+  <data name="Minimum" xml:space="preserve"><value>Minimum rental: {0} days.</value></data>
+  <data name="MinimumDay" xml:space="preserve"><value>Minimum rental: {0} day.</value></data>
+  <data name="Calendar" xml:space="preserve"><value>Select rental dates</value></data>
+  <data name="SelectPickup" xml:space="preserve"><value>Select the pickup date</value></data>
+  <data name="SelectReturn" xml:space="preserve"><value>Select the return date</value></data>
+  <data name="CalendarHelp" xml:space="preserve"><value>Select pickup first, then return. You can also enter dates in the fields.</value></data>
+  <data name="Summary" xml:space="preserve"><value>Rate summary</value></data>
+  <data name="Calculating" xml:space="preserve"><value>Calculating rate…</value></data>
+  <data name="Duration" xml:space="preserve"><value>Duration</value></data>
+  <data name="Rate" xml:space="preserve"><value>Rate</value></data>
+  <data name="OneDay" xml:space="preserve"><value>{0} day</value></data>
+  <data name="Days" xml:space="preserve"><value>{0} days</value></data>
+  <data name="BilledHours" xml:space="preserve"><value>Rental hours</value></data>
+  <data name="Rental" xml:space="preserve"><value>Rental</value></data>
+  <data name="Deposit" xml:space="preserve"><value>Deposit</value></data>
+  <data name="Total" xml:space="preserve"><value>Total due</value></data>
+  <data name="ToConfirm" xml:space="preserve"><value>To be confirmed</value></data>
+  <data name="SeparateCurrencies" xml:space="preserve"><value>Rental is in NIO and the deposit in USD, without conversion.</value></data>
+  <data name="InsuranceIncluded" xml:space="preserve"><value>Insurance included in the rate.</value></data>
+  <data name="ChooseDates" xml:space="preserve"><value>Select a vehicle and dates to check the amount.</value></data>
+  <data name="Notice" xml:space="preserve"><value>For information only. This does not hold the vehicle. Additional charges are assessed when arranging the rental.</value></data>
+  <data name="LoadError" xml:space="preserve"><value>The calculator could not be loaded. Please try again.</value></data>
+  <data name="CalculationError" xml:space="preserve"><value>The rate could not be calculated. Please try again.</value></data>
+  <data name="PastPickup" xml:space="preserve"><value>The pickup date cannot be in the past.</value></data>
+  <data name="InvalidDates" xml:space="preserve"><value>Return must be after pickup.</value></data>
+  <data name="MinimumError" xml:space="preserve"><value>Select a rental of at least {0} day(s), as required by the business.</value></data>
+  <data name="SelectedRange" xml:space="preserve"><value>Selected range</value></data>
+</root>

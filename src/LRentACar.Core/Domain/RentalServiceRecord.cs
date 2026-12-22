@@ -29,6 +29,8 @@ public sealed class RentalServiceRecord
     public string CustomerSnapshotJson { get; set; } = string.Empty;
     public string DocumentsSnapshotJson { get; set; } = string.Empty;
     public string Notes { get; set; } = string.Empty;
+    public int? HandoverOdometerKm { get; set; }
+    public int? HandoverFuelPercent { get; set; }
     public byte[] RowVersion { get; set; } = [];
 }
 

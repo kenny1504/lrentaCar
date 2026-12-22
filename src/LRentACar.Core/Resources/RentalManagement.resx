@@ -33,6 +33,8 @@
   <data name="ReservationNotConvertible" xml:space="preserve"><value>La solicitud ya fue contratada o cancelada. Recarga su detalle para revisar su estado.</value></data>
   <data name="VehicleNotFound" xml:space="preserve"><value>El vehículo de la solicitud ya no está en el catálogo.</value></data>
   <data name="PickupDatePast" xml:space="preserve"><value>La fecha de retiro ya pasó. Registra una contratación con fechas vigentes.</value></data>
+  <data name="ReservationPickupDatePast" xml:space="preserve"><value>La fecha de retiro de esta reserva ({0:d MMM yyyy}) ya pasó. El retiro debe ser hoy ({1:d MMM yyyy}, fecha de Nicaragua) o posterior. Registra una nueva contratación con fechas vigentes.</value></data>
+  <data name="ReservationDatesInvalid" xml:space="preserve"><value>El rango de fechas de esta reserva no es válido: la devolución debe ser posterior al retiro. Registra una nueva contratación con fechas vigentes.</value></data>
   <data name="HistoricalConditionsMissing" xml:space="preserve"><value>Esta solicitud histórica no tiene todas las condiciones necesarias. Registra una contratación manual y revisa sus importes.</value></data>
   <data name="VehicleUnavailable" xml:space="preserve"><value>No quedan unidades disponibles de este vehículo para las fechas seleccionadas. Elige otras fechas u otro vehículo.</value></data>
   <data name="CustomerIncomplete" xml:space="preserve"><value>Completa nombres, apellidos, WhatsApp, cédula o pasaporte, dirección, ciudad, número y país de licencia y su vencimiento antes de contratar.</value></data>
@@ -59,4 +61,6 @@
   <data name="ChargesUpdateNotAllowed" xml:space="preserve"><value>No se pueden modificar los costos adicionales de una contratación cancelada.</value></data>
   <data name="QuantityInvalid" xml:space="preserve"><value>La cantidad de vehículos debe ser un número entero de 1 o mayor.</value></data>
   <data name="QuantityBelowCommitments" xml:space="preserve"><value>No puedes reducir la cantidad a menos de {0}: hay contrataciones confirmadas que necesitan esas unidades en las mismas fechas.</value></data>
+  <data name="OdometerInvalid" xml:space="preserve"><value>El kilometraje debe ser un número entero de cero o mayor.</value></data>
+  <data name="FuelLevelInvalid" xml:space="preserve"><value>El nivel de combustible debe ser un número entero entre 0 y 100 %.</value></data>
 </root>

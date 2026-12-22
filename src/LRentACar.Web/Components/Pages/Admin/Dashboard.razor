@@ -1,0 +1,152 @@
+@page "/admin/dashboard"
+@attribute [Authorize(Roles = "Administrator")]
+@attribute [StreamRendering]
+@layout AdminLayout
+@rendermode InteractiveServer
+@inject IAdminDashboardService DashboardService
+@inject ILogger<Dashboard> Logger
+
+<PageTitle>@DashboardText.Get("Title") · @ReservationAdminText.Get("Administration")</PageTitle>
+<div class="page-actions">
+    <div><h1 class="page-heading">@DashboardText.Get("Title")</h1><p class="page-intro">@DashboardText.Get("Intro")</p></div>
+    <LanguageSelector />
+</div>
+<form method="get" action="/admin/dashboard" data-enhance="false" class="dashboard-filters">
+    <input type="hidden" name="lang" value="@PublicText.Language" />
+    <div><label for="dashboard-month" class="field-label">@DashboardText.Get("Month")</label><select id="dashboard-month" name="month" class="field">@for (var month = 1; month <= 12; month++) { <option value="@month" selected="@(month == SelectedMonth)">@DashboardText.Month(month)</option> }</select></div>
+    <div><label for="dashboard-year" class="field-label">@DashboardText.Get("Year")</label><input id="dashboard-year" name="year" type="number" inputmode="numeric" autocomplete="off" required min="2000" max="@MaximumYear" class="field" value="@SelectedYear" /></div>
+    <div><label for="dashboard-currency" class="field-label">@DashboardText.Get("Currency")</label><select id="dashboard-currency" name="currency" class="field"><option value="USD" selected="@(SelectedCurrency == "USD")">USD</option><option value="NIO" selected="@(SelectedCurrency == "NIO")">NIO</option></select></div>
+    <button type="submit" class="btn-primary">@DashboardText.Get("Apply")</button>
+</form>
+@if (_error is not null)
+{
+    <AdminLoadError Message="@_error" OnRetry="LoadAsync" />
+}
+@if (_report is null)
+{
+    @if (_error is null) { <LoadingSkeleton Kind="list" Count="4" Label="@DashboardText.Get("Loading")" /> }
+}
+else
+{
+    var report = _report;
+    <div class="dashboard-content" aria-busy="@_isLoading">
+        <section aria-labelledby="dashboard-fleet-title">
+            <div class="dashboard-section-heading"><div><h2 id="dashboard-fleet-title">@DashboardText.Get("FleetToday")</h2><p>@DashboardText.Get("FleetTotal", DashboardText.Number(report.Fleet.TotalUnits), DashboardText.Number(report.Fleet.Models))</p></div><span>@DashboardText.Get("AsOf", report.Today.ToString("d", CultureInfo.CurrentCulture))</span></div>
+            <dl class="dashboard-kpis">
+                <div><dt>@DashboardText.Get("Available")</dt><dd>@DashboardText.Number(report.Fleet.AvailableUnits)<a href="@RentalAdminText.Url("/admin")">@DashboardText.Get("AllVehicles")</a></dd></div>
+                <div><dt>@DashboardText.Get("Rented")</dt><dd>@DashboardText.Number(report.Fleet.RentedUnits)<span>@DashboardText.Get("AllCurrencies")</span></dd></div>
+                <div><dt>@DashboardText.Get("Occupancy")</dt><dd>@Occupancy(report.Fleet)<span>@DashboardText.Get("AllCurrencies")</span></dd></div>
+                <div><dt>@DashboardText.Get("ReturnsSoon")</dt><dd>@DashboardText.Number(report.Attention.ReturnsNext7Days)<span>@DashboardText.Get("NextDays")</span></dd></div>
+            </dl>
+            @if (report.Fleet.TotalUnits == 0) { <p class="dashboard-help">@DashboardText.Get("NoFleet")</p> }
+            @if (report.Fleet.UnregisteredUnits > 0) { <p class="dashboard-help">@DashboardText.Get("Unregistered", DashboardText.Number(report.Fleet.UnregisteredUnits))</p> }
+        </section>
+
+        <section class="dashboard-value-band" aria-labelledby="dashboard-value-title">
+            <div><h2 id="dashboard-value-title">@DashboardText.Month(report.Month) @report.Year · @DashboardText.Get("MonthValue")</h2><strong>@Money(report.SelectedMonth.ContractedValue)</strong><p>@DashboardText.Get("MonthContracts"): <b>@DashboardText.Number(report.SelectedMonth.RentalCount)</b></p><span>@DashboardText.Get("ComparedMonth", Money(report.SelectedMonth.PreviousMonthContractedValue))</span></div>
+            <p>@DashboardText.Get("FinancialNote")</p>
+        </section>
+
+        <div class="dashboard-analysis-grid">
+            <DashboardMonthlyChart Months="report.Months" Year="report.Year" Currency="@report.Currency" SelectedMonth="report.Month" />
+            <aside class="dashboard-insights" aria-label="@DashboardText.Get("Attention")">
+                <section class="dashboard-panel">
+                    <h2>@DashboardText.Get("BestMonth")</h2>
+                    @if (BestMonth(report) is { } best)
+                    { <strong class="dashboard-highlight">@DashboardText.Month(best.Month)</strong><p class="dashboard-insight-amount">@Money(best.ContractedValue)</p><p>@DashboardText.Get("Contracts"): @DashboardText.Number(best.RentalCount)</p> }
+                    else { <p class="dashboard-empty">@DashboardText.Get("NoSales")</p> }
+                    <p class="dashboard-help">@DashboardText.Get("BestMonthHelp", report.Currency)</p>
+                    <dl class="dashboard-year-total"><div><dt>@DashboardText.Get("YearTotal")</dt><dd>@Money(report.Months.Sum(x => x.ContractedValue))</dd></div></dl>
+                </section>
+                <section class="dashboard-panel">
+                    <h2>@DashboardText.Get("Attention")</h2>
+                    <dl class="dashboard-attention">
+                        <div><dt>@DashboardText.Get("Unreviewed")</dt><dd>@DashboardText.Number(report.Attention.UnreviewedRequests)</dd></div>
+                        <div><dt>@DashboardText.Get("PendingClosure")</dt><dd class="@(report.Attention.PendingClosure > 0 ? "text-warning" : null)">@DashboardText.Number(report.Attention.PendingClosure)</dd></div>
+                        <div><dt>@DashboardText.Get("Pickups")</dt><dd>@DashboardText.Number(report.Attention.PickupsNext7Days)</dd></div>
+                    </dl>
+                    @if (report.Attention.PendingClosure > 0) { <p class="dashboard-help">@DashboardText.Get("PendingClosureHelp")</p> }
+                    <a class="dashboard-link" href="@RentalAdminText.Url("/admin/reservas?status=Registered")">@DashboardText.Get("ReviewRequests")<AdminIcon Name="external" /></a>
+                    <a class="dashboard-link" href="@RentalAdminText.Url("/admin/contrataciones?status=Confirmed")">@DashboardText.Get("ReviewRentals")<AdminIcon Name="external" /></a>
+                </section>
+            </aside>
+        </div>
+
+        <div class="dashboard-detail-grid">
+            <section class="dashboard-panel" aria-labelledby="dashboard-ranking-title">
+                <h2 id="dashboard-ranking-title">@DashboardText.Get("TopVehicles")</h2><p class="dashboard-help">@DashboardText.Get("RankingHelp", report.Year, report.Currency)</p>
+                @if (report.TopVehicles.Count == 0) { <p class="dashboard-empty">@DashboardText.Get("NoRanking")</p> }
+                else
+                {
+                    <ol class="dashboard-ranking">@foreach (var vehicle in report.TopVehicles)
+                    { <li @key="vehicle.VehicleId"><div><a href="@RentalAdminText.Url($"/admin/vehiculos/{vehicle.VehicleId}")">@vehicle.VehicleName</a><span>@DashboardText.Get("Contracts"): @DashboardText.Number(vehicle.RentalCount)</span></div><strong>@Money(vehicle.ContractedValue)</strong></li> }</ol>
+                }
+            </section>
+            <section class="dashboard-panel" aria-labelledby="dashboard-returns-title">
+                <h2 id="dashboard-returns-title">@DashboardText.Get("UpcomingReturns")</h2><p class="dashboard-help">@DashboardText.Get("ReturnsHelp")</p>
+                @if (report.UpcomingReturns.Count == 0) { <p class="dashboard-empty">@DashboardText.Get("NoReturns")</p> }
+                else
+                {
+                    <ul class="dashboard-returns">@foreach (var item in report.UpcomingReturns)
+                    { <li @key="item.Id"><div><strong>@item.Number · @item.VehicleName</strong><span translate="no">@DashboardText.Get("Plate"): @(item.VehiclePlate ?? DashboardText.Get("LegacyPlate"))</span><span>@DashboardText.Get("ReturnDate"): @item.ReturnDate.ToString("d", CultureInfo.CurrentCulture)</span></div><a class="admin-text-action admin-row-action admin-icon-action" href="@RentalAdminText.Url($"/admin/contrataciones/{item.Id}")" title="@DashboardText.Get("View", item.Number)" aria-label="@DashboardText.Get("View", item.Number)"><AdminIcon Name="view" /></a></li> }</ul>
+                }
+                <a class="dashboard-link" href="@RentalAdminText.Url("/admin/contrataciones")">@DashboardText.Get("AllRentals")<AdminIcon Name="external" /></a>
+            </section>
+        </div>
+        <footer class="dashboard-footer"><p>@DashboardText.Get("AvailabilityNote")</p><div><span role="status">@(_isLoading ? DashboardText.Get("Loading") : DashboardText.Get("Generated", ManaguaTime(report.GeneratedAtUtc)))</span><button @ref="_refreshButton" type="button" class="btn-secondary" disabled="@_isLoading" @onclick="RefreshAsync">@DashboardText.Get("Refresh")</button></div></footer>
+    </div>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "year")] public string? Year { get; set; }
+    [SupplyParameterFromQuery(Name = "month")] public string? Month { get; set; }
+    [SupplyParameterFromQuery(Name = "currency")] public string? Currency { get; set; }
+    private AdminDashboardReport? _report;
+    private string? _error;
+    private int _loadVersion;
+    private bool _isLoading;
+    private bool _restoreRefreshFocus;
+    private ElementReference _refreshButton;
+    private int MaximumYear => BusinessCalendar.CurrentYear + 1;
+    private int SelectedYear => Parse(Year, BusinessCalendar.Today.Year);
+    private int SelectedMonth => Parse(Month, BusinessCalendar.Today.Month);
+    private string SelectedCurrency => string.IsNullOrWhiteSpace(Currency) ? "USD" : Currency.Trim().ToUpperInvariant();
+    protected override Task OnParametersSetAsync() => LoadAsync();
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_restoreRefreshFocus && !_isLoading && _report is not null)
+        {
+            _restoreRefreshFocus = false;
+            await _refreshButton.FocusAsync(preventScroll: true);
+        }
+    }
+    private async Task RefreshAsync()
+    {
+        await LoadAsync();
+        _restoreRefreshFocus = true;
+    }
+    private static int Parse(string? value, int fallback) => value is null ? fallback : int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out var result) ? result : 0;
+    private string Money(decimal amount) => CatalogDisplay.Price(amount, _report?.Currency ?? SelectedCurrency);
+    private static string Occupancy(DashboardFleetSummary fleet) => fleet.TotalUnits == 0 ? "—" : ((decimal)fleet.RentedUnits / fleet.TotalUnits).ToString("P1", CultureInfo.CurrentCulture);
+    private static DashboardMonthSummary? BestMonth(AdminDashboardReport report) => report.Months.Where(x => x.RentalCount > 0).OrderByDescending(x => x.ContractedValue).ThenByDescending(x => x.RentalCount).ThenBy(x => x.Month).FirstOrDefault();
+    private static string ManaguaTime(DateTimeOffset instant) => TimeZoneInfo.ConvertTime(instant, TimeZoneInfo.FindSystemTimeZoneById("America/Managua")).ToString("t", CultureInfo.CurrentCulture);
+    private async Task LoadAsync()
+    {
+        var version = ++_loadVersion;
+        _isLoading = true;
+        _error = null;
+        if (SelectedYear < 2000 || SelectedYear > MaximumYear || SelectedMonth is < 1 or > 12 || SelectedCurrency is not ("USD" or "NIO"))
+        { _report = null; _isLoading = false; _error = DashboardText.Get("InvalidFilters", MaximumYear); return; }
+        try
+        {
+            var result = await DashboardService.GetAsync(SelectedYear, SelectedMonth, SelectedCurrency);
+            if (version == _loadVersion) _report = result;
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError("Administrative dashboard could not be loaded ({ExceptionType}).", ex.GetType().Name);
+            if (version == _loadVersion) _error = DashboardText.Get("Error");
+        }
+        finally { if (version == _loadVersion) _isLoading = false; }
+    }
+}

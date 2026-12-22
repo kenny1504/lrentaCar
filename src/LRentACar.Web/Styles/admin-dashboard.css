@@ -1,0 +1,80 @@
+@layer components {
+  .dashboard-filters { @apply mb-7 grid grid-cols-2 items-end gap-3 rounded-xl border border-line bg-soft/60 p-4 sm:grid-cols-[minmax(0,1fr)_8rem_8rem_auto]; }
+  .dashboard-filters > div:first-of-type, .dashboard-filters > button { @apply col-span-2 sm:col-span-1; }
+  .dashboard-filters > div { @apply min-w-0; }
+  .dashboard-filters .field { @apply min-h-11 w-full; }
+  .dashboard-content { @apply grid gap-6; }
+  .dashboard-section-heading { @apply mb-4 flex flex-wrap items-end justify-between gap-2; }
+  .dashboard-section-heading h2, .dashboard-panel > h2 { @apply font-sans text-base font-semibold leading-6; }
+  .dashboard-section-heading p, .dashboard-section-heading > span { @apply mt-1 text-xs leading-5 text-muted; }
+  .dashboard-kpis { @apply grid grid-cols-2 gap-3 xl:grid-cols-4; }
+  .dashboard-kpis > div { @apply min-w-0 rounded-xl border border-line bg-white p-4 sm:p-5; }
+  .dashboard-kpis dt { @apply text-xs font-medium leading-5 text-muted sm:text-sm; }
+  .dashboard-kpis dd { @apply my-2 text-3xl font-semibold leading-none tabular-nums sm:text-4xl; }
+  .dashboard-kpis :is(span,a) { @apply block text-xs leading-5 text-muted; }
+  .dashboard-kpis a { @apply flex min-h-11 items-center font-semibold text-ink underline underline-offset-4; }
+  .dashboard-help { @apply mt-2 text-xs leading-relaxed text-muted; }
+  .dashboard-value-band { @apply grid gap-4 rounded-xl border border-line bg-white p-5 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]; }
+  .dashboard-value-band h2 { @apply text-sm font-medium text-muted; }
+  .dashboard-value-band strong { @apply my-2 block text-3xl font-semibold tabular-nums sm:text-4xl; }
+  .dashboard-value-band div p { @apply text-sm; }
+  .dashboard-value-band div > span { @apply mt-2 block text-xs text-muted; }
+  .dashboard-value-band > p { @apply self-center rounded-lg bg-soft p-4 text-xs leading-relaxed text-muted; }
+  .dashboard-analysis-grid { @apply grid items-start gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(16rem,1fr)]; }
+  .dashboard-panel { @apply min-w-0 rounded-xl border border-line bg-white p-5; }
+  .dashboard-insights { @apply grid min-w-0 gap-5 sm:grid-cols-2 xl:grid-cols-1; }
+  .dashboard-highlight { @apply mt-4 block text-2xl font-semibold; }
+  .dashboard-insight-amount { @apply my-2 text-lg font-semibold tabular-nums; }
+  .dashboard-insights section > p:not(.dashboard-help):not(.dashboard-insight-amount):not(.dashboard-empty) { @apply text-sm text-muted; }
+  .dashboard-year-total { @apply mt-4 border-t border-line pt-4; }
+  .dashboard-year-total dt { @apply text-xs text-muted; }
+  .dashboard-year-total dd { @apply mt-1 text-lg font-semibold tabular-nums; }
+  .dashboard-attention { @apply mt-4 space-y-3; }
+  .dashboard-attention > div { @apply flex items-center justify-between gap-4; }
+  .dashboard-attention dt { @apply text-xs leading-5 text-muted; }
+  .dashboard-attention dd { @apply text-xl font-semibold tabular-nums; }
+  .dashboard-link { @apply mt-2 flex min-h-11 items-center justify-between gap-3 rounded-md text-sm font-semibold underline-offset-4 hover:underline; }
+  .dashboard-link svg { @apply size-4; }
+  .dashboard-chart { @apply mt-8 grid h-64 grid-cols-12 items-end gap-2 border-b border-line pb-2; }
+  .dashboard-chart-column { @apply flex h-full min-w-0 flex-col items-center justify-end gap-2; }
+  .dashboard-chart-count { @apply text-[11px] leading-4 tabular-nums text-muted; }
+  .dashboard-chart-track { @apply flex w-full min-w-0 flex-1 items-end justify-center; }
+  .dashboard-chart-bar { @apply w-full max-w-9 rounded-t-md bg-ink; height: var(--bar-size); min-height: 1px; }
+  .dashboard-chart-column.is-selected .dashboard-chart-bar { @apply border border-ink/30 bg-brand; }
+  .dashboard-chart-column.is-selected .dashboard-chart-label { @apply font-bold underline decoration-2 underline-offset-4; }
+  .dashboard-chart-label { @apply text-[10px] leading-5 text-muted sm:text-xs; }
+  .dashboard-table-details { @apply mt-5; }
+  .dashboard-table-details summary { @apply flex min-h-11 items-center gap-2 rounded-md text-sm font-semibold hover:bg-soft; }
+  .dashboard-table-details summary > svg { @apply shrink-0; }
+  .dashboard-table-details[open] summary > svg { transform: rotate(180deg); }
+  .dashboard-table-scroll { @apply overflow-x-auto; }
+  .dashboard-table-details table { @apply w-full text-left text-xs tabular-nums; }
+  .dashboard-table-details :is(th,td) { @apply border-b border-line py-3 pr-3; }
+  .dashboard-table-details :is(th,td):last-child { @apply pr-0 text-right; }
+  .dashboard-table-details thead th { @apply text-muted; }
+  .dashboard-table-details tr.is-selected { @apply bg-brand/15; }
+  .dashboard-empty { @apply py-6 text-sm leading-relaxed text-muted; }
+  .dashboard-detail-grid { @apply grid items-start gap-5 xl:grid-cols-2; }
+  .dashboard-ranking { @apply mt-3 list-none; }
+  .dashboard-ranking li { @apply flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line py-4 last:border-0; }
+  .dashboard-ranking li > div { @apply min-w-0 flex-1; }
+  .dashboard-ranking a { @apply inline-flex min-h-11 items-center break-words text-sm font-semibold hover:underline; }
+  .dashboard-ranking span { @apply block text-xs text-muted; }
+  .dashboard-ranking li > strong { @apply text-sm tabular-nums; }
+  .dashboard-returns { @apply mt-3; }
+  .dashboard-returns li { @apply flex items-center justify-between gap-3 border-b border-line py-4 last:border-0; }
+  .dashboard-returns li > div { @apply min-w-0; }
+  .dashboard-returns strong { @apply block text-sm font-semibold; }
+  .dashboard-returns span { @apply mt-1 block text-xs leading-5 text-muted; }
+  .dashboard-footer { @apply border-t border-line pt-5 text-xs leading-relaxed text-muted; }
+  .dashboard-footer > div { @apply mt-3 flex flex-wrap items-center justify-between gap-3; }
+  @media (max-width: 479px) {
+    .dashboard-chart { @apply h-auto grid-cols-1 gap-3 border-0; }
+    .dashboard-chart-column { @apply h-5 flex-row justify-start gap-3; }
+    .dashboard-chart-label { @apply order-first w-7 shrink-0 text-xs; }
+    .dashboard-chart-track { @apply h-3 flex-1 items-center justify-start; }
+    .dashboard-chart-bar { @apply h-full max-w-none rounded-r; width: var(--bar-size); min-width: 1px; }
+    .dashboard-chart-count { @apply order-last w-6 shrink-0 text-right; }
+    .dashboard-ranking li > strong { @apply w-full; }
+  }
+}

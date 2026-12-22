@@ -1,0 +1,26 @@
+<section class="dashboard-panel dashboard-monthly" aria-labelledby="dashboard-monthly-title">
+    <div class="dashboard-section-heading"><div><h2 id="dashboard-monthly-title">@DashboardText.Get("MonthlyTitle")</h2><p>@DashboardText.Get("YearContext", Year, Currency) · @DashboardText.Get("Contracts")</p></div></div>
+    @if (Months.All(x => x.RentalCount == 0)) { <p class="dashboard-empty">@DashboardText.Get("NoSales")</p> }
+    <div class="dashboard-chart" role="img" aria-label="@ChartDescription">
+        @foreach (var item in Months)
+        {
+            <div class="dashboard-chart-column @(item.Month == SelectedMonth ? "is-selected" : null)" title="@Description(item)">
+                <span class="dashboard-chart-count">@DashboardText.Number(item.RentalCount)</span>
+                <div class="dashboard-chart-track"><div class="dashboard-chart-bar" style="@BarSize(item)" ></div></div>
+                <span class="dashboard-chart-label">@DashboardText.ShortMonth(item.Month)</span>
+            </div>
+        }
+    </div>
+    <details class="dashboard-table-details"><summary><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>@DashboardText.Get("DataTable")</summary><div class="dashboard-table-scroll"><table><caption class="sr-only">@DashboardText.Get("MonthlyTitle") · @Year · @Currency</caption><thead><tr><th scope="col">@DashboardText.Get("Month")</th><th scope="col">@DashboardText.Get("Contracts")</th><th scope="col">@DashboardText.Get("Contracted")</th></tr></thead><tbody>@foreach (var item in Months) { <tr class="@(item.Month == SelectedMonth ? "is-selected" : null)"><th scope="row">@DashboardText.Month(item.Month)</th><td>@DashboardText.Number(item.RentalCount)</td><td>@CatalogDisplay.Price(item.ContractedValue, Currency)</td></tr> }</tbody></table></div></details>
+</section>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<DashboardMonthSummary> Months { get; set; } = [];
+    [Parameter] public int Year { get; set; }
+    [Parameter] public int SelectedMonth { get; set; }
+    [Parameter] public string Currency { get; set; } = "USD";
+    private decimal Maximum => Math.Max(1, Months.Count == 0 ? 0 : Months.Max(x => x.RentalCount));
+    private string Description(DashboardMonthSummary item) => $"{DashboardText.Month(item.Month)}: {DashboardText.Get("Contracts")} {DashboardText.Number(item.RentalCount)}, {CatalogDisplay.Price(item.ContractedValue, Currency)}";
+    private string ChartDescription => string.Join("; ", Months.Select(Description));
+    private string BarSize(DashboardMonthSummary item) => $"--bar-size:{(Math.Clamp(item.RentalCount / Maximum, 0, 1) * 100).ToString("0.##", CultureInfo.InvariantCulture)}%";
+}

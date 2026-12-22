@@ -5,6 +5,7 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace LRentACar.Infrastructure;
 
@@ -36,6 +37,7 @@ public static class InfrastructureRegistration
             throw new InvalidOperationException("La base de datos configurada debe ser rentacar.");
 
         services.AddDbContextFactory<RentalsDbContext>(options => options.UseSqlServer(connection.ConnectionString));
+        services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton<IPasswordHasher<AdminUser>, PasswordHasher<AdminUser>>();
         services.AddScoped<DatabaseInitializer>();
         services.AddScoped<CatalogSeedImporter>();
@@ -45,11 +47,13 @@ public static class InfrastructureRegistration
         services.AddScoped<ICatalogService>(provider => provider.GetRequiredService<RentalCatalogService>());
         services.AddScoped<IAdminCatalogService>(provider => provider.GetRequiredService<RentalCatalogService>());
         services.AddScoped<IReservationService, ReservationService>();
+        services.AddScoped<IAdminRateCalculatorService, AdminRateCalculatorService>();
         services.AddScoped<IVehicleAvailabilityService, VehicleAvailabilityService>();
         services.AddScoped<IAdminVehicleAvailabilityService, VehicleAvailabilityService>();
         services.AddScoped<IAdminReservationService, AdminReservationService>();
         services.AddScoped<ICustomerService, CustomerService>();
         services.AddScoped<IAdminRentalService, AdminRentalService>();
+        services.AddScoped<IAdminDashboardService, AdminDashboardService>();
         services.AddScoped<ExploreService>();
         services.AddScoped<ExploreSeedImporter>();
         services.AddScoped<IExploreService>(provider => provider.GetRequiredService<ExploreService>());

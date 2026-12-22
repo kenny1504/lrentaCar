@@ -15,7 +15,8 @@ internal static class RentalRecordMapping
         JsonSerializer.Deserialize<RentalCustomerSnapshot>(rental.CustomerSnapshotJson) ?? throw new InvalidDataException("Missing rental customer snapshot."),
         JsonSerializer.Deserialize<RentalDocumentSnapshot[]>(rental.DocumentsSnapshotJson) ?? [], rental.Notes, rental.RowVersion,
         JsonSerializer.Deserialize<RentalAdditionalCharge[]>(rental.AdditionalChargesJson)
-            ?? throw new InvalidDataException("Missing rental additional charges snapshot."), rental.VehicleUnitId, rental.VehiclePlate);
+            ?? throw new InvalidDataException("Missing rental additional charges snapshot."), rental.VehicleUnitId, rental.VehiclePlate,
+        rental.HandoverOdometerKm, rental.HandoverFuelPercent);
 
     internal static RentalCustomerSnapshot CustomerSnapshot(Customer c) => new(c.FirstName, c.LastName, c.Email, c.MobilePhone,
         c.Address, c.City, c.IdentityDocumentType, c.IdentityDocumentNumber, c.LicenseNumber, c.LicenseCountry, c.LicenseExpiresOn,

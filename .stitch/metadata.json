@@ -6,6 +6,17 @@
   "title": "L Rent A Car · Modernización UI/UX · Propuesta",
   "screens": [
     {
+      "slug": "rental-handover-only",
+      "name": "projects/10043224681305327462/screens/aadcf58bc8a747aca49560457976d13a",
+      "sessionId": "15124368391442829300",
+      "title": "Estado del vehículo al entregar — referencia de contratación",
+      "deviceType": "DESKTOP",
+      "status": "implemented-existing-identity-handover-only-local-browser-verified",
+      "html": "designs/rental-handover-only.html",
+      "screenshot": "designs/rental-handover-only.png",
+      "syncedWithStitch": false
+    },
+    {
       "slug": "customer-document-preview",
       "name": "projects/10043224681305327462/screens/d30f9a1204ee43398b2b3a882b844985",
       "sessionId": "6913741549934452467",
@@ -2385,5 +2396,30 @@
       "Mobile form pairs begin at sm for legible fields at 320px; existing administration menu retained.",
       "Save customer action precedes independent document uploads; documents are persisted immediately."
     ]
+  },
+  "rateCalculator20261222": {
+    "projectId": "10043224681305327462",
+    "designSystem": "assets/5541116542023207994",
+    "sessionId": "5603770910876853110",
+    "scope": "authorized-administrative-read-only-rate-calculator-within-approved-identity",
+    "screens": [
+      {
+        "id": "cfa971ac627a403fa97a805acfc9fe4d",
+        "device": "DESKTOP",
+        "html": "designs/rate-calculator-desktop.html",
+        "screenshot": "designs/rate-calculator-desktop.png"
+      },
+      {
+        "id": "9f5f283837a842cfa2f895d8ae7bbc0d",
+        "device": "MOBILE",
+        "html": "designs/rate-calculator-mobile.html",
+        "screenshot": "designs/rate-calculator-mobile.png"
+      }
+    ],
+    "implementation": "../docs/rate-calculator.md",
+    "newArtDirectionApproval": false,
+    "sqlWrites": false,
+    "migration": false,
+    "deployment": false
   }
 }

@@ -63,6 +63,8 @@ internal static class CustomerMapping
                 table.HasCheckConstraint("CK_RentalServices_AdditionalChargesTotal", "[AdditionalChargesTotal] >= 0 AND [AdditionalChargesTotal] < [Total]");
                 table.HasCheckConstraint("CK_RentalServices_AdditionalChargesJson", "ISJSON([AdditionalChargesJson]) = 1 AND LEFT(LTRIM([AdditionalChargesJson]), 1) = '['");
                 table.HasCheckConstraint("CK_RentalServices_Status", "[Status] IN ('Confirmed', 'Completed', 'Cancelled')");
+                table.HasCheckConstraint("CK_RentalServices_HandoverOdometerKm", "[HandoverOdometerKm] IS NULL OR [HandoverOdometerKm] >= 0");
+                table.HasCheckConstraint("CK_RentalServices_HandoverFuelPercent", "[HandoverFuelPercent] IS NULL OR [HandoverFuelPercent] BETWEEN 0 AND 100");
             });
         });
     }

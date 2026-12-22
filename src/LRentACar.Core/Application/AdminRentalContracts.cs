@@ -24,7 +24,8 @@ public sealed record RentalDocumentSnapshot(Guid Id, CustomerDocumentKind Kind, 
 public sealed record RentalDetail(Guid Id, string Number, string Status, DateTime CreatedAtUtc, DateTime UpdatedAtUtc,
     long? ReservationId, Guid CustomerId, ReservationQuote Quote, RentalCustomerSnapshot Customer,
     IReadOnlyList<RentalDocumentSnapshot> Documents, string Notes, byte[] RowVersion,
-    IReadOnlyList<RentalAdditionalCharge>? AdditionalCharges = null, Guid? VehicleUnitId = null, string? VehiclePlate = null)
+    IReadOnlyList<RentalAdditionalCharge>? AdditionalCharges = null, Guid? VehicleUnitId = null, string? VehiclePlate = null,
+    int? HandoverOdometerKm = null, int? HandoverFuelPercent = null)
 {
     public IReadOnlyList<RentalAdditionalCharge> AdditionalCharges { get; init; } = Array.AsReadOnly(AdditionalCharges?.ToArray() ?? []);
     public decimal AdditionalChargesTotal => RentalAdditionalCharges.Total(AdditionalCharges);
@@ -33,9 +34,23 @@ public sealed record RentalDetail(Guid Id, string Number, string Status, DateTim
 }
 public sealed record RentalSubmission(Guid SubmissionId, Guid CustomerId, long? ReservationId, ReservationSelection Selection,
     decimal ExpectedUnitPrice, decimal ExpectedTotal, decimal? ExpectedDepositUsd, bool? ExpectedInsuranceIncluded, string Notes,
-    IReadOnlyList<RentalAdditionalCharge>? AdditionalCharges = null, Guid? VehicleUnitId = null);
+    IReadOnlyList<RentalAdditionalCharge>? AdditionalCharges = null, Guid? VehicleUnitId = null,
+    int? HandoverOdometerKm = null, int? HandoverFuelPercent = null);
 
 public sealed record RentalVehicleUnitOption(Guid Id, string Plate);
+
+public static class ReservationRentalConversion
+{
+    public static string? GetDateErrorMessage(ReservationQuote quote)
+    {
+        var pickup = DateOnly.FromDateTime(quote.PickupAt);
+        var returned = DateOnly.FromDateTime(quote.ReturnAt);
+        if (pickup == DateOnly.MinValue || returned <= pickup)
+            return RentalManagementText.Get("ReservationDatesInvalid");
+        var today = BusinessCalendar.Today;
+        return pickup < today ? RentalManagementText.Get("ReservationPickupDatePast", pickup, today) : null;
+    }
+}
 
 public interface IAdminRentalService
 {

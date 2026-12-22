@@ -454,6 +454,49 @@ namespace LRentACar.Infrastructure.Persistence.Migrations
                     b.ToTable("Locations");
                 });
 
+            modelBuilder.Entity("LRentACar.Core.RentalEvidencePhoto", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)");
+
+                    b.Property<DateTime>("ExpiresAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<long>("Length")
+                        .HasColumnType("bigint");
+
+                    b.Property<Guid>("RentalId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("StorageKey")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<DateTime>("UploadedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExpiresAtUtc");
+
+                    b.HasIndex("StorageKey")
+                        .IsUnique();
+
+                    b.HasIndex("RentalId", "UploadedAtUtc");
+
+                    b.ToTable("RentalEvidencePhotos", t =>
+                        {
+                            t.HasCheckConstraint("CK_RentalEvidencePhotos_Length", "[Length] > 0 AND [Length] <= 5242880");
+                        });
+                });
+
             modelBuilder.Entity("LRentACar.Core.RentalServiceRecord", b =>
                 {
                     b.Property<Guid>("Id")
@@ -495,6 +538,12 @@ namespace LRentACar.Infrastructure.Persistence.Migrations
                     b.Property<string>("DocumentsSnapshotJson")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("HandoverFuelPercent")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("HandoverOdometerKm")
+                        .HasColumnType("int");
 
                     b.Property<string>("Notes")
                         .IsRequired()
@@ -587,6 +636,10 @@ namespace LRentACar.Infrastructure.Persistence.Migrations
                             t.HasCheckConstraint("CK_RentalServices_Amount", "[Total] > 0");
 
                             t.HasCheckConstraint("CK_RentalServices_Dates", "[ReturnAt] > [PickupAt]");
+
+                            t.HasCheckConstraint("CK_RentalServices_HandoverFuelPercent", "[HandoverFuelPercent] IS NULL OR [HandoverFuelPercent] BETWEEN 0 AND 100");
+
+                            t.HasCheckConstraint("CK_RentalServices_HandoverOdometerKm", "[HandoverOdometerKm] IS NULL OR [HandoverOdometerKm] >= 0");
 
                             t.HasCheckConstraint("CK_RentalServices_Status", "[Status] IN ('Confirmed', 'Completed', 'Cancelled')");
                         });
@@ -1026,6 +1079,15 @@ namespace LRentACar.Infrastructure.Persistence.Migrations
                         .WithMany("Photos")
                         .HasForeignKey("PlaceId")
                         .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("LRentACar.Core.RentalEvidencePhoto", b =>
+                {
+                    b.HasOne("LRentACar.Core.RentalServiceRecord", null)
+                        .WithMany()
+                        .HasForeignKey("RentalId")
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
                 });
 

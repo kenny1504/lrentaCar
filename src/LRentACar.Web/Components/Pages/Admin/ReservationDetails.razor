@@ -26,6 +26,8 @@ else
 {
     var quote = _detail.Quote;
     var customer = _detail.Customer;
+    var conversionDateError = _detail.RentalId is null && _detail.Status is ("Registered" or "Reviewed")
+        ? ReservationRentalConversion.GetDateErrorMessage(quote) : null;
     <header class="reservation-admin-detail-heading">
         <div><h1 class="page-heading">@ReservationAdminText.Get("ReservationHeading", _detail.ReservationNumber)</h1><p>@ReservationAdminText.Get("CreatedInManagua", ReservationAdminText.CreatedAt(_detail.CreatedAtUtc))</p></div>
         <span class="admin-badge @ReservationAdminText.StatusClass(_detail.Status)">@ReservationAdminText.Status(_detail.Status)</span>
@@ -34,12 +36,22 @@ else
     {
         <div class="admin-note mb-5" role="alert">@_reviewError <button type="button" class="admin-text-action" @onclick="ReviewAsync" disabled="@_busy">@ReservationAdminText.Get("RetryReview")</button></div>
     }
+    @if (conversionDateError is not null)
+    {
+        <div class="admin-load-error mb-5" role="alert" aria-labelledby="reservation-conversion-title">
+            <span class="admin-load-error-icon" aria-hidden="true">!</span>
+            <div class="min-w-0"><h2 id="reservation-conversion-title">@ReservationAdminText.Get("CannotConvertTitle")</h2><p id="reservation-conversion-error">@conversionDateError</p></div>
+        </div>
+    }
     <div class="mb-6 flex flex-wrap items-center gap-3">
         @if (_detail.RentalId is { } rentalId)
         {<a class="btn-primary" href="@RentalAdminText.Url($"/admin/contrataciones/{rentalId}")">@ReservationAdminText.Get("OpenRental")</a>}
         else if (_detail.Status is "Registered" or "Reviewed")
         {
-            <a class="btn-primary" href="@RentalAdminText.Url($"/admin/contrataciones/nueva?reservation={Id}")">@RentalAdminText.Get("ConvertReservation")</a>
+            @if (conversionDateError is null)
+            {<a class="btn-primary" href="@RentalAdminText.Url($"/admin/contrataciones/nueva?reservation={Id}")">@RentalAdminText.Get("ConvertReservation")</a>}
+            else
+            {<button type="button" class="btn-primary" disabled aria-describedby="reservation-conversion-error">@RentalAdminText.Get("ConvertReservation")</button>}
             <button type="button" @ref="_cancelButton" class="admin-delete-action" disabled="@_busy" @onclick="() => _confirmCancel = true">@ReservationAdminText.Get("CancelRequest")</button>
         }
         @if (_detail.ReviewedAtUtc is { } reviewedAt)

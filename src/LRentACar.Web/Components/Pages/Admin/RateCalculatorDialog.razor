@@ -1,0 +1,127 @@
+@implements IAsyncDisposable
+@inject IAdminCatalogService AdminCatalog
+@inject ICatalogService Catalog
+@inject IAdminRateCalculatorService Calculator
+@inject IJSRuntime JS
+@inject ILogger<RateCalculatorDialog> Logger
+
+<dialog @ref="_dialog" class="vehicle-availability-dialog rate-calculator-dialog" aria-labelledby="@Id("title")" aria-describedby="@Id("description")">
+    <div class="availability-layout">
+        <header class="availability-header">
+            <div class="min-w-0">
+                <h2 id="@Id("title")" tabindex="-1" data-dialog-title>@RateCalculatorText.Get("Title")</h2>
+                <p id="@Id("description")" class="mt-1 text-sm text-muted">@RateCalculatorText.Get("Description")</p>
+            </div>
+            <button type="button" class="availability-icon-button" aria-label="@RateCalculatorText.Get("Close")" @onclick="CloseAsync"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg></button>
+        </header>
+        <div class="availability-body">
+            @if (_open)
+            {
+                @if (_loading)
+                { <p class="availability-loading" role="status"><LoadingSpinner Visible="true" />@RateCalculatorText.Get("Loading")</p> }
+                else if (_loadError is not null)
+                { <div class="admin-note" role="alert"><p>@_loadError</p><button type="button" class="btn-secondary mt-4" @onclick="LoadAsync">@RateCalculatorText.Get("Retry")</button></div> }
+                else if (_vehicles.Count == 0)
+                { <p class="admin-note" role="status">@RateCalculatorText.Get("NoVehicles")</p> }
+                else
+                {
+                    <div class="rate-calculator-fields">
+                        <div class="rate-calculator-vehicle">
+                            <label id="@Id("vehicle-label")" class="field-label" for="@Id("vehicle")">@RateCalculatorText.Get("Vehicle")</label>
+                            <SearchableSelect Id="@Id("vehicle")" LabelledBy="@Id("vehicle-label")" Value="@_vehicleId.ToString()" ValueChanged="ChangeVehicleAsync" Options="@VehicleOptions" Placeholder="@RateCalculatorText.Get("ChooseVehicle")" />
+                        </div>
+                        <div>
+                            <label id="@Id("currency-label")" class="field-label" for="@Id("currency")">@RateCalculatorText.Get("Currency")</label>
+                            <SearchableSelect Id="@Id("currency")" LabelledBy="@Id("currency-label")" Value="@_currency" ValueChanged="ChangeCurrencyAsync" Options="@CurrencyOptions" />
+                        </div>
+                        @if (_settings.DailyRentalEnabled && _settings.HourlyRentalEnabled)
+                        {
+                            <div>
+                                <label id="@Id("period-label")" class="field-label" for="@Id("period")">@RateCalculatorText.Get("Period")</label>
+                                <SearchableSelect Id="@Id("period")" LabelledBy="@Id("period-label")" Value="@_period" ValueChanged="ChangePeriodAsync" Options="@PeriodOptions" />
+                            </div>
+                        }
+                        <div class="rate-calculator-date">
+                            <label class="field-label" for="@Id("pickup")">@RateCalculatorText.Get("Pickup")</label>
+                            <input id="@Id("pickup")" name="rate-pickup" autocomplete="off" type="date" class="field" min="@DateValue(BusinessCalendar.Today)" max="9998-12-30" value="@DateValue(_pickup)" aria-describedby="@Id("date-help") @Id("date-error")" aria-invalid="@(_dateError ? "true" : null)" @onchange="ChangePickupAsync" />
+                        </div>
+                        <div class="rate-calculator-date">
+                            <label class="field-label" for="@Id("return")">@RateCalculatorText.Get("Return")</label>
+                            <input id="@Id("return")" name="rate-return" autocomplete="off" type="date" class="field" min="@DateValue(_pickup?.AddDays(1) ?? BusinessCalendar.Today.AddDays(1))" max="9998-12-31" value="@DateValue(_return)" aria-describedby="@Id("date-help") @Id("date-error")" aria-invalid="@(_dateError ? "true" : null)" @onchange="ChangeReturnAsync" />
+                        </div>
+                    </div>
+                    <p id="@Id("date-help")" class="mt-3 text-xs text-muted">@RateCalculatorText.Get(_settings.MinimumRentalDays == 1 ? "MinimumDay" : "Minimum", _settings.MinimumRentalDays)</p>
+                    <p id="@Id("date-error")" class="mt-2 text-sm text-error" role="alert">@(_dateError ? _quoteError : null)</p>
+                    <div class="rate-calculator-content">
+                        <section class="rate-calendar-panel" aria-label="@RateCalculatorText.Get("Calendar")">
+                            <div class="rate-calendar-toolbar">
+                                <button class="availability-icon-button" type="button" disabled="@(_month <= FirstMonth)" aria-label="@VehicleAvailabilityText.Get("PreviousMonth")" @onclick="() => MoveMonth(-1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg></button>
+                                <div class="min-w-0"><label class="sr-only" for="@Id("month")">@VehicleAvailabilityText.Get("Month")</label><input id="@Id("month")" name="rate-month" autocomplete="off" type="month" class="field" min="@FirstMonth.ToString("yyyy-MM", CultureInfo.InvariantCulture)" max="9998-12" value="@_month.ToString("yyyy-MM", CultureInfo.InvariantCulture)" @onchange="ChangeMonth" /></div>
+                                <button class="availability-icon-button" type="button" disabled="@(_month >= LastMonth)" aria-label="@VehicleAvailabilityText.Get("NextMonth")" @onclick="() => MoveMonth(1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></button>
+                            </div>
+                            <p class="rate-calendar-instruction" role="status">@RateCalculatorText.Get(_choosingReturn ? "SelectReturn" : "SelectPickup")</p>
+                            <table class="rate-calendar">
+                                <caption class="sr-only">@_month.ToString("Y", CultureInfo.CurrentCulture)</caption>
+                                <thead><tr>@foreach (var day in Weekdays) {<th scope="col"><abbr title="@CultureInfo.CurrentCulture.DateTimeFormat.GetDayName(day)">@CultureInfo.CurrentCulture.DateTimeFormat.GetAbbreviatedDayName(day)</abbr></th>}</tr></thead>
+                                <tbody>
+                                    @for (var week = 0; week < WeekCount; week++)
+                                    {
+                                        <tr>
+                                            @for (var weekday = 0; weekday < 7; weekday++)
+                                            {
+                                                var index = week * 7 + weekday - LeadingDays;
+                                                if (index < 0 || index >= DateTime.DaysInMonth(_month.Year, _month.Month))
+                                                { <td aria-hidden="true"></td> }
+                                                else
+                                                {
+                                                    var date = _month.AddDays(index);
+                                                    <td class="@(InRange(date) ? "rate-calendar-range" : null)"><button type="button" class="availability-day rate-calendar-day" disabled="@(date < BusinessCalendar.Today)" aria-label="@DayLabel(date)" aria-pressed="@(date == _pickup || date == _return ? "true" : "false")" aria-current="@(date == BusinessCalendar.Today ? "date" : null)" @onclick="() => SelectDateAsync(date)">@date.Day</button></td>
+                                                }
+                                            }
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                            <p class="mt-3 text-xs leading-relaxed text-muted">@RateCalculatorText.Get("CalendarHelp")</p>
+                        </section>
+                        <section class="rate-calculator-summary" aria-labelledby="@Id("summary")" aria-busy="@(_calculating ? "true" : "false")" aria-live="polite" aria-atomic="true">
+                            <h3 id="@Id("summary")">@RateCalculatorText.Get("Summary")</h3>
+                            @if (_calculating)
+                            { <p class="rate-calculator-empty" role="status"><LoadingSpinner Visible="true" />@RateCalculatorText.Get("Calculating")</p> }
+                            else if (_quote is { } quote)
+                            {
+                                <p class="mt-2 break-words text-sm text-muted">@quote.VehicleName</p>
+                                <dl>
+                                    <div><dt>@RateCalculatorText.Get("Duration")</dt><dd>@RateCalculatorText.Get(quote.RentalDays == 1 ? "OneDay" : "Days", quote.RentalDays)</dd></div>
+                                    <div><dt>@RateCalculatorText.Get("Rate")</dt><dd>@CatalogDisplay.Price(quote.UnitPrice, quote.Currency) @CatalogDisplay.Period(quote.Period)</dd></div>
+                                    @if (quote.Period == "hour")
+                                    { <div><dt>@RateCalculatorText.Get("BilledHours")</dt><dd>@quote.RentalUnits</dd></div> }
+                                    <div><dt>@RateCalculatorText.Get("Rental")</dt><dd>@CatalogDisplay.Price(quote.RentalSubtotal, quote.Currency)</dd></div>
+                                    <div><dt>@RateCalculatorText.Get("Deposit")</dt><dd>@(quote.DepositUsd is { } deposit ? CatalogDisplay.Price(deposit, "USD") : RateCalculatorText.Get("ToConfirm"))</dd></div>
+                                    <div class="rate-calculator-total"><dt>@RateCalculatorText.Get("Total")</dt><dd>
+                                        @if (quote.PaymentTotals.TotalUsd is { } total)
+                                        { @CatalogDisplay.Price(total, "USD") }
+                                        else if (quote.DepositUsd is { } separateDeposit)
+                                        { @CatalogDisplay.Price(quote.RentalSubtotal, quote.Currency)<wbr /><text> + </text>@CatalogDisplay.Price(separateDeposit, "USD") }
+                                        else { @RateCalculatorText.Get("ToConfirm") }
+                                    </dd></div>
+                                </dl>
+                                @if (quote.Currency == "NIO")
+                                { <p class="mt-3 text-xs text-muted">@RateCalculatorText.Get("SeparateCurrencies")</p> }
+                                @if (quote.InsuranceIncluded == true)
+                                { <p class="mt-3 text-xs text-muted">@RateCalculatorText.Get("InsuranceIncluded")</p> }
+                            }
+                            else if (_quoteError is null)
+                            { <p class="rate-calculator-empty">@RateCalculatorText.Get("ChooseDates")</p> }
+                            <p id="@Id("quote-error")" class="mt-3 text-sm text-error" role="alert">@(!_dateError ? _quoteError : null)</p>
+                            @if (_quoteError is not null && !_dateError)
+                            { <button type="button" class="btn-secondary mt-3" @onclick="CalculateAsync">@RateCalculatorText.Get("Retry")</button> }
+                            <p class="rate-calculator-notice">@RateCalculatorText.Get("Notice")</p>
+                        </section>
+                    </div>
+                }
+            }
+        </div>
+        <footer class="availability-footer"><button type="button" class="btn-dark" @onclick="CloseAsync">@RateCalculatorText.Get("Close")</button></footer>
+    </div>
+</dialog>

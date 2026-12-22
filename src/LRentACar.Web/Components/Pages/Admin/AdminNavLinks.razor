@@ -1,6 +1,8 @@
 @inject NavigationManager Navigation
 
+<NavLink href="@RentalAdminText.Url("/admin/dashboard")" class="admin-nav-link"><AdminIcon Name="dashboard" />@DashboardText.Get("Dashboard")</NavLink>
 <NavLink href="/admin" Match="NavLinkMatch.All" class="@VehicleLinkClass"><AdminIcon Name="car" />@PublicText.Get("Vehículos")</NavLink>
+<RateCalculatorLauncher @rendermode="InteractiveServer" />
 <NavLink href="/admin/reservas" class="admin-nav-link"><AdminIcon Name="calendar" />@ReservationAdminText.Get("Reservations")</NavLink>
 <NavLink href="@RentalAdminText.Url("/admin/contrataciones")" class="admin-nav-link"><AdminIcon Name="business" />@RentalAdminText.Get("Rentals")</NavLink>
 <NavLink href="@RentalAdminText.Url("/admin/clientes")" class="@CustomerLinkClass" aria-current="@(IsCustomerRoute ? "page" : null)"><AdminIcon Name="customers" />@RentalAdminText.Get("ClientDirectory")</NavLink>

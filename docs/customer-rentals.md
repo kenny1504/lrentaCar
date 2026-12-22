@@ -1,5 +1,7 @@
 # Clientes, solicitudes y contrataciones
 
+**Referencia de entrega (22 de diciembre de 2026):** la nueva contratación admite kilometraje y combustible opcionales y fotografías temporales privadas. El detalle permite consultar cómo se entregó el vehículo; no se añade captura de recepción/devolución. [Alcance, almacenamiento local y retención](rental-evidence.md).
+
 Incremento autorizado el 15 de diciembre de 2026. Amplía las solicitudes públicas con su seguimiento administrativo, un catálogo reutilizable de clientes y la contratación real del servicio. Los registros públicos existentes conservan su información y sus condiciones históricas.
 
 ## Solicitud y contratación
@@ -53,6 +55,8 @@ La comprobación de firma no constituye análisis antivirus ni acreditación de 
 ## Confirmación y control de fechas
 
 `/admin/contrataciones/nueva` permite seleccionar un cliente y registrar el servicio manualmente. Desde una solicitud se abre la misma pantalla con `reservation={id}`. En esa conversión se usan las fechas y condiciones guardadas en la solicitud: cambiar posteriormente la tarifa, el depósito o el mínimo global no reescribe sus snapshots. Las solicitudes históricas que carezcan de condiciones necesarias requieren una contratación manual cuyos importes puedan revisarse expresamente.
+
+Desde el 22 de diciembre de 2026, una solicitud registrada o revisada con retiro anterior a hoy en Nicaragua, o con devolución igual o anterior al retiro, muestra **No se puede contratar esta reserva** junto a sus acciones y deshabilita la conversión. El aviso explica el motivo y, en fechas vencidas, muestra el retiro y la fecha actual de Nicaragua. Acceder directamente a la URL de conversión presenta el aviso y un enlace de regreso, sin consultar placas ni mostrar el formulario. Retirar hoy sigue permitido. La comprobación se comparte con el servidor y se repite al revisar y confirmar para cubrir un formulario que permanezca abierto durante el cambio de día. Las solicitudes canceladas y las ya contratadas conservan sus acciones anteriores, sin cambiar estados ni fechas históricas automáticamente.
 
 La contratación manual calcula las condiciones actuales del negocio y admite seleccionar los registros de vehículos desde administración, aunque no estén publicados en la página. La cotización valida fechas, lugares, moneda/modalidad habilitadas, tarifa y depósito configurados y mínimo global. Antes de crear el servicio vuelve a comprobar que los importes y las condiciones coincidan con el resumen revisado.
 

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Panorama del negocio — L Rent A Car</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Public Sans', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-size: 20px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-gray-900 antialiased min-h-screen flex">
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-gray-950/40 z-30 hidden md:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- Left Sidebar (SideNavBar) -->
+<aside class="bg-white border-r border-gray-200 fixed left-0 top-0 h-full w-64 flex flex-col justify-between p-4 z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-150" id="sidebar">
+<div>
+<!-- Logo Area -->
+<div class="flex items-center justify-between px-2 py-3 mb-4 border-b border-gray-200">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary text-gray-950 flex items-center justify-center font-bold text-lg">
+            L
+          </div>
+<div>
+<div class="font-display text-base font-bold text-gray-950 leading-tight">L Rent A Car</div>
+<div class="text-xs text-gray-500">Panel de Administración</div>
+</div>
+</div>
+<button aria-label="Cerrar menú" class="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center text-gray-600 hover:text-gray-950 rounded-lg" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Navegación principal" class="space-y-1">
+<a class="flex items-center gap-3 min-h-[44px] py-2 text-sm text-gray-600 pl-3 rounded-lg hover:bg-gray-100 hover:text-gray-950 transition-opacity duration-150" href="#">
+<span class="material-symbols-outlined">event_note</span>
+<span>Reservas</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] py-2 text-sm text-gray-600 pl-3 rounded-lg hover:bg-gray-100 hover:text-gray-950 transition-opacity duration-150" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span>Contrataciones</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] py-2 text-sm text-gray-600 pl-3 rounded-lg hover:bg-gray-100 hover:text-gray-950 transition-opacity duration-150" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Clientes</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] py-2 text-sm text-gray-600 pl-3 rounded-lg hover:bg-gray-100 hover:text-gray-950 transition-opacity duration-150" href="#">
+<span class="material-symbols-outlined">directions_car</span>
+<span>Vehículos</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 min-h-[44px] py-2 text-sm text-gray-950 font-bold border-l-2 border-primary bg-primary/15 pl-3 rounded-r-lg transition-opacity duration-150" href="#">
+<span class="material-symbols-outlined">storefront</span>
+<span>Negocio</span>
+</a>
+</nav>
+</div>
+<!-- Footer Links -->
+<div class="pt-4 border-t border-gray-200 space-y-1">
+<a class="flex items-center gap-3 min-h-[44px] py-2 text-sm text-gray-600 pl-3 rounded-lg hover:bg-gray-100 hover:text-gray-950 transition-opacity duration-150" href="#">
+<span class="material-symbols-outlined">open_in_new</span>
+<span>Ver catálogo</span>
+</a>
+<a class="flex items-center gap-3 min-h-[44px] py-2 text-sm text-gray-600 pl-3 rounded-lg hover:bg-gray-100 hover:text-gray-950 transition-opacity duration-150" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Cerrar sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex-1 md:ml-64 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="bg-white border-b border-gray-200 flex justify-between items-center w-full px-4 sm:px-6 py-2.5 sticky top-0 z-20">
+<div class="flex items-center gap-3">
+<button aria-label="Abrir menú" class="md:hidden min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-100" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-display text-base font-bold text-gray-950 md:hidden">L Rent A Car</span>
+<span class="hidden md:inline-block text-xs font-medium text-gray-500">Administración · Operación diaria</span>
+</div>
+<div class="flex items-center gap-2">
+<!-- ES / EN Toggle -->
+<div aria-label="Idioma" class="inline-flex rounded-lg border border-gray-200 bg-background-light p-0.5" role="group">
+<button class="min-h-[36px] px-2.5 text-xs font-bold rounded bg-white text-gray-950 border border-gray-200" id="lang-es" onclick="setLang('es')" type="button">ES</button>
+<button class="min-h-[36px] px-2.5 text-xs font-medium rounded text-gray-600 hover:text-gray-950" id="lang-en" onclick="setLang('en')" type="button">EN</button>
+</div>
+<button aria-label="Notificaciones" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-950 transition-opacity duration-150" type="button">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button aria-label="Cuenta" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-gray-600 hover:bg-gray-100 hover:text-gray-950 transition-opacity duration-150" type="button">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Dashboard Canvas -->
+<main class="flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+<!-- Compact Page Heading & Toolbar -->
+<section class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-4 border-b border-gray-200">
+<div>
+<h1 class="text-2xl font-bold text-gray-950 tracking-tight">Panorama del negocio</h1>
+<p class="text-sm text-gray-600 mt-1">Resumen operativo de flota física, contrataciones y devoluciones programadas.</p>
+</div>
+<!-- Practical Native Toolbar -->
+<div class="flex flex-wrap items-center gap-3">
+<div class="flex items-center gap-2">
+<label class="text-xs font-semibold text-gray-600" for="year-select">Año</label>
+<select class="min-h-[44px] rounded-lg border-gray-300 bg-white text-sm font-medium text-gray-900 focus:border-gray-950 focus:ring-gray-950" id="year-select">
+<option selected="" value="2026">2026</option>
+<option value="2025">2025</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<label class="text-xs font-semibold text-gray-600" for="currency-select">Moneda</label>
+<select class="min-h-[44px] rounded-lg border-gray-300 bg-white text-sm font-medium text-gray-900 focus:border-gray-950 focus:ring-gray-950" id="currency-select" onchange="updateCurrency(this.value)">
+<option selected="" value="USD">USD (US$)</option>
+<option value="NIO">NIO (C$)</option>
+</select>
+</div>
+<button class="min-h-[44px] px-4 rounded-lg bg-primary text-gray-950 text-sm font-bold hover:opacity-90 transition-opacity duration-150 inline-flex items-center gap-2" onclick="simulateRefresh()" type="button">
+<span class="material-symbols-outlined">refresh</span>
+<span>Actualizar</span>
+</button>
+</div>
+</section>
+<!-- Section: Flota hoy -->
+<section aria-labelledby="flota-hoy-heading" class="space-y-3">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+<h2 class="text-base font-bold text-gray-950" id="flota-hoy-heading">Flota hoy</h2>
+<p class="text-xs text-gray-500">Fecha de corte: Nicaragua · 15 dic 2026 · Conteo por unidades físicas / placas</p>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+<div class="bg-white border border-gray-200 rounded-xl p-4">
+<div class="text-xs font-medium text-gray-600">Unidades disponibles</div>
+<div class="text-2xl font-bold text-gray-950 mt-1">14</div>
+</div>
+<div class="bg-white border border-gray-200 rounded-xl p-4">
+<div class="text-xs font-medium text-gray-600">Unidades rentadas</div>
+<div class="text-2xl font-bold text-gray-950 mt-1">8</div>
+</div>
+<div class="bg-white border border-gray-200 rounded-xl p-4">
+<div class="text-xs font-medium text-gray-600">Ocupación actual</div>
+<div class="text-2xl font-bold text-gray-950 mt-1">36.4%</div>
+</div>
+<div class="bg-white border border-gray-200 rounded-xl p-4">
+<div class="text-xs font-medium text-gray-600">Devoluciones próximas (7 días)</div>
+<div class="text-2xl font-bold text-gray-950 mt-1">5</div>
+</div>
+</div>
+</section>
+<!-- Selected Month Summary Banner -->
+<section class="bg-white border border-gray-200 rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="text-xs font-semibold text-gray-500">Diciembre 2026 · Valor contratado del mes</div>
+<div class="text-xl sm:text-2xl font-bold text-gray-950 mt-1" id="month-total-display">US$ 4,820.00 <span class="text-sm font-medium text-gray-600">· 12 contrataciones que inician en el mes</span></div>
+</div>
+<p class="text-xs text-gray-600 max-w-md bg-background-light border border-gray-200 rounded-lg px-3 py-2">
+          Valor de contratos sin incluir depósitos; no representa registro de pagos cobrados. USD y NIO no se suman ni convierten entre sí.
+        </p>
+</section>
+<!-- 12-Month Chart Row (Asymmetric 2-Column Split) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+<!-- Broad Left Card: Contrataciones por mes -->
+<div class="lg:col-span-8 bg-white border border-gray-200 rounded-xl p-4 sm:p-5 flex flex-col justify-between">
+<div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+<div>
+<h2 class="text-base font-bold text-gray-950">Contrataciones por mes</h2>
+<p class="text-xs text-gray-500">Ene – Dic 2026 · Monto contratado y cantidad</p>
+</div>
+<button class="min-h-[44px] px-3 rounded-lg border border-gray-200 text-xs font-semibold text-gray-700 hover:bg-gray-100 hover:text-gray-950 inline-flex items-center gap-1.5" id="toggle-chart-btn" onclick="toggleChartTable()" type="button">
+<span class="material-symbols-outlined">table_chart</span>
+<span id="toggle-chart-label">Ver tabla de datos</span>
+</button>
+</div>
+<!-- Vertical Bar Chart -->
+<div class="overflow-x-auto pb-2" id="chart-view">
+<div class="min-w-[540px] grid grid-cols-12 gap-2 items-end h-56 pt-6 border-b border-gray-200">
+<!-- Bars rendered via JS for clean currency switching -->
+</div>
+</div>
+<!-- Accessible Data Table Alternative -->
+<div class="hidden overflow-x-auto" id="table-view">
+<table class="w-full text-left border-collapse text-sm">
+<thead>
+<tr class="border-b border-gray-200 text-xs text-gray-500">
+<th class="py-2 font-semibold">Mes</th>
+<th class="py-2 font-semibold">Contrataciones</th>
+<th class="py-2 font-semibold text-right">Monto contratado</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-200" id="chart-table-body">
+</tbody>
+</table>
+</div>
+</div>
+<!-- Narrow Right Summary Block -->
+<div class="lg:col-span-4 flex flex-col gap-4">
+<div class="bg-white border border-gray-200 rounded-xl p-4 sm:p-5 flex-1">
+<div class="text-xs font-semibold text-gray-500">Mes con mayor contratación</div>
+<div class="text-lg font-bold text-gray-950 mt-2">Julio 2026</div>
+<div class="text-sm text-gray-700 mt-1" id="peak-month-display">18 contrataciones · US$ 6,450.00</div>
+</div>
+<div class="bg-white border border-gray-200 rounded-xl p-4 sm:p-5 flex-1 flex flex-col justify-between">
+<div>
+<div class="text-xs font-semibold text-gray-500">Solicitudes de reserva sin revisar</div>
+<div class="text-2xl font-bold text-gray-950 mt-2">4 solicitudes pendientes</div>
+</div>
+<div class="mt-4 pt-3 border-t border-gray-200">
+<a class="min-h-[44px] inline-flex items-center text-sm font-bold text-gray-950 hover:underline" href="#">
+                Revisar solicitudes →
+              </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Bottom Two-Column Area -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<!-- Left Card: Vehículos más rentados -->
+<div class="bg-white border border-gray-200 rounded-xl p-4 sm:p-5">
+<h2 class="text-base font-bold text-gray-950 mb-3">Vehículos más rentados</h2>
+<div class="divide-y divide-gray-200" id="top-vehicles-list">
+<div class="py-3 flex items-center justify-between gap-3">
+<div>
+<div class="text-sm font-semibold text-gray-950">Modelo Compacto A</div>
+<div class="text-xs text-gray-500">14 contrataciones</div>
+</div>
+<div class="text-sm font-bold text-gray-950 vehicle-amount" data-nio="C$ 143,472.00" data-usd="US$ 3,920.00">US$ 3,920.00</div>
+</div>
+<div class="py-3 flex items-center justify-between gap-3">
+<div>
+<div class="text-sm font-semibold text-gray-950">Modelo Sedán B</div>
+<div class="text-xs text-gray-500">11 contrataciones</div>
+</div>
+<div class="text-sm font-bold text-gray-950 vehicle-amount" data-nio="C$ 128,832.00" data-usd="US$ 3,520.00">US$ 3,520.00</div>
+</div>
+<div class="py-3 flex items-center justify-between gap-3">
+<div>
+<div class="text-sm font-semibold text-gray-950">Modelo SUV C</div>
+<div class="text-xs text-gray-500">9 contrataciones</div>
+</div>
+<div class="text-sm font-bold text-gray-950 vehicle-amount" data-nio="C$ 151,524.00" data-usd="US$ 4,140.00">US$ 4,140.00</div>
+</div>
+<div class="py-3 flex items-center justify-between gap-3">
+<div>
+<div class="text-sm font-semibold text-gray-950">Modelo 4x4 D</div>
+<div class="text-xs text-gray-500">7 contrataciones</div>
+</div>
+<div class="text-sm font-bold text-gray-950 vehicle-amount" data-nio="C$ 140,910.00" data-usd="US$ 3,850.00">US$ 3,850.00</div>
+</div>
+</div>
+</div>
+<!-- Right Card: Próximas devoluciones -->
+<div class="bg-white border border-gray-200 rounded-xl p-4 sm:p-5">
+<h2 class="text-base font-bold text-gray-950 mb-3">Próximas devoluciones</h2>
+<div class="divide-y divide-gray-200">
+<div class="py-2.5 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<div class="text-sm font-semibold text-gray-950">CT-000012 · Modelo Compacto A</div>
+<div class="text-xs text-gray-500">Placa: DEMO-101 · Devolución: 16 dic 2026</div>
+</div>
+<a aria-label="Ver detalle CT-000012" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-100 hover:text-gray-950" href="#">
+<span class="material-symbols-outlined">visibility</span>
+</a>
+</div>
+<div class="py-2.5 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<div class="text-sm font-semibold text-gray-950">CT-000015 · Modelo SUV C</div>
+<div class="text-xs text-gray-500">Placa: DEMO-204 · Devolución: 18 dic 2026</div>
+</div>
+<a aria-label="Ver detalle CT-000015" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-100 hover:text-gray-950" href="#">
+<span class="material-symbols-outlined">visibility</span>
+</a>
+</div>
+<div class="py-2.5 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<div class="text-sm font-semibold text-gray-950">CT-000018 · Modelo 4x4 D</div>
+<div class="text-xs text-gray-500">Placa: DEMO-308 · Devolución: 20 dic 2026</div>
+</div>
+<a aria-label="Ver detalle CT-000018" class="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-100 hover:text-gray-950" href="#">
+<span class="material-symbols-outlined">visibility</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Compact Note & Reference States -->
+<footer class="pt-4 border-t border-gray-200 space-y-3">
+<p class="text-xs text-gray-500 leading-relaxed">
+          Ocupación actual: contrataciones confirmadas donde retiro &lt;= hoy &lt; devolución (contratos futuros confirmados no cuentan como rentados). Datos de ejemplo sintéticos; sin seguimiento de pagos ni devoluciones reales.
+        </p>
+<div class="flex flex-wrap items-center gap-2 text-xs text-gray-500">
+<span>Estados de referencia UI:</span>
+<span class="px-2 py-0.5 rounded bg-white border border-gray-200">Vacío: Sin contrataciones en el período</span>
+<span class="px-2 py-0.5 rounded bg-white border border-gray-200">Error: No se pudo cargar el resumen</span>
+<span class="px-2 py-0.5 rounded bg-white border border-gray-200">Cargando: Actualizando indicadores…</span>
+</div>
+</footer>
+</main>
+</div>
+<script>
+    const monthlyData = [
+      { m: 'Ene', count: 10, usd: 3400, nio: 124440 },
+      { m: 'Feb', count: 9,  usd: 3100, nio: 113460 },
+      { m: 'Mar', count: 13, usd: 4650, nio: 170190 },
+      { m: 'Abr', count: 14, usd: 4980, nio: 182268 },
+      { m: 'May', count: 11, usd: 3890, nio: 142374 },
+      { m: 'Jun', count: 15, usd: 5200, nio: 190320 },
+      { m: 'Jul', count: 18, usd: 6450, nio: 236070 },
+      { m: 'Ago', count: 14, usd: 4900, nio: 179340 },
+      { m: 'Sep', count: 10, usd: 3550, nio: 129930 },
+      { m: 'Oct', count: 12, usd: 4180, nio: 152988 },
+      { m: 'Nov', count: 13, usd: 4490, nio: 164334 },
+      { m: 'Dic', count: 12, usd: 4820, nio: 176412 }
+    ];
+
+    let currentCurrency = 'USD';
+
+    function formatAmount(item) {
+      if (currentCurrency === 'USD') {
+        return 'US$ ' + item.usd.toLocaleString('en-US');
+      }
+      return 'C$ ' + item.nio.toLocaleString('en-US');
+    }
+
+    function renderChartAndTable() {
+      const chartContainer = document.querySelector('#chart-view > div');
+      const tableBody = document.getElementById('chart-table-body');
+      const maxVal = Math.max(...monthlyData.map(d => currentCurrency === 'USD' ? d.usd : d.nio));
+
+      chartContainer.innerHTML = monthlyData.map(d => {
+        const val = currentCurrency === 'USD' ? d.usd : d.nio;
+        const pct = Math.max(12, Math.round((val / maxVal) * 100));
+        const isDic = d.m === 'Dic';
+        const barColor = isDic ? 'bg-primary border border-gray-950/20' : 'bg-gray-800';
+        return `
+          <div class="flex flex-col items-center justify-end h-full gap-1">
+            <span class="text-[10px] font-semibold text-gray-600">${d.count}</span>
+            <div class="w-full max-w-[28px] ${barColor} rounded-t" style="height: ${pct}%" title="${d.m}: ${formatAmount(d)} (${d.count} contrataciones)"></div>
+            <span class="text-xs font-medium text-gray-700 pt-1">${d.m}</span>
+          </div>
+        `;
+      }).join('');
+
+      tableBody.innerHTML = monthlyData.map(d => `
+        <tr>
+          <td class="py-2 font-medium text-gray-900">${d.m} 2026</td>
+          <td class="py-2 text-gray-700">${d.count}</td>
+          <td class="py-2 text-right font-semibold text-gray-950">${formatAmount(d)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function updateCurrency(curr) {
+      currentCurrency = curr;
+      renderChartAndTable();
+
+      const monthDisplay = document.getElementById('month-total-display');
+      const peakDisplay = document.getElementById('peak-month-display');
+      if (curr === 'USD') {
+        monthDisplay.innerHTML = 'US$ 4,820.00 <span class="text-sm font-medium text-gray-600">· 12 contrataciones que inician en el mes</span>';
+        peakDisplay.textContent = '18 contrataciones · US$ 6,450.00';
+      } else {
+        monthDisplay.innerHTML = 'C$ 176,412.00 <span class="text-sm font-medium text-gray-600">· 12 contrataciones que inician en el mes</span>';
+        peakDisplay.textContent = '18 contrataciones · C$ 236,070.00';
+      }
+
+      document.querySelectorAll('.vehicle-amount').forEach(el => {
+        el.textContent = curr === 'USD' ? el.dataset.usd : el.dataset.nio;
+      });
+    }
+
+    function toggleChartTable() {
+      const chart = document.getElementById('chart-view');
+      const table = document.getElementById('table-view');
+      const label = document.getElementById('toggle-chart-label');
+      const isChartHidden = chart.classList.contains('hidden');
+      if (isChartHidden) {
+        chart.classList.remove('hidden');
+        table.classList.add('hidden');
+        label.textContent = 'Ver tabla de datos';
+      } else {
+        chart.classList.add('hidden');
+        table.classList.remove('hidden');
+        label.textContent = 'Ver gráfico';
+      }
+    }
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function setLang(lang) {
+      const esBtn = document.getElementById('lang-es');
+      const enBtn = document.getElementById('lang-en');
+      if (lang === 'es') {
+        esBtn.className = 'min-h-[36px] px-2.5 text-xs font-bold rounded bg-white text-gray-950 border border-gray-200';
+        enBtn.className = 'min-h-[36px] px-2.5 text-xs font-medium rounded text-gray-600 hover:text-gray-950';
+      } else {
+        enBtn.className = 'min-h-[36px] px-2.5 text-xs font-bold rounded bg-white text-gray-950 border border-gray-200';
+        esBtn.className = 'min-h-[36px] px-2.5 text-xs font-medium rounded text-gray-600 hover:text-gray-950';
+      }
+    }
+
+    function simulateRefresh() {
+      renderChartAndTable();
+    }
+
+    renderChartAndTable();
+  </script>
+</body></html>
