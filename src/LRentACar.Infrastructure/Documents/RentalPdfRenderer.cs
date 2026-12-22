@@ -119,32 +119,17 @@ internal static class RentalPdfRenderer
         number.Format.Font.Bold = true;
         number.Format.Font.Color = Ink;
         number.Format.Alignment = ParagraphAlignment.Right;
-        var status = row.Cells[1].AddParagraph(Clean(model.Status));
-        status.Format.Font.Size = 10;
-        status.Format.Font.Color = Muted;
-        status.Format.Alignment = ParagraphAlignment.Right;
-        status.Format.SpaceAfter = 0;
         table.Borders.Bottom.Color = Brand;
         table.Borders.Bottom.Width = Unit.FromPoint(3);
     }
 
     private static void AddMetadata(Section section, RentalDocumentPresentation model, CultureInfo culture)
     {
-        var intro = section.AddParagraph(Text(culture, "RecordHelp"));
-        intro.Format.Font.Color = Muted;
-        intro.Format.Font.Size = 9;
-        intro.Format.SpaceBefore = Unit.FromMillimeter(3);
-        intro.Format.SpaceAfter = Unit.FromMillimeter(2);
         AddFieldGrid(section,
         [
-            new(Text(culture, "CreatedAt"), model.CreatedAt), new(Text(culture, "UpdatedAt"), model.UpdatedAt),
-            new(Text(culture, "Source"), model.Source), new(Text(culture, "BusinessContactCurrent"),
+            new(Text(culture, "Source"), model.Source), new(string.Empty,
                 string.IsNullOrWhiteSpace(model.BusinessContact) ? Text(culture, "NotRecorded") : model.BusinessContact)
         ]);
-        var zone = section.AddParagraph(Text(culture, "TimeZone"));
-        zone.Format.Font.Size = 8;
-        zone.Format.Font.Color = Muted;
-        zone.Format.SpaceBefore = Unit.FromMillimeter(1);
     }
 
     private static void AddFields(Section section, string title, IReadOnlyList<RentalDocumentField> fields)
@@ -186,10 +171,13 @@ internal static class RentalPdfRenderer
 
     private static void AddFieldCell(Cell cell, RentalDocumentField field)
     {
-        var label = cell.AddParagraph(Clean(field.Label));
-        label.Format.Font.Size = 8;
-        label.Format.Font.Color = Muted;
-        label.Format.SpaceAfter = Unit.FromMillimeter(.6);
+        if (!string.IsNullOrWhiteSpace(field.Label))
+        {
+            var label = cell.AddParagraph(Clean(field.Label));
+            label.Format.Font.Size = 8;
+            label.Format.Font.Color = Muted;
+            label.Format.SpaceAfter = Unit.FromMillimeter(.6);
+        }
         var value = cell.AddParagraph(Clean(field.Value));
         value.Format.Font.Size = 10;
         value.Format.SpaceAfter = 0;

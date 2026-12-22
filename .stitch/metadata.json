@@ -6,6 +6,17 @@
   "title": "L Rent A Car · Modernización UI/UX · Propuesta",
   "screens": [
     {
+      "slug": "rental-document",
+      "name": "projects/10043224681305327462/screens/8e3e37df476a49e4b5c67f76e4031d14",
+      "sessionId": "10086865510531295085",
+      "title": "Documento de contratación",
+      "deviceType": "DESKTOP",
+      "status": "implemented-existing-identity-local-browser-verified-single-currency-no-conversion-no-deployment",
+      "html": "designs/rental-document.html",
+      "screenshot": "designs/rental-document.png",
+      "syncedWithStitch": false
+    },
+    {
       "slug": "rental-handover-only",
       "name": "projects/10043224681305327462/screens/aadcf58bc8a747aca49560457976d13a",
       "sessionId": "15124368391442829300",

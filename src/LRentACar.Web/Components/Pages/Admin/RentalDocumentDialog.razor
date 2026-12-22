@@ -20,7 +20,7 @@
         <div class="rental-document-body" aria-busy="@(_loading ? "true" : "false")">
             @if (_loading) { <p class="availability-loading" role="status"><LoadingSpinner Visible="true" />@RentalDocumentText.Get("Loading")</p> }
             else if (_loadError is not null) { <div class="admin-note" role="alert"><p>@_loadError</p><button type="button" class="btn-secondary mt-4" @onclick="LoadAsync">@RentalDocumentText.Get("Retry")</button></div> }
-            else if (_document is not null) { <RentalDocumentContent Document="_document" Status="@_status" /> }
+            else if (_document is not null) { <RentalDocumentContent Document="_document" /> }
         </div>
     </div>
 </dialog>
@@ -32,7 +32,6 @@
     private CancellationTokenSource? _request;
     private RentalDocumentPresentation? _document;
     private Guid _rentalId;
-    private string _status = string.Empty;
     private string? _loadError, _downloadError, _downloadStatus;
     private bool _open, _loading, _downloading, _disposed;
 
@@ -74,7 +73,6 @@
             else
             {
                 _document = RentalDocumentPresentation.Create(data, CultureInfo.CurrentUICulture);
-                _status = data.Rental.Status;
             }
         }
         catch (OperationCanceledException) when (request.IsCancellationRequested) { }

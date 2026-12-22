@@ -16,7 +16,7 @@
   .rental-document-logo { @apply h-18 w-36 shrink-0 bg-ink object-contain; }
   .rental-document-heading h3 { @apply font-display text-3xl font-semibold; }
   .rental-document-number { @apply mt-2 flex flex-wrap items-center gap-3 text-base; }
-  .rental-document-meta { @apply grid grid-cols-3 gap-4 py-4 text-xs; }
+  .rental-document-meta { @apply py-4 text-xs; }
   .rental-document-meta dt { @apply text-muted; }
   .rental-document-meta dd { @apply mt-1 break-words; }
   .rental-document-section { @apply border-t border-line py-5; }
@@ -47,7 +47,6 @@
     .rental-document-heading { @apply items-start gap-4; }
     .rental-document-heading h3 { @apply text-2xl; }
     .rental-document-fields { @apply grid-cols-1 gap-3; }
-    .rental-document-meta { @apply grid-cols-1 gap-3; }
     .rental-document-section { @apply py-4; }
     .rental-document-rows > div { @apply gap-3; }
     .rental-document-rows dd { @apply max-w-[55%]; }

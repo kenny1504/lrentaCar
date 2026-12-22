@@ -3,12 +3,10 @@
         <img class="rental-document-logo" src="@RentalDocumentPresentation.LogoPath" alt="@Document.BusinessName" width="144" height="72" />
         <div>
             <h3>@Document.Title</h3>
-            <p class="rental-document-number"><strong translate="no">@Document.Number</strong><span class="admin-badge @RentalAdminText.StatusClass(Status)">@Document.Status</span></p>
+            <p class="rental-document-number"><strong translate="no">@Document.Number</strong></p>
         </div>
     </header>
     <dl class="rental-document-meta">
-        <div><dt>@RentalDocumentText.Get("CreatedAt")</dt><dd>@Document.CreatedAt</dd></div>
-        <div><dt>@RentalDocumentText.Get("UpdatedAt")</dt><dd>@Document.UpdatedAt</dd></div>
         <div><dt>@RentalDocumentText.Get("Source")</dt><dd>@Document.Source</dd></div>
     </dl>
     <section class="rental-document-section"><h4>@RentalDocumentText.Get("Customer")</h4><RentalDocumentFields Fields="Document.CustomerFields" /></section>
@@ -27,13 +25,10 @@
     </section>
     <footer class="rental-document-footer">
         <strong>@Document.BusinessName</strong>
-        @if (!string.IsNullOrWhiteSpace(Document.BusinessContact)) { <p>@Document.BusinessContact</p><p>@RentalDocumentText.Get("BusinessContactCurrent")</p> }
-        <p>@RentalDocumentText.Get("RecordHelp")</p>
-        <p>@RentalDocumentText.Get("TimeZone")</p>
+        @if (!string.IsNullOrWhiteSpace(Document.BusinessContact)) { <p>@Document.BusinessContact</p> }
     </footer>
 </article>
 
 @code {
     [Parameter, EditorRequired] public RentalDocumentPresentation Document { get; set; } = default!;
-    [Parameter, EditorRequired] public string Status { get; set; } = string.Empty;
 }

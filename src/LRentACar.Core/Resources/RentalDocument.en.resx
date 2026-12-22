@@ -23,14 +23,8 @@
   <data name="Handover" xml:space="preserve"><value>Handover reference</value></data>
   <data name="AdditionalCharges" xml:space="preserve"><value>Additional charges</value></data>
   <data name="FinancialSummary" xml:space="preserve"><value>Financial summary</value></data>
-  <data name="CreatedAt" xml:space="preserve"><value>Registered</value></data>
-  <data name="UpdatedAt" xml:space="preserve"><value>Last updated</value></data>
   <data name="Source" xml:space="preserve"><value>Source request</value></data>
   <data name="Manual" xml:space="preserve"><value>Manual rental</value></data>
-  <data name="Confirmed" xml:space="preserve"><value>Confirmed</value></data>
-  <data name="Completed" xml:space="preserve"><value>Completed</value></data>
-  <data name="Cancelled" xml:space="preserve"><value>Cancelled</value></data>
-  <data name="UnknownStatus" xml:space="preserve"><value>Status not specified</value></data>
   <data name="NotRecorded" xml:space="preserve"><value>Not recorded</value></data>
   <data name="CustomerName" xml:space="preserve"><value>Full name</value></data>
   <data name="Phone" xml:space="preserve"><value>Phone / WhatsApp</value></data>
@@ -76,9 +70,6 @@
   <data name="TotalDue" xml:space="preserve"><value>Total due</value></data>
   <data name="DepositToConfirm" xml:space="preserve"><value>Total to be confirmed: deposit not recorded</value></data>
   <data name="NoAdditionalCharges" xml:space="preserve"><value>No additional charges.</value></data>
-  <data name="RecordHelp" xml:space="preserve"><value>Saved rental information. Amounts are shown in the rental currency.</value></data>
-  <data name="BusinessContactCurrent" xml:space="preserve"><value>Current business contact</value></data>
-  <data name="TimeZone" xml:space="preserve"><value>Registration dates use Nicaragua time (America/Managua).</value></data>
   <data name="Page" xml:space="preserve"><value>Page</value></data>
   <data name="Of" xml:space="preserve"><value>of</value></data>
 </root>

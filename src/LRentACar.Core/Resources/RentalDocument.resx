@@ -23,14 +23,8 @@
   <data name="Handover" xml:space="preserve"><value>Referencia de entrega</value></data>
   <data name="AdditionalCharges" xml:space="preserve"><value>Recargos adicionales</value></data>
   <data name="FinancialSummary" xml:space="preserve"><value>Resumen de importes</value></data>
-  <data name="CreatedAt" xml:space="preserve"><value>Registrada</value></data>
-  <data name="UpdatedAt" xml:space="preserve"><value>Última actualización</value></data>
   <data name="Source" xml:space="preserve"><value>Solicitud de origen</value></data>
   <data name="Manual" xml:space="preserve"><value>Contratación manual</value></data>
-  <data name="Confirmed" xml:space="preserve"><value>Confirmada</value></data>
-  <data name="Completed" xml:space="preserve"><value>Completada</value></data>
-  <data name="Cancelled" xml:space="preserve"><value>Cancelada</value></data>
-  <data name="UnknownStatus" xml:space="preserve"><value>Estado no especificado</value></data>
   <data name="NotRecorded" xml:space="preserve"><value>No registrado</value></data>
   <data name="CustomerName" xml:space="preserve"><value>Nombre completo</value></data>
   <data name="Phone" xml:space="preserve"><value>Teléfono / WhatsApp</value></data>
@@ -76,9 +70,6 @@
   <data name="TotalDue" xml:space="preserve"><value>Total a pagar</value></data>
   <data name="DepositToConfirm" xml:space="preserve"><value>Total por confirmar: depósito no registrado</value></data>
   <data name="NoAdditionalCharges" xml:space="preserve"><value>Sin recargos adicionales.</value></data>
-  <data name="RecordHelp" xml:space="preserve"><value>Información guardada de la contratación. Importes expresados en la moneda de la contratación.</value></data>
-  <data name="BusinessContactCurrent" xml:space="preserve"><value>Contacto actual del negocio</value></data>
-  <data name="TimeZone" xml:space="preserve"><value>Fechas de registro en hora de Nicaragua (America/Managua).</value></data>
   <data name="Page" xml:space="preserve"><value>Página</value></data>
   <data name="Of" xml:space="preserve"><value>de</value></data>
 </root>

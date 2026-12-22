@@ -14,7 +14,7 @@ public sealed record RentalDocumentField(string Label, string Value);
 
 // Both the responsive preview and PDF consume these formatted snapshot values.
 public sealed record RentalDocumentPresentation(
-    string Title, string Number, string Status, string CreatedAt, string UpdatedAt, string Source,
+    string Title, string Number, string Source,
     string BusinessName, string BusinessContact,
     IReadOnlyList<RentalDocumentField> CustomerFields,
     IReadOnlyList<RentalDocumentField> VehicleFields,
@@ -44,13 +44,9 @@ public sealed record RentalDocumentPresentation(
         var business = data.Business.Settings;
         var contact = string.Join(" · ", new[] { business.Phone, business.WhatsAppNumber == business.Phone ? null : business.WhatsAppNumber, business.Email }
             .Where(value => !string.IsNullOrWhiteSpace(value)));
-        var localTimeZone = TimeZoneInfo.FindSystemTimeZoneById("America/Managua");
-        string Timestamp(DateTime value) => TimeZoneInfo.ConvertTimeFromUtc(DateTime.SpecifyKind(value, DateTimeKind.Utc), localTimeZone)
-            .ToString("d MMM yyyy, HH:mm", culture);
         var period = Text(quote.Period == "hour" ? "PerHour" : "PerDay");
         return new RentalDocumentPresentation(
-            Text("Title"), rental.Number, Text(rental.Status is "Confirmed" or "Completed" or "Cancelled" ? rental.Status : "UnknownStatus"),
-            Timestamp(rental.CreatedAtUtc), Timestamp(rental.UpdatedAtUtc),
+            Text("Title"), rental.Number,
             rental.ReservationId is { } reservationId ? $"LR-{reservationId.ToString("D6", CultureInfo.InvariantCulture)}" : Text("Manual"),
             Value(business.Name), contact,
             [
