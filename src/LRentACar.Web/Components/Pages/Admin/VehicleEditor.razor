@@ -11,7 +11,7 @@
 @inject NavigationManager Navigation
 
 <PageTitle>@(Id.HasValue ? "Editar vehículo" : "Agregar vehículo") · Administración</PageTitle>
-<p class="admin-eyebrow"><a href="/admin" class="inline-flex min-h-11 items-center gap-2 hover:text-ink hover:underline"><span aria-hidden="true">←</span>Volver a vehículos</a></p>
+<p class="admin-eyebrow"><a href="@RentalAdminText.Url("/admin/vehiculos")" class="inline-flex min-h-11 items-center gap-2 hover:text-ink hover:underline"><span aria-hidden="true">←</span>Volver a vehículos</a></p>
 <div class="page-actions">
     <div><h1 class="page-heading">@(Id.HasValue ? "Editar vehículo" : "Agregar vehículo")</h1><p class="page-intro">Información, fotografías y tarifas de tu flota.</p></div>
     @if (Id.HasValue && _vehicle is not null)
@@ -23,7 +23,7 @@
     @if (_loadError is not null)
     { <AdminLoadError Message="@_loadError" OnRetry="LoadAsync" /> }
     else if (_notFound)
-    { <div class="admin-note" role="alert"><h2 class="font-semibold text-ink">Este vehículo no existe</h2><p class="mt-2">Vuelve al listado para elegir otro vehículo.</p><a href="/admin" class="btn-secondary mt-4">Ver vehículos</a></div> }
+    { <div class="admin-note" role="alert"><h2 class="font-semibold text-ink">Este vehículo no existe</h2><p class="mt-2">Vuelve al listado para elegir otro vehículo.</p><a href="@RentalAdminText.Url("/admin/vehiculos")" class="btn-secondary mt-4">Ver vehículos</a></div> }
     else
     { <LoadingSkeleton Kind="form" Count="2" Label="Cargando vehículo…" /> }
 }
@@ -275,7 +275,7 @@ else
     {
         if(!Id.HasValue || _busy) return;
         _busy = true;
-        try { await AdminCatalog.DeleteVehicleAsync(Id.Value); _hasChanges = false; _changesGuard?.Reset(); Navigation.NavigateTo("/admin"); }
+        try { await AdminCatalog.DeleteVehicleAsync(Id.Value); _hasChanges = false; _changesGuard?.Reset(); Navigation.NavigateTo(RentalAdminText.Url("/admin/vehiculos")); }
         catch(CatalogValidationException ex) { _confirmDelete = false; Feedback(ex.Message, true); }
         finally { _busy = false; }
     }

@@ -1,6 +1,8 @@
 # Dashboard administrativo
 
-Ruta: `/admin/dashboard`, visible únicamente con el rol `Administrator`. El primer enlace del menú abre el dashboard; `/admin` conserva el listado de vehículos y sus enlaces existentes.
+Inicio administrativo: `/admin`, visible únicamente con el rol `Administrator`. El ingreso, el logotipo y el primer enlace del menú abren el dashboard. `/admin/dashboard` se conserva como alias compatible. El listado de vehículos se encuentra en `/admin/vehiculos`; los enlaces de retorno desde su editor y del dashboard apuntan a ese listado.
+
+**Ajuste de inicio, 22 de diciembre de 2026:** Release 64,74 s, 0 errores y 4 avisos NU1900 por índice de auditoría NuGet inaccesible; Tailwind 289 ms. Vista previa con Razor real y datos en memoria: entrada directa en `/admin`, navegación a flota/editor y retorno, logo hacia dashboard, selección activa del menú, alias EN y filtros hacia la ruta principal verificados en IAB. Menú móvil a 390 px abre vehículos y regresa al dashboard; sin desbordamiento observado. El login productivo ya redirige a `/admin`, conservado por revisión de código; no se inició sesión con cuentas reales ni se modificaron datos. Host temporal detenido, pestaña cerrada y viewport restaurado. Sin archivos de pruebas ni despliegue.
 
 ## Indicadores y significado
 

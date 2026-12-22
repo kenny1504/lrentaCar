@@ -1,6 +1,6 @@
 # L Rent A Car — base del proyecto
 
-**Dashboard administrativo autorizado el 22 de diciembre de 2026:** panorama privado en `/admin/dashboard` con disponibilidad y ocupación vigentes por fechas de Managua, valor contratado mensual sin depósitos, estacionalidad anual, modelos más rentados y próximos retiros/devoluciones y pendientes. USD/NIO independientes y recursos ES/EN. El valor contratado no acredita pagos recibidos; no se incorpora contabilidad, cobros ni registro de recepción física. `/admin` conserva la gestión de flota. Ver [definiciones y validación](docs/admin-dashboard.md).
+**Dashboard administrativo autorizado el 22 de diciembre de 2026:** panorama privado de inicio en `/admin`, con alias compatible `/admin/dashboard`, disponibilidad y ocupación vigentes por fechas de Managua, valor contratado mensual sin depósitos, estacionalidad anual, modelos más rentados y próximos retiros/devoluciones y pendientes. USD/NIO independientes y recursos ES/EN. El valor contratado no acredita pagos recibidos; no se incorpora contabilidad, cobros ni registro de recepción física. La gestión de flota se encuentra en `/admin/vehiculos`. Ver [definiciones y validación](docs/admin-dashboard.md).
 
 Fecha: 2 de diciembre de 2026.
 

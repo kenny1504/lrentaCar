@@ -1,7 +1,7 @@
 @inject NavigationManager Navigation
 
-<NavLink href="@RentalAdminText.Url("/admin/dashboard")" class="admin-nav-link"><AdminIcon Name="dashboard" />@DashboardText.Get("Dashboard")</NavLink>
-<NavLink href="/admin" Match="NavLinkMatch.All" class="@VehicleLinkClass"><AdminIcon Name="car" />@PublicText.Get("Vehículos")</NavLink>
+<NavLink href="@RentalAdminText.Url("/admin")" Match="NavLinkMatch.All" class="@DashboardLinkClass" aria-current="@(IsDashboardAlias ? "page" : null)"><AdminIcon Name="dashboard" />@DashboardText.Get("Dashboard")</NavLink>
+<NavLink href="@RentalAdminText.Url("/admin/vehiculos")" class="admin-nav-link"><AdminIcon Name="car" />@PublicText.Get("Vehículos")</NavLink>
 <RateCalculatorLauncher @rendermode="InteractiveServer" />
 <NavLink href="/admin/reservas" class="admin-nav-link"><AdminIcon Name="calendar" />@ReservationAdminText.Get("Reservations")</NavLink>
 <NavLink href="@RentalAdminText.Url("/admin/contrataciones")" class="admin-nav-link"><AdminIcon Name="business" />@RentalAdminText.Get("Rentals")</NavLink>
@@ -16,6 +16,6 @@
     private bool IsCustomerRoute => Navigation.ToBaseRelativePath(Navigation.Uri).Split('?')[0] is var path
         && (path.Equals("admin/clientes", StringComparison.OrdinalIgnoreCase) || path.StartsWith("admin/clientes/", StringComparison.OrdinalIgnoreCase));
     private string CustomerLinkClass => "admin-nav-link" + (IsCustomerRoute ? " active" : string.Empty);
-    private string VehicleLinkClass => "admin-nav-link" +
-        (Navigation.ToBaseRelativePath(Navigation.Uri).StartsWith("admin/vehiculos", StringComparison.OrdinalIgnoreCase) ? " active" : string.Empty);
+    private bool IsDashboardAlias => Navigation.ToBaseRelativePath(Navigation.Uri).Split('?')[0].TrimEnd('/').Equals("admin/dashboard", StringComparison.OrdinalIgnoreCase);
+    private string DashboardLinkClass => "admin-nav-link" + (IsDashboardAlias ? " active" : string.Empty);
 }

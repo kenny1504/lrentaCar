@@ -1,3 +1,4 @@
+@page "/admin"
 @page "/admin/dashboard"
 @attribute [Authorize(Roles = "Administrator")]
 @attribute [StreamRendering]
@@ -11,7 +12,7 @@
     <div><h1 class="page-heading">@DashboardText.Get("Title")</h1><p class="page-intro">@DashboardText.Get("Intro")</p></div>
     <LanguageSelector />
 </div>
-<form method="get" action="/admin/dashboard" data-enhance="false" class="dashboard-filters">
+<form method="get" action="/admin" data-enhance="false" class="dashboard-filters">
     <input type="hidden" name="lang" value="@PublicText.Language" />
     <div><label for="dashboard-month" class="field-label">@DashboardText.Get("Month")</label><select id="dashboard-month" name="month" class="field">@for (var month = 1; month <= 12; month++) { <option value="@month" selected="@(month == SelectedMonth)">@DashboardText.Month(month)</option> }</select></div>
     <div><label for="dashboard-year" class="field-label">@DashboardText.Get("Year")</label><input id="dashboard-year" name="year" type="number" inputmode="numeric" autocomplete="off" required min="2000" max="@MaximumYear" class="field" value="@SelectedYear" /></div>
@@ -33,7 +34,7 @@ else
         <section aria-labelledby="dashboard-fleet-title">
             <div class="dashboard-section-heading"><div><h2 id="dashboard-fleet-title">@DashboardText.Get("FleetToday")</h2><p>@DashboardText.Get("FleetTotal", DashboardText.Number(report.Fleet.TotalUnits), DashboardText.Number(report.Fleet.Models))</p></div><span>@DashboardText.Get("AsOf", report.Today.ToString("d", CultureInfo.CurrentCulture))</span></div>
             <dl class="dashboard-kpis">
-                <div><dt>@DashboardText.Get("Available")</dt><dd>@DashboardText.Number(report.Fleet.AvailableUnits)<a href="@RentalAdminText.Url("/admin")">@DashboardText.Get("AllVehicles")</a></dd></div>
+                <div><dt>@DashboardText.Get("Available")</dt><dd>@DashboardText.Number(report.Fleet.AvailableUnits)<a href="@RentalAdminText.Url("/admin/vehiculos")">@DashboardText.Get("AllVehicles")</a></dd></div>
                 <div><dt>@DashboardText.Get("Rented")</dt><dd>@DashboardText.Number(report.Fleet.RentedUnits)<span>@DashboardText.Get("AllCurrencies")</span></dd></div>
                 <div><dt>@DashboardText.Get("Occupancy")</dt><dd>@Occupancy(report.Fleet)<span>@DashboardText.Get("AllCurrencies")</span></dd></div>
                 <div><dt>@DashboardText.Get("ReturnsSoon")</dt><dd>@DashboardText.Number(report.Attention.ReturnsNext7Days)<span>@DashboardText.Get("NextDays")</span></dd></div>
