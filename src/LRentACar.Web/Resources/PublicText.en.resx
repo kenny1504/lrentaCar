@@ -1243,4 +1243,7 @@
   <data name="AdminPhotoDeleteTitle" xml:space="preserve"><value>Delete this photograph?</value></data>
   <data name="AdminPhotoDeleteConfirm" xml:space="preserve"><value>Delete photograph</value></data>
   <data name="AdminPhotoDeleteMessage" xml:space="preserve"><value>The photograph will no longer appear in the system or catalogue. The file may remain in storage if it cannot be deleted.</value></data>
+  <data name="Editar" xml:space="preserve"><value>Edit</value></data>
+  <data name="Eliminar" xml:space="preserve"><value>Delete</value></data>
+  <data name="Usar de portada" xml:space="preserve"><value>Use as cover</value></data>
 </root>

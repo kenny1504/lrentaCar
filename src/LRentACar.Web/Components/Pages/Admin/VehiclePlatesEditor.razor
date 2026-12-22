@@ -24,7 +24,7 @@
                     <input id="@fieldId" name="@fieldId" type="text" class="field min-w-0 flex-1 uppercase @(error is not null ? "invalid" : "")" value="@unit.Plate" @oninput="args => PlateChanged(unit, args)" @onblur="() => TouchUnit(unit)" maxlength="@VehiclePlatePolicy.MaxPlateLength" autocomplete="off" spellcheck="false" autocapitalize="characters" translate="no" required aria-invalid="@(error is not null ? "true" : "false")" aria-describedby="@($"{fieldId}-error vehicle-plates-help")" />
                     @if (units.Count > Vehicle.Quantity && Vehicle.Quantity > 0)
                     {
-                        <button type="button" class="btn-secondary shrink-0" @onclick="() => RemoveUnit(unit)" aria-label="@VehiclePlateAdminText.Get("RemoveLabel", number)">@VehiclePlateAdminText.Get("Remove")</button>
+                        <button type="button" class="admin-delete-action admin-row-action admin-icon-action" @onclick="() => RemoveUnit(unit)" aria-label="@VehiclePlateAdminText.Get("RemoveLabel", number)" title="@VehiclePlateAdminText.Get("Remove")"><AdminIcon Name="remove" /></button>
                     }
                 </div>
                 <div id="@($"{fieldId}-error")" aria-live="polite">

@@ -75,7 +75,7 @@
                                 <ul class="mt-2 divide-y divide-line">
                                     @foreach (var rental in SelectedRentals)
                                     {
-                                        <li class="availability-rental" @key="rental.Id"><a class="admin-row-action" href="@VehicleAvailabilityText.Url($"/admin/contrataciones/{rental.Id}")" aria-label="@VehicleAvailabilityText.Get("OpenRental", rental.Number)">@rental.Number<ArrowIcon /></a><span><strong class="block break-words" translate="no">@VehiclePlateAdminText.Get("Plate"): @(rental.VehiclePlate ?? VehiclePlateAdminText.Get("LegacyPlate"))</strong>@VehicleAvailabilityText.Get("RentalPeriod", rental.PickupDate.ToString("d", CultureInfo.CurrentCulture), rental.ReturnDate.ToString("d", CultureInfo.CurrentCulture))</span></li>
+                                        <li class="availability-rental" @key="rental.Id"><span><strong class="block break-words text-ink" translate="no">@rental.Number</strong><strong class="block break-words" translate="no">@VehiclePlateAdminText.Get("Plate"): @(rental.VehiclePlate ?? VehiclePlateAdminText.Get("LegacyPlate"))</strong>@VehicleAvailabilityText.Get("RentalPeriod", rental.PickupDate.ToString("d", CultureInfo.CurrentCulture), rental.ReturnDate.ToString("d", CultureInfo.CurrentCulture))</span><a class="admin-text-action admin-row-action admin-icon-action" href="@VehicleAvailabilityText.Url($"/admin/contrataciones/{rental.Id}")" aria-label="@VehicleAvailabilityText.Get("OpenRental", rental.Number)" title="@VehicleAvailabilityText.Get("OpenRental", rental.Number)"><AdminIcon Name="view" /></a></li>
                                     }
                                 </ul>
                             }

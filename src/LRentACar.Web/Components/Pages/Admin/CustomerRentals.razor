@@ -53,7 +53,7 @@ else
                             <td class="tabular-nums">@CustomerAdminText.Date(item.ReturnDate)</td>
                             <td><span class="admin-badge @RentalAdminText.StatusClass(item.Status)">@RentalAdminText.Status(item.Status)</span></td>
                             <td class="reservation-admin-amount">@CatalogDisplay.Price(item.Total, item.Currency)</td>
-                            <td><a class="admin-text-action admin-row-action" href="@RentalDetailUrl(item.Id)" aria-label="@CustomerAdminText.Get("ViewRentalDetailFor", item.Number)">@CustomerAdminText.Get("HistoryViewDetail")</a></td>
+                            <td><a class="admin-text-action admin-row-action admin-icon-action" href="@RentalDetailUrl(item.Id)" aria-label="@CustomerAdminText.Get("ViewRentalDetailFor", item.Number)" title="@CustomerAdminText.Get("HistoryViewDetail")"><AdminIcon Name="view" /></a></td>
                         </tr>
                     }
                 </tbody>
@@ -66,7 +66,7 @@ else
                         <p class="reservation-admin-meta">@CustomerAdminText.Get("HistoryRegisteredAt"): @ReservationAdminText.CreatedAt(item.CreatedAtUtc)</p>
                         <p class="reservation-admin-card-vehicle">@item.VehicleName<span class="reservation-admin-meta" translate="no">@VehiclePlateAdminText.Get("Plate"): @(item.VehiclePlate ?? VehiclePlateAdminText.Get("LegacyPlate"))</span></p>
                         <dl class="reservation-admin-card-dates"><div><dt>@RentalAdminText.Get("PickupDate")</dt><dd>@CustomerAdminText.Date(item.PickupDate)</dd></div><div><dt>@RentalAdminText.Get("ReturnDate")</dt><dd>@CustomerAdminText.Date(item.ReturnDate)</dd></div></dl>
-                        <div class="reservation-admin-card-footer"><div><span class="block text-xs text-muted">@CustomerAdminText.Get("HistoryServiceTotal")</span><strong>@CatalogDisplay.Price(item.Total, item.Currency)</strong></div><a class="admin-text-action admin-row-action" href="@RentalDetailUrl(item.Id)" aria-label="@CustomerAdminText.Get("ViewRentalDetailFor", item.Number)">@CustomerAdminText.Get("HistoryViewDetail")</a></div>
+                        <div class="reservation-admin-card-footer"><div><span class="block text-xs text-muted">@CustomerAdminText.Get("HistoryServiceTotal")</span><strong>@CatalogDisplay.Price(item.Total, item.Currency)</strong></div><a class="admin-text-action admin-row-action admin-icon-action" href="@RentalDetailUrl(item.Id)" aria-label="@CustomerAdminText.Get("ViewRentalDetailFor", item.Number)" title="@CustomerAdminText.Get("HistoryViewDetail")"><AdminIcon Name="view" /></a></div>
                     </li>
                 }
             </ul>

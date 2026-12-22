@@ -6,6 +6,17 @@
   "title": "L Rent A Car · Modernización UI/UX · Propuesta",
   "screens": [
     {
+      "slug": "customer-document-preview",
+      "name": "projects/10043224681305327462/screens/d30f9a1204ee43398b2b3a882b844985",
+      "sessionId": "6913741549934452467",
+      "title": "Documentos privados — Miniaturas y vista previa | L Rent A Car",
+      "deviceType": "DESKTOP",
+      "status": "implemented-existing-identity-local-browser-validated-no-deployment",
+      "html": "designs/customer-document-preview.html",
+      "screenshot": "designs/customer-document-preview.png",
+      "syncedWithStitch": false
+    },
+    {
       "slug": "customer-rental-history",
       "name": "projects/10043224681305327462/screens/a391c8c7f16b418fbc0500238e6f2f3b",
       "sessionId": "13097891015431806787",

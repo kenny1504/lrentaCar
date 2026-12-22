@@ -25,7 +25,7 @@
                                 { <p id="@(rowId + "-error")" class="mt-1 text-xs font-normal text-error" role="alert">@charge.Error</p> }
                             </th>
                             <td class="rental-charge-amount">@AmountText(charge)</td>
-                            <td><div class="rental-charge-actions"><button @ref="_editButtons[charge.Id]" class="admin-row-action" type="button" aria-label="@RentalAdminText.Get("EditChargeNumber", Charges.IndexOf(charge) + 1)" aria-describedby="@(charge.Error is not null ? rowId + "-error" : null)" @onclick="() => Edit(charge)">@RentalAdminText.Get("EditCharge")</button><button class="admin-row-action admin-delete-action" type="button" aria-label="@RentalAdminText.Get("RemoveAdditionalChargeNumber", Charges.IndexOf(charge) + 1)" @onclick="() => RequestDelete(charge)">@RentalAdminText.Get("DeleteCharge")</button></div></td>
+                            <td><div class="rental-charge-actions"><button @ref="_editButtons[charge.Id]" class="admin-row-action admin-icon-action" type="button" aria-label="@RentalAdminText.Get("EditChargeNumber", Charges.IndexOf(charge) + 1)" title="@RentalAdminText.Get("EditCharge")" aria-describedby="@(charge.Error is not null ? rowId + "-error" : null)" @onclick="() => Edit(charge)"><AdminIcon Name="edit" /></button><button class="admin-row-action admin-delete-action admin-icon-action" type="button" aria-label="@RentalAdminText.Get("RemoveAdditionalChargeNumber", Charges.IndexOf(charge) + 1)" title="@RentalAdminText.Get("DeleteCharge")" @onclick="() => RequestDelete(charge)"><AdminIcon Name="delete" /></button></div></td>
                         </tr>
                     }
                 </tbody>

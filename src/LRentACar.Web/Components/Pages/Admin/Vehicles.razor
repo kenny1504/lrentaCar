@@ -50,8 +50,8 @@ else
                         <div class="min-w-0"><a class="admin-fleet-name" href="@($"/admin/vehiculos/{vehicle.Id}")">@vehicle.Name</a><p class="admin-fleet-meta">@CategoryName(vehicle.CategoryId) · @(vehicle.Year?.ToString(CultureInfo.InvariantCulture) ?? "Año por confirmar")</p><p class="admin-fleet-meta break-words">@VehiclePlateAdminText.Get("VehiclePlates"): @PlateList(vehicle)</p></div>
                         <div class="admin-fleet-state"><span class="admin-badge @(vehicle.IsPublished ? "admin-badge-published" : "admin-badge-draft")">@(vehicle.IsPublished ? "Publicado" : "Borrador")</span></div>
                         <div class="admin-fleet-availability-actions">
-                            <button type="button" class="admin-row-action" aria-label="@VehicleAvailabilityText.Get("ForVehicle", vehicle.Name)" @onclick="() => _availabilityDialog!.OpenAsync(vehicle.Id, vehicle.Name)"><AdminIcon Name="calendar" />@VehicleAvailabilityText.Get("Availability")</button>
-                            <a href="@($"/admin/vehiculos/{vehicle.Id}")" class="admin-text-action admin-row-action" aria-label="@($"Editar {vehicle.Name}")">Editar<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg></a>
+                            <button type="button" class="admin-row-action admin-icon-action" title="@VehicleAvailabilityText.Get("Availability")" aria-label="@VehicleAvailabilityText.Get("ForVehicle", vehicle.Name)" @onclick="() => _availabilityDialog!.OpenAsync(vehicle.Id, vehicle.Name)"><AdminIcon Name="calendar" /></button>
+                            <a href="@($"/admin/vehiculos/{vehicle.Id}")" class="admin-text-action admin-row-action admin-icon-action" title="@PublicText.Get("Editar")" aria-label="@(PublicText.Get("Editar") + ": " + vehicle.Name)"><AdminIcon Name="edit" /></a>
                         </div>
                     </li>
                 }

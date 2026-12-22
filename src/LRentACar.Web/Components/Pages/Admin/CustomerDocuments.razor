@@ -26,19 +26,22 @@
                 var pending = _pending.GetValueOrDefault(kind);
                 var inputId = "customer-upload-" + kind;
                 <div class="customer-document-row" @key="kind">
-                    <div class="min-w-0"><h3 class="text-sm font-semibold">@CustomerAdminText.Get(kind.ToString())</h3><p class="mt-1 text-xs leading-relaxed text-muted">@(latest is null ? CustomerAdminText.Get("NoDocument") : CustomerAdminText.Get("UploadedAt", UploadedDate(latest.UploadedAtUtc)))</p>
+                    <div class="customer-document-heading">
+                        @if (latest is not null) { <CustomerDocumentPreview @key="latest.Id" Document="latest" /> }
+                        <div class="min-w-0"><h3 class="text-sm font-semibold">@CustomerAdminText.Get(kind.ToString())</h3><p class="mt-1 text-xs leading-relaxed text-muted">@(latest is null ? CustomerAdminText.Get("NoDocument") : CustomerAdminText.Get("UploadedAt", UploadedDate(latest.UploadedAtUtc)))</p>
                         @if (pending is not null) {<p id="@(inputId + "-pending")" class="mt-1 break-words text-xs leading-relaxed text-muted" role="status">@CustomerAdminText.Get("PendingDocument", pending.Name)</p>}
+                        </div>
                     </div>
                     <div class="customer-document-actions">
                         <label class="sr-only" for="@inputId">@CustomerAdminText.Get("ChooseDocument", CustomerAdminText.Get(kind.ToString()))</label>
                         <InputFile @ref="_fileInputs[kind]" @key="(kind, InputRevision(kind))" id="@inputId" name="@inputId" class="customer-file-input" accept="image/jpeg,image/png" disabled="@(_busy || pending is not null || !RendererInfo.IsInteractive)" OnChange="args => UploadAsync(kind, args)" aria-describedby="@(inputId + "-hint customer-document-help" + (pending is null ? "" : " " + inputId + "-pending"))" />
                         <span id="@(inputId + "-hint")" class="sr-only">@CustomerAdminText.Get(DeferUploads ? "DeferredUploadHint" : "UploadHint")</span>
-                        @if (pending is not null) {<button type="button" class="btn-secondary" disabled="@_busy" aria-label="@CustomerAdminText.Get("RemovePendingDocumentFor", CustomerAdminText.Get(kind.ToString()))" @onclick="() => RemovePendingAsync(kind)">@CustomerAdminText.Get("RemovePendingDocument")</button>}
-                        @if (latest is not null) {<a class="btn-secondary" href="@DocumentUrl(latest.Id)" download aria-label="@CustomerAdminText.Get("DownloadFor", CustomerAdminText.Get(kind.ToString()))">@CustomerAdminText.Get("Download")</a>}
+                        @if (pending is not null) {<button type="button" class="admin-text-action admin-row-action admin-icon-action" disabled="@_busy" title="@CustomerAdminText.Get("RemovePendingDocument")" aria-label="@CustomerAdminText.Get("RemovePendingDocumentFor", CustomerAdminText.Get(kind.ToString()))" @onclick="() => RemovePendingAsync(kind)"><AdminIcon Name="remove" /></button>}
+                        @if (latest is not null) {<a class="admin-text-action admin-row-action admin-icon-action" href="@DocumentUrl(latest.Id)" download title="@CustomerAdminText.Get("Download")" aria-label="@CustomerAdminText.Get("DownloadFor", CustomerAdminText.Get(kind.ToString()))"><AdminIcon Name="download" /></a>}
                     </div>
                     @if (versions.Length > 1)
                     {
-                        <details class="customer-document-versions"><summary>@CustomerAdminText.Get("VersionHistory", versions.Length - 1)</summary><ul>@foreach(var version in versions.Skip(1)){<li><a class="admin-text-action admin-row-action" href="@DocumentUrl(version.Id)" download>@CustomerAdminText.Get("UploadedAt", UploadedDate(version.UploadedAtUtc))</a></li>}</ul></details>
+                        <details class="customer-document-versions"><summary>@CustomerAdminText.Get("VersionHistory", versions.Length - 1)</summary><ul>@foreach(var version in versions.Skip(1)){<li @key="version.Id" class="flex min-w-0 flex-wrap items-center gap-3"><span class="min-w-0">@CustomerAdminText.Get("UploadedAt", UploadedDate(version.UploadedAtUtc))</span><CustomerDocumentPreview Document="version" ShowThumbnail="false" /><a class="admin-text-action admin-row-action admin-icon-action" href="@DocumentUrl(version.Id)" download title="@CustomerAdminText.Get("Download")" aria-label="@(CustomerAdminText.Get("DownloadFor", CustomerAdminText.Get(kind.ToString())) + ": " + CustomerAdminText.Get("UploadedAt", UploadedDate(version.UploadedAtUtc)))"><AdminIcon Name="download" /></a></li>}</ul></details>
                     }
                 </div>
             }

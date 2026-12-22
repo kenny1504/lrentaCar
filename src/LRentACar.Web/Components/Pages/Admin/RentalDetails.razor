@@ -35,7 +35,7 @@ else
                 </dl>
                 <a class="admin-text-action mt-3" href="@RentalAdminText.Url($"/admin/clientes/{_detail.CustomerId}")">@RentalAdminText.Get("EditCustomer")</a>
             </section>
-            <section class="admin-panel admin-form-section" aria-labelledby="rental-documents-heading"><h2 id="rental-documents-heading" class="panel-heading">@RentalAdminText.Get("Documents")</h2><ul class="rental-document-links">@foreach (var document in _detail.Documents) {<li @key="document.Id"><span>@RentalAdminText.Get(document.Kind.ToString())</span><a class="admin-text-action" href="@($"/admin/clientes/documentos/{document.Id}")" target="_blank" rel="noopener noreferrer">@RentalAdminText.Get("ViewDocument")<span class="sr-only"> · @RentalAdminText.Get(document.Kind.ToString())</span></a></li>}</ul></section>
+            <section class="admin-panel admin-form-section" aria-labelledby="rental-documents-heading"><h2 id="rental-documents-heading" class="panel-heading">@RentalAdminText.Get("Documents")</h2><ul class="rental-document-links">@foreach (var document in _detail.Documents) {<li @key="document.Id"><span>@RentalAdminText.Get(document.Kind.ToString())</span><a class="admin-text-action admin-row-action admin-icon-action" href="@($"/admin/clientes/documentos/{document.Id}")" target="_blank" rel="noopener noreferrer" title="@RentalAdminText.Get("ViewDocument")" aria-label="@(RentalAdminText.Get("ViewDocument") + ": " + RentalAdminText.Get(document.Kind.ToString()))"><AdminIcon Name="view" /></a></li>}</ul></section>
             @if (_detail.Status is RentalStatuses.Confirmed or RentalStatuses.Completed)
             {
                 <section class="admin-panel admin-form-section" aria-labelledby="rental-charges-heading">

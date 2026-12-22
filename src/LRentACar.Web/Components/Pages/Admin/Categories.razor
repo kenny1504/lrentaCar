@@ -24,7 +24,10 @@
                     <li class="admin-record @(_editing && _model.Id == record.Id ? "is-editing" : "")" @key="record.Id">
                         <div class="admin-record-name"><h3>@record.Name</h3>@if(_editing && _model.Id == record.Id){<span class="admin-badge">Editando</span>}</div>
                     <p class="admin-record-meta">@record.Slug · Orden @record.SortOrder</p>
-                        <div class="admin-record-actions"><button type="button" class="admin-text-action admin-row-action" @onclick="() => EditRecordAsync(record)" disabled="@_busy">Editar</button><button @ref="_deleteButtons[record.Id]" type="button" class="admin-delete-action admin-row-action" @onclick="() => OpenDelete(record.Id)" disabled="@_busy">Eliminar</button></div>
+                        <div class="admin-record-actions">
+                            <button type="button" class="admin-text-action admin-row-action admin-icon-action" @onclick="() => EditRecordAsync(record)" disabled="@_busy" title="@PublicText.Get("Editar")" aria-label="@(PublicText.Get("Editar") + ": " + record.Name)"><AdminIcon Name="edit" /></button>
+                            <button @ref="_deleteButtons[record.Id]" type="button" class="admin-delete-action admin-row-action admin-icon-action" @onclick="() => OpenDelete(record.Id)" disabled="@_busy" title="@PublicText.Get("Eliminar")" aria-label="@(PublicText.Get("Eliminar") + ": " + record.Name)"><AdminIcon Name="delete" /></button>
+                        </div>
                     </li>
                 }
             </ul>

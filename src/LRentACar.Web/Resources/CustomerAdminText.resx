@@ -94,6 +94,19 @@
   <data name="InvalidFile" xml:space="preserve"><value>Selecciona una fotografía JPEG o PNG de hasta 8 MiB.</value></data>
   <data name="Download" xml:space="preserve"><value>Descargar</value></data>
   <data name="DownloadFor" xml:space="preserve"><value>Descargar {0}</value></data>
+  <data name="PreviewDocument" xml:space="preserve"><value>Vista previa</value></data>
+  <data name="PreviewDocumentFor" xml:space="preserve"><value>Ampliar {0}</value></data>
+  <data name="PreviewImageDescription" xml:space="preserve"><value>{0}. Documento privado.</value></data>
+  <data name="ClosePreview" xml:space="preserve"><value>Cerrar vista previa</value></data>
+  <data name="PreviewLoading" xml:space="preserve"><value>Cargando documento…</value></data>
+  <data name="PreviewError" xml:space="preserve"><value>No se pudo mostrar el documento. Vuelve a intentarlo o descárgalo.</value></data>
+  <data name="PreviewHelp" xml:space="preserve"><value>Amplía con los controles o con dos dedos. Arrastra o usa las flechas para ver los detalles. Escape cierra la vista previa.</value></data>
+  <data name="PreviewZoom" xml:space="preserve"><value>Zoom del documento</value></data>
+  <data name="ZoomIn" xml:space="preserve"><value>Aumentar zoom</value></data>
+  <data name="ZoomOut" xml:space="preserve"><value>Reducir zoom</value></data>
+  <data name="ResetZoom" xml:space="preserve"><value>Restablecer zoom al 100 %</value></data>
+  <data name="ZoomPercent" xml:space="preserve"><value>Zoom {0}</value></data>
+  <data name="Retry" xml:space="preserve"><value>Reintentar</value></data>
   <data name="VersionHistory" xml:space="preserve"><value>Versiones anteriores ({0})</value></data>
   <data name="ContinueRental" xml:space="preserve"><value>Volver a la contratación</value></data>
   <data name="NewRental" xml:space="preserve"><value>Nueva contratación</value></data>

@@ -1243,4 +1243,7 @@
   <data name="AdminPhotoDeleteTitle" xml:space="preserve"><value>¿Eliminar esta fotografía?</value></data>
   <data name="AdminPhotoDeleteConfirm" xml:space="preserve"><value>Eliminar fotografía</value></data>
   <data name="AdminPhotoDeleteMessage" xml:space="preserve"><value>La fotografía dejará de mostrarse en el sistema y el catálogo. El archivo puede permanecer en el almacenamiento si no se puede borrar.</value></data>
+  <data name="Editar" xml:space="preserve"><value>Editar</value></data>
+  <data name="Eliminar" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="Usar de portada" xml:space="preserve"><value>Usar de portada</value></data>
 </root>

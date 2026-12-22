@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>L Rent A Car — Clientes · Documentos privados</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#f4e500",
+            "background-light": "#f8f8f5",
+            "background-dark": "#23220f",
+          },
+          fontFamily: {
+            "display": ["Public Sans"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      font-family: "Public Sans", system-ui, -apple-system, sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="bg-background-light text-slate-900 font-display antialiased">
+<div class="min-h-screen flex">
+<!-- SideNavBar (Fixed Left) -->
+<aside class="hidden lg:flex fixed left-0 top-0 h-full w-64 flex-col justify-between p-4 z-40 bg-white border-r border-slate-200">
+<div>
+<div class="px-3 py-2 mb-6">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-slate-900 font-bold text-sm">
+              L
+            </div>
+<div>
+<p class="text-base font-bold text-slate-900 leading-tight">L Rent A Car</p>
+<p class="text-xs text-slate-500">Panel de Administración</p>
+</div>
+</div>
+</div>
+<nav aria-label="Navegación principal" class="space-y-1 text-sm">
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-opacity duration-150" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">event_note</span>
+<span>Reservas</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-opacity duration-150" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">assignment</span>
+<span>Contrataciones</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded-r-lg text-slate-900 font-bold border-l-2 border-primary bg-primary/15 transition-opacity duration-150" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">group</span>
+<span>Clientes</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-opacity duration-150" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">directions_car</span>
+<span>Vehículos</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-opacity duration-150" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">storefront</span>
+<span>Negocio</span>
+</a>
+</nav>
+</div>
+<div class="space-y-1 text-sm pt-4 border-t border-slate-200">
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-opacity duration-150" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">open_in_new</span>
+<span>Ver catálogo</span>
+</a>
+<a class="flex items-center gap-3 py-2.5 pl-3 pr-3 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-opacity duration-150" href="#">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">logout</span>
+<span>Cerrar sesión</span>
+</a>
+</div>
+</aside>
+<!-- Main Shell -->
+<div class="flex-1 lg:pl-64 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur-sm shadow-sm flex justify-between items-center w-full px-6 py-3">
+<div class="flex items-center gap-3">
+<span class="text-base font-bold text-slate-900 tracking-tight">L Rent A Car</span>
+<span aria-hidden="true" class="text-slate-300">/</span>
+<span class="text-sm font-medium text-slate-600">Clientes</span>
+</div>
+<div class="flex items-center gap-2">
+<button aria-label="Notificaciones" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition-opacity duration-150" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">notifications</span>
+</button>
+<button aria-label="Cuenta de administrador" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition-opacity duration-150" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-8">
+<!-- 1. Main Section Card ("Documentos privados") -->
+<section aria-labelledby="doc-privados-title" class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+<div class="px-5 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+<div>
+<h1 class="text-base font-bold text-slate-900" id="doc-privados-title">Documentos privados</h1>
+<p class="text-sm text-slate-600">Acceso exclusivo de administración</p>
+</div>
+</div>
+<div class="divide-y divide-slate-200">
+<!-- Row 1: Identidad: frente -->
+<div class="px-5 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div class="flex items-center gap-4 min-w-0">
+<button aria-label="Ampliar Identidad: frente" class="group relative w-24 h-16 min-w-[96px] min-h-[44px] rounded-lg border border-slate-200 bg-slate-50 overflow-hidden flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2" onclick="openPreview('Identidad: frente', 'https://lh3.googleusercontent.com/aida/ALJJyrCQoSm9E3CO4Bq-Cdh0DqokmrRFcDNKjK1t8pV5TvmIL1105r_RnlKXx7p4TtDCAWOpwaQo4zxmoJZiRyVqaXTyuxeT6LInJgHmjsLY5CIKKspfKbxdmma1AnaBPTU84vAfcoEbK3B947mlmhYO3xoDghAQD0WJynlttoF9fbeAoqltqD8ySCAPGoJKysuIEEeRUE5_YdEnGk5Q6SkdeB-2OF-TvK4loNd2FYZm-oMC')" type="button">
+<img alt="Documento Identidad Frente MUESTRA" class="w-full h-full object-contain p-1" src="https://lh3.googleusercontent.com/aida/ALJJyrCQoSm9E3CO4Bq-Cdh0DqokmrRFcDNKjK1t8pV5TvmIL1105r_RnlKXx7p4TtDCAWOpwaQo4zxmoJZiRyVqaXTyuxeT6LInJgHmjsLY5CIKKspfKbxdmma1AnaBPTU84vAfcoEbK3B947mlmhYO3xoDghAQD0WJynlttoF9fbeAoqltqD8ySCAPGoJKysuIEEeRUE5_YdEnGk5Q6SkdeB-2OF-TvK4loNd2FYZm-oMC"/>
+<span class="absolute bottom-1 right-1 w-6 h-6 rounded bg-slate-900/75 text-white flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">zoom_in</span>
+</span>
+</button>
+<div class="min-w-0">
+<p class="text-sm font-semibold text-slate-900">Identidad: frente</p>
+<p class="text-sm text-slate-600">Subido el 12 dic 2026</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2.5">
+<label class="min-h-[44px] px-4 inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-900 hover:bg-slate-50 cursor-pointer focus-within:ring-2 focus-within:ring-slate-900 focus-within:ring-offset-2">
+<span>Cambiar archivo</span>
+<input aria-label="Cambiar archivo de Identidad: frente" class="sr-only" type="file"/>
+</label>
+<button class="min-h-[44px] px-4 inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">download</span>
+<span>Descargar</span>
+</button>
+</div>
+</div>
+<!-- Row 2: Identidad: reverso -->
+<div class="px-5 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div class="min-w-0">
+<p class="text-sm font-semibold text-slate-900">Identidad: reverso</p>
+<p class="text-sm text-slate-600">Sin archivo adjunto</p>
+</div>
+<div class="flex flex-wrap items-center gap-2.5">
+<label class="min-h-[44px] px-4 inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-900 hover:bg-slate-50 cursor-pointer focus-within:ring-2 focus-within:ring-slate-900 focus-within:ring-offset-2">
+<span>Subir archivo</span>
+<input aria-label="Subir archivo de Identidad: reverso" class="sr-only" type="file"/>
+</label>
+</div>
+</div>
+<!-- Row 3: Licencia: frente -->
+<div class="px-5 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div class="flex items-center gap-4 min-w-0">
+<button aria-label="Ampliar Licencia: frente" class="group relative w-24 h-16 min-w-[96px] min-h-[44px] rounded-lg border border-slate-200 bg-slate-50 overflow-hidden flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2" onclick="openPreview('Licencia: frente', 'https://lh3.googleusercontent.com/aida/ALJJyrAiBzcInqawPIS9_FJ-tVe7-Q6FI4IAqMt4YMRtJUwZteSoeb4m8Kf9kqBpUj3pDVxmJS6ir-yqLLODlnbOYgqU6-ZM26MkMoWfTZRV8CswfxT5RoKUp2MX5JU9awmqCLyb5MiVjg65JCtHA2vhDswytYhdfr22LpqPkpcVTlqB4T1QIQHCV3ZEq_wyQGxVpDFm6KiMtBmH8EK6K3KZTdEPKWEW8pSls-Ud7CQoQJhh4Q')" type="button">
+<img alt="Documento Licencia Frente MUESTRA" class="w-full h-full object-contain p-1" src="https://lh3.googleusercontent.com/aida/ALJJyrAiBzcInqawPIS9_FJ-tVe7-Q6FI4IAqMt4YMRtJUwZteSoeb4m8Kf9kqBpUj3pDVxmJS6ir-yqLLODlnbOYgqU6-ZM26MkMoWfTZRV8CswfxT5RoKUp2MX5JU9awmqCLyb5MiVjg65JCtHA2vhDswytYhdfr22LpqPkpcVTlqB4T1QIQHCV3ZEq_wyQGxVpDFm6KiMtBmH8EK6K3KZTdEPKWEW8pSls-Ud7CQoQJhh4Q"/>
+<span class="absolute bottom-1 right-1 w-6 h-6 rounded bg-slate-900/75 text-white flex items-center justify-center opacity-90 group-hover:opacity-100 transition-opacity">
+<span aria-hidden="true" class="material-symbols-outlined text-[16px]">zoom_in</span>
+</span>
+</button>
+<div class="min-w-0">
+<p class="text-sm font-semibold text-slate-900">Licencia: frente</p>
+<p class="text-sm text-slate-600">Subido el 12 dic 2026</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2.5">
+<label class="min-h-[44px] px-4 inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-900 hover:bg-slate-50 cursor-pointer focus-within:ring-2 focus-within:ring-slate-900 focus-within:ring-offset-2">
+<span>Cambiar archivo</span>
+<input aria-label="Cambiar archivo de Licencia: frente" class="sr-only" type="file"/>
+</label>
+<button class="min-h-[44px] px-4 inline-flex items-center justify-center gap-1.5 rounded-lg bg-slate-900 text-white text-sm font-medium hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900 focus:ring-offset-2" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">download</span>
+<span>Descargar</span>
+</button>
+</div>
+</div>
+<!-- Row 4: Licencia: reverso -->
+<div class="px-5 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div class="min-w-0">
+<p class="text-sm font-semibold text-slate-900">Licencia: reverso</p>
+<p class="text-sm text-slate-600">Sin archivo adjunto</p>
+</div>
+<div class="flex flex-wrap items-center gap-2.5">
+<label class="min-h-[44px] px-4 inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-900 hover:bg-slate-50 cursor-pointer focus-within:ring-2 focus-within:ring-slate-900 focus-within:ring-offset-2">
+<span>Subir archivo</span>
+<input aria-label="Subir archivo de Licencia: reverso" class="sr-only" type="file"/>
+</label>
+</div>
+</div>
+</div>
+</section>
+<!-- 2 & 3. Adjacent Inset Preview State + Mobile Reflow Reference -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+<!-- 2. Inset Preview State (Full-viewport gallery pattern) -->
+<section aria-labelledby="preview-state-title" class="xl:col-span-7 bg-slate-900 text-white rounded-xl overflow-hidden border border-slate-800">
+<div class="px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-3">
+<h2 class="text-sm font-semibold text-white truncate" id="preview-state-title">
+<span id="preview-doc-title">Identidad: frente</span>
+</h2>
+<div class="flex items-center gap-2">
+<button class="min-h-[44px] px-3.5 inline-flex items-center justify-center gap-1.5 rounded-lg bg-white/10 text-white text-sm font-medium hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-primary" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">download</span>
+<span>Descargar</span>
+</button>
+<button aria-label="Cerrar" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-lg bg-white/10 text-white hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-primary" title="Cerrar (Esc)" type="button">
+<span aria-hidden="true" class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<!-- Centered Image Canvas -->
+<div class="p-6 sm:p-8 flex items-center justify-center bg-slate-950/60 min-h-[280px] overflow-hidden">
+<img alt="Documento Identidad Frente MUESTRA" class="max-h-64 w-auto object-contain transition-transform duration-150" id="preview-image" src="https://lh3.googleusercontent.com/aida/ALJJyrCQoSm9E3CO4Bq-Cdh0DqokmrRFcDNKjK1t8pV5TvmIL1105r_RnlKXx7p4TtDCAWOpwaQo4zxmoJZiRyVqaXTyuxeT6LInJgHmjsLY5CIKKspfKbxdmma1AnaBPTU84vAfcoEbK3B947mlmhYO3xoDghAQD0WJynlttoF9fbeAoqltqD8ySCAPGoJKysuIEEeRUE5_YdEnGk5Q6SkdeB-2OF-TvK4loNd2FYZm-oMC" style="transform: scale(1);"/>
+</div>
+<!-- Compact Zoom Controls -->
+<div class="px-4 py-3 border-t border-slate-800 flex flex-wrap items-center justify-center gap-2">
+<button aria-label="Alejar" class="min-w-[44px] min-h-[44px] px-3 inline-flex items-center justify-center rounded-lg bg-white/10 text-white text-sm font-medium hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-primary" onclick="adjustZoom(-0.25)" type="button">
+                -
+              </button>
+<span class="min-w-[56px] text-center text-sm font-medium text-slate-200" id="zoom-level">100%</span>
+<button aria-label="Acercar" class="min-w-[44px] min-h-[44px] px-3 inline-flex items-center justify-center rounded-lg bg-white/10 text-white text-sm font-medium hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-primary" onclick="adjustZoom(0.25)" type="button">
+                +
+              </button>
+<button class="min-h-[44px] px-4 inline-flex items-center justify-center rounded-lg bg-white/10 text-white text-sm font-medium hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-primary" onclick="resetZoom()" type="button">
+                Restablecer
+              </button>
+</div>
+</section>
+<!-- 3. Mobile Reflow Guidance (390px / 320px) -->
+<section aria-labelledby="mobile-reflow-title" class="xl:col-span-5 flex flex-col items-start">
+<div class="mb-3 flex items-center justify-between w-full max-w-[390px]">
+<h2 class="text-sm font-semibold text-slate-900" id="mobile-reflow-title">Referencia móvil (390px / 320px)</h2>
+<span class="text-xs text-slate-600">Sin desbordamiento horizontal</span>
+</div>
+<div class="w-full max-w-[390px] min-w-[320px] bg-white rounded-xl border border-slate-200 overflow-hidden">
+<div class="px-4 py-3 border-b border-slate-200">
+<p class="text-sm font-bold text-slate-900">Documentos privados</p>
+<p class="text-xs text-slate-600">Acceso exclusivo de administración</p>
+</div>
+<div class="divide-y divide-slate-200">
+<!-- Mobile Row 1 -->
+<div class="p-4 space-y-3">
+<div class="flex items-center gap-3">
+<div class="w-20 h-14 shrink-0 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center overflow-hidden">
+<img alt="Documento Identidad Frente MUESTRA" class="w-full h-full object-contain p-1" src="https://lh3.googleusercontent.com/aida/ALJJyrCQoSm9E3CO4Bq-Cdh0DqokmrRFcDNKjK1t8pV5TvmIL1105r_RnlKXx7p4TtDCAWOpwaQo4zxmoJZiRyVqaXTyuxeT6LInJgHmjsLY5CIKKspfKbxdmma1AnaBPTU84vAfcoEbK3B947mlmhYO3xoDghAQD0WJynlttoF9fbeAoqltqD8ySCAPGoJKysuIEEeRUE5_YdEnGk5Q6SkdeB-2OF-TvK4loNd2FYZm-oMC"/>
+</div>
+<div class="min-w-0">
+<p class="text-sm font-semibold text-slate-900 truncate">Identidad: frente</p>
+<p class="text-xs text-slate-600">Subido el 12 dic 2026</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="flex-1 min-w-[120px] min-h-[44px] px-3 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-900" type="button">
+                      Cambiar archivo
+                    </button>
+<button class="flex-1 min-w-[120px] min-h-[44px] px-3 rounded-lg bg-slate-900 text-white text-sm font-medium inline-flex items-center justify-center gap-1.5" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">download</span>
+<span>Descargar</span>
+</button>
+</div>
+</div>
+<!-- Mobile Row 2 -->
+<div class="p-4 space-y-3">
+<div>
+<p class="text-sm font-semibold text-slate-900">Identidad: reverso</p>
+<p class="text-xs text-slate-600">Sin archivo adjunto</p>
+</div>
+<button class="w-full min-h-[44px] px-3 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-900" type="button">
+                    Subir archivo
+                  </button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+</div>
+<script>
+    let currentZoom = 1;
+
+    function openPreview(title, src) {
+      document.getElementById('preview-doc-title').textContent = title;
+      document.getElementById('preview-image').src = src;
+      resetZoom();
+    }
+
+    function adjustZoom(delta) {
+      currentZoom = Math.min(2, Math.max(0.5, currentZoom + delta));
+      applyZoom();
+    }
+
+    function resetZoom() {
+      currentZoom = 1;
+      applyZoom();
+    }
+
+    function applyZoom() {
+      const img = document.getElementById('preview-image');
+      const label = document.getElementById('zoom-level');
+      img.style.transform = `scale(${currentZoom})`;
+      label.textContent = `${Math.round(currentZoom * 100)}%`;
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        resetZoom();
+      }
+    });
+  </script>
+</body></html>

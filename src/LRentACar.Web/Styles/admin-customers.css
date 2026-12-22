@@ -11,10 +11,7 @@
   .customer-table th:last-child { @apply w-36; }
   .customer-table tbody tr:last-child > * { @apply border-b-0; }
   .customer-row-actions { @apply flex flex-wrap items-center gap-2; }
-  .customer-row-action { @apply shrink-0 gap-2 whitespace-nowrap; }
   .customer-table .customer-row-actions { @apply flex-nowrap; }
-  .customer-table .customer-row-action { @apply size-11 min-w-11 p-0; }
-  .customer-table .customer-row-action-label { @apply sr-only; }
   .customer-cards { @apply divide-y divide-line xl:hidden; }
   .customer-cards > li { @apply min-w-0 p-5; }
   .customer-cards h2 { @apply text-sm font-semibold; }
@@ -26,6 +23,10 @@
   .customer-file-summary { @apply min-w-0; }
   .customer-document-list { @apply divide-y divide-line; }
   .customer-document-row { @apply grid min-w-0 gap-4 py-5 first:pt-0 last:pb-0; }
+  .customer-document-heading { @apply flex min-w-0 items-center gap-4; }
+  .customer-document-thumbnail { @apply relative flex h-20 w-28 shrink-0 cursor-zoom-in items-center justify-center overflow-hidden rounded-lg border border-line bg-soft hover:border-ink disabled:cursor-default; touch-action: manipulation; }
+  .customer-document-thumbnail img { @apply h-full w-full object-contain; }
+  .customer-document-enlarge { @apply absolute right-1 bottom-1 flex min-h-7 min-w-7 items-center justify-center gap-1 rounded bg-ink/90 p-1 text-xs font-semibold text-white; }
   .customer-document-actions { @apply flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center; }
   .customer-file-input { @apply min-h-11 w-full min-w-0 max-w-full rounded-lg border border-line bg-white p-2 text-sm text-muted sm:w-auto; }
   .customer-file-input::file-selector-button { @apply mr-3 min-h-9 cursor-pointer rounded-md border-0 bg-soft px-3 font-semibold text-ink; }

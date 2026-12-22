@@ -159,6 +159,8 @@ public sealed class RentalCatalogService(
             {
                 stored = new VehicleUnit { Id = submitted.Id, VehicleId = vehicle.Id };
                 vehicle.Units.Add(stored);
+                // A new unit already has a GUID; collection discovery alone can mark it as Modified.
+                db.VehicleUnits.Add(stored);
             }
             // Reactivating a retired plate keeps its physical identity in the editor too.
             submitted.Id = stored.Id;

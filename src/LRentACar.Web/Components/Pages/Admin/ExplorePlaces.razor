@@ -24,7 +24,10 @@
                     else {<span class="explore-admin-thumb flex items-center justify-center text-xs text-muted">@ExploreText.Get("Sin fotografías")</span>}
                     <div class="min-w-0"><h2 class="break-words text-base font-semibold"><a href="@($"/admin/explorar/{place.Id}")" class="hover:underline">@ExploreText.Title(place)</a></h2><p class="mt-1 break-words text-sm text-muted">@ExploreText.Region(place) · @place.Photos.Count @ExploreText.Get("Fotografías")</p></div>
                     <span class="admin-badge explore-admin-state @(place.IsPublished ? "admin-badge-published" : "admin-badge-draft")">@ExploreText.Get(place.IsPublished ? "Publicado" : "Borrador")</span>
-                    <div class="explore-admin-actions"><a class="admin-text-action admin-row-action" href="@($"/admin/explorar/{place.Id}")" aria-label="@(ExploreText.Get("Editar") + ": " + ExploreText.Title(place))">@ExploreText.Get("Editar")</a><button @ref="_deleteButtons[place.Id]" class="admin-delete-action admin-row-action" type="button" @onclick="() => OpenDelete(place.Id)" disabled="@_busy" aria-label="@(ExploreText.Get("Eliminar") + ": " + ExploreText.Title(place))">@ExploreText.Get("Eliminar")</button></div>
+                    <div class="explore-admin-actions">
+                        <a class="admin-text-action admin-row-action admin-icon-action" href="@($"/admin/explorar/{place.Id}")" title="@ExploreText.Get("Editar")" aria-label="@(ExploreText.Get("Editar") + ": " + ExploreText.Title(place))"><AdminIcon Name="edit" /></a>
+                        <button @ref="_deleteButtons[place.Id]" class="admin-delete-action admin-row-action admin-icon-action" type="button" @onclick="() => OpenDelete(place.Id)" disabled="@_busy" title="@ExploreText.Get("Eliminar")" aria-label="@(ExploreText.Get("Eliminar") + ": " + ExploreText.Title(place))"><AdminIcon Name="delete" /></button>
+                    </div>
                 </li>
             }
         </ul>

@@ -55,7 +55,7 @@ else
                         <td><span class="reservation-admin-date"><span>@ReservationAdminText.Get("Pickup")</span> @ReservationAdminText.Date(item.PickupDate)</span><span class="reservation-admin-date"><span>@ReservationAdminText.Get("Return")</span> @ReservationAdminText.Date(item.ReturnDate)</span></td>
                         <td class="reservation-admin-amount">@CatalogDisplay.Price(item.Total, item.Currency)</td>
                         <td><span class="admin-badge @ReservationAdminText.StatusClass(item.Status)">@ReservationAdminText.Status(item.Status)</span></td>
-                        <td><a class="admin-text-action admin-row-action" href="@DetailUrl(item.Id)" aria-label="@ReservationAdminText.Get("ViewDetailFor", item.ReservationNumber)">@ReservationAdminText.Get("ViewDetail")</a></td>
+                        <td><a class="admin-text-action admin-row-action admin-icon-action" href="@DetailUrl(item.Id)" aria-label="@ReservationAdminText.Get("ViewDetailFor", item.ReservationNumber)" title="@ReservationAdminText.Get("ViewDetail")"><AdminIcon Name="view" /></a></td>
                     </tr>
                 }
             </tbody>
@@ -69,7 +69,7 @@ else
                     <p class="reservation-admin-card-customer">@ReservationAdminText.CustomerName(item.CustomerName)<span>@item.MobilePhone</span></p>
                     <p class="reservation-admin-card-vehicle">@item.VehicleName</p>
                     <dl class="reservation-admin-card-dates"><div><dt>@ReservationAdminText.Get("Pickup")</dt><dd>@ReservationAdminText.Date(item.PickupDate)</dd></div><div><dt>@ReservationAdminText.Get("Return")</dt><dd>@ReservationAdminText.Date(item.ReturnDate)</dd></div></dl>
-                    <div class="reservation-admin-card-footer"><strong>@CatalogDisplay.Price(item.Total, item.Currency)</strong><a class="admin-text-action admin-row-action" href="@DetailUrl(item.Id)" aria-label="@ReservationAdminText.Get("ViewDetailFor", item.ReservationNumber)">@ReservationAdminText.Get("ViewDetail")</a></div>
+                    <div class="reservation-admin-card-footer"><strong>@CatalogDisplay.Price(item.Total, item.Currency)</strong><a class="admin-text-action admin-row-action admin-icon-action" href="@DetailUrl(item.Id)" aria-label="@ReservationAdminText.Get("ViewDetailFor", item.ReservationNumber)" title="@ReservationAdminText.Get("ViewDetail")"><AdminIcon Name="view" /></a></div>
                 </li>
             }
         </ul>
