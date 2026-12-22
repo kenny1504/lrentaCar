@@ -127,8 +127,7 @@ internal static class RentalPdfRenderer
     {
         AddFieldGrid(section,
         [
-            new(Text(culture, "Source"), model.Source), new(string.Empty,
-                string.IsNullOrWhiteSpace(model.BusinessContact) ? Text(culture, "NotRecorded") : model.BusinessContact)
+            new(Text(culture, "Source"), model.Source), new(string.Empty, model.BusinessContact)
         ]);
     }
 

@@ -26,7 +26,7 @@ public sealed record RentalDocumentPresentation(
 {
     public const string LogoPath = "/images/logo.png";
 
-    public static RentalDocumentPresentation Create(RentalDocumentData data, CultureInfo culture)
+    public static RentalDocumentPresentation Create(RentalDocumentData data, CultureInfo culture, bool showMissingValueText = true)
     {
         ArgumentNullException.ThrowIfNull(data);
         ArgumentNullException.ThrowIfNull(culture);
@@ -34,13 +34,16 @@ public sealed record RentalDocumentPresentation(
         var customer = rental.Customer;
         var quote = rental.Quote;
         string Text(string key) => RentalDocumentText.GetFor(culture, key);
-        string Value(string? value) => string.IsNullOrWhiteSpace(value) ? Text("NotRecorded") : value.Trim();
-        string Date(DateOnly? date) => date?.ToString("d MMM yyyy", culture) ?? Text("NotRecorded");
+        string Value(string? value) => string.IsNullOrWhiteSpace(value)
+            ? (showMissingValueText ? Text("NotRecorded") : string.Empty)
+            : value.Trim();
+        string? Date(DateOnly? date) => date?.ToString("d MMM yyyy", culture);
         string Amount(decimal amount, string currency) => $"{currency} {amount.ToString("N2", culture)}";
         RentalDocumentField Field(string key, string? value) => new(Text(key), Value(value));
         var isNio = quote.Currency == "NIO";
         var totalDue = isNio ? Amount(rental.ServiceTotal, "NIO")
-            : rental.PaymentTotals.TotalUsd is { } usd ? Amount(usd, "USD") : Text("DepositToConfirm");
+            : rental.PaymentTotals.TotalUsd is { } usd ? Amount(usd, "USD")
+            : Text(showMissingValueText ? "DepositToConfirm" : "TotalToConfirm");
         var business = data.Business.Settings;
         var contact = string.Join(" · ", new[] { business.Phone, business.WhatsAppNumber == business.Phone ? null : business.WhatsAppNumber, business.Email }
             .Where(value => !string.IsNullOrWhiteSpace(value)));
@@ -78,7 +81,7 @@ public sealed record RentalDocumentPresentation(
                 .. (quote.Currency == "USD"
                     ? new[] { Field("Deposit", quote.DepositUsd is { } value ? Amount(value, "USD") : null) }
                     : Array.Empty<RentalDocumentField>()),
-                Field("Insurance", Text(quote.InsuranceIncluded switch { true => "Included", false => "NotIncluded", _ => "NotRecorded" }))
+                Field("Insurance", quote.InsuranceIncluded switch { true => Text("Included"), false => Text("NotIncluded"), _ => null })
             ],
             Text(isNio ? "ServiceTotal" : "TotalDue"), totalDue);
     }

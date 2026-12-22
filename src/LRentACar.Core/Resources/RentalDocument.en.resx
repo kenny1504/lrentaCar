@@ -69,6 +69,7 @@
   <data name="NotIncluded" xml:space="preserve"><value>Not included</value></data>
   <data name="TotalDue" xml:space="preserve"><value>Total due</value></data>
   <data name="DepositToConfirm" xml:space="preserve"><value>Total to be confirmed: deposit not recorded</value></data>
+  <data name="TotalToConfirm" xml:space="preserve"><value>Total to confirm</value></data>
   <data name="NoAdditionalCharges" xml:space="preserve"><value>No additional charges.</value></data>
   <data name="Page" xml:space="preserve"><value>Page</value></data>
   <data name="Of" xml:space="preserve"><value>of</value></data>

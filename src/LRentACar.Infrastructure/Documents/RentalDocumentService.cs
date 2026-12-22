@@ -18,6 +18,6 @@ public sealed class RentalDocumentService(
     public byte[] GeneratePdf(RentalDocumentData data, CultureInfo culture)
     {
         var webRoot = environment.WebRootPath ?? Path.Combine(environment.ContentRootPath, "wwwroot");
-        return RentalPdfRenderer.Render(RentalDocumentPresentation.Create(data, culture), culture, webRoot);
+        return RentalPdfRenderer.Render(RentalDocumentPresentation.Create(data, culture, showMissingValueText: false), culture, webRoot);
     }
 }
