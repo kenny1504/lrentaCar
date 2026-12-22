@@ -5,7 +5,9 @@
 @inject NavigationManager Navigation
 <SeoHead Title="@(CurrentPage > 1 ? SeoText.Get("CatalogPageTitle", CurrentPage, _settings.Name) : SeoText.Get("CatalogTitle", _settings.Name))"
          Description="@SeoText.Description(SeoText.Get("CatalogDescription", _settings.Name))"
-         Path="/vehiculos" PageNumber="@CanonicalPage" SiteName="@_settings.Name" />
+         Path="/vehiculos" PageNumber="@CanonicalPage" SiteName="@_settings.Name"
+         Image="@Assets["images/social-logo.png"]" ImageAlt="@SeoText.Get("BusinessLogoAlt", _settings.Name)"
+         ImageContentType="image/png" ImageWidth="1200" ImageHeight="630" ShareOnCurrentOrigin="true" />
 @if (_loading)
 { <CatalogSkeleton /> }
 else

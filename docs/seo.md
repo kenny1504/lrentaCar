@@ -2,6 +2,27 @@
 
 Preparación técnica del 17 de diciembre de 2026. El negocio confirmó **`https://lrentacar.com`** como origen público. Esta guía describe la configuración y la comprobación posterior a la publicación; no acredita un despliegue ni que Google o Bing ya hayan indexado el sitio. Comprobar por separado DNS, certificado, proxy y publicación efectiva del código. No hay cambios de esquema ni migraciones SQL para este incremento.
 
+## Vista previa al compartir Inicio y Catálogo — 22 de diciembre de 2026
+
+El usuario autorizó identificar ambos enlaces con título, descripción y el logo real de L Rent A Car. Se reutiliza `SeoHead` y el renderizado SSR existente: las etiquetas HTML, Open Graph y Twitter están en el `<head>` inicial, sin depender de JavaScript. Los recursos ES/EN distinguen las páginas:
+
+| Página | Título ES | Descripción ES |
+| --- | --- | --- |
+| `/` | L Rent A Car \| Renta de autos en Nicaragua | Renta de autos en Nicaragua con L Rent A Car. Conoce nuestra flota, consulta tarifas y condiciones y planifica tu próximo viaje. |
+| `/vehiculos` | Catálogo de vehículos \| L Rent A Car | Explora el catálogo de vehículos de L Rent A Car en Nicaragua. Consulta fotos, características y tarifas para elegir el auto de tu próximo viaje. |
+
+Los títulos EN son `L Rent A Car | Car rental in Nicaragua` y `Vehicle catalog | L Rent A Car`, con descripciones traducidas en `SeoText.en.resx`. El nombre utiliza la configuración del negocio. Se evita atribuir disponibilidad para fechas sin seleccionarlas.
+
+Ambas páginas comparten `images/social-logo.png`: PNG opaco de 1200 × 630 px y 208 953 bytes, derivado del logotipo original completo y centrado sobre `#151515`, sin deformarlo ni modificar `images/logo.png`. La referencia mediante `Assets[...]` incorpora fingerprint; se declaran MIME, dimensiones y texto alternativo localizado. Si cambia la identidad del negocio, regenerar este derivado desde el arte aprobado. [Propiedades de imagen de Open Graph](https://ogp.me/#structured).
+
+La inspección del sitio publicado `https://renta.ksoftech.com` encontró `og:url` en `https://lrentacar.com` para ambas páginas, y el logo del catálogo también dependía de ese dominio. El navegador no resolvió `lrentacar.com` en la comprobación. Inicio y Catálogo activan `ShareOnCurrentOrigin`: únicamente su `og:url` y la imagen social se resuelven sobre el origen actual, manteniendo idioma y página, sin filtros ni seguimiento. Así, compartir `renta.ksoftech.com` no requiere resolver el dominio definitivo para obtener estos datos. El proxy debe conservar correctamente el host y esquema HTTPS mediante la configuración existente de proxies confiables.
+
+El canonical, `hreflang`, sitemap, indexación y metadatos de otras páginas conservan su configuración anterior. La decisión histórica sobre `Seo:PublicBaseUrl` permanece separada: esta corrección social no configura DNS ni acredita que ese dominio esté operativo.
+
+Validación local: Release **15,92 s, 0 errores/0 advertencias**, Tailwind **367 ms**; host existente con Razor real y datos en memoria **11,02 s, 0/0**, sin SQL/AWS. Doce solicitudes HTTP a las dos páginas en ES/EN con identificadores de WhatsApp, Facebook y navegador comprobaron metadatos en el `<head>` inicial, títulos únicos, descripción, imagen, dimensiones y equivalencia Open Graph/Twitter. Imagen versionada: **200, image/png**. Se comprobó la exclusión de filtros, el respeto al host actual y que Explorar conserva su comportamiento; canonical anterior preservado. Navegador: ES/EN a 320/390/1440 px sin desbordamiento, títulos correctos y logo abierto e inspeccionado. Evidencia local: `artifacts/social-sharing/2026-12-22/metadata-verification.json`.
+
+No se publicaron cambios ni se enviaron mensajes. La tarjeta final de WhatsApp/Facebook y sus cachés requieren comprobación después de publicar; estas pruebas acreditan el HTML y los recursos locales, no una vista previa real en esos servicios. [Herramientas de comprobación de Meta](https://developers.facebook.com/documentation/sharing/webmasters).
+
 ## Páginas públicas y metadatos
 
 Inicio, catálogo, contacto, guía Explorar, fichas de vehículos publicados y artículos publicados incorporan título, descripción, canonical, alternancias `hreflang`, Open Graph y Twitter en el HTML generado por el servidor. Los datos estructurados utilizan la información pública del negocio y del contenido; no añaden reseñas, puntuaciones, horarios, coberturas o disponibilidad inventados.

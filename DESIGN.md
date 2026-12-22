@@ -1,5 +1,15 @@
 # Sistema de diseño: L Rent A Car — Showroom aprobado
 
+## Logo para enlaces compartidos — 22 de diciembre de 2026
+
+Por petición del usuario, Inicio y Catálogo comparten una imagen social de 1200 × 630 px con el logo original completo y centrado proporcionalmente sobre el fondo `#151515` existente. Es una adaptación técnica de la identidad aprobada, conforme a la regla 17 de `AGENTS.md`; no incorpora una nueva dirección artística. La imagen opaca conserva el contraste del texto blanco y amarillo, e incluye tamaño, formato, texto alternativo ES/EN y URL versionada en los metadatos SSR. Los títulos y descripciones identifican cada página. [Implementación y comprobaciones](docs/seo.md#vista-previa-al-compartir-inicio-y-catálogo--22-de-diciembre-de-2026). Compilación y navegador locales verificados; publicación y tarjeta real de WhatsApp pendientes.
+
+## Compatibilidad del favicon móvil — 22 de diciembre de 2026
+
+Corrección menor solicitada por el usuario, conforme a la regla 17 de `AGENTS.md`: sustituir la referencia al logotipo horizontal de 1774 × 887 px como favicon por derivados cuadrados opacos con el mismo arte completo, centrado proporcionalmente sobre `#151515`. El original `images/logo.png` permanece intacto. Se incluyen ICO con 16/32/48 px, PNG de 32/48/192 px y `apple-touch-icon.png` de 180 px para iPhone/iPad. `App.razor` declara formato y tamaño y utiliza `Assets[...]` para versionar los recursos. No se incorpora manifest ni modo de aplicación instalada. [Referencia de compatibilidad móvil](https://web.dev/articles/icons-and-browser-colors).
+
+Validación local: Release **20,37 s, 0 errores/0 advertencias**, Tailwind **335 ms**; host existente con Razor real y memoria **11,76 s, 0/0**, sin SQL/AWS. Inicio, catálogo, acceso administrativo e inicio EN devolvieron HTTP 200 y los cinco enlaces de iconos. Todos los recursos versionados y las rutas convencionales `favicon.ico` / `apple-touch-icon.png` respondieron 200 con MIME correcto; dimensiones y opacidad comprobadas, ICO con tres tamaños válido. Navegador: marca visible y sin desbordamiento a 320/390/1440 px; recurso de 180 px abierto e inspeccionado. No se acredita Safari/iOS ni Android físicos, cachés de dispositivos, publicación o vista previa al compartir enlaces.
+
 ## Miniaturas y vista previa de documentos privados — 22 de diciembre de 2026
 
 Implementación solicitada por el usuario dentro de la identidad vigente: cada documento guardado del expediente presenta una miniatura de 112 × 80 px con imagen completa y un indicador de ampliación. Al pulsarla abre un diálogo nativo de pantalla completa con título, descarga, cierre y zoom de 100–400 %, reutilizando los estilos y la interoperabilidad de la galería de vehículos. Escape cierra y devuelve el foco a la miniatura; las versiones anteriores también permiten vista previa y descarga. Se conservan las cargas, el historial, los permisos y los recursos ES/EN. Las imágenes ampliadas se cargan al abrir el visor; las miniaturas usan carga diferida y muestran una alternativa si falla la imagen.

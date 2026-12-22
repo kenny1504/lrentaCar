@@ -8,7 +8,8 @@
 <SeoHead Title="@SeoText.Get("HomeTitle", _content.Settings.Name)"
          Description="@SeoText.Description(SeoText.Get("HomeDescription", _content.Settings.Name))"
          Path="/" SiteName="@_content.Settings.Name"
-         Image="@(string.IsNullOrWhiteSpace(_content.Settings.LogoPath) ? "/images/logo.png" : _content.Settings.LogoPath)"
+         Image="@Assets["images/social-logo.png"]" ImageAlt="@SeoText.Get("BusinessLogoAlt", _content.Settings.Name)"
+         ImageContentType="image/png" ImageWidth="1200" ImageHeight="630" ShareOnCurrentOrigin="true"
          JsonLd="@SeoStructuredData.Business(_content, Seo.PublicBaseUri?.AbsoluteUri ?? Navigation.BaseUri, PublicText.Language)" />
 
 <div class="public-catalog-surface is-home business-home campaign-home">

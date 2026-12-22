@@ -29,18 +29,20 @@ public sealed class SeoSettings
         BingSiteVerification = configuration["Seo:BingSiteVerification"]?.Trim() ?? "";
     }
 
-    public string PageUrl(string path, string language, int pageNumber = 1, string? fallbackBaseUrl = null)
+    public string PageUrl(string path, string language, int pageNumber = 1, string? fallbackBaseUrl = null, bool useCurrentOrigin = false)
     {
-        var root = PublicBaseUri ?? new Uri(fallbackBaseUrl ?? "http://localhost/");
+        var root = useCurrentOrigin && fallbackBaseUrl is not null
+            ? new Uri(fallbackBaseUrl) : PublicBaseUri ?? new Uri(fallbackBaseUrl ?? "http://localhost/");
         var url = new Uri(root, path.TrimStart('/')).AbsoluteUri;
         url = QueryHelpers.AddQueryString(url, "lang", language == "en" ? "en" : "es");
         return pageNumber > 1 ? QueryHelpers.AddQueryString(url, "page", pageNumber.ToString(System.Globalization.CultureInfo.InvariantCulture)) : url;
     }
 
-    public string? ImageUrl(string? path, string? fallbackBaseUrl = null)
+    public string? ImageUrl(string? path, string? fallbackBaseUrl = null, bool useCurrentOrigin = false)
     {
         if (string.IsNullOrWhiteSpace(path)) return null;
-        var root = PublicBaseUri ?? new Uri(fallbackBaseUrl ?? "http://localhost/");
+        var root = useCurrentOrigin && fallbackBaseUrl is not null
+            ? new Uri(fallbackBaseUrl) : PublicBaseUri ?? new Uri(fallbackBaseUrl ?? "http://localhost/");
         return Uri.TryCreate(root, path, out var uri) && uri.Scheme is "http" or "https"
             && string.IsNullOrEmpty(uri.UserInfo) ? uri.AbsoluteUri : null;
     }
