@@ -135,5 +135,6 @@ app.MapPost("/auth/logout", async (HttpContext context, IAntiforgery antiforgery
 }).RequireAuthorization();
 app.MapCustomerDocuments();
 app.MapRentalEvidence();
+app.MapRentalDocuments();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 app.Run();

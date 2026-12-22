@@ -10,7 +10,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace LRentACar.Infrastructure;
 
-public sealed class ReservationService(IDbContextFactory<RentalsDbContext> contextFactory) : IReservationService
+public sealed class ReservationService(
+    IDbContextFactory<RentalsDbContext> contextFactory, ReservationEmailNotifier? emailNotifier = null) : IReservationService
 {
     private const string BusinessTimeZone = "America/Managua";
     private static readonly TimeZoneInfo Managua = TimeZoneInfo.FindSystemTimeZoneById(BusinessTimeZone);
@@ -74,11 +75,15 @@ public sealed class ReservationService(IDbContextFactory<RentalsDbContext> conte
             if (duplicate is null) throw;
             return ExistingReceipt(duplicate, fingerprint);
         }
-        return ToReceipt(reservation);
+        var receipt = ToReceipt(reservation);
+        if (emailNotifier is not null)
+            await emailNotifier.NotifyCreatedAsync(reservation, settings);
+        return receipt;
     }
 
     internal static async Task<(ReservationQuote Quote, BusinessSettings Settings)> BuildQuoteAsync(
-        RentalsDbContext db, ReservationSelection selection, CancellationToken ct, bool requirePublished = true)
+        RentalsDbContext db, ReservationSelection selection, CancellationToken ct, bool requirePublished = true,
+        DateOnly? retainedPickupDate = null)
     {
         var settings = await db.BusinessSettings.AsNoTracking().SingleAsync(ct);
         var currency = selection.Currency?.Trim().ToUpperInvariant();
@@ -103,7 +108,7 @@ public sealed class ReservationService(IDbContextFactory<RentalsDbContext> conte
         if (vehicle.DepositUsd is not > 0)
             throw new CatalogValidationException(ReservationMessageText.Get("DepositNotConfigured"));
         var minimumDays = settings.MinimumRentalDays;
-        var units = RentalUnits(selection.PickupDate, selection.ReturnDate, period, minimumDays);
+        var units = RentalUnits(selection.PickupDate, selection.ReturnDate, period, minimumDays, retainedPickupDate);
         // Keep the existing storage shape; midnight represents a date, not a promised pickup time.
         var pickupAt = selection.PickupDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Unspecified);
         var returnAt = selection.ReturnDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Unspecified);
@@ -119,7 +124,7 @@ public sealed class ReservationService(IDbContextFactory<RentalsDbContext> conte
             vehicle.DepositUsd, settings.InsuranceIncluded), settings);
     }
 
-    private static (Guid? Id, string Name, string Address) PlaceSnapshot(ReservationPlace place, Location? local, string requestedAddress) =>
+    internal static (Guid? Id, string Name, string Address) PlaceSnapshot(ReservationPlace place, Location? local, string requestedAddress) =>
         place.Kind == ReservationPlaceKind.Local
             ? local is null ? (null, place.Name, string.Empty) : (local.Id, local.Name, local.Address)
             : (null, place.Name, requestedAddress);
@@ -155,10 +160,11 @@ public sealed class ReservationService(IDbContextFactory<RentalsDbContext> conte
         return address;
     }
 
-    private static int RentalUnits(DateOnly pickupDate, DateOnly returnDate, string period, int? minimumDays)
+    private static int RentalUnits(DateOnly pickupDate, DateOnly returnDate, string period, int? minimumDays,
+        DateOnly? retainedPickupDate = null)
     {
         var today = DateOnly.FromDateTime(TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, Managua));
-        if (pickupDate < today)
+        if (pickupDate < today && pickupDate != retainedPickupDate)
             throw new CatalogValidationException(ReservationMessageText.Get("PickupDatePast"));
         if (returnDate <= pickupDate)
             throw new CatalogValidationException(ReservationMessageText.Get("ReturnDateAfterPickup"));

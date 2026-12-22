@@ -45,6 +45,54 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
         return quote;
     }
 
+    public async Task<ReservationQuote> GetEditQuoteAsync(Guid id, ReservationSelection selection, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(selection);
+        await using var db = await contextFactory.CreateDbContextAsync(ct);
+        var rental = await db.RentalServices.AsNoTracking().SingleOrDefaultAsync(r => r.Id == id, ct)
+            ?? throw Error("RentalNotFound");
+        EnsureEditable(rental);
+        var quote = await BuildEditQuoteAsync(db, rental, selection, ct);
+        if (rental.Status == RentalStatuses.Confirmed && !SameDatesAndVehicle(rental, quote))
+            await VehicleAvailabilityQueries.EnsureAvailableAsync(db, quote.VehicleId, quote.PickupAt, quote.ReturnAt, ct, id);
+        return quote;
+    }
+
+    public async Task<IReadOnlyList<RentalVehicleUnitOption>> GetAvailableVehicleUnitsForEditAsync(Guid id, Guid vehicleId,
+        DateOnly pickupDate, DateOnly returnDate, CancellationToken ct = default)
+    {
+        await using var db = await contextFactory.CreateDbContextAsync(ct);
+        var rental = await db.RentalServices.AsNoTracking().SingleOrDefaultAsync(r => r.Id == id, ct)
+            ?? throw Error("RentalNotFound");
+        EnsureEditable(rental);
+        RentalEditing.ValidateDates(DateOnly.FromDateTime(rental.PickupAt), pickupDate, returnDate);
+        var pickup = pickupDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Unspecified);
+        var returned = returnDate.ToDateTime(TimeOnly.MinValue, DateTimeKind.Unspecified);
+        var retainedRange = rental.VehicleId == vehicleId && rental.PickupAt == pickup && rental.ReturnAt == returned;
+        if (!retainedRange) await EnsureUnitRegistrationAsync(db, vehicleId, ct);
+        var requiresAvailability = rental.Status == RentalStatuses.Confirmed;
+        var options = new List<RentalVehicleUnitOption>();
+        if (!requiresAvailability || (await VehicleAvailabilityQueries.GetAsync(db, vehicleId, pickup, returned, ct,
+                excludedRentalId: id)).IsAvailable)
+        {
+            options = await db.VehicleUnits.AsNoTracking().Where(unit => unit.VehicleId == vehicleId && unit.IsActive
+                    && (!requiresAvailability || !db.RentalServices.Any(r => r.Id != id && r.VehicleUnitId == unit.Id
+                        && r.Status == RentalStatuses.Confirmed && r.PickupAt < returned && r.ReturnAt > pickup)))
+                .OrderBy(unit => unit.Plate).Select(unit => new RentalVehicleUnitOption(unit.Id, unit.Plate)).ToListAsync(ct);
+        }
+        if (retainedRange && rental.VehicleUnitId is { } retainedUnit)
+        {
+            var plate = rental.VehiclePlate ?? await db.VehicleUnits.AsNoTracking().Where(unit => unit.Id == retainedUnit)
+                .Select(unit => unit.Plate).SingleOrDefaultAsync(ct);
+            if (!string.IsNullOrWhiteSpace(plate))
+            {
+                options.RemoveAll(option => option.Id == retainedUnit);
+                options.Insert(0, new RentalVehicleUnitOption(retainedUnit, plate));
+            }
+        }
+        return options;
+    }
+
     public async Task<IReadOnlyList<RentalVehicleUnitOption>> GetAvailableVehicleUnitsAsync(Guid vehicleId,
         DateOnly pickupDate, DateOnly returnDate, CancellationToken ct = default)
     {
@@ -67,16 +115,11 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
 
     public async Task<Guid> CreateRentalAsync(RentalSubmission submission, CancellationToken ct = default)
     {
-        ArgumentNullException.ThrowIfNull(submission);
-        ArgumentNullException.ThrowIfNull(submission.Selection);
+        submission = NormalizeSubmission(submission);
         if (submission.SubmissionId == Guid.Empty || submission.CustomerId == Guid.Empty)
             throw Error("SubmissionInvalid");
-        var notes = submission.Notes?.Trim() ?? string.Empty;
-        if (notes.Length > 2000 || notes.Any(c => char.IsControl(c) && c is not ('\r' or '\n' or '\t')))
-            throw Error("NotesInvalid");
-        RentalVehicleCondition.Validate(submission.HandoverOdometerKm, submission.HandoverFuelPercent);
         var additionalCharges = RentalAdditionalCharges.Validate(submission.AdditionalCharges);
-        submission = submission with { Notes = notes, AdditionalCharges = additionalCharges };
+        submission = submission with { AdditionalCharges = additionalCharges };
         var fingerprint = Fingerprint(submission);
         await using var db = await contextFactory.CreateDbContextAsync(ct);
         await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted, ct);
@@ -95,9 +138,7 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
         await RentalVehicleLock.AcquireAsync(db, quote.VehicleId, ct);
         await CheckAvailabilityAsync(db, quote, ct);
         var vehicleUnit = await GetSelectedUnitAsync(db, submission.VehicleUnitId, quote, ct);
-        if (quote.UnitPrice != submission.ExpectedUnitPrice || quote.Total != submission.ExpectedTotal
-            || quote.DepositUsd != submission.ExpectedDepositUsd || quote.InsuranceIncluded != submission.ExpectedInsuranceIncluded)
-            throw Error("QuoteChanged");
+        ValidateExpectedQuote(quote, submission);
         var customer = await db.Customers.AsNoTracking().SingleOrDefaultAsync(c => c.Id == submission.CustomerId, ct)
             ?? throw Error("CustomerNotFound");
         var documents = await db.CustomerDocuments.AsNoTracking().Where(d => d.CustomerId == customer.Id)
@@ -135,6 +176,56 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
         return rental.Id;
     }
 
+    public async Task UpdateRentalAsync(Guid id, RentalSubmission submission, byte[] rowVersion, CancellationToken ct = default)
+    {
+        submission = NormalizeSubmission(submission);
+        if (submission.CustomerId == Guid.Empty) throw Error("SubmissionInvalid");
+        if (rowVersion is not { Length: > 0 }) throw Error("RecordChanged");
+        var additionalCharges = RentalAdditionalCharges.Validate(submission.AdditionalCharges);
+        await using var db = await contextFactory.CreateDbContextAsync(ct);
+        await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted, ct);
+        var originalVehicleId = await db.RentalServices.AsNoTracking().Where(r => r.Id == id)
+            .Select(r => (Guid?)r.VehicleId).SingleOrDefaultAsync(ct) ?? throw Error("RentalNotFound");
+        // Moving a rental locks both inventories in the same order, including opposite-direction moves.
+        foreach (var vehicleId in new[] { originalVehicleId, submission.Selection.VehicleId }.Distinct().Order())
+            await RentalVehicleLock.AcquireAsync(db, vehicleId, ct);
+        var rental = await db.RentalServices.SingleAsync(r => r.Id == id, ct);
+        EnsureEditable(rental);
+        if (rental.VehicleId != originalVehicleId || !rental.RowVersion.AsSpan().SequenceEqual(rowVersion))
+            throw Error("RecordChanged");
+        var quote = await BuildEditQuoteAsync(db, rental, submission.Selection, ct);
+        ValidateExpectedQuote(quote, submission);
+        var serviceTotal = RentalAdditionalCharges.ServiceTotal(quote, additionalCharges);
+        var sameAssignment = SameDatesAndVehicle(rental, quote) && rental.VehicleUnitId == submission.VehicleUnitId;
+        if (!sameAssignment)
+        {
+            if (rental.Status == RentalStatuses.Confirmed)
+                await VehicleAvailabilityQueries.EnsureAvailableAsync(db, quote.VehicleId, quote.PickupAt, quote.ReturnAt, ct, id);
+            var unit = await GetSelectedUnitAsync(db, submission.VehicleUnitId, quote, ct, id,
+                requireAvailable: rental.Status == RentalStatuses.Confirmed);
+            rental.VehicleUnitId = unit.Id;
+            rental.VehiclePlate = unit.Plate;
+        }
+        await UpdateCustomerSnapshotAsync(db, rental, submission, quote, ct);
+        db.Entry(rental).Property(r => r.RowVersion).OriginalValue = rowVersion;
+        rental.VehicleId = quote.VehicleId;
+        rental.VehicleName = quote.VehicleName;
+        rental.PickupAt = quote.PickupAt;
+        rental.ReturnAt = quote.ReturnAt;
+        rental.Currency = quote.Currency;
+        rental.Total = serviceTotal;
+        rental.AdditionalChargesTotal = RentalAdditionalCharges.Total(additionalCharges);
+        rental.AdditionalChargesJson = JsonSerializer.Serialize(additionalCharges);
+        rental.QuoteSnapshotJson = JsonSerializer.Serialize(quote);
+        rental.Notes = submission.Notes;
+        rental.HandoverOdometerKm = submission.HandoverOdometerKm;
+        rental.HandoverFuelPercent = submission.HandoverFuelPercent;
+        rental.UpdatedAtUtc = DateTime.UtcNow;
+        try { await db.SaveChangesAsync(ct); await transaction.CommitAsync(ct); }
+        catch (DbUpdateConcurrencyException exception)
+        { throw new CatalogValidationException(RentalManagementText.Get("RecordChanged"), exception); }
+    }
+
     public async Task UpdateAdditionalChargesAsync(Guid id, IReadOnlyList<RentalAdditionalCharge> charges, byte[] rowVersion, CancellationToken ct = default)
     {
         ArgumentNullException.ThrowIfNull(charges);
@@ -163,6 +254,7 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
             ?? throw Error("RentalNotFound");
         await RentalVehicleLock.AcquireAsync(db, vehicleId, ct);
         var rental = await db.RentalServices.SingleAsync(r => r.Id == id, ct);
+        if (rental.VehicleId != vehicleId) throw Error("RecordChanged");
         if (rental.Status == status) { await transaction.CommitAsync(ct); return; }
         if (rental.Status != RentalStatuses.Confirmed) throw Error("RentalStateTransitionInvalid");
         if (rowVersion is not { Length: > 0 }) throw Error("RecordChanged");
@@ -190,18 +282,114 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
         return quote;
     }
 
+    private static async Task<ReservationQuote> BuildEditQuoteAsync(RentalsDbContext db, RentalServiceRecord rental,
+        ReservationSelection selection, CancellationToken ct)
+    {
+        var original = JsonSerializer.Deserialize<ReservationQuote>(rental.QuoteSnapshotJson)
+            ?? throw new InvalidDataException("Missing rental quote snapshot.");
+        var normalized = ReservationService.NormalizeSelection(selection);
+        var originalPickup = DateOnly.FromDateTime(original.PickupAt);
+        RentalEditing.ValidateDates(originalPickup, normalized.PickupDate, normalized.ReturnDate);
+        if (!RentalEditing.UsesStoredPricing(original, normalized))
+            return (await ReservationService.BuildQuoteAsync(db, normalized, ct, requirePublished: false,
+                retainedPickupDate: originalPickup)).Quote;
+
+        var quote = RentalEditing.WithDates(original, normalized);
+        var pickupChanged = !SamePlace(original.PickupPlaceCode, original.PickupLocationAddress,
+            normalized.PickupPlaceCode, normalized.PickupAddress);
+        var returnChanged = !SamePlace(original.ReturnPlaceCode, original.ReturnLocationAddress,
+            normalized.ReturnPlaceCode, normalized.ReturnAddress);
+        if (!pickupChanged && !returnChanged) return quote;
+        var local = pickupChanged && normalized.PickupPlaceCode == ReservationPlaces.LocalCode
+                || returnChanged && normalized.ReturnPlaceCode == ReservationPlaces.LocalCode
+            ? await db.Locations.AsNoTracking().OrderByDescending(l => l.IsPrimary).ThenBy(l => l.Name).FirstOrDefaultAsync(ct)
+            : null;
+        if (pickupChanged)
+        {
+            var place = ReservationPlaces.Find(normalized.PickupPlaceCode)
+                ?? throw new CatalogValidationException(ReservationMessageText.Get("PickupPlaceInvalid"));
+            var snapshot = ReservationService.PlaceSnapshot(place, local, normalized.PickupAddress);
+            quote = quote with { PickupPlaceCode = place.Code, PickupLocationId = snapshot.Id,
+                PickupLocationName = snapshot.Name, PickupLocationAddress = snapshot.Address };
+        }
+        if (returnChanged)
+        {
+            var place = ReservationPlaces.Find(normalized.ReturnPlaceCode)
+                ?? throw new CatalogValidationException(ReservationMessageText.Get("ReturnPlaceInvalid"));
+            var snapshot = ReservationService.PlaceSnapshot(place, local, normalized.ReturnAddress);
+            quote = quote with { ReturnPlaceCode = place.Code, ReturnLocationId = snapshot.Id,
+                ReturnLocationName = snapshot.Name, ReturnLocationAddress = snapshot.Address };
+        }
+        return quote;
+    }
+
+    private static bool SamePlace(string originalCode, string originalAddress, string code, string address) =>
+        string.Equals(originalCode, code, StringComparison.OrdinalIgnoreCase)
+        && (code == ReservationPlaces.LocalCode || originalAddress == address);
+
+    private static bool SameDatesAndVehicle(RentalServiceRecord rental, ReservationQuote quote) =>
+        rental.VehicleId == quote.VehicleId && rental.PickupAt == quote.PickupAt && rental.ReturnAt == quote.ReturnAt;
+
+    private static async Task UpdateCustomerSnapshotAsync(RentalsDbContext db, RentalServiceRecord rental,
+        RentalSubmission submission, ReservationQuote quote, CancellationToken ct)
+    {
+        if (rental.CustomerId == submission.CustomerId && !submission.RefreshCustomerSnapshot)
+        {
+            var snapshot = JsonSerializer.Deserialize<RentalCustomerSnapshot>(rental.CustomerSnapshotJson)
+                ?? throw new InvalidDataException("Missing rental customer snapshot.");
+            var documents = JsonSerializer.Deserialize<RentalDocumentSnapshot[]>(rental.DocumentsSnapshotJson) ?? [];
+            var error = CustomerRentalReadiness.GetErrorMessage(RentalEditing.CustomerEditor(snapshot),
+                documents.Any(d => d.Kind == CustomerDocumentKind.LicenseFront), DateOnly.FromDateTime(quote.ReturnAt));
+            if (error is not null) throw new CatalogValidationException(error);
+            return;
+        }
+        var customer = await db.Customers.AsNoTracking().SingleOrDefaultAsync(c => c.Id == submission.CustomerId, ct)
+            ?? throw Error("CustomerNotFound");
+        var currentDocuments = await db.CustomerDocuments.AsNoTracking().Where(d => d.CustomerId == customer.Id)
+            .OrderByDescending(d => d.UploadedAtUtc).ThenByDescending(d => d.Id).ToListAsync(ct);
+        ValidateCustomer(customer, quote, currentDocuments);
+        rental.CustomerId = customer.Id;
+        rental.CustomerName = ReservationSnapshots.CustomerName(customer.FirstName, customer.LastName);
+        rental.CustomerSnapshotJson = JsonSerializer.Serialize(RentalRecordMapping.CustomerSnapshot(customer));
+        rental.DocumentsSnapshotJson = JsonSerializer.Serialize(currentDocuments.GroupBy(d => d.Kind).Select(g => g.First())
+            .Select(d => new RentalDocumentSnapshot(d.Id, d.Kind, d.UploadedAtUtc)));
+    }
+
+    private static RentalSubmission NormalizeSubmission(RentalSubmission submission)
+    {
+        ArgumentNullException.ThrowIfNull(submission);
+        ArgumentNullException.ThrowIfNull(submission.Selection);
+        var notes = submission.Notes?.Trim() ?? string.Empty;
+        if (notes.Length > 2000 || notes.Any(c => char.IsControl(c) && c is not ('\r' or '\n' or '\t')))
+            throw Error("NotesInvalid");
+        RentalVehicleCondition.Validate(submission.HandoverOdometerKm, submission.HandoverFuelPercent);
+        return submission with { Notes = notes };
+    }
+
+    private static void ValidateExpectedQuote(ReservationQuote quote, RentalSubmission submission)
+    {
+        if (quote.UnitPrice != submission.ExpectedUnitPrice || quote.Total != submission.ExpectedTotal
+            || quote.DepositUsd != submission.ExpectedDepositUsd || quote.InsuranceIncluded != submission.ExpectedInsuranceIncluded)
+            throw Error("QuoteChanged");
+    }
+
+    private static void EnsureEditable(RentalServiceRecord rental)
+    {
+        if (!RentalEditing.CanEdit(rental.Status)) throw Error("RentalEditNotAllowed");
+    }
+
     private static Task CheckAvailabilityAsync(RentalsDbContext db, ReservationQuote quote, CancellationToken ct) =>
         VehicleAvailabilityQueries.EnsureAvailableAsync(db, quote.VehicleId, quote.PickupAt, quote.ReturnAt, ct);
 
     private static async Task<VehicleUnit> GetSelectedUnitAsync(RentalsDbContext db, Guid? unitId,
-        ReservationQuote quote, CancellationToken ct)
+        ReservationQuote quote, CancellationToken ct, Guid? excludedRentalId = null, bool requireAvailable = true)
     {
         await EnsureUnitRegistrationAsync(db, quote.VehicleId, ct);
         if (unitId is not { } id || id == Guid.Empty)
             throw new CatalogValidationException(VehiclePlateText.Get("UnitRequired"));
         var unit = await db.VehicleUnits.AsNoTracking().SingleOrDefaultAsync(u => u.Id == id
             && u.VehicleId == quote.VehicleId && u.IsActive, ct);
-        if (unit is null || await db.RentalServices.AnyAsync(r => r.VehicleUnitId == id
+        if (unit is null || requireAvailable && await db.RentalServices.AnyAsync(r => r.Id != excludedRentalId && r.VehicleUnitId == id
                 && r.Status == RentalStatuses.Confirmed && r.PickupAt < quote.ReturnAt && r.ReturnAt > quote.PickupAt, ct))
             throw new CatalogValidationException(VehiclePlateText.Get("UnitUnavailable"));
         return unit;

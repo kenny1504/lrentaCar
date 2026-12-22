@@ -1,0 +1,11 @@
+<dl class="@(Rows ? "rental-document-rows" : "rental-document-fields")">
+    @foreach (var field in Fields)
+    {
+        <div><dt>@field.Label</dt><dd>@field.Value</dd></div>
+    }
+</dl>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<RentalDocumentField> Fields { get; set; } = [];
+    [Parameter] public bool Rows { get; set; }
+}

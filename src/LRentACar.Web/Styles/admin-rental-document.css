@@ -1,0 +1,56 @@
+@layer components {
+  .rental-admin-table th:nth-child(2) { width: 15%; }
+  .rental-admin-table th:nth-child(4) { width: 14%; }
+  .rental-admin-table th:last-child { width: 180px; }
+  :root:has(.rental-document-dialog[open]) { overflow: hidden; }
+  .rental-document-dialog { @apply m-auto w-[calc(100%-2rem)] max-w-5xl overflow-clip rounded-xl border border-line bg-soft p-0 text-ink shadow-dialog; max-height: calc(100dvh - 2rem); }
+  .rental-document-dialog::backdrop { @apply bg-ink/60; }
+  .rental-document-layout { @apply flex min-h-0 flex-col; max-height: calc(100dvh - 2rem); }
+  .rental-document-toolbar { @apply grid shrink-0 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-3 border-b border-line bg-white px-5 py-4; }
+  .rental-document-toolbar h2 { @apply text-lg font-semibold; }
+  .rental-document-toolbar .btn-primary { @apply min-h-11 gap-2 px-4 text-sm; }
+  .rental-document-body { @apply min-h-0 overflow-y-auto overscroll-contain p-5; }
+  .rental-document-feedback { @apply border-b border-line bg-white px-5 py-3 text-sm; }
+  .rental-document-paper { @apply mx-auto max-w-4xl border border-line bg-white px-8 py-7; }
+  .rental-document-heading { @apply flex flex-wrap items-center justify-between gap-5 border-b-2 border-brand pb-5; }
+  .rental-document-logo { @apply h-18 w-36 shrink-0 bg-ink object-contain; }
+  .rental-document-heading h3 { @apply font-display text-3xl font-semibold; }
+  .rental-document-number { @apply mt-2 flex flex-wrap items-center gap-3 text-base; }
+  .rental-document-meta { @apply grid grid-cols-3 gap-4 py-4 text-xs; }
+  .rental-document-meta dt { @apply text-muted; }
+  .rental-document-meta dd { @apply mt-1 break-words; }
+  .rental-document-section { @apply border-t border-line py-5; }
+  .rental-document-section h4 { @apply mb-4 text-sm font-semibold text-muted; }
+  .rental-document-fields { @apply grid grid-cols-2 gap-x-7 gap-y-4 text-sm; }
+  .rental-document-fields > div { @apply min-w-0; }
+  .rental-document-fields dt { @apply text-xs text-muted; }
+  .rental-document-fields dd { @apply mt-1 whitespace-pre-wrap font-medium; overflow-wrap: anywhere; }
+  .rental-document-rows { @apply space-y-3 text-sm; }
+  .rental-document-rows > div { @apply flex items-start justify-between gap-5; }
+  .rental-document-rows dt { @apply min-w-0 text-muted; overflow-wrap: anywhere; }
+  .rental-document-rows dd { @apply max-w-[60%] text-right font-medium tabular-nums; overflow-wrap: anywhere; }
+  .rental-document-total { @apply mt-5 border-t-2 border-brand bg-soft px-4 py-4; }
+  .rental-document-total > div { @apply flex flex-wrap items-center justify-between gap-3 font-semibold; }
+  .rental-document-total dd { @apply text-xl tabular-nums; overflow-wrap: anywhere; }
+  .rental-document-empty { @apply text-sm text-muted; }
+  .rental-document-footer { @apply space-y-2 border-t border-line pt-5 text-xs leading-relaxed text-muted; overflow-wrap: anywhere; }
+  .rental-document-footer strong { @apply text-sm text-ink; }
+  @media (max-width: 639px) {
+    .rental-document-dialog { @apply m-0 h-dvh max-h-dvh w-full max-w-none rounded-none border-0; }
+    .rental-document-layout { @apply h-dvh max-h-dvh; }
+    .rental-document-toolbar { @apply grid-cols-[minmax(0,1fr)_auto] gap-2 px-3 py-3; padding-top: max(.75rem, env(safe-area-inset-top)); }
+    .rental-document-toolbar h2 { @apply text-base; }
+    .rental-document-toolbar .btn-primary { @apply col-span-2 row-start-2 w-full; }
+    .rental-document-close { @apply col-start-2 row-start-1; }
+    .rental-document-body { @apply p-3; padding-bottom: max(.75rem, env(safe-area-inset-bottom)); }
+    .rental-document-paper { @apply px-4 py-5; }
+    .rental-document-heading { @apply items-start gap-4; }
+    .rental-document-heading h3 { @apply text-2xl; }
+    .rental-document-fields { @apply grid-cols-1 gap-3; }
+    .rental-document-meta { @apply grid-cols-1 gap-3; }
+    .rental-document-section { @apply py-4; }
+    .rental-document-rows > div { @apply gap-3; }
+    .rental-document-rows dd { @apply max-w-[55%]; }
+    .rental-document-feedback { @apply px-3; }
+  }
+}

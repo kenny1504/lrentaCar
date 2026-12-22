@@ -63,11 +63,12 @@
 }
 
 @code {
-    [Parameter, EditorRequired] public CustomerDocumentInfo Document { get; set; } = default!;
+    [Parameter, EditorRequired] public Guid DocumentId { get; set; }
+    [Parameter, EditorRequired] public CustomerDocumentKind Kind { get; set; }
     [Parameter] public bool ShowThumbnail { get; set; } = true;
     private readonly string _id = "document-preview-" + Guid.NewGuid().ToString("N");
-    private string DocumentName => CustomerAdminText.Get(Document.Kind.ToString());
-    private string DownloadUrl => $"/admin/clientes/documentos/{Document.Id:D}";
+    private string DocumentName => CustomerAdminText.Get(Kind.ToString());
+    private string DownloadUrl => $"/admin/clientes/documentos/{DocumentId:D}";
     private string PreviewUrl => DownloadUrl + "/preview";
     private string ZoomLabel => $"{(_zoom * 100).ToString("0", CultureInfo.CurrentCulture)} %";
     private bool _openedOnce, _isOpen, _thumbnailError, _imageLoading = true, _imageError, _initializing, _disposed;
@@ -97,7 +98,7 @@
                 if (_disposed) await ReleaseInteropAsync();
             }
         }
-        await _controller.InvokeVoidAsync("sync", _isOpen, Document.Id.ToString(), _zoom, _zoomRevision);
+        await _controller.InvokeVoidAsync("sync", _isOpen, DocumentId.ToString(), _zoom, _zoomRevision);
     }
 
     private void Open() { _openedOnce = true; _isOpen = true; ResetZoom(); }
@@ -127,7 +128,7 @@
     [JSInvokable]
     public Task OnGestureZoom(string documentId, long revision, double zoom) => InvokeAsync(() =>
     {
-        if (Document.Id.ToString() != documentId || revision != _zoomRevision || !double.IsFinite(zoom)) return;
+        if (DocumentId.ToString() != documentId || revision != _zoomRevision || !double.IsFinite(zoom)) return;
         _zoom = Math.Clamp(zoom, 1, 4);
         StateHasChanged();
     });
@@ -135,7 +136,7 @@
     [JSInvokable]
     public Task OnImageState(string documentId, bool loaded) => InvokeAsync(() =>
     {
-        if (Document.Id.ToString() != documentId || (!_imageLoading && _imageError == !loaded)) return;
+        if (DocumentId.ToString() != documentId || (!_imageLoading && _imageError == !loaded)) return;
         _imageLoading = false;
         _imageError = !loaded;
         if (loaded) _thumbnailError = false;

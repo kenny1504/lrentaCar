@@ -1,0 +1,15 @@
+<div class="flex items-center gap-2">
+    <a class="admin-text-action admin-row-action admin-icon-action" href="@RentalAdminText.Url($"/admin/contrataciones/{Id}")" aria-label="@(RentalAdminText.Get("Detail") + ": " + Number)" title="@RentalAdminText.Get("Detail")"><AdminIcon Name="view" /></a>
+    <button type="button" class="admin-text-action admin-row-action admin-icon-action" title="@RentalDocumentText.Get("ViewDocument")" aria-label="@RentalDocumentText.Get("ViewDocumentFor", Number)" aria-haspopup="dialog" disabled="@(!RendererInfo.IsInteractive)" @onclick="() => ViewDocument.InvokeAsync(Id)"><AdminIcon Name="document" /></button>
+    @if (RentalEditing.CanEdit(Status))
+    {
+        <a class="admin-text-action admin-row-action admin-icon-action" href="@RentalAdminText.Url($"/admin/contrataciones/{Id}/editar")" aria-label="@(RentalAdminText.Get("EditRental") + ": " + Number)" title="@RentalAdminText.Get("EditRental")"><AdminIcon Name="edit" /></a>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public Guid Id { get; set; }
+    [Parameter, EditorRequired] public string Number { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public string Status { get; set; } = string.Empty;
+    [Parameter, EditorRequired] public EventCallback<Guid> ViewDocument { get; set; }
+}

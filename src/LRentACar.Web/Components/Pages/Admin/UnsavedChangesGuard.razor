@@ -16,7 +16,7 @@
     [Parameter] public bool AdditionalChanges { get; set; }
     public bool HasChanges => !_discarding && (_dirty || AdditionalChanges);
     private EditContext? _observed;
-    private bool _dirty, _blocked, _discarding;
+    private bool _dirty, _blocked, _discarding, _initializing, _disposed;
     private Func<Task>? _pendingAction;
     private ElementReference _anchor;
     private IJSObjectReference? _module, _controller;
@@ -24,14 +24,38 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if (!HandlesNavigation) return;
-        if (_controller is null)
+        if (_disposed || !HandlesNavigation || !RendererInfo.IsInteractive) return;
+        if (_controller is null) await InitializeControllerAsync();
+        if (_disposed || !HandlesNavigation || _controller is null) return;
+        try { await _controller.InvokeVoidAsync("sync", _blocked); }
+        catch (JSDisconnectedException) when (_disposed) { }
+        catch (ObjectDisposedException) when (_disposed) { }
+    }
+
+    private async Task InitializeControllerAsync()
+    {
+        if (_initializing) return;
+        _initializing = true;
+        IJSObjectReference? module = null, controller = null;
+        DotNetObjectReference<UnsavedChangesGuard>? reference = null;
+        try
         {
-            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/unsaved-changes.js");
-            _reference = DotNetObjectReference.Create(this);
-            _controller = await _module.InvokeAsync<IJSObjectReference>("create", _anchor, _reference);
+            module = await JS.InvokeAsync<IJSObjectReference>("import", "./js/unsaved-changes.js");
+            if (_disposed || !HandlesNavigation) return;
+            reference = DotNetObjectReference.Create(this);
+            controller = await module.InvokeAsync<IJSObjectReference>("create", _anchor, reference);
+            if (_disposed || !HandlesNavigation) return;
+            _module = module; module = null;
+            _controller = controller; controller = null;
+            _reference = reference; reference = null;
         }
-        await _controller.InvokeVoidAsync("sync", _blocked);
+        catch (JSDisconnectedException) when (_disposed) { }
+        catch (ObjectDisposedException) when (_disposed) { }
+        finally
+        {
+            _initializing = false;
+            await DisposeInteropAsync(controller, module, reference);
+        }
     }
 
     protected override void OnParametersSet()
@@ -46,6 +70,7 @@
 
     private void FieldChanged(object? sender, FieldChangedEventArgs args)
     {
+        if (_disposed) return;
         _discarding = false;
         if (_dirty) return;
         _dirty = true;
@@ -75,7 +100,7 @@
     [JSInvokable]
     public Task RequestBrowserNavigation(string target) => InvokeAsync(() =>
     {
-        if (_blocked || !Uri.TryCreate(target, UriKind.Absolute, out var destination) ||
+        if (_disposed || _blocked || !Uri.TryCreate(target, UriKind.Absolute, out var destination) ||
             (destination.Scheme != Uri.UriSchemeHttp && destination.Scheme != Uri.UriSchemeHttps)) return;
         if (HasChanges && !AdditionalChanges && KeepsChanges?.Invoke(target) == true) { Reset(); Navigation.NavigateTo(destination.AbsoluteUri, forceLoad: true); return; }
         if (!HasChanges) { Navigation.NavigateTo(destination.AbsoluteUri, forceLoad: true); return; }
@@ -117,17 +142,32 @@
 
     public async ValueTask DisposeAsync()
     {
+        if (_disposed) return;
+        _disposed = true;
         if (_observed is not null) _observed.OnFieldChanged -= FieldChanged;
+        var controller = _controller; _controller = null;
+        var module = _module; _module = null;
+        var reference = _reference; _reference = null;
+        await DisposeInteropAsync(controller, module, reference);
+    }
+
+    private static async ValueTask DisposeInteropAsync(IJSObjectReference? controller, IJSObjectReference? module,
+        DotNetObjectReference<UnsavedChangesGuard>? reference)
+    {
         try
         {
-            if (_controller is not null)
+            if (controller is not null)
             {
-                await _controller.InvokeVoidAsync("dispose");
-                await _controller.DisposeAsync();
+                try { await controller.InvokeVoidAsync("dispose"); }
+                finally { await controller.DisposeAsync(); }
             }
-            if (_module is not null) await _module.DisposeAsync();
         }
         catch (JSDisconnectedException) { }
-        finally { _reference?.Dispose(); }
+        finally
+        {
+            try { if (module is not null) await module.DisposeAsync(); }
+            catch (JSDisconnectedException) { }
+            finally { reference?.Dispose(); }
+        }
     }
 }

@@ -1250,4 +1250,6 @@
   <data name="VehicleSaveChanges" xml:space="preserve"><value>Guardar cambios</value></data>
   <data name="VehicleUnsavedChanges" xml:space="preserve"><value>Tienes cambios sin guardar.</value></data>
   <data name="VehicleSaveHelp" xml:space="preserve"><value>Los cambios del formulario se aplican al guardar.</value></data>
+  <data name="DeveloperCreditLabel" xml:space="preserve"><value>Sistema desarrollado por</value></data>
+  <data name="DeveloperCreditNewTab" xml:space="preserve"><value>Se abre en una pestaña nueva</value></data>
 </root>

@@ -34,9 +34,12 @@
   .public-footer-contact-link { @apply flex min-h-11 items-center justify-between gap-3 text-[13px] font-semibold text-white hover:text-brand; }
   .public-footer-contact-link svg { @apply shrink-0; }
   .public-footer-contact .public-footer-hours { @apply mb-0 mt-4 whitespace-pre-line border-t border-white/15 pt-4 text-xs leading-5 text-white/75; }
-  .public-footer-bottom { @apply flex min-w-0 flex-wrap items-center justify-between gap-4 border-t border-white/15 py-6 text-xs leading-5 text-white/70; }
+  .public-footer-bottom { @apply grid min-w-0 items-center gap-x-5 gap-y-2 border-t border-white/15 py-6 text-xs leading-5 text-white/70; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
   .public-footer-bottom p { @apply min-w-0 break-words; }
   .public-footer-bottom a { @apply inline-flex min-h-11 items-center rounded-control text-white/70 hover:text-white hover:underline hover:underline-offset-4; }
+  .public-footer-bottom > a { @apply justify-self-end; }
+  .public-footer-bottom .developer-credit { @apply text-white/70; }
+  .public-footer-bottom .developer-credit a { @apply text-white/85 hover:text-brand; }
 }
 @media (max-width: 1199px) {
   .public-footer-columns { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 32px 24px; }
@@ -61,5 +64,7 @@
   .public-footer-contact { border: 0; border-top: 1px solid rgb(255 255 255 / .15); border-radius: 0; background: transparent; padding: 24px 0 0; }
   .public-footer-contact > p { margin-bottom: 12px; }
   .public-footer-contact-value { margin-bottom: 4px; }
-  .public-footer-bottom { align-items: center; gap: 8px 20px; padding-top: 16px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .public-footer-bottom { grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px 20px; padding-top: 16px; padding-bottom: max(16px, env(safe-area-inset-bottom)); }
+  .public-footer-bottom .developer-credit { grid-column: 1 / -1; grid-row: 2; }
+  .public-footer-bottom > a { grid-column: 2; grid-row: 1; }
 }

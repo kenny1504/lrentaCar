@@ -63,4 +63,7 @@
   <data name="QuantityBelowCommitments" xml:space="preserve"><value>No puedes reducir la cantidad a menos de {0}: hay contrataciones confirmadas que necesitan esas unidades en las mismas fechas.</value></data>
   <data name="OdometerInvalid" xml:space="preserve"><value>El kilometraje debe ser un número entero de cero o mayor.</value></data>
   <data name="FuelLevelInvalid" xml:space="preserve"><value>El nivel de combustible debe ser un número entero entre 0 y 100 %.</value></data>
+  <data name="RentalEditNotAllowed" xml:space="preserve"><value>La contratación está completada y ya no se puede editar.</value></data>
+  <data name="RentalDatesInvalid" xml:space="preserve"><value>La devolución debe ser posterior a la fecha de retiro.</value></data>
+  <data name="RentalMinimumDays" xml:space="preserve"><value>El período debe cumplir el mínimo de renta de {0} días registrado en la contratación.</value></data>
 </root>

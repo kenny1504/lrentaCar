@@ -1,11 +1,11 @@
 // Browser navigation interop only. C# owns dirty state, confirmation and navigation.
 export function create(anchor, component) {
-    const scope = anchor.closest(".admin-shell");
+    const scope = anchor instanceof Element && anchor.isConnected ? anchor.closest(".admin-shell") : null;
     const events = new AbortController();
-    let blocked = false;
+    let blocked = false, disposed = false;
 
     scope?.addEventListener("click", event => {
-        if (event.defaultPrevented || event.button !== 0 ||
+        if (disposed || !anchor.isConnected || event.defaultPrevented || event.button !== 0 ||
             event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
         const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
@@ -22,13 +22,14 @@ export function create(anchor, component) {
         if (blocked) return;
         blocked = true;
         component.invokeMethodAsync("RequestBrowserNavigation", destination.href).catch(error => {
+            if (disposed || !anchor.isConnected) return;
             blocked = false;
             console.error("No se pudo comprobar la salida del formulario.", error);
         });
     }, { capture: true, signal: events.signal });
 
     return {
-        sync(nextBlocked) { blocked = nextBlocked; },
-        dispose() { blocked = false; events.abort(); }
+        sync(nextBlocked) { if (!disposed) blocked = nextBlocked; },
+        dispose() { disposed = true; blocked = false; events.abort(); }
     };
 }

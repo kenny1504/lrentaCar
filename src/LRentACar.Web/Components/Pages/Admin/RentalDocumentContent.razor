@@ -1,0 +1,39 @@
+<article class="rental-document-paper" aria-label="@Document.Title">
+    <header class="rental-document-heading">
+        <img class="rental-document-logo" src="@RentalDocumentPresentation.LogoPath" alt="@Document.BusinessName" width="144" height="72" />
+        <div>
+            <h3>@Document.Title</h3>
+            <p class="rental-document-number"><strong translate="no">@Document.Number</strong><span class="admin-badge @RentalAdminText.StatusClass(Status)">@Document.Status</span></p>
+        </div>
+    </header>
+    <dl class="rental-document-meta">
+        <div><dt>@RentalDocumentText.Get("CreatedAt")</dt><dd>@Document.CreatedAt</dd></div>
+        <div><dt>@RentalDocumentText.Get("UpdatedAt")</dt><dd>@Document.UpdatedAt</dd></div>
+        <div><dt>@RentalDocumentText.Get("Source")</dt><dd>@Document.Source</dd></div>
+    </dl>
+    <section class="rental-document-section"><h4>@RentalDocumentText.Get("Customer")</h4><RentalDocumentFields Fields="Document.CustomerFields" /></section>
+    <section class="rental-document-section"><h4>@RentalDocumentText.Get("Vehicle")</h4><RentalDocumentFields Fields="Document.VehicleFields" /></section>
+    <section class="rental-document-section"><h4>@RentalDocumentText.Get("Trip")</h4><RentalDocumentFields Fields="Document.TripFields" /></section>
+    <section class="rental-document-section"><h4>@RentalDocumentText.Get("Handover")</h4><RentalDocumentFields Fields="Document.HandoverFields" /></section>
+    <section class="rental-document-section">
+        <h4>@RentalDocumentText.Get("AdditionalCharges")</h4>
+        @if (Document.Charges.Count == 0) { <p class="rental-document-empty">@RentalDocumentText.Get("NoAdditionalCharges")</p> }
+        else { <RentalDocumentFields Fields="Document.Charges" Rows="true" /> }
+    </section>
+    <section class="rental-document-section">
+        <h4>@RentalDocumentText.Get("FinancialSummary")</h4>
+        <RentalDocumentFields Fields="Document.SummaryFields" Rows="true" />
+        <dl class="rental-document-total"><div><dt>@Document.TotalLabel</dt><dd>@Document.TotalDue</dd></div></dl>
+    </section>
+    <footer class="rental-document-footer">
+        <strong>@Document.BusinessName</strong>
+        @if (!string.IsNullOrWhiteSpace(Document.BusinessContact)) { <p>@Document.BusinessContact</p><p>@RentalDocumentText.Get("BusinessContactCurrent")</p> }
+        <p>@RentalDocumentText.Get("RecordHelp")</p>
+        <p>@RentalDocumentText.Get("TimeZone")</p>
+    </footer>
+</article>
+
+@code {
+    [Parameter, EditorRequired] public RentalDocumentPresentation Document { get; set; } = default!;
+    [Parameter, EditorRequired] public string Status { get; set; } = string.Empty;
+}

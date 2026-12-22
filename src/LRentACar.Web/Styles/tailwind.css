@@ -17,6 +17,7 @@
 @import "./admin-reservations.css";
 @import "./admin-rentals.css";
 @import "./admin-rental-charges.css";
+@import "./admin-rental-document.css";
 @import "./admin-vehicle-availability.css";
 @import "./admin-rate-calculator.css";
 @import "./admin-customers.css";
@@ -97,6 +98,8 @@
   .page-actions { @apply mb-8 flex flex-wrap items-start justify-between gap-5; }
   .page-actions > * { min-width: 0; overflow-wrap: anywhere; }
   .on-dark :focus-visible { outline-color: var(--color-brand); }
+  .developer-credit { @apply flex min-w-0 flex-wrap items-center justify-center gap-x-1 text-center text-xs leading-5 text-muted; }
+  .developer-credit a { @apply inline-flex min-h-11 items-center rounded-control font-semibold underline underline-offset-4 hover:text-ink; }
   .site-nav-link { @apply relative inline-flex min-h-11 items-center border-b-2 border-transparent px-1 text-base font-semibold text-white/80 hover:border-brand hover:text-white; }
   .site-nav-link.active { @apply border-brand text-white; }
   .site-mobile-nav { max-width: calc(100vw - 2.5rem); max-height: calc(100dvh - 6rem - env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; }

@@ -1250,4 +1250,6 @@
   <data name="VehicleSaveChanges" xml:space="preserve"><value>Save changes</value></data>
   <data name="VehicleUnsavedChanges" xml:space="preserve"><value>You have unsaved changes.</value></data>
   <data name="VehicleSaveHelp" xml:space="preserve"><value>Form changes are applied when you save.</value></data>
+  <data name="DeveloperCreditLabel" xml:space="preserve"><value>System developed by</value></data>
+  <data name="DeveloperCreditNewTab" xml:space="preserve"><value>Opens in a new tab</value></data>
 </root>

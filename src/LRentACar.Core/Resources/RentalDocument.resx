@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Documento de contratación</value></data>
+  <data name="PreviewTitle" xml:space="preserve"><value>Documento de contratación</value></data>
+  <data name="ViewDocument" xml:space="preserve"><value>Ver documento</value></data>
+  <data name="ViewDocumentFor" xml:space="preserve"><value>Ver documento de la contratación {0}</value></data>
+  <data name="DownloadPdf" xml:space="preserve"><value>Descargar PDF</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Generando PDF…</value></data>
+  <data name="DownloadReady" xml:space="preserve"><value>PDF preparado para descargar.</value></data>
+  <data name="DownloadError" xml:space="preserve"><value>No se pudo descargar el documento. Inténtalo nuevamente.</value></data>
+  <data name="Close" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="Loading" xml:space="preserve"><value>Cargando documento…</value></data>
+  <data name="LoadError" xml:space="preserve"><value>No se pudo cargar el documento de la contratación.</value></data>
+  <data name="NotFound" xml:space="preserve"><value>No se encontró esta contratación.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="Customer" xml:space="preserve"><value>Datos del cliente</value></data>
+  <data name="Vehicle" xml:space="preserve"><value>Vehículo contratado</value></data>
+  <data name="Trip" xml:space="preserve"><value>Retiro y devolución</value></data>
+  <data name="Handover" xml:space="preserve"><value>Referencia de entrega</value></data>
+  <data name="AdditionalCharges" xml:space="preserve"><value>Recargos adicionales</value></data>
+  <data name="FinancialSummary" xml:space="preserve"><value>Resumen de importes</value></data>
+  <data name="CreatedAt" xml:space="preserve"><value>Registrada</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>Última actualización</value></data>
+  <data name="Source" xml:space="preserve"><value>Solicitud de origen</value></data>
+  <data name="Manual" xml:space="preserve"><value>Contratación manual</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>Confirmada</value></data>
+  <data name="Completed" xml:space="preserve"><value>Completada</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Cancelada</value></data>
+  <data name="UnknownStatus" xml:space="preserve"><value>Estado no especificado</value></data>
+  <data name="NotRecorded" xml:space="preserve"><value>No registrado</value></data>
+  <data name="CustomerName" xml:space="preserve"><value>Nombre completo</value></data>
+  <data name="Phone" xml:space="preserve"><value>Teléfono / WhatsApp</value></data>
+  <data name="Email" xml:space="preserve"><value>Correo electrónico</value></data>
+  <data name="IdentityType" xml:space="preserve"><value>Tipo de identificación</value></data>
+  <data name="IdentityNumber" xml:space="preserve"><value>Número de identificación</value></data>
+  <data name="NationalId" xml:space="preserve"><value>Cédula</value></data>
+  <data name="Passport" xml:space="preserve"><value>Pasaporte</value></data>
+  <data name="BirthDate" xml:space="preserve"><value>Fecha de nacimiento</value></data>
+  <data name="LicenseNumber" xml:space="preserve"><value>Número de licencia</value></data>
+  <data name="LicenseCountry" xml:space="preserve"><value>País de la licencia</value></data>
+  <data name="LicenseExpiry" xml:space="preserve"><value>Vencimiento de licencia</value></data>
+  <data name="Address" xml:space="preserve"><value>Dirección</value></data>
+  <data name="City" xml:space="preserve"><value>Ciudad</value></data>
+  <data name="EmergencyContact" xml:space="preserve"><value>Contacto de emergencia</value></data>
+  <data name="EmergencyPhone" xml:space="preserve"><value>Teléfono de emergencia</value></data>
+  <data name="VehicleName" xml:space="preserve"><value>Vehículo</value></data>
+  <data name="Plate" xml:space="preserve"><value>Placa</value></data>
+  <data name="PickupDate" xml:space="preserve"><value>Fecha de retiro</value></data>
+  <data name="PickupPlace" xml:space="preserve"><value>Lugar de retiro</value></data>
+  <data name="PickupAddress" xml:space="preserve"><value>Dirección / indicaciones de retiro</value></data>
+  <data name="ReturnDate" xml:space="preserve"><value>Fecha de devolución</value></data>
+  <data name="ReturnPlace" xml:space="preserve"><value>Lugar de devolución</value></data>
+  <data name="ReturnAddress" xml:space="preserve"><value>Dirección / indicaciones de devolución</value></data>
+  <data name="Local" xml:space="preserve"><value>En local</value></data>
+  <data name="Airport" xml:space="preserve"><value>Aeropuerto</value></data>
+  <data name="Odometer" xml:space="preserve"><value>Kilometraje de entrega</value></data>
+  <data name="Fuel" xml:space="preserve"><value>Combustible de entrega</value></data>
+  <data name="Rate" xml:space="preserve"><value>Tarifa</value></data>
+  <data name="Units" xml:space="preserve"><value>Duración facturable</value></data>
+  <data name="MinimumRental" xml:space="preserve"><value>Mínimo registrado</value></data>
+  <data name="PerDay" xml:space="preserve"><value>por día</value></data>
+  <data name="PerHour" xml:space="preserve"><value>por hora</value></data>
+  <data name="Days" xml:space="preserve"><value>días</value></data>
+  <data name="Hours" xml:space="preserve"><value>horas</value></data>
+  <data name="RentalSubtotal" xml:space="preserve"><value>Subtotal de renta</value></data>
+  <data name="ChargesSubtotal" xml:space="preserve"><value>Total de recargos</value></data>
+  <data name="ServiceTotal" xml:space="preserve"><value>Total del servicio</value></data>
+  <data name="Deposit" xml:space="preserve"><value>Depósito (USD)</value></data>
+  <data name="Insurance" xml:space="preserve"><value>Seguro</value></data>
+  <data name="Included" xml:space="preserve"><value>Incluido en la tarifa</value></data>
+  <data name="NotIncluded" xml:space="preserve"><value>No incluido</value></data>
+  <data name="TotalDue" xml:space="preserve"><value>Total a pagar</value></data>
+  <data name="DepositToConfirm" xml:space="preserve"><value>Total por confirmar: depósito no registrado</value></data>
+  <data name="NoAdditionalCharges" xml:space="preserve"><value>Sin recargos adicionales.</value></data>
+  <data name="RecordHelp" xml:space="preserve"><value>Información guardada de la contratación. Importes expresados en la moneda de la contratación.</value></data>
+  <data name="BusinessContactCurrent" xml:space="preserve"><value>Contacto actual del negocio</value></data>
+  <data name="TimeZone" xml:space="preserve"><value>Fechas de registro en hora de Nicaragua (America/Managua).</value></data>
+  <data name="Page" xml:space="preserve"><value>Página</value></data>
+  <data name="Of" xml:space="preserve"><value>de</value></data>
+</root>

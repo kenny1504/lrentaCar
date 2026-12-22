@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Subject" xml:space="preserve"><value>New reservation to review: {0}</value></data>
+  <data name="Business" xml:space="preserve"><value>Business: {0}</value></data>
+  <data name="Introduction" xml:space="preserve"><value>A new reservation request has been registered through the website and is awaiting review.</value></data>
+  <data name="ConfirmationPending" xml:space="preserve"><value>Availability is pending confirmation by the business.</value></data>
+  <data name="ReviewLink" xml:space="preserve"><value>Review reservation: {0}</value></data>
+  <data name="Heading" xml:space="preserve"><value>New reservation to review</value></data>
+  <data name="DetailsHeading" xml:space="preserve"><value>Request details</value></data>
+  <data name="PricingHeading" xml:space="preserve"><value>Pricing summary</value></data>
+  <data name="ReferenceLabel" xml:space="preserve"><value>Reference</value></data>
+  <data name="ReviewButton" xml:space="preserve"><value>Review reservation</value></data>
+  <data name="FallbackLink" xml:space="preserve"><value>You can also open this link:</value></data>
+  <data name="Footer" xml:space="preserve"><value>Automated notification from {0}.</value></data>
+  <data name="VehicleLabel" xml:space="preserve"><value>Vehicle</value></data>
+  <data name="CustomerLabel" xml:space="preserve"><value>Customer</value></data>
+  <data name="CustomerWhatsAppLabel" xml:space="preserve"><value>Customer WhatsApp</value></data>
+  <data name="CustomerEmailLabel" xml:space="preserve"><value>Customer email</value></data>
+  <data name="PickupLabel" xml:space="preserve"><value>Pickup</value></data>
+  <data name="PickupAddressLabel" xml:space="preserve"><value>Pickup address</value></data>
+  <data name="ReturnLabel" xml:space="preserve"><value>Return</value></data>
+  <data name="ReturnAddressLabel" xml:space="preserve"><value>Return address</value></data>
+  <data name="DateAndPlace" xml:space="preserve"><value>{0} — {1}</value></data>
+  <data name="DurationLabel" xml:space="preserve"><value>Rental</value></data>
+  <data name="RentalSubtotalLabel" xml:space="preserve"><value>Rental subtotal</value></data>
+  <data name="DepositLabel" xml:space="preserve"><value>Required deposit</value></data>
+  <data name="PaymentTotalLabel" xml:space="preserve"><value>Total to pay</value></data>
+  <data name="PaymentTotalBeforeLocationChargeLabel" xml:space="preserve"><value>Total before possible extra charges</value></data>
+  <data name="SeparateCurrencyTotal" xml:space="preserve"><value>{0} + {1}. No currency conversion.</value></data>
+  <data name="PaymentTotalPendingLabel" xml:space="preserve"><value>Total to pay pending</value></data>
+  <data name="DepositNotRecorded" xml:space="preserve"><value>No deposit was recorded for this reservation.</value></data>
+</root>

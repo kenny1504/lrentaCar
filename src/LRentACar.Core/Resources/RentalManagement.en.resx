@@ -63,4 +63,7 @@
   <data name="QuantityBelowCommitments" xml:space="preserve"><value>You cannot reduce the quantity below {0}: confirmed rentals need that many units on the same dates.</value></data>
   <data name="OdometerInvalid" xml:space="preserve"><value>The odometer reading must be a whole number of zero or greater.</value></data>
   <data name="FuelLevelInvalid" xml:space="preserve"><value>The fuel level must be a whole number between 0 and 100%.</value></data>
+  <data name="RentalEditNotAllowed" xml:space="preserve"><value>The rental is completed and can no longer be edited.</value></data>
+  <data name="RentalDatesInvalid" xml:space="preserve"><value>The return date must be after the pickup date.</value></data>
+  <data name="RentalMinimumDays" xml:space="preserve"><value>The period must meet the {0}-day minimum recorded in the rental.</value></data>
 </root>

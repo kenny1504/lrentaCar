@@ -73,7 +73,11 @@
                 {<p class="public-footer-hours">@Settings.OpeningHours</p>}
             </section>
         </div>
-        <div class="public-footer-bottom"><p>© @DateTime.UtcNow.Year @Settings.Name</p><a href="/admin">@PublicText.Get("Administración")</a></div>
+        <div class="public-footer-bottom">
+            <p>© @DateTime.UtcNow.Year @Settings.Name</p>
+            <DeveloperCredit />
+            <a href="/admin">@PublicText.Get("Administración")</a>
+        </div>
     </div>
 </footer>
 

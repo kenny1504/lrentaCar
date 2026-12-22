@@ -41,7 +41,15 @@ public static class CustomerAdminText
         if (string.IsNullOrWhiteSpace(value) || value.Contains('\\') || value.Any(char.IsControl)) return null;
         var questionMark = value.IndexOf('?');
         var path = questionMark < 0 ? value : value[..questionMark];
-        if (!string.Equals(path, "/admin/contrataciones/nueva", StringComparison.Ordinal)) return null;
+        if (!string.Equals(path, "/admin/contrataciones/nueva", StringComparison.Ordinal))
+        {
+            const string prefix = "/admin/contrataciones/";
+            const string suffix = "/editar";
+            if (path.Length != prefix.Length + 36 + suffix.Length
+                || !path.StartsWith(prefix, StringComparison.Ordinal) || !path.EndsWith(suffix, StringComparison.Ordinal)
+                || !Guid.TryParseExact(path[prefix.Length..^suffix.Length], "D", out var rentalId)) return null;
+            path = $"{prefix}{rentalId:D}{suffix}";
+        }
         var query = questionMark < 0 ? new Dictionary<string, Microsoft.Extensions.Primitives.StringValues>() : QueryHelpers.ParseQuery(value[questionMark..]);
         var parameters = new Dictionary<string, string?> { ["lang"] = Language };
         if (query.TryGetValue("draft", out var draft) && Guid.TryParse(draft.ToString(), out var draftId))

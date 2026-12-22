@@ -12,10 +12,13 @@
 | Cuenta inicial | User Secrets o variables de Rider. | `BOOTSTRAP_ADMIN_EMAIL` y `BOOTSTRAP_ADMIN_PASSWORD` en `.env`, transmitidas como opciones de bootstrap. |
 | Estilos | `npm ci`, `npm run build:css` y observación opcional con `npm run dev:css`. | Compilación dentro de la etapa Node del Dockerfile. |
 | SEO e indexación | Bloqueada por entorno; no publicar la ejecución de Rider a buscadores. | `PUBLIC_BASE_URL=https://lrentacar.com` y `SEO_INDEXING_ENABLED=true`; ver [activación SEO](seo.md). |
+| Aviso de reserva por correo | Opciones `Smtp` mediante User Secrets o variables `Smtp__...`. | Variables `SMTP_...` del `.env` privado, transmitidas como `Smtp__...`; desactivado inicialmente. |
 
 No configurar secretos en `launchSettings.json` ni en archivos de configuración versionados. La cuenta inicial debe crearse únicamente con datos suministrados por el operador. Cuando ya exista una cuenta, retirar los valores de bootstrap; no son un mecanismo de recuperación o cambio de contraseña.
 
 La cadena de conexión reutiliza, por instrucción del usuario, la de Smart TPV Nova cambiando únicamente el catálogo a `rentacar`. Conservar sus otras opciones sin imprimir el valor completo. Verificar la base de destino antes de ejecutar migraciones. El servidor SQL debe ser accesible desde el contenedor; `localhost` en Docker apunta al propio contenedor. Esta guía no provisiona un servidor SQL ni modifica la base de Smart TPV Nova.
+
+Los avisos de reservas públicas utilizan la cuenta SMTP empresarial suministrada por el operador y tienen como destinatario el correo guardado en **Negocio**. Completar `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` y el modo TLS antes de activar `SMTP_ENABLED=true`; la dirección remitente puede configurarse con `SMTP_FROM_ADDRESS`. Conservar `PUBLIC_BASE_URL` como origen HTTPS válido para el enlace administrativo. [Configuración, activación y límites de los avisos](reservation-email.md). La aplicación requiere conectividad saliente hacia el servidor SMTP y no modifica políticas de Google ni reglas de red automáticamente.
 
 ## Construcción y ejecución de la imagen
 

@@ -49,7 +49,7 @@ public sealed class VehicleAvailabilityService(IDbContextFactory<RentalsDbContex
 internal static class VehicleAvailabilityQueries
 {
     internal static async Task<VehicleAvailability> GetAsync(RentalsDbContext db, Guid vehicleId, DateTime pickup,
-        DateTime returned, CancellationToken ct, bool requirePublished = false)
+        DateTime returned, CancellationToken ct, bool requirePublished = false, Guid? excludedRentalId = null)
     {
         var inventory = await db.Vehicles.AsNoTracking()
             .Where(v => v.Id == vehicleId && (!requirePublished || v.IsPublished))
@@ -58,12 +58,12 @@ internal static class VehicleAvailabilityQueries
                 v.Quantity,
                 RegisteredUnits = db.VehicleUnits.Count(unit => unit.VehicleId == v.Id && unit.IsActive),
                 FreeUnits = db.VehicleUnits.Count(unit => unit.VehicleId == v.Id && unit.IsActive
-                    && !db.RentalServices.Any(r => r.VehicleUnitId == unit.Id && r.Status == RentalStatuses.Confirmed
+                    && !db.RentalServices.Any(r => r.Id != excludedRentalId && r.VehicleUnitId == unit.Id && r.Status == RentalStatuses.Confirmed
                         && r.PickupAt < returned && r.ReturnAt > pickup))
             }).SingleOrDefaultAsync(ct)
             ?? throw new CatalogValidationException(RentalManagementText.Get(requirePublished ? "VehicleNotPublished" : "VehicleNotFound"));
         var rentals = await db.RentalServices.AsNoTracking()
-            .Where(r => r.VehicleId == vehicleId && r.Status == RentalStatuses.Confirmed
+            .Where(r => r.Id != excludedRentalId && r.VehicleId == vehicleId && r.Status == RentalStatuses.Confirmed
                 && r.PickupAt < returned && r.ReturnAt > pickup)
             .Select(r => new RentalOccupancy(r.PickupAt, r.ReturnAt)).ToListAsync(ct);
         var available = RentalCapacity.AvailableUnits(inventory.Quantity, pickup, returned, rentals);
@@ -75,9 +75,9 @@ internal static class VehicleAvailabilityQueries
     }
 
     internal static async Task EnsureAvailableAsync(RentalsDbContext db, Guid vehicleId, DateTime pickup,
-        DateTime returned, CancellationToken ct)
+        DateTime returned, CancellationToken ct, Guid? excludedRentalId = null)
     {
-        var availability = await GetAsync(db, vehicleId, pickup, returned, ct);
+        var availability = await GetAsync(db, vehicleId, pickup, returned, ct, excludedRentalId: excludedRentalId);
         if (!availability.IsAvailable)
             throw new CatalogValidationException(RentalManagementText.Get("VehicleUnavailable"));
     }

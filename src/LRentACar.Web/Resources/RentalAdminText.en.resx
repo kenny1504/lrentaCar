@@ -474,4 +474,18 @@
   <data name="HandoverReferenceHelp" xml:space="preserve"><value>Use these recorded handover readings as a reference when inspecting the vehicle.</value></data>
   <data name="NotRecorded" xml:space="preserve"><value>Not recorded</value></data>
   <data name="SaveEvidenceBeforeStatus" xml:space="preserve"><value>Save or remove pending photographs before changing the status.</value></data>
+  <data name="EditRental" xml:space="preserve"><value>Edit rental</value></data>
+  <data name="EditRentalIntro" xml:space="preserve"><value>Correct the details and review the summary before saving.</value></data>
+  <data name="CompletedCannotEdit" xml:space="preserve"><value>This rental is completed and can no longer be edited. You can review its details in View service.</value></data>
+  <data name="SaveRentalChanges" xml:space="preserve"><value>Save changes</value></data>
+  <data name="ConfirmEditTitle" xml:space="preserve"><value>Save rental changes</value></data>
+  <data name="ConfirmEditMessage" xml:space="preserve"><value>This rental will be updated with the reviewed details and total. Its number and status are preserved.</value></data>
+  <data name="RefreshCustomerSnapshot" xml:space="preserve"><value>Update from customer file</value></data>
+  <data name="StoredCustomerHelp" xml:space="preserve"><value>The customer details saved with this rental are preserved. If you corrected the customer file, choose Update from customer file to include those changes.</value></data>
+  <data name="RetainLegacyPlateHelp" xml:space="preserve"><value>This rental had no recorded plate. You may keep it while correcting other details; changing the vehicle or dates requires selecting a plate.</value></data>
+  <data name="EditEvidenceHelp" xml:space="preserve"><value>Handover photos are preserved. You can view and manage them in View service.</value></data>
+  <data name="BackToService" xml:space="preserve"><value>Back to service</value></data>
+  <data name="EditReviewDoesNotSave" xml:space="preserve"><value>Review checks availability and calculates the total. Changes apply only after you confirm Save changes.</value></data>
+  <data name="EditReviewCompletedHelp" xml:space="preserve"><value>Total reviewed. Check the details and save the changes to this rental.</value></data>
+  <data name="LoadCurrentRental" xml:space="preserve"><value>Load current version without the draft</value></data>
 </root>

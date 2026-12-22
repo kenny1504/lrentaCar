@@ -27,7 +27,7 @@
                 var inputId = "customer-upload-" + kind;
                 <div class="customer-document-row" @key="kind">
                     <div class="customer-document-heading">
-                        @if (latest is not null) { <CustomerDocumentPreview @key="latest.Id" Document="latest" /> }
+                        @if (latest is not null) { <CustomerDocumentPreview @key="latest.Id" DocumentId="latest.Id" Kind="latest.Kind" /> }
                         <div class="min-w-0"><h3 class="text-sm font-semibold">@CustomerAdminText.Get(kind.ToString())</h3><p class="mt-1 text-xs leading-relaxed text-muted">@(latest is null ? CustomerAdminText.Get("NoDocument") : CustomerAdminText.Get("UploadedAt", UploadedDate(latest.UploadedAtUtc)))</p>
                         @if (pending is not null) {<p id="@(inputId + "-pending")" class="mt-1 break-words text-xs leading-relaxed text-muted" role="status">@CustomerAdminText.Get("PendingDocument", pending.Name)</p>}
                         </div>
@@ -41,7 +41,7 @@
                     </div>
                     @if (versions.Length > 1)
                     {
-                        <details class="customer-document-versions"><summary>@CustomerAdminText.Get("VersionHistory", versions.Length - 1)</summary><ul>@foreach(var version in versions.Skip(1)){<li @key="version.Id" class="flex min-w-0 flex-wrap items-center gap-3"><span class="min-w-0">@CustomerAdminText.Get("UploadedAt", UploadedDate(version.UploadedAtUtc))</span><CustomerDocumentPreview Document="version" ShowThumbnail="false" /><a class="admin-text-action admin-row-action admin-icon-action" href="@DocumentUrl(version.Id)" download title="@CustomerAdminText.Get("Download")" aria-label="@(CustomerAdminText.Get("DownloadFor", CustomerAdminText.Get(kind.ToString())) + ": " + CustomerAdminText.Get("UploadedAt", UploadedDate(version.UploadedAtUtc)))"><AdminIcon Name="download" /></a></li>}</ul></details>
+                        <details class="customer-document-versions"><summary>@CustomerAdminText.Get("VersionHistory", versions.Length - 1)</summary><ul>@foreach(var version in versions.Skip(1)){<li @key="version.Id" class="flex min-w-0 flex-wrap items-center gap-3"><span class="min-w-0">@CustomerAdminText.Get("UploadedAt", UploadedDate(version.UploadedAtUtc))</span><CustomerDocumentPreview DocumentId="version.Id" Kind="version.Kind" ShowThumbnail="false" /><a class="admin-text-action admin-row-action admin-icon-action" href="@DocumentUrl(version.Id)" download title="@CustomerAdminText.Get("Download")" aria-label="@(CustomerAdminText.Get("DownloadFor", CustomerAdminText.Get(kind.ToString())) + ": " + CustomerAdminText.Get("UploadedAt", UploadedDate(version.UploadedAtUtc)))"><AdminIcon Name="download" /></a></li>}</ul></details>
                     }
                 </div>
             }

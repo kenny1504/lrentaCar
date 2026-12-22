@@ -48,3 +48,4 @@ tmp/
 
 # Conceptos y capturas de trabajo; no son recursos de la aplicación
 /docs/design/
+.stitch

@@ -10,6 +10,8 @@ Implementación solicitada el 14 de diciembre de 2026. La acción de la ficha es
 
 El mensaje preparado incluye número `LR-000001`, auto, WhatsApp del cliente y su nombre si se proporcionó, lugares, fechas, duración, subtotal de renta, depósito separado en USD, total a pagar y seguro incluido cuando esa condición está configurada. El visitante debe enviarlo en WhatsApp. Abrir el enlace no acredita envío, recepción ni disponibilidad confirmada. No se cobran pagos ni se agregan impuestos, cargos adicionales por seguro o extras inexistentes.
 
+**Aviso por correo al negocio — 22 de diciembre de 2026:** después de confirmar el guardado de una solicitud pública nueva, se intenta enviar su resumen y enlace de revisión a `BusinessSettings.Email`, configurado en Negocio. La cuenta remitente se configura por separado mediante `Smtp`; el envío permanece desactivado hasta completar sus valores. El fallo de correo conserva la reserva y los reintentos del mismo registro no repiten el aviso. Ver [configuración SMTP, contenido y límites de entrega](reservation-email.md).
+
 ## Configuración necesaria
 
 - **En local** toma la ubicación principal configurada, si existe; si no, conserva ese texto sin inventar una dirección. **Aeropuerto**, departamentos y regiones son preferencias de entrega/devolución, no sucursales ni una promesa de cobertura. La rentadora coordina el punto exacto y la disponibilidad.

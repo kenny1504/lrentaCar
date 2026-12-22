@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Rental document</value></data>
+  <data name="PreviewTitle" xml:space="preserve"><value>Rental document</value></data>
+  <data name="ViewDocument" xml:space="preserve"><value>View document</value></data>
+  <data name="ViewDocumentFor" xml:space="preserve"><value>View document for rental {0}</value></data>
+  <data name="DownloadPdf" xml:space="preserve"><value>Download PDF</value></data>
+  <data name="Downloading" xml:space="preserve"><value>Generating PDF…</value></data>
+  <data name="DownloadReady" xml:space="preserve"><value>PDF ready to download.</value></data>
+  <data name="DownloadError" xml:space="preserve"><value>The document could not be downloaded. Please try again.</value></data>
+  <data name="Close" xml:space="preserve"><value>Close</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading document…</value></data>
+  <data name="LoadError" xml:space="preserve"><value>The rental document could not be loaded.</value></data>
+  <data name="NotFound" xml:space="preserve"><value>This rental could not be found.</value></data>
+  <data name="Retry" xml:space="preserve"><value>Retry</value></data>
+  <data name="Customer" xml:space="preserve"><value>Customer details</value></data>
+  <data name="Vehicle" xml:space="preserve"><value>Rented vehicle</value></data>
+  <data name="Trip" xml:space="preserve"><value>Pickup and return</value></data>
+  <data name="Handover" xml:space="preserve"><value>Handover reference</value></data>
+  <data name="AdditionalCharges" xml:space="preserve"><value>Additional charges</value></data>
+  <data name="FinancialSummary" xml:space="preserve"><value>Financial summary</value></data>
+  <data name="CreatedAt" xml:space="preserve"><value>Registered</value></data>
+  <data name="UpdatedAt" xml:space="preserve"><value>Last updated</value></data>
+  <data name="Source" xml:space="preserve"><value>Source request</value></data>
+  <data name="Manual" xml:space="preserve"><value>Manual rental</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>Confirmed</value></data>
+  <data name="Completed" xml:space="preserve"><value>Completed</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="UnknownStatus" xml:space="preserve"><value>Status not specified</value></data>
+  <data name="NotRecorded" xml:space="preserve"><value>Not recorded</value></data>
+  <data name="CustomerName" xml:space="preserve"><value>Full name</value></data>
+  <data name="Phone" xml:space="preserve"><value>Phone / WhatsApp</value></data>
+  <data name="Email" xml:space="preserve"><value>Email</value></data>
+  <data name="IdentityType" xml:space="preserve"><value>Identification type</value></data>
+  <data name="IdentityNumber" xml:space="preserve"><value>Identification number</value></data>
+  <data name="NationalId" xml:space="preserve"><value>National ID</value></data>
+  <data name="Passport" xml:space="preserve"><value>Passport</value></data>
+  <data name="BirthDate" xml:space="preserve"><value>Date of birth</value></data>
+  <data name="LicenseNumber" xml:space="preserve"><value>Driver's license number</value></data>
+  <data name="LicenseCountry" xml:space="preserve"><value>License country</value></data>
+  <data name="LicenseExpiry" xml:space="preserve"><value>License expiry date</value></data>
+  <data name="Address" xml:space="preserve"><value>Address</value></data>
+  <data name="City" xml:space="preserve"><value>City</value></data>
+  <data name="EmergencyContact" xml:space="preserve"><value>Emergency contact</value></data>
+  <data name="EmergencyPhone" xml:space="preserve"><value>Emergency phone</value></data>
+  <data name="VehicleName" xml:space="preserve"><value>Vehicle</value></data>
+  <data name="Plate" xml:space="preserve"><value>License plate</value></data>
+  <data name="PickupDate" xml:space="preserve"><value>Pickup date</value></data>
+  <data name="PickupPlace" xml:space="preserve"><value>Pickup place</value></data>
+  <data name="PickupAddress" xml:space="preserve"><value>Pickup address / instructions</value></data>
+  <data name="ReturnDate" xml:space="preserve"><value>Return date</value></data>
+  <data name="ReturnPlace" xml:space="preserve"><value>Return place</value></data>
+  <data name="ReturnAddress" xml:space="preserve"><value>Return address / instructions</value></data>
+  <data name="Local" xml:space="preserve"><value>At the office</value></data>
+  <data name="Airport" xml:space="preserve"><value>Airport</value></data>
+  <data name="Odometer" xml:space="preserve"><value>Handover odometer</value></data>
+  <data name="Fuel" xml:space="preserve"><value>Handover fuel</value></data>
+  <data name="Rate" xml:space="preserve"><value>Rate</value></data>
+  <data name="Units" xml:space="preserve"><value>Billable duration</value></data>
+  <data name="MinimumRental" xml:space="preserve"><value>Recorded minimum</value></data>
+  <data name="PerDay" xml:space="preserve"><value>per day</value></data>
+  <data name="PerHour" xml:space="preserve"><value>per hour</value></data>
+  <data name="Days" xml:space="preserve"><value>days</value></data>
+  <data name="Hours" xml:space="preserve"><value>hours</value></data>
+  <data name="RentalSubtotal" xml:space="preserve"><value>Rental subtotal</value></data>
+  <data name="ChargesSubtotal" xml:space="preserve"><value>Total additional charges</value></data>
+  <data name="ServiceTotal" xml:space="preserve"><value>Service total</value></data>
+  <data name="Deposit" xml:space="preserve"><value>Deposit (USD)</value></data>
+  <data name="Insurance" xml:space="preserve"><value>Insurance</value></data>
+  <data name="Included" xml:space="preserve"><value>Included in the rate</value></data>
+  <data name="NotIncluded" xml:space="preserve"><value>Not included</value></data>
+  <data name="TotalDue" xml:space="preserve"><value>Total due</value></data>
+  <data name="DepositToConfirm" xml:space="preserve"><value>Total to be confirmed: deposit not recorded</value></data>
+  <data name="NoAdditionalCharges" xml:space="preserve"><value>No additional charges.</value></data>
+  <data name="RecordHelp" xml:space="preserve"><value>Saved rental information. Amounts are shown in the rental currency.</value></data>
+  <data name="BusinessContactCurrent" xml:space="preserve"><value>Current business contact</value></data>
+  <data name="TimeZone" xml:space="preserve"><value>Registration dates use Nicaragua time (America/Managua).</value></data>
+  <data name="Page" xml:space="preserve"><value>Page</value></data>
+  <data name="Of" xml:space="preserve"><value>of</value></data>
+</root>
