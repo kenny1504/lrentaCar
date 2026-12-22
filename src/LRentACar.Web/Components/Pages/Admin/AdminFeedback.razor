@@ -26,28 +26,49 @@
 
     protected override void OnParametersSet()
     {
+        if (_disposed) return;
         if (_previousMessage == Message && _previousError == IsError && _previousInfo == IsInfo && _previousRevision == Revision) return;
         _previousMessage = Message; _previousError = IsError; _previousInfo = IsInfo; _previousRevision = Revision;
-        _dismissal?.Cancel(); _dismissal?.Dispose();
+        CancelDismissal();
         _visible = !string.IsNullOrWhiteSpace(Message);
         if (_visible && !IsError && AutoDismissSeconds > 0)
         {
-            _dismissal = new CancellationTokenSource();
-            _ = AutoDismissAsync(_dismissal.Token);
+            var source = new CancellationTokenSource();
+            _dismissal = source;
+            _ = AutoDismissAsync(source, source.Token);
         }
     }
 
-    private async Task AutoDismissAsync(CancellationToken token)
+    private async Task AutoDismissAsync(CancellationTokenSource source, CancellationToken token)
     {
         try
         {
             await Task.Delay(TimeSpan.FromSeconds(Math.Clamp(AutoDismissSeconds, 1, 30)), token);
-            if (!_disposed) await InvokeAsync(() => { _visible = false; StateHasChanged(); });
+            if (_disposed || token.IsCancellationRequested) return;
+            await InvokeAsync(() =>
+            {
+                if (_disposed || token.IsCancellationRequested || !ReferenceEquals(_dismissal, source)) return;
+                _visible = false;
+                StateHasChanged();
+            });
         }
         catch (OperationCanceledException) { }
         catch (ObjectDisposedException) { }
     }
 
-    private void Close() { _dismissal?.Cancel(); _visible = false; }
-    public void Dispose() { _disposed = true; _dismissal?.Cancel(); _dismissal?.Dispose(); }
+    private void CancelDismissal()
+    {
+        var source = _dismissal;
+        _dismissal = null;
+        source?.Cancel();
+        source?.Dispose();
+    }
+
+    private void Close() { CancelDismissal(); _visible = false; }
+    public void Dispose()
+    {
+        if (_disposed) return;
+        _disposed = true;
+        CancelDismissal();
+    }
 }

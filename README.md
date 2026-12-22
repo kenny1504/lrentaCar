@@ -10,7 +10,7 @@ La administración incorpora [solicitudes, clientes y contrataciones](docs/custo
 
 Las decisiones y reglas del proyecto están en [app.md](app.md) y [Agent.md](Agent.md).
 
-El [SEO y la indexación pública](docs/seo.md) incluyen metadatos en el HTML inicial, versiones español/inglés y sitemap dinámico. El dominio confirmado es `https://lrentacar.com`, configurado en `PUBLIC_BASE_URL`; la publicación y la verificación de la propiedad en Google Search Console y Bing Webmaster Tools se comprueban por separado. La ejecución local mantiene bloqueada la indexación y no acredita publicación ni inclusión en buscadores.
+El [SEO y la indexación pública](docs/seo.md) incluyen metadatos en el HTML inicial, versiones español/inglés y sitemap dinámico. El origen operativo actual es `https://renta.ksoftech.com`, configurado con `PUBLIC_BASE_URL` en Compose o `Seo__PublicBaseUrl` en ejecución directa. Canonical, Open Graph e imágenes relativas utilizan ese origen HTTPS único; la inferencia desde la petición mediante `ShareOnCurrentOrigin` se retiró. `lrentacar.com` se conserva como dominio definitivo previsto históricamente, pendiente de DNS y HTTPS operativos. La publicación de esta corrección, la tarjeta real al compartir y la verificación de la propiedad en Google/Bing se comprueban por separado. La ejecución local mantiene bloqueada la indexación.
 
 ## Ejecución local con Rider
 
@@ -86,20 +86,22 @@ El usuario solicitó una comprobación real de carga, lectura y eliminación de 
 La imagen se construye desde el código fuente y compila también Tailwind. El servidor requiere Docker Engine con Compose; no necesita instalar .NET ni Node.js para ejecutar la imagen.
 
 1. Copiar `.env.example` a `.env`, fuera del control de versiones.
-2. Completar `SQLSERVER_CONNECTION_STRING`, las variables de la primera cuenta administrativa y las credenciales S3. La cadena SQL debe apuntar a `rentacar`. Los valores vacíos no crean una cuenta utilizable ni habilitan cargas a S3. Si un secreto contiene `$`, utilizar comillas simples en `.env` para conservar el valor literal.
+2. Completar `SQLSERVER_CONNECTION_STRING`, las variables de la primera cuenta administrativa y las credenciales S3. Configurar expresamente `PUBLIC_BASE_URL=https://renta.ksoftech.com` en el `.env` real; Compose lo transmite como `Seo__PublicBaseUrl`. La cadena SQL debe apuntar a `rentacar`. Los valores vacíos no crean una cuenta utilizable ni habilitan cargas a S3. Si un secreto contiene `$`, utilizar comillas simples en `.env` para conservar el valor literal.
 3. Construir e iniciar desde la raíz:
 
    ```text
-   docker compose up --build -d
+   docker compose up -d --build --force-recreate web
    ```
 
 4. Comprobar [http://localhost:8080/health](http://localhost:8080/health), el catálogo y el acceso administrativo.
 5. Revisar registros con `docker compose logs --tail=100 web`.
 6. Después de crear la cuenta, retirar las credenciales de bootstrap del `.env` y recrear el servicio con `docker compose up -d --force-recreate web`.
 
+Los defaults nuevos y `.env.example` no sustituyen un `.env` ni variables de entorno existentes. Si un despliegue conserva el origen anterior, corregir `PUBLIC_BASE_URL`, revisar overrides del entorno y recrear el servicio; `docker compose restart` no incorpora esos cambios. Si la imagen corregida ya está disponible y solo se actualiza el entorno, basta `docker compose up -d --force-recreate web`. Añadir solo `Seo__PublicBaseUrl` al `.env` no sustituye el mapeo de `PUBLIC_BASE_URL` definido en Compose.
+
 Compose conserva las claves de protección en el volumen `lrentacar-data`; SQL Server y sus respaldos son externos al volumen y las fotografías y el logotipo se almacenan en S3. No utilizar `docker compose down --volumes` sobre claves que se deban conservar. La configuración predeterminada escucha en `127.0.0.1:8080` para utilizar un proxy HTTPS en el servidor. No publicar la administración por HTTP sin protección TLS.
 
-Consultar [despliegue, persistencia y respaldos](docs/deployment.md) y [la activación SEO](docs/seo.md) antes de exponer el sitio. El dominio confirmado es `lrentacar.com`; comprobar su DNS, certificado y proxy en el servidor real.
+Consultar [despliegue, persistencia y respaldos](docs/deployment.md) y [la activación SEO](docs/seo.md) antes de exponer el sitio. Comprobar en `https://renta.ksoftech.com` el certificado, el proxy y que los metadatos publicados usan el origen HTTPS configurado. Los comandos anteriores no acreditan el despliegue de esta corrección ni que WhatsApp ya genere la vista previa.
 
 ## Verificación
 

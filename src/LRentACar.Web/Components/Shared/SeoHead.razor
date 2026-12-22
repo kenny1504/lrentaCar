@@ -16,15 +16,19 @@
     <meta property="og:site_name" content="@SiteName" />
     <meta property="og:title" content="@Title" />
     <meta property="og:description" content="@Description" />
-    <meta property="og:url" content="@SocialUrl" />
+    <meta property="og:url" content="@CanonicalUrl" />
     <meta property="og:locale" content="@(PublicText.Language == "en" ? "en_US" : "es_NI")" />
     <meta property="og:locale:alternate" content="@(PublicText.Language == "en" ? "es_NI" : "en_US")" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="@Title" />
     <meta name="twitter:description" content="@Description" />
-    @if (Seo.ImageUrl(Image, Navigation.BaseUri, ShareOnCurrentOrigin) is { } image)
+    @if (Seo.ImageUrl(Image, Navigation.BaseUri) is { } image)
     {
         <meta property="og:image" content="@image" />
+        @if (image.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+        {
+            <meta property="og:image:secure_url" content="@image" />
+        }
         @if (!string.IsNullOrWhiteSpace(ImageContentType))
         {
             <meta property="og:image:type" content="@ImageContentType" />
@@ -61,15 +65,11 @@
     [Parameter] public string? ImageContentType { get; set; }
     [Parameter] public int? ImageWidth { get; set; }
     [Parameter] public int? ImageHeight { get; set; }
-    [Parameter] public bool ShareOnCurrentOrigin { get; set; }
     [Parameter] public string SiteName { get; set; } = "L Rent A Car";
     [Parameter] public string Type { get; set; } = "website";
     [Parameter] public string? JsonLd { get; set; }
     [Parameter] public int PageNumber { get; set; } = 1;
     [Parameter] public bool NoIndex { get; set; }
     private string CanonicalUrl => LocalizedUrl(PublicText.Language);
-    private string SocialUrl => ShareOnCurrentOrigin
-        ? Seo.PageUrl(Path, PublicText.Language, PageNumber, Navigation.BaseUri, useCurrentOrigin: true)
-        : CanonicalUrl;
     private string LocalizedUrl(string language) => Seo.PageUrl(Path, language, PageNumber, Navigation.BaseUri);
 }

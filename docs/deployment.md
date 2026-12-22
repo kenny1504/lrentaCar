@@ -11,7 +11,7 @@
 | Fotografías y logotipo | Bucket S3 configurado mediante User Secrets o variables. | El mismo proveedor S3, fuera del contenedor y su volumen. |
 | Cuenta inicial | User Secrets o variables de Rider. | `BOOTSTRAP_ADMIN_EMAIL` y `BOOTSTRAP_ADMIN_PASSWORD` en `.env`, transmitidas como opciones de bootstrap. |
 | Estilos | `npm ci`, `npm run build:css` y observación opcional con `npm run dev:css`. | Compilación dentro de la etapa Node del Dockerfile. |
-| SEO e indexación | Bloqueada por entorno; no publicar la ejecución de Rider a buscadores. | `PUBLIC_BASE_URL=https://lrentacar.com` y `SEO_INDEXING_ENABLED=true`; ver [activación SEO](seo.md). |
+| SEO e indexación | Bloqueada por entorno; no publicar la ejecución de Rider a buscadores. | `PUBLIC_BASE_URL=https://renta.ksoftech.com` y `SEO_INDEXING_ENABLED=true`; ver [activación SEO](seo.md). |
 | Aviso de reserva por correo | Opciones `Smtp` mediante User Secrets o variables `Smtp__...`. | Variables `SMTP_...` del `.env` privado, transmitidas como `Smtp__...`; desactivado inicialmente. |
 
 No configurar secretos en `launchSettings.json` ni en archivos de configuración versionados. La cuenta inicial debe crearse únicamente con datos suministrados por el operador. Cuando ya exista una cuenta, retirar los valores de bootstrap; no son un mecanismo de recuperación o cambio de contraseña.
@@ -47,11 +47,28 @@ Un cambio de imagen se aplica con construcción y recreación del servicio, cons
 
 Compose enlaza el puerto del host a `127.0.0.1` de forma predeterminada. El proxy del servidor termina HTTPS y reenvía el tráfico a `127.0.0.1:8080`. Cambiar `HTTP_BIND_ADDRESS` solo cuando la topología lo requiera y limitar la exposición mediante la red del servidor.
 
-El dominio confirmado es `lrentacar.com`. Configurar su DNS y certificado válidos, conservación del encabezado Host y reenvío del esquema original. Establecer `TRUSTED_PROXY_IP` en `.env` con la IP de origen que observa la aplicación; Compose la transmite como `Proxy__KnownProxies__0`. En una red Docker, la IP del proxy observada por la aplicación puede ser la puerta de enlace y no la dirección loopback del host. Para varias direcciones, extender la lista `Proxy:KnownProxies` con índices consecutivos.
+El origen operativo actual es `https://renta.ksoftech.com`. Mantener su DNS y certificado válidos, la conservación del encabezado Host y el reenvío del esquema original. `lrentacar.com` se conserva como dominio definitivo previsto históricamente; no debe usarse en la configuración hasta disponer de DNS y HTTPS operativos. Establecer `TRUSTED_PROXY_IP` en `.env` con la IP de origen que observa la aplicación; Compose la transmite como `Proxy__KnownProxies__0`. En una red Docker, la IP del proxy observada por la aplicación puede ser la puerta de enlace y no la dirección loopback del host. Para varias direcciones, extender la lista `Proxy:KnownProxies` con índices consecutivos.
 
 La aplicación debe procesar encabezados reenviados solo desde proxies autorizados. No habilitar confianza global en encabezados provenientes de Internet. Si el proxy está en otro contenedor, su dirección de origen y conectividad deben configurarse según esa red; `localhost` dentro de un contenedor no identifica a otro servicio.
 
-`PUBLIC_BASE_URL` queda preparado como `https://lrentacar.com`, sin ruta, consulta ni fragmento; Compose lo transmite como `Seo__PublicBaseUrl`. Mantener `SEO_INDEXING_ENABLED=false` en staging. Sin dominio configurado, fuera de Production o con indexación deshabilitada, el sitio sirve `robots.txt` con `Disallow: /`, añade `X-Robots-Tag: noindex, nofollow` y no publica el sitemap. La [guía de SEO](seo.md) detalla los tokens opcionales, las verificaciones de Google/Bing y la comprobación de `/sitemap.xml` después del despliegue.
+`Seo:PublicBaseUrl` es el origen HTTPS único para canonical, Open Graph, imágenes relativas, alternancias y sitemap. La adaptación `ShareOnCurrentOrigin` se retiró porque inferir el origen de la petición podía publicar HTTP detrás del proxy. En el `.env` real de Compose, configurar expresamente:
+
+```dotenv
+PUBLIC_BASE_URL=https://renta.ksoftech.com
+```
+
+Debe ser un origen sin ruta, consulta ni fragmento. Compose mapea `PUBLIC_BASE_URL` a `Seo__PublicBaseUrl`; añadir solo `Seo__PublicBaseUrl` al `.env` no cambia ese mapeo. En ejecución directa de ASP.NET Core, suministrar `Seo__PublicBaseUrl=https://renta.ksoftech.com` al proceso.
+
+Los defaults nuevos y `.env.example` **no sustituyen un override existente**. Revisar el `.env` privado y las variables del entorno que puedan prevalecer; corregir el valor anterior y recrear el servicio. Con el código actualizado:
+
+```text
+docker compose config --quiet
+docker compose up -d --build --force-recreate web
+```
+
+Si la imagen corregida ya está disponible y solo cambia el entorno, usar `docker compose up -d --force-recreate web`. `docker compose restart` no incorpora variables nuevas. Estos pasos conservan el volumen y no acreditan que se hayan ejecutado en producción.
+
+Mantener `SEO_INDEXING_ENABLED=false` en staging. Sin dominio configurado, fuera de Production o con indexación deshabilitada, el sitio sirve `robots.txt` con `Disallow: /`, añade `X-Robots-Tag: noindex, nofollow` y no publica el sitemap. La [guía de SEO](seo.md) detalla la evidencia anterior a esta corrección, los tokens opcionales, las verificaciones de Google/Bing y la comprobación del HTML y de `/sitemap.xml` después del despliegue.
 
 Para los componentes `InteractiveServer` de Blazor, permitir WebSockets y tiempos de conexión adecuados. Comprobar conexión y reconexión después del despliegue. Las conexiones activas pueden interrumpirse durante una recreación; el cliente debe mostrar su estado y permitir recuperarse.
 
@@ -120,7 +137,7 @@ Verificar por separado la compilación .NET, los estilos, el arranque local con 
 
 La verificación de cambios administrativos debe usar información autorizada y no publicar datos de demostración como flota real. Las comprobaciones de carga local anteriores quedan obsoletas tras adoptar S3; no representan una validación de la nueva integración. No enviar mensajes o formularios a terceros durante la revisión sin autorización.
 
-El dominio confirmado para la publicación es `lrentacar.com`. Antes de acreditar la publicación real, completar o comprobar su DNS, proxy, certificados, direcciones confiables, recursos disponibles, destino de respaldos y política de retención. La configuración del repositorio es la base para ese despliegue; no implica que el servidor ya esté provisionado o publicado.
+El sitio inspeccionado públicamente utiliza `https://renta.ksoftech.com`. Antes de acreditar que esta corrección está publicada, comprobar la configuración efectiva, proxy, certificados, direcciones confiables y recursos, y verificar que canonical, `og:url` y la imagen social de Inicio y Catálogo usan el mismo origen HTTPS. Mantener por separado las comprobaciones de respaldos y retención. La configuración del repositorio no acredita el despliegue de la versión corregida ni una tarjeta real de WhatsApp. El traslado al dominio definitivo previsto `lrentacar.com` requiere primero DNS y HTTPS operativos.
 
 ### Estado de la comprobación Docker del 2 de diciembre de 2026
 

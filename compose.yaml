@@ -14,7 +14,7 @@ services:
       Data__Directory: /app/data
       ConnectionStrings__DefaultConnection: "${SQLSERVER_CONNECTION_STRING:?Configurar SQLSERVER_CONNECTION_STRING para la base rentacar}"
       Proxy__KnownProxies__0: "${TRUSTED_PROXY_IP:-}"
-      Seo__PublicBaseUrl: "${PUBLIC_BASE_URL:-https://lrentacar.com}"
+      Seo__PublicBaseUrl: "${PUBLIC_BASE_URL:-https://renta.ksoftech.com}"
       Seo__IndexingEnabled: "${SEO_INDEXING_ENABLED:-true}"
       Seo__GoogleSiteVerification: "${GOOGLE_SITE_VERIFICATION:-}"
       Seo__BingSiteVerification: "${BING_SITE_VERIFICATION:-}"
