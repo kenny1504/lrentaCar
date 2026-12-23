@@ -22,6 +22,7 @@
   <data name="Trip" xml:space="preserve"><value>Pickup and return</value></data>
   <data name="Handover" xml:space="preserve"><value>Handover reference</value></data>
   <data name="AdditionalCharges" xml:space="preserve"><value>Additional charges</value></data>
+  <data name="Discounts" xml:space="preserve"><value>Discounts</value></data>
   <data name="FinancialSummary" xml:space="preserve"><value>Financial summary</value></data>
   <data name="Source" xml:space="preserve"><value>Source request</value></data>
   <data name="Manual" xml:space="preserve"><value>Manual rental</value></data>
@@ -42,6 +43,8 @@
   <data name="EmergencyContact" xml:space="preserve"><value>Emergency contact</value></data>
   <data name="EmergencyPhone" xml:space="preserve"><value>Emergency phone</value></data>
   <data name="VehicleName" xml:space="preserve"><value>Vehicle</value></data>
+  <data name="VehicleYear" xml:space="preserve"><value>Year</value></data>
+  <data name="Drivetrain" xml:space="preserve"><value>Drivetrain</value></data>
   <data name="Plate" xml:space="preserve"><value>License plate</value></data>
   <data name="PickupDate" xml:space="preserve"><value>Pickup date</value></data>
   <data name="PickupPlace" xml:space="preserve"><value>Pickup place</value></data>
@@ -62,6 +65,7 @@
   <data name="Hours" xml:space="preserve"><value>hours</value></data>
   <data name="RentalSubtotal" xml:space="preserve"><value>Rental subtotal</value></data>
   <data name="ChargesSubtotal" xml:space="preserve"><value>Total additional charges</value></data>
+  <data name="DiscountsSubtotal" xml:space="preserve"><value>Total discounts</value></data>
   <data name="ServiceTotal" xml:space="preserve"><value>Service total</value></data>
   <data name="Deposit" xml:space="preserve"><value>Deposit (USD)</value></data>
   <data name="Insurance" xml:space="preserve"><value>Insurance</value></data>
@@ -73,4 +77,10 @@
   <data name="NoAdditionalCharges" xml:space="preserve"><value>No additional charges.</value></data>
   <data name="Page" xml:space="preserve"><value>Page</value></data>
   <data name="Of" xml:space="preserve"><value>of</value></data>
+  <data name="DigitalAccess" xml:space="preserve"><value>Your digital rental</value></data>
+  <data name="OpenDigitalAccess" xml:space="preserve"><value>Open your digital rental</value></data>
+  <data name="DigitalAccessQrAlt" xml:space="preserve"><value>QR code to view this rental digitally</value></data>
+  <data name="DigitalAccessInstructions" xml:space="preserve"><value>Scan this code to view your rental details digitally.</value></data>
+  <data name="DeveloperCreditLabel" xml:space="preserve"><value>System developed by</value></data>
+  <data name="DeveloperCreditNewTab" xml:space="preserve"><value>Opens in a new tab</value></data>
 </root>

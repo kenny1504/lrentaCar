@@ -66,4 +66,12 @@
   <data name="RentalEditNotAllowed" xml:space="preserve"><value>La contratación está completada y ya no se puede editar.</value></data>
   <data name="RentalDatesInvalid" xml:space="preserve"><value>La devolución debe ser posterior a la fecha de retiro.</value></data>
   <data name="RentalMinimumDays" xml:space="preserve"><value>El período debe cumplir el mínimo de renta de {0} días registrado en la contratación.</value></data>
+  <data name="DiscountsTooMany" xml:space="preserve"><value>Puedes registrar hasta 100 descuentos por servicio.</value></data>
+  <data name="DiscountInvalid" xml:space="preserve"><value>Revisa los conceptos de los descuentos.</value></data>
+  <data name="DiscountAmountInvalid" xml:space="preserve"><value>Cada descuento debe ser mayor que cero y tener hasta dos decimales.</value></data>
+  <data name="DiscountDescriptionRequired" xml:space="preserve"><value>Indica el concepto de cada descuento.</value></data>
+  <data name="DiscountDescriptionInvalid" xml:space="preserve"><value>Cada concepto de descuento admite hasta 500 caracteres y no puede contener caracteres de control.</value></data>
+  <data name="DiscountsTotalInvalid" xml:space="preserve"><value>El total de descuentos supera el importe máximo permitido.</value></data>
+  <data name="DiscountsExceedTotal" xml:space="preserve"><value>Los descuentos no pueden superar el total de renta y recargos. El depósito no admite descuentos.</value></data>
+  <data name="DiscountsUpdateNotAllowed" xml:space="preserve"><value>No se pueden modificar los descuentos de una contratación cancelada.</value></data>
 </root>

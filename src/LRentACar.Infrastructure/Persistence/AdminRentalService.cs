@@ -119,7 +119,8 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
         if (submission.SubmissionId == Guid.Empty || submission.CustomerId == Guid.Empty)
             throw Error("SubmissionInvalid");
         var additionalCharges = RentalAdditionalCharges.Validate(submission.AdditionalCharges);
-        submission = submission with { AdditionalCharges = additionalCharges };
+        var discounts = RentalDiscounts.Validate(submission.Discounts);
+        submission = submission with { AdditionalCharges = additionalCharges, Discounts = discounts.Count == 0 ? null : discounts };
         var fingerprint = Fingerprint(submission);
         await using var db = await contextFactory.CreateDbContextAsync(ct);
         await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted, ct);
@@ -134,7 +135,7 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
         }
         if (submission.ReservationId is { } sourceId) await RentalVehicleLock.AcquireResourceAsync(db, $"rental-reservation:{sourceId}", ct);
         var quote = await BuildQuoteAsync(db, submission.Selection, submission.ReservationId, ct);
-        var serviceTotal = RentalAdditionalCharges.ServiceTotal(quote, additionalCharges);
+        var serviceTotal = RentalDiscounts.ServiceTotal(quote, additionalCharges, discounts);
         await RentalVehicleLock.AcquireAsync(db, quote.VehicleId, ct);
         await CheckAvailabilityAsync(db, quote, ct);
         var vehicleUnit = await GetSelectedUnitAsync(db, submission.VehicleUnitId, quote, ct);
@@ -155,6 +156,7 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
             VehicleName = quote.VehicleName, CustomerName = ReservationSnapshots.CustomerName(customer.FirstName, customer.LastName),
             PickupAt = quote.PickupAt, ReturnAt = quote.ReturnAt, Currency = quote.Currency, Total = serviceTotal,
             AdditionalChargesTotal = RentalAdditionalCharges.Total(additionalCharges), AdditionalChargesJson = JsonSerializer.Serialize(additionalCharges),
+            DiscountsTotal = RentalDiscounts.Total(discounts), DiscountsJson = JsonSerializer.Serialize(discounts),
             QuoteSnapshotJson = JsonSerializer.Serialize(quote), CustomerSnapshotJson = JsonSerializer.Serialize(RentalRecordMapping.CustomerSnapshot(customer)),
             DocumentsSnapshotJson = JsonSerializer.Serialize(latestDocuments.Select(d => new RentalDocumentSnapshot(d.Id, d.Kind, d.UploadedAtUtc))),
             Notes = submission.Notes,
@@ -182,6 +184,7 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
         if (submission.CustomerId == Guid.Empty) throw Error("SubmissionInvalid");
         if (rowVersion is not { Length: > 0 }) throw Error("RecordChanged");
         var additionalCharges = RentalAdditionalCharges.Validate(submission.AdditionalCharges);
+        var discounts = RentalDiscounts.Validate(submission.Discounts);
         await using var db = await contextFactory.CreateDbContextAsync(ct);
         await using var transaction = await db.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted, ct);
         var originalVehicleId = await db.RentalServices.AsNoTracking().Where(r => r.Id == id)
@@ -195,7 +198,7 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
             throw Error("RecordChanged");
         var quote = await BuildEditQuoteAsync(db, rental, submission.Selection, ct);
         ValidateExpectedQuote(quote, submission);
-        var serviceTotal = RentalAdditionalCharges.ServiceTotal(quote, additionalCharges);
+        var serviceTotal = RentalDiscounts.ServiceTotal(quote, additionalCharges, discounts);
         var sameAssignment = SameDatesAndVehicle(rental, quote) && rental.VehicleUnitId == submission.VehicleUnitId;
         if (!sameAssignment)
         {
@@ -216,6 +219,8 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
         rental.Total = serviceTotal;
         rental.AdditionalChargesTotal = RentalAdditionalCharges.Total(additionalCharges);
         rental.AdditionalChargesJson = JsonSerializer.Serialize(additionalCharges);
+        rental.DiscountsTotal = RentalDiscounts.Total(discounts);
+        rental.DiscountsJson = JsonSerializer.Serialize(discounts);
         rental.QuoteSnapshotJson = JsonSerializer.Serialize(quote);
         rental.Notes = submission.Notes;
         rental.HandoverOdometerKm = submission.HandoverOdometerKm;
@@ -236,10 +241,33 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
         if (rental.Status is not (RentalStatuses.Confirmed or RentalStatuses.Completed)) throw Error("ChargesUpdateNotAllowed");
         var quote = JsonSerializer.Deserialize<ReservationQuote>(rental.QuoteSnapshotJson)
             ?? throw new InvalidDataException("Missing rental quote snapshot.");
+        var discounts = JsonSerializer.Deserialize<RentalDiscount[]>(rental.DiscountsJson)
+            ?? throw new InvalidDataException("Missing rental discounts snapshot.");
         db.Entry(rental).Property(r => r.RowVersion).OriginalValue = rowVersion;
-        rental.Total = RentalAdditionalCharges.ServiceTotal(quote, normalized);
+        rental.Total = RentalDiscounts.ServiceTotal(quote, normalized, discounts);
         rental.AdditionalChargesTotal = RentalAdditionalCharges.Total(normalized);
         rental.AdditionalChargesJson = JsonSerializer.Serialize(normalized);
+        rental.UpdatedAtUtc = DateTime.UtcNow;
+        try { await db.SaveChangesAsync(ct); }
+        catch (DbUpdateConcurrencyException exception) { throw new CatalogValidationException(RentalManagementText.Get("RecordChanged"), exception); }
+    }
+
+    public async Task UpdateDiscountsAsync(Guid id, IReadOnlyList<RentalDiscount> discounts, byte[] rowVersion, CancellationToken ct = default)
+    {
+        ArgumentNullException.ThrowIfNull(discounts);
+        var normalized = RentalDiscounts.Validate(discounts);
+        if (rowVersion is not { Length: > 0 }) throw Error("RecordChanged");
+        await using var db = await contextFactory.CreateDbContextAsync(ct);
+        var rental = await db.RentalServices.SingleOrDefaultAsync(r => r.Id == id, ct) ?? throw Error("RentalNotFound");
+        if (rental.Status is not (RentalStatuses.Confirmed or RentalStatuses.Completed)) throw Error("DiscountsUpdateNotAllowed");
+        var quote = JsonSerializer.Deserialize<ReservationQuote>(rental.QuoteSnapshotJson)
+            ?? throw new InvalidDataException("Missing rental quote snapshot.");
+        var charges = JsonSerializer.Deserialize<RentalAdditionalCharge[]>(rental.AdditionalChargesJson)
+            ?? throw new InvalidDataException("Missing rental additional charges snapshot.");
+        db.Entry(rental).Property(r => r.RowVersion).OriginalValue = rowVersion;
+        rental.Total = RentalDiscounts.ServiceTotal(quote, charges, normalized);
+        rental.DiscountsTotal = RentalDiscounts.Total(normalized);
+        rental.DiscountsJson = JsonSerializer.Serialize(normalized);
         rental.UpdatedAtUtc = DateTime.UtcNow;
         try { await db.SaveChangesAsync(ct); }
         catch (DbUpdateConcurrencyException exception) { throw new CatalogValidationException(RentalManagementText.Get("RecordChanged"), exception); }
@@ -416,7 +444,7 @@ public sealed class AdminRentalService(IDbContextFactory<RentalsDbContext> conte
 
     private static string Fingerprint(RentalSubmission submission)
     {
-        if (submission.HandoverOdometerKm.HasValue || submission.HandoverFuelPercent.HasValue)
+        if (submission.Discounts is { Count: > 0 } || submission.HandoverOdometerKm.HasValue || submission.HandoverFuelPercent.HasValue)
             return Convert.ToHexString(SHA256.HashData(JsonSerializer.SerializeToUtf8Bytes(submission)));
         // Preserve fingerprints made before optional handover readings were introduced.
         if (submission.VehicleUnitId.HasValue)

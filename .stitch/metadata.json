@@ -6,6 +6,28 @@
   "title": "L Rent A Car · Modernización UI/UX · Propuesta",
   "screens": [
     {
+      "slug": "rental-public-mobile",
+      "name": "projects/10043224681305327462/screens/d908d245490c4673b53a391d9868cf72",
+      "sessionId": "10993227140621212633",
+      "title": "Contratación digital protegida",
+      "deviceType": "MOBILE",
+      "status": "implemented-existing-identity-evidence-only-user-correction-local-verification",
+      "html": "designs/rental-public-mobile.html",
+      "screenshot": "designs/rental-public-mobile.png",
+      "syncedWithStitch": false
+    },
+    {
+      "slug": "rental-public-desktop",
+      "name": "projects/10043224681305327462/screens/e392db6ca8de4f148f89c831c570e9d2",
+      "sessionId": "10993227140621212633",
+      "title": "Contratación digital protegida",
+      "deviceType": "DESKTOP",
+      "status": "implemented-existing-identity-evidence-only-user-correction-local-verification",
+      "html": "designs/rental-public-desktop.html",
+      "screenshot": "designs/rental-public-desktop.png",
+      "syncedWithStitch": false
+    },
+    {
       "slug": "rental-document",
       "name": "projects/10043224681305327462/screens/8e3e37df476a49e4b5c67f76e4031d14",
       "sessionId": "10086865510531295085",

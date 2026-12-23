@@ -27,18 +27,21 @@ public sealed record RentalDetail(Guid Id, string Number, string Status, DateTim
     long? ReservationId, Guid CustomerId, ReservationQuote Quote, RentalCustomerSnapshot Customer,
     IReadOnlyList<RentalDocumentSnapshot> Documents, string Notes, byte[] RowVersion,
     IReadOnlyList<RentalAdditionalCharge>? AdditionalCharges = null, Guid? VehicleUnitId = null, string? VehiclePlate = null,
-    int? HandoverOdometerKm = null, int? HandoverFuelPercent = null)
+    int? HandoverOdometerKm = null, int? HandoverFuelPercent = null, IReadOnlyList<RentalDiscount>? Discounts = null)
 {
     public IReadOnlyList<RentalAdditionalCharge> AdditionalCharges { get; init; } = Array.AsReadOnly(AdditionalCharges?.ToArray() ?? []);
+    public IReadOnlyList<RentalDiscount> Discounts { get; init; } = Array.AsReadOnly(Discounts?.ToArray() ?? []);
     public decimal AdditionalChargesTotal => RentalAdditionalCharges.Total(AdditionalCharges);
-    public decimal ServiceTotal => Quote.Total + AdditionalChargesTotal;
+    public decimal DiscountsTotal => RentalDiscounts.Total(Discounts);
+    public decimal ServiceTotal => RentalDiscounts.ServiceTotal(Quote, AdditionalCharges, Discounts);
     public ReservationPaymentTotals PaymentTotals => ReservationPaymentTotals.Calculate(Quote.Currency, ServiceTotal, Quote.DepositUsd);
 }
 public sealed record RentalSubmission(Guid SubmissionId, Guid CustomerId, long? ReservationId, ReservationSelection Selection,
     decimal ExpectedUnitPrice, decimal ExpectedTotal, decimal? ExpectedDepositUsd, bool? ExpectedInsuranceIncluded, string Notes,
     IReadOnlyList<RentalAdditionalCharge>? AdditionalCharges = null, Guid? VehicleUnitId = null,
     int? HandoverOdometerKm = null, int? HandoverFuelPercent = null,
-    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool RefreshCustomerSnapshot = false);
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)] bool RefreshCustomerSnapshot = false,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] IReadOnlyList<RentalDiscount>? Discounts = null);
 
 public sealed record RentalVehicleUnitOption(Guid Id, string Plate);
 
@@ -116,5 +119,6 @@ public interface IAdminRentalService
     Task<Guid> CreateRentalAsync(RentalSubmission submission, CancellationToken ct = default);
     Task UpdateRentalAsync(Guid id, RentalSubmission submission, byte[] rowVersion, CancellationToken ct = default);
     Task UpdateAdditionalChargesAsync(Guid id, IReadOnlyList<RentalAdditionalCharge> charges, byte[] rowVersion, CancellationToken ct = default);
+    Task UpdateDiscountsAsync(Guid id, IReadOnlyList<RentalDiscount> discounts, byte[] rowVersion, CancellationToken ct = default);
     Task ChangeStatusAsync(Guid id, string status, byte[] rowVersion, CancellationToken ct = default);
 }

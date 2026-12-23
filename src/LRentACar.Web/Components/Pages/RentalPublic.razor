@@ -1,0 +1,108 @@
+@page "/contratacion"
+@page "/contratacion/{Token}"
+@layout RentalPublicLayout
+@attribute [AllowAnonymous]
+@attribute [ExcludeFromInteractiveRouting]
+@attribute [StreamRendering(false)]
+@attribute [Microsoft.AspNetCore.RateLimiting.EnableRateLimiting(RentalPublicAccessSecurity.RateLimitPolicy)]
+@inject IRentalPublicAccessService Rentals
+@inject ILogger<RentalPublic> Logger
+
+<PageTitle>@RentalPublicText.Get("Title") · L Rent A Car</PageTitle>
+<HeadContent>
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
+    <meta name="referrer" content="no-referrer" />
+</HeadContent>
+
+@if (_rental is { } rental)
+{
+    <header class="mb-7">
+        <div class="flex flex-wrap items-center gap-3">
+            <h1 class="page-heading">@RentalPublicText.Get("Title")</h1>
+            <span class="admin-badge @RentalAdminText.StatusClass(rental.Status)">@RentalAdminText.Status(rental.Status)</span>
+        </div>
+        <p class="mt-3 text-sm text-muted">@RentalPublicText.Get("Reference"): <strong class="text-ink" translate="no">@rental.Presentation.Number</strong></p>
+        <p class="mt-4 text-base leading-relaxed">@RentalPublicText.Get("Intro")</p>
+        <p class="mt-2 max-w-3xl text-sm leading-relaxed text-muted">@RentalPublicText.Get("Privacy")</p>
+    </header>
+    <div class="rental-public-grid">
+        <section class="min-w-0" aria-labelledby="rental-public-details">
+            <h2 id="rental-public-details" class="sr-only">@RentalPublicText.Get("Details")</h2>
+            <LRentACar.Web.Components.Pages.Admin.RentalDocumentContent Document="rental.Presentation" ShowDeveloperCredit="false" />
+        </section>
+        <section class="rental-public-gallery" aria-labelledby="rental-public-images">
+            <h2 id="rental-public-images" class="font-display text-2xl font-semibold">@RentalPublicText.Get("Gallery")</h2>
+            <p class="mt-1 text-sm leading-relaxed text-muted">@RentalPublicText.Get("GalleryNote")</p>
+            @if (rental.Images.Count == 0)
+            {
+                <p class="mt-5 rounded-lg bg-soft p-5 text-sm leading-relaxed text-muted">@RentalPublicText.Get("NoImages")</p>
+            }
+            else
+            {
+                <div class="mt-5 space-y-4">
+                    @for (var index = 0; index < rental.Images.Count; index++)
+                    {
+                        var image = rental.Images[index];
+                        <figure class="rental-public-photo">
+                            <a href="@ImageUrl(image.Id)" target="_blank" rel="noopener noreferrer" data-enhance-nav="false" aria-label="@RentalPublicText.Get("OpenImage", index + 1)">
+                                <img src="@ImageUrl(image.Id)" alt="@RentalPublicText.Get("EvidenceImage", index + 1)" width="800" height="600" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+                            </a>
+                            <figcaption class="border-t border-line bg-white px-4 py-3 text-sm text-muted">@RentalPublicText.Get("EvidenceImage", index + 1)</figcaption>
+                        </figure>
+                    }
+                </div>
+            }
+        </section>
+    </div>
+}
+else
+{
+    <section class="mx-auto my-10 max-w-xl rounded-media border border-line bg-white px-6 py-12 text-center" aria-labelledby="rental-public-unavailable">
+        <h1 id="rental-public-unavailable" class="page-heading">@RentalPublicText.Get(_failed ? "LoadError" : "Unavailable")</h1>
+        <p class="mt-4 text-base leading-relaxed text-muted">@RentalPublicText.Get(_failed ? "LoadErrorMessage" : "UnavailableMessage")</p>
+    </section>
+}
+
+@code {
+    [Parameter] public string? Token { get; set; }
+    [CascadingParameter] private HttpContext? HttpContext { get; set; }
+    private PublicRentalData? _rental;
+    private bool _failed;
+
+    private string ImageUrl(Guid id) => $"/contratacion/{Token}/imagenes/{id:D}";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _rental = null;
+        _failed = false;
+        try
+        {
+            _rental = await Rentals.GetAsync(Token, CultureInfo.CurrentUICulture, HttpContext?.RequestAborted ?? CancellationToken.None);
+            if (_rental is null) SetStatus(StatusCodes.Status404NotFound);
+        }
+        catch (OperationCanceledException) when (HttpContext?.RequestAborted.IsCancellationRequested == true) { }
+        catch (Exception exception)
+        {
+            _failed = true;
+            SetStatus(StatusCodes.Status503ServiceUnavailable);
+            // Neither the exception message nor the requested URL belongs in logs for a bearer resource.
+            Logger.LogError("Unable to load public rental document ({ExceptionType}).", exception.GetType().Name);
+        }
+    }
+
+    private void SetStatus(int status)
+    {
+        if (HttpContext is null || HttpContext.Response.HasStarted) return;
+        // This component supplies its own safe error page; a second execution must not replace it.
+        var statusPages = HttpContext.Features.Get<Microsoft.AspNetCore.Diagnostics.IStatusCodePagesFeature>();
+        if (statusPages is not null) statusPages.Enabled = false;
+        // .NET 10 discards an SSR body that is already 404 during rendering. Set the final status
+        // when headers start instead, so the document-specific error view is written as well.
+        var response = HttpContext.Response;
+        response.OnStarting(() =>
+        {
+            response.StatusCode = status;
+            return Task.CompletedTask;
+        });
+    }
+}

@@ -18,6 +18,13 @@
         @if (Document.Charges.Count == 0) { <p class="rental-document-empty">@RentalDocumentText.Get("NoAdditionalCharges")</p> }
         else { <RentalDocumentFields Fields="Document.Charges" Rows="true" /> }
     </section>
+    @if (Document.Discounts.Count > 0)
+    {
+        <section class="rental-document-section">
+            <h4>@RentalDocumentText.Get("Discounts")</h4>
+            <RentalDocumentFields Fields="Document.Discounts" Rows="true" />
+        </section>
+    }
     <section class="rental-document-section">
         <h4>@RentalDocumentText.Get("FinancialSummary")</h4>
         <RentalDocumentFields Fields="Document.SummaryFields" Rows="true" />
@@ -27,8 +34,28 @@
         <strong>@Document.BusinessName</strong>
         @if (!string.IsNullOrWhiteSpace(Document.BusinessContact)) { <p>@Document.BusinessContact</p> }
     </footer>
+    @if (Document.DigitalAccess is { } digitalAccess)
+    {
+        <section class="rental-document-digital" aria-label="@RentalDocumentText.Get("DigitalAccess")">
+            <a href="@digitalAccess.Url" rel="noreferrer" aria-label="@RentalDocumentText.Get("OpenDigitalAccess")">
+                <img src="@($"data:image/png;base64,{Convert.ToBase64String(digitalAccess.QrPng)}")" alt="@RentalDocumentText.Get("DigitalAccessQrAlt")" width="192" height="192" />
+            </a>
+            <p>@RentalDocumentText.Get("DigitalAccessInstructions")</p>
+        </section>
+    }
+    @if (ShowDeveloperCredit)
+    {
+    <p class="developer-credit">
+        <span>@RentalDocumentText.Get("DeveloperCreditLabel")</span>
+        <a href="@RentalDocumentPresentation.DeveloperWebsiteUrl" target="_blank" rel="noopener noreferrer">
+            <strong translate="no">@RentalDocumentPresentation.DeveloperWebsiteName</strong>
+            <span class="sr-only">(@RentalDocumentText.Get("DeveloperCreditNewTab"))</span>
+        </a>
+    </p>
+    }
 </article>
 
 @code {
     [Parameter, EditorRequired] public RentalDocumentPresentation Document { get; set; } = default!;
+    [Parameter] public bool ShowDeveloperCredit { get; set; } = true;
 }

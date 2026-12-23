@@ -66,4 +66,12 @@
   <data name="RentalEditNotAllowed" xml:space="preserve"><value>The rental is completed and can no longer be edited.</value></data>
   <data name="RentalDatesInvalid" xml:space="preserve"><value>The return date must be after the pickup date.</value></data>
   <data name="RentalMinimumDays" xml:space="preserve"><value>The period must meet the {0}-day minimum recorded in the rental.</value></data>
+  <data name="DiscountsTooMany" xml:space="preserve"><value>You can record up to 100 discounts per service.</value></data>
+  <data name="DiscountInvalid" xml:space="preserve"><value>Review the discount entries.</value></data>
+  <data name="DiscountAmountInvalid" xml:space="preserve"><value>Each discount must be greater than zero and have up to two decimal places.</value></data>
+  <data name="DiscountDescriptionRequired" xml:space="preserve"><value>Enter a description for each discount.</value></data>
+  <data name="DiscountDescriptionInvalid" xml:space="preserve"><value>Each discount description allows up to 500 characters and cannot contain control characters.</value></data>
+  <data name="DiscountsTotalInvalid" xml:space="preserve"><value>The discount total exceeds the maximum allowed amount.</value></data>
+  <data name="DiscountsExceedTotal" xml:space="preserve"><value>Discounts cannot exceed the rental and additional charge total. The deposit cannot be discounted.</value></data>
+  <data name="DiscountsUpdateNotAllowed" xml:space="preserve"><value>Discounts cannot be changed for a cancelled rental.</value></data>
 </root>

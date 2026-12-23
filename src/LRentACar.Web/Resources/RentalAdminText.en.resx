@@ -361,7 +361,7 @@
     <value>Remove charge {0}</value>
   </data>
   <data name="ReviewAdditionalCharges" xml:space="preserve">
-    <value>Review the charge descriptions and amounts before continuing.</value>
+    <value>Review the surcharges and discounts before confirming the rental.</value>
   </data>
   <data name="RemoveAdditionalCharge" xml:space="preserve">
     <value>Remove charge</value>
@@ -389,9 +389,9 @@
   </data>
   <data name="ViewCustomerFile" xml:space="preserve"><value>View customer file</value></data>
   <data name="CustomerReadyHelp" xml:space="preserve"><value>The customer file is complete and the driving licence is valid through the return date. You can continue with the rental.</value></data>
-  <data name="SummaryPendingCharges" xml:space="preserve"><value>The summary preserves the rental and deposit. Complete the pending additional charges to include them in the total and review the service.</value></data>
+  <data name="SummaryPendingCharges" xml:space="preserve"><value>Review pending surcharge or discount amounts. Discounts cannot exceed the service total. The summary excludes incomplete discounts.</value></data>
   <data name="ChangeCurrencyTitle" xml:space="preserve"><value>Change the rental currency?</value></data>
-  <data name="ChangeCurrencyMessage" xml:space="preserve"><value>The additional charge amounts in {0} will be cleared so you can enter them again in {1}. Their descriptions will be kept. No automatic conversion will be applied.</value></data>
+  <data name="ChangeCurrencyMessage" xml:space="preserve"><value>Surcharge and discount amounts in {0} will be cleared so you can enter them again in {1}. Descriptions will be kept. No automatic conversion will be made.</value></data>
   <data name="ChangeCurrencyConfirm" xml:space="preserve"><value>Change currency and clear amounts</value></data>
   <data name="AdditionalChargesPreview" xml:space="preserve"><value>Preview includes pending additional charges. Save the changes to apply them to the rental.</value></data>
   <data name="ChargesPreviewUnavailable" xml:space="preserve"><value>Review the pending additional charges. The summary keeps the saved amounts.</value></data>
@@ -419,13 +419,13 @@
   <data name="ChargeRemoved" xml:space="preserve"><value>Additional charge removed from the list.</value></data>
   <data name="ChargeLimitHelp" xml:space="preserve"><value>You can add up to {0} additional charges.</value></data>
   <data name="QuoteNotReviewed" xml:space="preserve"><value>Review the rate to see the rental, additional charge and deposit breakdown.</value></data>
-  <data name="ChargesNeedReview" xml:space="preserve"><value>Additional charges changed. Review the amounts before confirming the rental.</value></data>
+  <data name="ChargesNeedReview" xml:space="preserve"><value>Surcharges or discounts changed. Review the amounts before confirming the rental.</value></data>
   <data name="NewRentalFormIntro" xml:space="preserve"><value>Select the customer, set up the trip and review the total.</value></data>
   <data name="CustomerSelectLabel" xml:space="preserve"><value>Find and select a customer</value></data>
   <data name="CustomerSearchPlaceholder" xml:space="preserve"><value>Name, phone or ID number…</value></data>
   <data name="VehicleDates" xml:space="preserve"><value>Vehicle and dates</value></data>
   <data name="DeliveryReturn" xml:space="preserve"><value>Pickup and return</value></data>
-  <data name="ChargesNotes" xml:space="preserve"><value>Extra charges and notes</value></data>
+  <data name="ChargesNotes" xml:space="preserve"><value>Surcharges, discounts and notes</value></data>
   <data name="ContractSummary" xml:space="preserve"><value>Rental summary</value></data>
   <data name="SummaryEmptyHelp" xml:space="preserve"><value>Select a vehicle and review availability to calculate the total.</value></data>
   <data name="SummaryAmountsPending" xml:space="preserve"><value>Amounts awaiting review</value></data>
@@ -489,4 +489,51 @@
   <data name="EditReviewDoesNotSave" xml:space="preserve"><value>Review checks availability and calculates the total. Confirm Save changes to update the rental details.</value></data>
   <data name="EditReviewCompletedHelp" xml:space="preserve"><value>Total reviewed. Check the details and save the changes to this rental.</value></data>
   <data name="LoadCurrentRental" xml:space="preserve"><value>Load current version without the draft</value></data>
+  <data name="DiscountsTotal" xml:space="preserve"><value>Total discounts</value></data>
+  <data name="ConfirmDiscountsTitle" xml:space="preserve"><value>Save the service discounts?</value></data>
+  <data name="ConfirmDiscountsMessage" xml:space="preserve"><value>The discounts will be updated and the service total will be {0}. The deposit remains separate. Confirm that the descriptions and amounts have been agreed with the customer.</value></data>
+  <data name="AddDiscount" xml:space="preserve"><value>Add discount</value></data>
+  <data name="DiscountsSaveError" xml:space="preserve"><value>The discounts could not be saved. Please try again.</value></data>
+  <data name="DiscountsSaved" xml:space="preserve"><value>Discounts and service total updated.</value></data>
+  <data name="SaveDiscountsBeforeStatus" xml:space="preserve"><value>Save or discard discount changes before changing the service status.</value></data>
+  <data name="InvalidDiscountAmount" xml:space="preserve"><value>Enter a valid discount amount.</value></data>
+  <data name="DiscountsAfterContractHelp" xml:space="preserve"><value>Add or adjust agreed discounts. The rental and deposit keep their original values.</value></data>
+  <data name="DiscountDescription" xml:space="preserve"><value>Discount description</value></data>
+  <data name="Discounts" xml:space="preserve"><value>Discounts</value></data>
+  <data name="SaveDiscounts" xml:space="preserve"><value>Save discounts</value></data>
+  <data name="RemoveDiscountNumber" xml:space="preserve"><value>Remove discount {0}</value></data>
+  <data name="ReviewDiscounts" xml:space="preserve"><value>Review the discount descriptions and amounts before continuing.</value></data>
+  <data name="RemoveDiscount" xml:space="preserve"><value>Remove discount</value></data>
+  <data name="DiscardDiscountChanges" xml:space="preserve"><value>Discard discount changes</value></data>
+  <data name="DiscountAmount" xml:space="preserve"><value>Discount amount ({0})</value></data>
+  <data name="NoDiscounts" xml:space="preserve"><value>No discounts.</value></data>
+  <data name="ReviewAndSaveDiscounts" xml:space="preserve"><value>Review and save discounts</value></data>
+  <data name="SummaryPendingDiscounts" xml:space="preserve"><value>The summary preserves the rental and deposit. Complete the pending discounts to include them in the total and review the service.</value></data>
+  <data name="DiscountsPreview" xml:space="preserve"><value>Preview includes pending discounts. Save the changes to apply them to the rental.</value></data>
+  <data name="DiscountsPreviewUnavailable" xml:space="preserve"><value>Review the pending discounts. The summary keeps the saved amounts.</value></data>
+  <data name="DiscountsCompactHelp" xml:space="preserve"><value>Optional fixed amounts in {0}. They reduce the service total; the deposit is unaffected.</value></data>
+  <data name="DiscountConcept" xml:space="preserve"><value>Description</value></data>
+  <data name="DiscountActions" xml:space="preserve"><value>Actions</value></data>
+  <data name="EditDiscount" xml:space="preserve"><value>Edit</value></data>
+  <data name="EditDiscountNumber" xml:space="preserve"><value>Edit discount {0}</value></data>
+  <data name="DeleteDiscount" xml:space="preserve"><value>Delete</value></data>
+  <data name="SaveDiscount" xml:space="preserve"><value>Save discount</value></data>
+  <data name="DiscountAmountPending" xml:space="preserve"><value>Amount required</value></data>
+  <data name="DiscountConceptPending" xml:space="preserve"><value>Description required</value></data>
+  <data name="DiscountsSubtotalPending" xml:space="preserve"><value>Complete the missing amounts</value></data>
+  <data name="DiscountTableCaption" xml:space="preserve"><value>Service discounts in {0}</value></data>
+  <data name="DeleteDiscountTitle" xml:space="preserve"><value>Delete this discount?</value></data>
+  <data name="DeleteDiscountMessage" xml:space="preserve"><value>“{0}” will be removed from the list. The change will be applied when you save the rental.</value></data>
+  <data name="DiscardDiscountDraftTitle" xml:space="preserve"><value>Discard changes to this discount?</value></data>
+  <data name="DiscardDiscountDraftMessage" xml:space="preserve"><value>The list will keep its previous information. Changes in this dialog have not been added to the service.</value></data>
+  <data name="KeepEditingDiscount" xml:space="preserve"><value>Keep editing</value></data>
+  <data name="DiscardDiscountDraft" xml:space="preserve"><value>Discard changes</value></data>
+  <data name="CloseDiscountDialog" xml:space="preserve"><value>Close discount editor</value></data>
+  <data name="DiscountAdded" xml:space="preserve"><value>Discount added to the list.</value></data>
+  <data name="DiscountUpdated" xml:space="preserve"><value>Discount updated in the list.</value></data>
+  <data name="DiscountRemoved" xml:space="preserve"><value>Discount removed from the list.</value></data>
+  <data name="DiscountLimitHelp" xml:space="preserve"><value>You can add up to {0} discounts.</value></data>
+  <data name="DiscountsNeedReview" xml:space="preserve"><value>Discounts changed. Review the amounts before confirming the rental.</value></data>
+  <data name="DiscountsNotes" xml:space="preserve"><value>Surcharges, discounts and notes</value></data>
+  <data name="EditDiscountTitle" xml:space="preserve"><value>Edit discount</value></data>
 </root>

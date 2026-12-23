@@ -54,14 +54,18 @@ internal static class CustomerMapping
             entity.Property(r => r.Total).HasPrecision(18, 2);
             entity.Property(r => r.AdditionalChargesTotal).HasPrecision(18, 2).HasDefaultValue(0m);
             entity.Property(r => r.AdditionalChargesJson).HasDefaultValue("[]");
+            entity.Property(r => r.DiscountsTotal).HasPrecision(18, 2).HasDefaultValue(0m);
+            entity.Property(r => r.DiscountsJson).HasDefaultValue("[]");
             entity.Property(r => r.Notes).HasMaxLength(2000);
             entity.Property(r => r.RowVersion).IsRowVersion();
             entity.ToTable("RentalServices", table =>
             {
                 table.HasCheckConstraint("CK_RentalServices_Dates", "[ReturnAt] > [PickupAt]");
-                table.HasCheckConstraint("CK_RentalServices_Amount", "[Total] > 0");
-                table.HasCheckConstraint("CK_RentalServices_AdditionalChargesTotal", "[AdditionalChargesTotal] >= 0 AND [AdditionalChargesTotal] < [Total]");
+                table.HasCheckConstraint("CK_RentalServices_Amount", "[Total] >= 0");
+                table.HasCheckConstraint("CK_RentalServices_AdditionalChargesTotal", "[AdditionalChargesTotal] >= 0 AND [AdditionalChargesTotal] < [Total] + [DiscountsTotal]");
                 table.HasCheckConstraint("CK_RentalServices_AdditionalChargesJson", "ISJSON([AdditionalChargesJson]) = 1 AND LEFT(LTRIM([AdditionalChargesJson]), 1) = '['");
+                table.HasCheckConstraint("CK_RentalServices_DiscountsTotal", "[DiscountsTotal] >= 0");
+                table.HasCheckConstraint("CK_RentalServices_DiscountsJson", "ISJSON([DiscountsJson]) = 1 AND LEFT(LTRIM([DiscountsJson]), 1) = '['");
                 table.HasCheckConstraint("CK_RentalServices_Status", "[Status] IN ('Confirmed', 'Completed', 'Cancelled')");
                 table.HasCheckConstraint("CK_RentalServices_HandoverOdometerKm", "[HandoverOdometerKm] IS NULL OR [HandoverOdometerKm] >= 0");
                 table.HasCheckConstraint("CK_RentalServices_HandoverFuelPercent", "[HandoverFuelPercent] IS NULL OR [HandoverFuelPercent] BETWEEN 0 AND 100");

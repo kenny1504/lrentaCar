@@ -15,8 +15,10 @@
     <PackageReference Include="AWSSDK.S3" Version="4.1.3.1" />
     <PackageReference Include="MailKit" Version="5.2.0" />
     <PackageReference Include="PDFsharp-MigraDoc" Version="6.2.4" />
+    <PackageReference Include="QRCoder" Version="1.10.0" />
     <!-- Override MigraDoc's older transitive dependency with the patched .NET 10 version. -->
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
     <Content Include="Documents/PDFsharp-MigraDoc-LICENSE.txt" Link="licenses/PDFsharp-MigraDoc-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Documents/QRCoder-LICENSE.txt" Link="licenses/QRCoder-LICENSE.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

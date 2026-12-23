@@ -47,7 +47,7 @@ else
         <div class="admin-note mb-5" role="status"><p>@RentalAdminText.Get(_photosPending ? "RentalSavedPhotosPending" : "RentalCreatedSuccessfully")</p><div class="mt-3 flex flex-wrap gap-3">@if (_photosPending) {<button @ref="_retryEvidenceButton" type="button" class="btn-primary" disabled="@(_busy || _evidenceBusy)" @onclick="RetryEvidenceAsync">@RentalAdminText.Get("RetryEvidence")</button>}<a class="btn-secondary" href="@RentalAdminText.Url($"/admin/contrataciones/{savedRentalId}")">@RentalAdminText.Get("OpenSavedRental")</a></div></div>
     }
     <EditForm EditContext="_editContext" OnSubmit="ReviewQuoteAsync" FormName="rental-editor" id="rental-form">
-        <UnsavedChangesGuard @ref="_guard" KeepsChanges="PreserveCustomerNavigation" AdditionalChanges="@(_createCustomerDirty || _chargeDialogDirty || _photosPending || _evidenceBusy)" />
+        <UnsavedChangesGuard @ref="_guard" KeepsChanges="PreserveCustomerNavigation" AdditionalChanges="@(_createCustomerDirty || _chargeDialogDirty || _discountDialogDirty || _photosPending || _evidenceBusy)" />
         <AdminValidationFocus @ref="_validationFocus" FormId="rental-form" />
         <DataAnnotationsValidator />
         <fieldset disabled="@(_busy || _evidenceBusy || !RendererInfo.IsInteractive)" class="min-w-0">
@@ -137,6 +137,7 @@ else
                     <section class="rental-form-group" aria-labelledby="rental-extras-heading">
                         <fieldset disabled="@_savedRentalId.HasValue" class="min-w-0">
                         <RentalAdditionalChargesEditor @ref="_chargesEditor" HeadingId="rental-extras-heading" HeadingNumber="5" HeadingText="@RentalAdminText.Get("ChargesNotes")" Charges="_charges" Currency="@_selection.Currency" Changed="ChargesChanged" PendingChanged="value => _chargeDialogDirty = value" />
+                        <div class="mt-5"><RentalAdditionalChargesEditor @ref="_discountsEditor" DiscountMode="true" IdPrefix="rental-discounts" HeadingId="rental-discounts-heading" Charges="_discounts" Currency="@_selection.Currency" Changed="DiscountsChanged" PendingChanged="value => _discountDialogDirty = value" /></div>
                         <div class="mt-5"><label class="field-label" for="rental-notes">@RentalAdminText.Get("Notes")</label><textarea id="rental-notes" name="notes" class="field" maxlength="2000" rows="3" autocomplete="off" @bind="_notes" @bind:event="oninput" @bind:after="NotesChanged"></textarea></div>
                         </fieldset>
                     </section>
@@ -146,9 +147,10 @@ else
                         @if ((_quote ?? _source?.Quote ?? _initialEditQuote) is { } summaryQuote)
                         {
                             var summaryCharges = GetSummaryCharges(summaryQuote);
+                            var summaryDiscounts = GetSummaryDiscounts(summaryQuote);
                             @if (SelectedUnit is { } summaryUnit) {<p class="px-5 pt-4 text-sm font-semibold break-words" translate="no">@VehiclePlateAdminText.Get("Plate"): @summaryUnit.Plate</p>}
-                            <RentalQuoteSummary Quote="summaryQuote" Compact="true" AdditionalCharges="@(summaryCharges ?? [])" />
-                            @if (summaryCharges is null) {<p class="admin-note mx-5 mb-4" role="status">@RentalAdminText.Get("SummaryPendingCharges")</p>}
+                            <RentalQuoteSummary Quote="summaryQuote" Compact="true" AdditionalCharges="@(summaryCharges ?? [])" Discounts="@(summaryDiscounts ?? [])" />
+                            @if (summaryCharges is null || summaryDiscounts is null) {<p class="admin-note mx-5 mb-4" role="status">@RentalAdminText.Get("SummaryPendingCharges")</p>}
                         }
                         else
                         {
@@ -215,9 +217,13 @@ else
     private Guid _draftId;
     private string _administrator = string.Empty;
     private string _notes = string.Empty, _customerSearch = string.Empty;
-    private List<RentalChargeInput> _charges = [];
+    private List<RentalChargeInput> _charges = [], _discounts = [];
+    private IReadOnlyList<RentalDiscount> _reviewedDiscounts = [];
+    private RentalAdditionalChargesEditor? _discountsEditor;
+    private bool _discountDialogDirty;
     private IReadOnlyList<RentalAdditionalCharge> _reviewedCharges = [];
-    private bool ChargesReviewed => !_unitsLoading && HasSelectedUnit && _quote is { } quote && GetSummaryCharges(quote) is { } charges && charges.SequenceEqual(_reviewedCharges);
+    private bool ChargesReviewed => !_unitsLoading && HasSelectedUnit && _quote is { } quote && GetSummaryCharges(quote) is { } charges && charges.SequenceEqual(_reviewedCharges)
+        && GetSummaryDiscounts(quote) is { } discounts && discounts.SequenceEqual(_reviewedDiscounts);
     private RentalAdditionalChargesEditor? _chargesEditor;
     private RentalConditionInput _handover = new();
     private RentalConditionFields? _handoverFields;
@@ -295,6 +301,18 @@ else
         catch (CatalogValidationException) { return null; }
     }
 
+    private IReadOnlyList<RentalDiscount>? GetSummaryDiscounts(ReservationQuote quote)
+    {
+        try
+        {
+            var charges = RentalAdditionalCharges.Validate(_charges.Select(charge => charge.ToCharge()).ToArray());
+            var discounts = RentalDiscounts.Validate(_discounts.Select(discount => discount.ToDiscount()).ToArray());
+            RentalDiscounts.ServiceTotal(quote, charges, discounts);
+            return discounts;
+        }
+        catch (CatalogValidationException) { return null; }
+    }
+
     protected override Task OnParametersSetAsync() => _disposed || _savedRentalId.HasValue ? Task.CompletedTask : LoadAsync();
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -312,7 +330,7 @@ else
         _vehicleUnitId = null; _vehicleUnits = []; _unitsLoading = false; _unitError = _unitsError = null;
         _customerSearchCancellation?.Cancel(); _customerSearchCancellation = null; ++_customerSearchVersion;
         _loading = true; _loadError = _error = _pendingCurrency = _customerError = _vehicleError = _customerSearchError = null; _quote = null; _source = null; _selectedCustomer = null;
-        _notes = _customerSearch = string.Empty; _charges = []; _reviewedCharges = []; _submissionId = Guid.NewGuid();
+        _notes = _customerSearch = string.Empty; _charges = []; _reviewedCharges = []; _discounts = []; _reviewedDiscounts = []; _chargeDialogDirty = _discountDialogDirty = false; _submissionId = Guid.NewGuid();
         _editing = null; _initialEditQuote = null; _refreshCustomerSnapshot = false; _confirm = false;
         _handover = new(); _savedRentalId = null; _photosPending = false; _openSavedDocument = false;
         if (_editContext is not null) _editContext.OnFieldChanged -= InvalidateQuote;
@@ -340,6 +358,7 @@ else
                 _notes = _editing.Notes; _vehicleUnitId = _editing.VehicleUnitId;
                 _handover = new() { OdometerKm = _editing.HandoverOdometerKm, FuelPercent = _editing.HandoverFuelPercent };
                 _charges = _editing.AdditionalCharges.Select(RentalChargeInput.FromCharge).ToList();
+                _discounts = _editing.Discounts.Select(RentalChargeInput.FromDiscount).ToList();
                 if (!_vehicles.Any(v => v.Id == q.VehicleId)) _vehicles = [.. _vehicles, new Vehicle { Id = q.VehicleId, Name = q.VehicleName }];
             }
             else if (ReservationId is { } id)
@@ -360,7 +379,10 @@ else
                 _refreshCustomerSnapshot = draft.RefreshCustomerSnapshot;
                 _handover = new() { OdometerKm = draft.HandoverOdometerKm, FuelPercent = draft.HandoverFuelPercent };
                 if (draft.Selection.Currency == _selection.Currency)
-                { _charges = draft.AdditionalCharges?.Select(charge => new RentalChargeInput { Description = charge.Description, Amount = charge.Amount }).ToList() ?? []; }
+                {
+                    _charges = draft.AdditionalCharges?.Select(charge => new RentalChargeInput { Description = charge.Description, Amount = charge.Amount }).ToList() ?? [];
+                    _discounts = draft.Discounts?.Select(discount => new RentalChargeInput { Description = discount.Description, Amount = discount.Amount }).ToList() ?? [];
+                }
             }
             _customerId = CustomerId ?? draft?.CustomerId ?? _editing?.CustomerId ?? Guid.Empty;
             if (CustomerId is null && draft is null && _source is not null)
@@ -379,7 +401,7 @@ else
     }
     private void InvalidateQuote(object? sender, FieldChangedEventArgs args)
     {
-        if (args.FieldIdentifier.Model != _handover && args.FieldIdentifier.FieldName is not (nameof(_notes) or nameof(_customerId) or nameof(_charges))) _quote = null;
+        if (args.FieldIdentifier.Model != _handover && args.FieldIdentifier.FieldName is not (nameof(_notes) or nameof(_customerId) or nameof(_charges) or nameof(_discounts))) _quote = null;
         if (args.FieldIdentifier.Model == _selection) _initialEditQuote = null;
         if (args.FieldIdentifier.FieldName == nameof(ReservationSelection.VehicleId)) _vehicleError = null;
         _customerError = null;
@@ -463,7 +485,7 @@ else
     {
         if (currency is null || _busy || _source is not null || currency == _selection.Currency) return;
         if ((currency != "USD" || !_settings.UsdEnabled) && (currency != "NIO" || !_settings.NioEnabled)) return;
-        if (_charges.Any(charge => !string.IsNullOrWhiteSpace(charge.Amount))) _pendingCurrency = currency;
+        if (_charges.Concat(_discounts).Any(charge => !string.IsNullOrWhiteSpace(charge.Amount))) _pendingCurrency = currency;
         else ApplyCurrencyChange(currency);
     }
     private void ConfirmCurrencyChange()
@@ -475,12 +497,14 @@ else
     private void ApplyCurrencyChange(string currency)
     {
         _selection.Currency = currency;
-        foreach (var charge in _charges) { charge.Amount = string.Empty; charge.Error = null; }
+        foreach (var charge in _charges.Concat(_discounts)) { charge.Amount = string.Empty; charge.Error = null; }
         _editContext.NotifyFieldChanged(FieldIdentifier.Create(() => _selection.Currency));
     }
     private void SaveDraft() => Drafts.Save(_administrator, _draftId, new RentalEditorDraft(CopySelection(_selection), _customerId, _editing?.ReservationId ?? ReservationId, _notes, _submissionId,
         _charges.Select(charge => new RentalChargeDraft(charge.Description, charge.Amount)).ToArray(), _vehicleUnitId, _handover.OdometerKm, _handover.FuelPercent,
-        Id, _editing?.RowVersion.ToArray(), _refreshCustomerSnapshot));
+        Id, _editing?.RowVersion.ToArray(), _refreshCustomerSnapshot,
+        _discounts.Select(discount => new RentalChargeDraft(discount.Description, discount.Amount)).ToArray()));
+    private void DiscountsChanged() => _editContext.NotifyFieldChanged(new FieldIdentifier(this, nameof(_discounts)));
     private void ChargesChanged() => _editContext.NotifyFieldChanged(new FieldIdentifier(this, nameof(_charges)));
     private void NotesChanged()
     {
@@ -606,6 +630,7 @@ else
         try
         {
             var charges = _chargesEditor!.GetValidatedCharges();
+            var discounts = _discountsEditor!.GetValidatedDiscounts();
             await RefreshVehicleUnitsAsync();
             if (!HasSelectedUnit)
             {
@@ -615,7 +640,8 @@ else
             var quote = Id is { } id
                 ? await RentalService.GetEditQuoteAsync(id, _selection)
                 : await RentalService.GetQuoteAsync(_selection, ReservationId);
-            RentalAdditionalCharges.ServiceTotal(quote, charges);
+            RentalDiscounts.ServiceTotal(quote, charges, discounts);
+            _reviewedDiscounts = discounts;
             _reviewedCharges = charges;
             _quote = quote;
         }
@@ -646,8 +672,9 @@ else
             if (!_editContext.Validate()) { _confirm = false; _validationFocus?.Request(); return; }
             if (_handoverFields?.Validate() == false) { _confirm = false; _validationFocus?.Request(); return; }
             var charges = _chargesEditor!.GetValidatedCharges();
-            if (!charges.SequenceEqual(_reviewedCharges)) throw new CatalogValidationException(RentalAdminText.Get("ReviewAdditionalCharges"));
-            var submission = new RentalSubmission(_submissionId, _customerId, _editing?.ReservationId ?? ReservationId, _selection, _quote.UnitPrice, _quote.Total, _quote.DepositUsd, _quote.InsuranceIncluded, _notes, charges, _vehicleUnitId, _handover.OdometerKm, _handover.FuelPercent, _refreshCustomerSnapshot);
+            var discounts = _discountsEditor!.GetValidatedDiscounts();
+            if (!charges.SequenceEqual(_reviewedCharges) || !discounts.SequenceEqual(_reviewedDiscounts)) throw new CatalogValidationException(RentalAdminText.Get("ReviewAdditionalCharges"));
+            var submission = new RentalSubmission(_submissionId, _customerId, _editing?.ReservationId ?? ReservationId, _selection, _quote.UnitPrice, _quote.Total, _quote.DepositUsd, _quote.InsuranceIncluded, _notes, charges, _vehicleUnitId, _handover.OdometerKm, _handover.FuelPercent, _refreshCustomerSnapshot, discounts);
             Guid id;
             if (_editing is not null)
             {

@@ -54,6 +54,8 @@ public static class InfrastructureRegistration
         services.AddScoped<IAdminReservationService, AdminReservationService>();
         services.AddScoped<ICustomerService, CustomerService>();
         services.AddScoped<IAdminRentalService, AdminRentalService>();
+        services.AddScoped<IRentalPublicLinkService, RentalPublicLinkService>();
+        services.AddScoped<IRentalPublicAccessService, RentalPublicAccessService>();
         services.AddScoped<IRentalDocumentService, RentalDocumentService>();
         services.AddScoped<IAdminDashboardService, AdminDashboardService>();
         services.AddScoped<ExploreService>();

@@ -22,6 +22,7 @@
   <data name="Trip" xml:space="preserve"><value>Retiro y devolución</value></data>
   <data name="Handover" xml:space="preserve"><value>Referencia de entrega</value></data>
   <data name="AdditionalCharges" xml:space="preserve"><value>Recargos adicionales</value></data>
+  <data name="Discounts" xml:space="preserve"><value>Descuentos</value></data>
   <data name="FinancialSummary" xml:space="preserve"><value>Resumen de importes</value></data>
   <data name="Source" xml:space="preserve"><value>Solicitud de origen</value></data>
   <data name="Manual" xml:space="preserve"><value>Contratación manual</value></data>
@@ -42,6 +43,8 @@
   <data name="EmergencyContact" xml:space="preserve"><value>Contacto de emergencia</value></data>
   <data name="EmergencyPhone" xml:space="preserve"><value>Teléfono de emergencia</value></data>
   <data name="VehicleName" xml:space="preserve"><value>Vehículo</value></data>
+  <data name="VehicleYear" xml:space="preserve"><value>Año</value></data>
+  <data name="Drivetrain" xml:space="preserve"><value>Tracción</value></data>
   <data name="Plate" xml:space="preserve"><value>Placa</value></data>
   <data name="PickupDate" xml:space="preserve"><value>Fecha de retiro</value></data>
   <data name="PickupPlace" xml:space="preserve"><value>Lugar de retiro</value></data>
@@ -62,6 +65,7 @@
   <data name="Hours" xml:space="preserve"><value>horas</value></data>
   <data name="RentalSubtotal" xml:space="preserve"><value>Subtotal de renta</value></data>
   <data name="ChargesSubtotal" xml:space="preserve"><value>Total de recargos</value></data>
+  <data name="DiscountsSubtotal" xml:space="preserve"><value>Total de descuentos</value></data>
   <data name="ServiceTotal" xml:space="preserve"><value>Total del servicio</value></data>
   <data name="Deposit" xml:space="preserve"><value>Depósito (USD)</value></data>
   <data name="Insurance" xml:space="preserve"><value>Seguro</value></data>
@@ -73,4 +77,10 @@
   <data name="NoAdditionalCharges" xml:space="preserve"><value>Sin recargos adicionales.</value></data>
   <data name="Page" xml:space="preserve"><value>Página</value></data>
   <data name="Of" xml:space="preserve"><value>de</value></data>
+  <data name="DigitalAccess" xml:space="preserve"><value>Tu contratación digital</value></data>
+  <data name="OpenDigitalAccess" xml:space="preserve"><value>Abrir tu contratación digital</value></data>
+  <data name="DigitalAccessQrAlt" xml:space="preserve"><value>Código QR para consultar esta contratación en formato digital</value></data>
+  <data name="DigitalAccessInstructions" xml:space="preserve"><value>Escanea este código y consulta tu contratación en formato digital.</value></data>
+  <data name="DeveloperCreditLabel" xml:space="preserve"><value>Sistema desarrollado por</value></data>
+  <data name="DeveloperCreditNewTab" xml:space="preserve"><value>Se abre en una pestaña nueva</value></data>
 </root>

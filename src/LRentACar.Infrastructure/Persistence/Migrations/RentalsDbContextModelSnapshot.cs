@@ -535,6 +535,18 @@ namespace LRentACar.Infrastructure.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("DiscountsJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValue("[]");
+
+                    b.Property<decimal>("DiscountsTotal")
+                        .ValueGeneratedOnAdd()
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)")
+                        .HasDefaultValue(0m);
+
                     b.Property<string>("DocumentsSnapshotJson")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -631,11 +643,15 @@ namespace LRentACar.Infrastructure.Persistence.Migrations
                         {
                             t.HasCheckConstraint("CK_RentalServices_AdditionalChargesJson", "ISJSON([AdditionalChargesJson]) = 1 AND LEFT(LTRIM([AdditionalChargesJson]), 1) = '['");
 
-                            t.HasCheckConstraint("CK_RentalServices_AdditionalChargesTotal", "[AdditionalChargesTotal] >= 0 AND [AdditionalChargesTotal] < [Total]");
+                            t.HasCheckConstraint("CK_RentalServices_AdditionalChargesTotal", "[AdditionalChargesTotal] >= 0 AND [AdditionalChargesTotal] < [Total] + [DiscountsTotal]");
 
-                            t.HasCheckConstraint("CK_RentalServices_Amount", "[Total] > 0");
+                            t.HasCheckConstraint("CK_RentalServices_Amount", "[Total] >= 0");
 
                             t.HasCheckConstraint("CK_RentalServices_Dates", "[ReturnAt] > [PickupAt]");
+
+                            t.HasCheckConstraint("CK_RentalServices_DiscountsJson", "ISJSON([DiscountsJson]) = 1 AND LEFT(LTRIM([DiscountsJson]), 1) = '['");
+
+                            t.HasCheckConstraint("CK_RentalServices_DiscountsTotal", "[DiscountsTotal] >= 0");
 
                             t.HasCheckConstraint("CK_RentalServices_HandoverFuelPercent", "[HandoverFuelPercent] IS NULL OR [HandoverFuelPercent] BETWEEN 0 AND 100");
 

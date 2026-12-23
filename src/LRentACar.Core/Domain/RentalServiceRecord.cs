@@ -21,10 +21,12 @@ public sealed class RentalServiceRecord
     public DateTime PickupAt { get; set; }
     public DateTime ReturnAt { get; set; }
     public string Currency { get; set; } = string.Empty;
-    // Service amount including additional charges, before the separately identified USD deposit.
+    // Service amount including additional charges and discounts, before the separately identified USD deposit.
     public decimal Total { get; set; }
     public decimal AdditionalChargesTotal { get; set; }
     public string AdditionalChargesJson { get; set; } = "[]";
+    public decimal DiscountsTotal { get; set; }
+    public string DiscountsJson { get; set; } = "[]";
     public string QuoteSnapshotJson { get; set; } = string.Empty;
     public string CustomerSnapshotJson { get; set; } = string.Empty;
     public string DocumentsSnapshotJson { get; set; } = string.Empty;

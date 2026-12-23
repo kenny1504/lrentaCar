@@ -370,7 +370,7 @@
     <value>Quitar recargo {0}</value>
   </data>
   <data name="ReviewAdditionalCharges" xml:space="preserve">
-    <value>Revisa los conceptos e importes de los recargos antes de continuar.</value>
+    <value>Revisa los recargos y descuentos antes de confirmar la contratación.</value>
   </data>
   <data name="RemoveAdditionalCharge" xml:space="preserve">
     <value>Quitar recargo</value>
@@ -389,9 +389,9 @@
   </data>
   <data name="ViewCustomerFile" xml:space="preserve"><value>Ver expediente</value></data>
   <data name="CustomerReadyHelp" xml:space="preserve"><value>El expediente está completo y la licencia está vigente hasta la devolución. Puedes continuar con la contratación.</value></data>
-  <data name="SummaryPendingCharges" xml:space="preserve"><value>El resumen conserva la renta y el depósito. Completa los recargos pendientes para incluirlos en el total y revisar el servicio.</value></data>
+  <data name="SummaryPendingCharges" xml:space="preserve"><value>Revisa los importes pendientes de recargos o descuentos. Los descuentos no pueden superar el total del servicio. El resumen excluye los descuentos incompletos.</value></data>
   <data name="ChangeCurrencyTitle" xml:space="preserve"><value>¿Cambiar la moneda de la contratación?</value></data>
-  <data name="ChangeCurrencyMessage" xml:space="preserve"><value>Los importes de los recargos en {0} se borrarán para introducirlos de nuevo en {1}. Los conceptos se conservarán. No se realizará ninguna conversión automática.</value></data>
+  <data name="ChangeCurrencyMessage" xml:space="preserve"><value>Los importes de recargos y descuentos en {0} se borrarán para introducirlos de nuevo en {1}. Los conceptos se conservarán. No se realizará ninguna conversión automática.</value></data>
   <data name="ChangeCurrencyConfirm" xml:space="preserve"><value>Cambiar moneda y borrar importes</value></data>
   <data name="AdditionalChargesPreview" xml:space="preserve"><value>Vista previa con los recargos pendientes. Guarda los cambios para aplicarlos al servicio.</value></data>
   <data name="ChargesPreviewUnavailable" xml:space="preserve"><value>Revisa los recargos pendientes. El resumen conserva los importes guardados.</value></data>
@@ -419,13 +419,13 @@
   <data name="ChargeRemoved" xml:space="preserve"><value>Recargo eliminado de la lista.</value></data>
   <data name="ChargeLimitHelp" xml:space="preserve"><value>Puedes registrar hasta {0} recargos.</value></data>
   <data name="QuoteNotReviewed" xml:space="preserve"><value>Revisa la tarifa para ver el desglose de renta, recargos y depósito.</value></data>
-  <data name="ChargesNeedReview" xml:space="preserve"><value>Los recargos cambiaron. Revisa los importes antes de confirmar la contratación.</value></data>
+  <data name="ChargesNeedReview" xml:space="preserve"><value>Los recargos o descuentos cambiaron. Revisa los importes antes de confirmar la contratación.</value></data>
   <data name="NewRentalFormIntro" xml:space="preserve"><value>Selecciona el cliente, define el viaje y revisa el total.</value></data>
   <data name="CustomerSelectLabel" xml:space="preserve"><value>Buscar y seleccionar cliente</value></data>
   <data name="CustomerSearchPlaceholder" xml:space="preserve"><value>Nombre, teléfono o identificación…</value></data>
   <data name="VehicleDates" xml:space="preserve"><value>Vehículo y fechas</value></data>
   <data name="DeliveryReturn" xml:space="preserve"><value>Entrega y devolución</value></data>
-  <data name="ChargesNotes" xml:space="preserve"><value>Recargos y notas</value></data>
+  <data name="ChargesNotes" xml:space="preserve"><value>Recargos, descuentos y notas</value></data>
   <data name="ContractSummary" xml:space="preserve"><value>Resumen de contratación</value></data>
   <data name="SummaryEmptyHelp" xml:space="preserve"><value>Selecciona un vehículo y revisa la disponibilidad para calcular el total.</value></data>
   <data name="SummaryAmountsPending" xml:space="preserve"><value>Importes pendientes de revisión</value></data>
@@ -489,4 +489,51 @@
   <data name="EditReviewDoesNotSave" xml:space="preserve"><value>Revisar comprueba el cupo y calcula el total. Para actualizar los datos de la contratación, confirma Guardar cambios.</value></data>
   <data name="EditReviewCompletedHelp" xml:space="preserve"><value>Total revisado. Comprueba los datos y guarda los cambios de esta contratación.</value></data>
   <data name="LoadCurrentRental" xml:space="preserve"><value>Cargar versión actual sin el borrador</value></data>
+  <data name="DiscountsTotal" xml:space="preserve"><value>Total de descuentos</value></data>
+  <data name="ConfirmDiscountsTitle" xml:space="preserve"><value>¿Guardar los descuentos del servicio?</value></data>
+  <data name="ConfirmDiscountsMessage" xml:space="preserve"><value>Se actualizarán los descuentos y el total del servicio será {0}. El depósito se mantiene aparte. Confirma que los conceptos e importes estén acordados con el cliente.</value></data>
+  <data name="AddDiscount" xml:space="preserve"><value>Agregar descuento</value></data>
+  <data name="DiscountsSaveError" xml:space="preserve"><value>No se pudieron guardar los descuentos. Vuelve a intentarlo.</value></data>
+  <data name="DiscountsSaved" xml:space="preserve"><value>Descuentos y total del servicio actualizados.</value></data>
+  <data name="SaveDiscountsBeforeStatus" xml:space="preserve"><value>Guarda o descarta los cambios de descuentos antes de cambiar el estado del servicio.</value></data>
+  <data name="InvalidDiscountAmount" xml:space="preserve"><value>Introduce un importe válido para el descuento.</value></data>
+  <data name="DiscountsAfterContractHelp" xml:space="preserve"><value>Añade o ajusta los descuentos acordados. La renta y el depósito conservan sus valores originales.</value></data>
+  <data name="DiscountDescription" xml:space="preserve"><value>Concepto de descuento</value></data>
+  <data name="Discounts" xml:space="preserve"><value>Descuentos</value></data>
+  <data name="SaveDiscounts" xml:space="preserve"><value>Guardar descuentos</value></data>
+  <data name="RemoveDiscountNumber" xml:space="preserve"><value>Quitar descuento {0}</value></data>
+  <data name="ReviewDiscounts" xml:space="preserve"><value>Revisa los conceptos e importes de los descuentos antes de continuar.</value></data>
+  <data name="RemoveDiscount" xml:space="preserve"><value>Quitar descuento</value></data>
+  <data name="DiscardDiscountChanges" xml:space="preserve"><value>Descartar cambios de descuentos</value></data>
+  <data name="DiscountAmount" xml:space="preserve"><value>Importe del descuento ({0})</value></data>
+  <data name="NoDiscounts" xml:space="preserve"><value>Sin descuentos.</value></data>
+  <data name="ReviewAndSaveDiscounts" xml:space="preserve"><value>Revisar y guardar descuentos</value></data>
+  <data name="SummaryPendingDiscounts" xml:space="preserve"><value>El resumen conserva la renta y el depósito. Completa los descuentos pendientes para incluirlos en el total y revisar el servicio.</value></data>
+  <data name="DiscountsPreview" xml:space="preserve"><value>Vista previa con los descuentos pendientes. Guarda los cambios para aplicarlos al servicio.</value></data>
+  <data name="DiscountsPreviewUnavailable" xml:space="preserve"><value>Revisa los descuentos pendientes. El resumen conserva los importes guardados.</value></data>
+  <data name="DiscountsCompactHelp" xml:space="preserve"><value>Importes fijos opcionales en {0}. Se restan del servicio; no afectan el depósito.</value></data>
+  <data name="DiscountConcept" xml:space="preserve"><value>Concepto</value></data>
+  <data name="DiscountActions" xml:space="preserve"><value>Acciones</value></data>
+  <data name="EditDiscount" xml:space="preserve"><value>Editar</value></data>
+  <data name="EditDiscountNumber" xml:space="preserve"><value>Editar descuento {0}</value></data>
+  <data name="DeleteDiscount" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="SaveDiscount" xml:space="preserve"><value>Guardar descuento</value></data>
+  <data name="DiscountAmountPending" xml:space="preserve"><value>Importe pendiente</value></data>
+  <data name="DiscountConceptPending" xml:space="preserve"><value>Concepto pendiente</value></data>
+  <data name="DiscountsSubtotalPending" xml:space="preserve"><value>Completa los importes pendientes</value></data>
+  <data name="DiscountTableCaption" xml:space="preserve"><value>Descuentos del servicio en {0}</value></data>
+  <data name="DeleteDiscountTitle" xml:space="preserve"><value>¿Eliminar este descuento?</value></data>
+  <data name="DeleteDiscountMessage" xml:space="preserve"><value>Se quitará «{0}» de la lista. El cambio se aplicará al guardar el servicio.</value></data>
+  <data name="DiscardDiscountDraftTitle" xml:space="preserve"><value>¿Descartar los cambios de este descuento?</value></data>
+  <data name="DiscardDiscountDraftMessage" xml:space="preserve"><value>La lista conservará su información anterior. Los cambios del modal no se han agregado al servicio.</value></data>
+  <data name="KeepEditingDiscount" xml:space="preserve"><value>Seguir editando</value></data>
+  <data name="DiscardDiscountDraft" xml:space="preserve"><value>Descartar cambios</value></data>
+  <data name="CloseDiscountDialog" xml:space="preserve"><value>Cerrar editor de descuento</value></data>
+  <data name="DiscountAdded" xml:space="preserve"><value>Descuento agregado a la lista.</value></data>
+  <data name="DiscountUpdated" xml:space="preserve"><value>Descuento actualizado en la lista.</value></data>
+  <data name="DiscountRemoved" xml:space="preserve"><value>Descuento eliminado de la lista.</value></data>
+  <data name="DiscountLimitHelp" xml:space="preserve"><value>Puedes registrar hasta {0} descuentos.</value></data>
+  <data name="DiscountsNeedReview" xml:space="preserve"><value>Los descuentos cambiaron. Revisa los importes antes de confirmar la contratación.</value></data>
+  <data name="DiscountsNotes" xml:space="preserve"><value>Recargos, descuentos y notas</value></data>
+  <data name="EditDiscountTitle" xml:space="preserve"><value>Editar descuento</value></data>
 </root>

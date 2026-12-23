@@ -16,12 +16,15 @@ var seedExplore = args.Contains("--seed-explore", StringComparer.Ordinal);
 var builder = WebApplication.CreateBuilder(args.Where(argument => argument is not ("--migrate" or "--seed-catalogue" or "--seed-explore")).ToArray());
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
+// Hosting request diagnostics contain full URLs; never record private rental bearer links.
+builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.Warning);
 builder.Services.AddRentalInfrastructure(builder.Configuration, builder.Environment.ContentRootPath);
 builder.Services.AddCustomerDocuments();
 builder.Services.AddRentalEvidence();
 builder.Services.AddRazorComponents().AddInteractiveServerComponents();
 builder.Services.AddPublicLocalization();
 builder.Services.AddPublicSeo();
+builder.Services.AddRentalPublicAccessSecurity();
 builder.Services.AddMemoryCache();
 builder.Services.AddSingleton<RentalDraftStore>();
 builder.Services.AddScoped<RateCalculatorState>();
@@ -85,6 +88,7 @@ if (migrateOnly || seedCatalogue || seedExplore)
     return;
 }
 app.UseForwardedHeaders();
+app.UseRentalPublicAccessSecurity();
 app.UsePublicLocalization();
 app.UsePublicSeo();
 if (!app.Environment.IsDevelopment())
@@ -136,5 +140,6 @@ app.MapPost("/auth/logout", async (HttpContext context, IAntiforgery antiforgery
 app.MapCustomerDocuments();
 app.MapRentalEvidence();
 app.MapRentalDocuments();
+app.MapRentalPublicImages();
 app.MapRazorComponents<App>().AddInteractiveServerRenderMode();
 app.Run();

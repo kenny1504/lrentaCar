@@ -9,7 +9,7 @@
 
 <PageTitle>@(_detail is null ? RentalAdminText.Get("Rentals") : RentalAdminText.Get("RentalHeading", _detail.Number)) · @ReservationAdminText.Get("Administration")</PageTitle>
 <div class="reservation-admin-detail-toolbar"><a class="secondary-back-link" href="@BackUrl">← @(FromCustomerHistory ? CustomerAdminText.Get("BackToHistory") : RentalAdminText.Get("Back"))</a><div class="reservation-admin-language"><LanguageSelector /></div></div>
-<UnsavedChangesGuard AdditionalChanges="@(_chargesDirty || _evidencePending)" />
+<UnsavedChangesGuard AdditionalChanges="@(_chargesDirty || _discountsDirty || _chargeDialogDirty || _discountDialogDirty || _evidencePending)" />
 @if (_loading) {<LoadingSkeleton Kind="form" Count="4" Label="@RentalAdminText.Get("Loading")" />}
 else if (_loadError is not null) {<div class="admin-note" role="alert">@_loadError <button type="button" class="btn-secondary mt-3" @onclick="LoadAsync">@RentalAdminText.Get("Retry")</button></div>}
 else if (_detail is null) {<h1 class="page-heading">@RentalAdminText.Get("NotFound")</h1>}
@@ -63,7 +63,7 @@ else
                     <p class="mt-3 text-sm text-muted">@RentalAdminText.Get("AdditionalChargesAfterContractHelp")</p>
                     <EditForm @key="_chargesContext" EditContext="_chargesContext" OnSubmit="ReviewChargesAsync" FormName="rental-additional-charges">
                         <UnsavedChangesGuard @ref="_chargesGuard" HandlesNavigation="false" AdditionalChanges="_chargeDialogDirty" OnDirtyChanged="value => _chargesDirty = value" />
-                        <fieldset disabled="@(_busy || _evidenceBusy || !RendererInfo.IsInteractive)" class="min-w-0">
+                        <fieldset disabled="@(_busy || _evidenceBusy || _discountsDirty || _discountDialogDirty || !RendererInfo.IsInteractive)" class="min-w-0">
                             <RentalAdditionalChargesEditor @ref="_chargesEditor" Charges="_charges" Currency="@_detail.Quote.Currency" Changed="ChargesChanged" PendingChanged="value => _chargeDialogDirty = value" />
                             <div class="mt-5 flex flex-wrap gap-3">
                                 <button @ref="_saveChargesButton" class="btn-primary" type="submit" disabled="@(!_chargesDirty)">@RentalAdminText.Get("ReviewAndSaveCharges")</button>
@@ -72,25 +72,41 @@ else
                         </fieldset>
                     </EditForm>
                 </section>
+                <section class="admin-panel admin-form-section" aria-labelledby="rental-discounts-heading">
+                    <p class="mt-3 text-sm text-muted">@RentalAdminText.Get("DiscountsAfterContractHelp")</p>
+                    <EditForm @key="_discountsContext" EditContext="_discountsContext" OnSubmit="ReviewDiscountsAsync" FormName="rental-discounts">
+                        <UnsavedChangesGuard @ref="_discountsGuard" HandlesNavigation="false" AdditionalChanges="_discountDialogDirty" OnDirtyChanged="value => _discountsDirty = value" />
+                        <fieldset disabled="@(_busy || _evidenceBusy || _chargesDirty || _chargeDialogDirty || !RendererInfo.IsInteractive)" class="min-w-0">
+                            <RentalAdditionalChargesEditor @ref="_discountsEditor" Charges="_discounts" Currency="@_detail.Quote.Currency" DiscountMode="true" IdPrefix="rental-discounts" HeadingId="rental-discounts-heading" Changed="DiscountsChanged" PendingChanged="value => _discountDialogDirty = value" />
+                            <div class="mt-5 flex flex-wrap gap-3">
+                                <button @ref="_saveDiscountsButton" class="btn-primary" type="submit" disabled="@(!_discountsDirty)">@RentalAdminText.Get("ReviewAndSaveDiscounts")</button>
+                                @if (_discountsDirty) {<button class="btn-secondary" type="button" @onclick="() => _discountsGuard!.RunWhenCleanAsync(ResetDiscounts)">@RentalAdminText.Get("DiscardDiscountChanges")</button>}
+                            </div>
+                        </fieldset>
+                    </EditForm>
+                </section>
             }
             @if (!string.IsNullOrWhiteSpace(_detail.Notes)) {<section class="admin-panel admin-form-section"><h2 class="panel-heading">@RentalAdminText.Get("Notes")</h2><p class="mt-4 whitespace-pre-wrap break-words text-sm">@_detail.Notes</p></section>}
             @if (_detail.Status == "Confirmed")
-            {<div class="flex flex-wrap gap-3"><button @ref="_completeButton" type="button" class="btn-secondary" disabled="@(_busy || _chargesDirty || _evidenceBusy || _evidencePending)" @onclick="() => OpenStatus(RentalStatuses.Completed)">@RentalAdminText.Get("Complete")</button><button @ref="_cancelButton" type="button" class="admin-delete-action" disabled="@(_busy || _chargesDirty || _evidenceBusy || _evidencePending)" @onclick="() => OpenStatus(RentalStatuses.Cancelled)">@RentalAdminText.Get("CancelRental")</button></div>}
+            {<div class="flex flex-wrap gap-3"><button @ref="_completeButton" type="button" class="btn-secondary" disabled="@(_busy || _chargesDirty || _discountsDirty || _chargeDialogDirty || _discountDialogDirty || _evidenceBusy || _evidencePending)" @onclick="() => OpenStatus(RentalStatuses.Completed)">@RentalAdminText.Get("Complete")</button><button @ref="_cancelButton" type="button" class="admin-delete-action" disabled="@(_busy || _chargesDirty || _discountsDirty || _chargeDialogDirty || _discountDialogDirty || _evidenceBusy || _evidencePending)" @onclick="() => OpenStatus(RentalStatuses.Cancelled)">@RentalAdminText.Get("CancelRental")</button></div>}
             @if (_chargesDirty && _detail.Status == RentalStatuses.Confirmed) {<p class="text-sm text-muted">@RentalAdminText.Get("SaveChargesBeforeStatus")</p>}
+            @if (_discountsDirty && _detail.Status == RentalStatuses.Confirmed) {<p class="text-sm text-muted">@RentalAdminText.Get("SaveDiscountsBeforeStatus")</p>}
             @if (_evidencePending && _detail.Status == RentalStatuses.Confirmed) {<p class="text-sm text-muted">@RentalAdminText.Get("SaveEvidenceBeforeStatus")</p>}
         </div>
         <aside class="rental-summary-sidebar min-w-0 space-y-6">
-            @{ var summaryCharges = GetSummaryCharges(); }
+            @{ var summaryAdjustments = GetSummaryAdjustments(); }
             @if (_detail.ReservationId is { } reservationId) {<section class="admin-panel admin-form-section"><h2 class="panel-heading">@RentalAdminText.Get("Source")</h2><a class="admin-text-action mt-3" href="@ReservationAdminText.DetailUrl(reservationId)">@($"LR-{reservationId:D6}")</a></section>}
-            @if (summaryCharges is null) {<p class="admin-note" role="status">@RentalAdminText.Get("ChargesPreviewUnavailable")</p>}
+            @if (summaryAdjustments is null) {<p class="admin-note" role="status">@RentalAdminText.Get(_discountsDirty ? "DiscountsPreviewUnavailable" : "ChargesPreviewUnavailable")</p>}
             else if (_chargesDirty) {<p class="admin-note" role="status">@RentalAdminText.Get("AdditionalChargesPreview")</p>}
+            else if (_discountsDirty) {<p class="admin-note" role="status">@RentalAdminText.Get("DiscountsPreview")</p>}
             <section class="admin-panel admin-form-section"><h2 class="panel-heading">@VehiclePlateAdminText.Get("Plate")</h2><p class="mt-3 break-words font-semibold" translate="no">@(_detail.VehiclePlate ?? VehiclePlateAdminText.Get("LegacyPlate"))</p></section>
-            <RentalQuoteSummary Quote="_detail.Quote" AdditionalCharges="@(summaryCharges ?? _detail.AdditionalCharges)" />
+            <RentalQuoteSummary Quote="_detail.Quote" AdditionalCharges="@(summaryAdjustments?.Charges ?? _detail.AdditionalCharges)" Discounts="@(summaryAdjustments?.Discounts ?? _detail.Discounts)" />
         </aside>
     </div>
 }
 <ConfirmationDialog IsOpen="@(_pendingStatus is not null)" Title="@RentalAdminText.Get(_pendingStatus == RentalStatuses.Completed ? "CompleteTitle" : "CancelTitle")" Message="@RentalAdminText.Get(_pendingStatus == RentalStatuses.Completed ? "CompleteMessage" : "CancelMessage")" ConfirmText="@RentalAdminText.Get(_pendingStatus == RentalStatuses.Completed ? "Complete" : "CancelRental")" CancelText="@RentalAdminText.Get("Cancel")" IsBusy="_busy" OnConfirm="ChangeStatusAsync" OnCancel="() => _pendingStatus = null" ReturnFocus="_statusReturnFocus" />
 <ConfirmationDialog IsOpen="@(_pendingCharges is not null)" Title="@RentalAdminText.Get("ConfirmAdditionalChargesTitle")" Message="@ChargesConfirmationMessage" ConfirmText="@RentalAdminText.Get("SaveAdditionalCharges")" CancelText="@RentalAdminText.Get("Cancel")" IsBusy="_busy" OnConfirm="SaveChargesAsync" OnCancel="() => _pendingCharges = null" ReturnFocus="@(_error is not null ? _errorElement : _message is not null ? _messageElement : _saveChargesButton)" />
+<ConfirmationDialog IsOpen="@(_pendingDiscounts is not null)" Title="@RentalAdminText.Get("ConfirmDiscountsTitle")" Message="@DiscountsConfirmationMessage" ConfirmText="@RentalAdminText.Get("SaveDiscounts")" CancelText="@RentalAdminText.Get("Cancel")" IsBusy="_busy" OnConfirm="SaveDiscountsAsync" OnCancel="() => _pendingDiscounts = null" ReturnFocus="@(_error is not null ? _errorElement : _message is not null ? _messageElement : _saveDiscountsButton)" />
 
 @code {
     [Parameter] public Guid Id { get; set; }
@@ -107,85 +123,136 @@ else
     private bool _loading = true, _busy;
     private bool _evidenceBusy, _evidencePending;
     private bool _chargesDirty, _focusError, _chargeDialogDirty;
+    private bool _discountsDirty, _discountDialogDirty;
     private List<RentalChargeInput> _charges = [];
+    private List<RentalChargeInput> _discounts = [];
     private IReadOnlyList<RentalAdditionalCharge>? _pendingCharges;
-    private IReadOnlyList<RentalAdditionalCharge>? GetSummaryCharges()
+    private IReadOnlyList<RentalDiscount>? _pendingDiscounts;
+    private (IReadOnlyList<RentalAdditionalCharge> Charges, IReadOnlyList<RentalDiscount> Discounts)? GetSummaryAdjustments()
     {
         try
         {
             var charges = RentalAdditionalCharges.Validate(_charges.Select(charge => charge.ToCharge()).ToArray());
-            if (_detail is not null) RentalAdditionalCharges.ServiceTotal(_detail.Quote, charges);
-            return charges;
+            var discounts = RentalDiscounts.Validate(_discounts.Select(discount => discount.ToDiscount()).ToArray());
+            if (_detail is not null) RentalDiscounts.ServiceTotal(_detail.Quote, charges, discounts);
+            return (charges, discounts);
         }
         catch (CatalogValidationException) { return null; }
     }
     private EditContext _chargesContext = new(new object());
+    private EditContext _discountsContext = new(new object());
     private RentalAdditionalChargesEditor? _chargesEditor;
+    private RentalAdditionalChargesEditor? _discountsEditor;
     private UnsavedChangesGuard? _chargesGuard;
-    private ElementReference _saveChargesButton, _errorElement, _messageElement;
+    private UnsavedChangesGuard? _discountsGuard;
+    private ElementReference _saveChargesButton, _saveDiscountsButton, _errorElement, _messageElement;
     private string ChargesConfirmationMessage => _detail is null || _pendingCharges is null ? string.Empty
-        : RentalAdminText.Get("ConfirmAdditionalChargesMessage", CatalogDisplay.Price(RentalAdditionalCharges.ServiceTotal(_detail.Quote, _pendingCharges), _detail.Quote.Currency));
+        : RentalAdminText.Get("ConfirmAdditionalChargesMessage", CatalogDisplay.Price(RentalDiscounts.ServiceTotal(_detail.Quote, _pendingCharges, _detail.Discounts), _detail.Quote.Currency));
+    private string DiscountsConfirmationMessage => _detail is null || _pendingDiscounts is null ? string.Empty
+        : RentalAdminText.Get("ConfirmDiscountsMessage", CatalogDisplay.Price(RentalDiscounts.ServiceTotal(_detail.Quote, _detail.AdditionalCharges, _pendingDiscounts), _detail.Quote.Currency));
     private ElementReference _completeButton, _cancelButton;
     private ElementReference? _statusReturnFocus;
-    private void OpenStatus(string status) { _pendingStatus = status; _statusReturnFocus = status == RentalStatuses.Completed ? _completeButton : _cancelButton; }
+    private void OpenStatus(string status)
+    {
+        if (_busy || _chargesDirty || _discountsDirty || _chargeDialogDirty || _discountDialogDirty || _evidenceBusy || _evidencePending) return;
+        _pendingStatus = status; _statusReturnFocus = status == RentalStatuses.Completed ? _completeButton : _cancelButton;
+    }
     protected override Task OnParametersSetAsync() => LoadAsync();
     protected override async Task OnAfterRenderAsync(bool firstRender)
     { if (_focusError && _error is not null) { _focusError = false; await _errorElement.FocusAsync(); } }
     private async Task LoadAsync()
     {
         _loading = true; _loadError = null;
-        try { _detail = await RentalService.GetRentalAsync(Id); ResetCharges(); }
+        try { _detail = await RentalService.GetRentalAsync(Id); ResetCharges(); ResetDiscounts(); }
         catch (Exception ex) { Logger.LogError("Rental details could not load ({ExceptionType}).", ex.GetType().Name); _loadError = RentalAdminText.Get("LoadError"); }
         finally { _loading = false; }
         if (_detail is null && _loadError is null) Navigation.NotFound();
     }
     private void ResetCharges()
     {
-        _chargesGuard?.Reset(); _chargesDirty = false; _pendingCharges = null;
+        _chargesGuard?.Reset(); _chargesDirty = false; _chargeDialogDirty = false; _pendingCharges = null;
         _charges = _detail?.AdditionalCharges.Select(RentalChargeInput.FromCharge).ToList() ?? [];
         _chargesContext = new EditContext(_charges);
+    }
+    private void ResetDiscounts()
+    {
+        _discountsGuard?.Reset(); _discountsDirty = false; _discountDialogDirty = false; _pendingDiscounts = null;
+        _discounts = _detail?.Discounts.Select(RentalChargeInput.FromDiscount).ToList() ?? [];
+        _discountsContext = new EditContext(_discounts);
     }
     private void ChargesChanged()
     {
         _pendingCharges = null; _error = _message = null;
         _chargesContext.NotifyFieldChanged(new FieldIdentifier(this, nameof(_charges)));
     }
+    private void DiscountsChanged()
+    {
+        _pendingDiscounts = null; _error = _message = null;
+        _discountsContext.NotifyFieldChanged(new FieldIdentifier(this, nameof(_discounts)));
+    }
     private Task ReviewChargesAsync()
     {
-        if (_busy || _detail is null) return Task.CompletedTask;
+        if (_busy || _detail is null || _discountsDirty || _discountDialogDirty || _evidenceBusy) return Task.CompletedTask;
         _error = _message = null;
         try
         {
             var charges = _chargesEditor!.GetValidatedCharges();
-            RentalAdditionalCharges.ServiceTotal(_detail.Quote, charges);
+            RentalDiscounts.ServiceTotal(_detail.Quote, charges, _detail.Discounts);
             _pendingCharges = charges;
+        }
+        catch (CatalogValidationException exception) { _error = exception.Message; _focusError = true; }
+        return Task.CompletedTask;
+    }
+    private Task ReviewDiscountsAsync()
+    {
+        if (_busy || _detail is null || _chargesDirty || _chargeDialogDirty || _evidenceBusy) return Task.CompletedTask;
+        _error = _message = null;
+        try
+        {
+            var discounts = _discountsEditor!.GetValidatedDiscounts();
+            RentalDiscounts.ServiceTotal(_detail.Quote, _detail.AdditionalCharges, discounts);
+            _pendingDiscounts = discounts;
         }
         catch (CatalogValidationException exception) { _error = exception.Message; _focusError = true; }
         return Task.CompletedTask;
     }
     private async Task SaveChargesAsync()
     {
-        if (_busy || _detail is null || _pendingCharges is null) return;
+        if (_busy || _detail is null || _pendingCharges is null || _discountsDirty || _discountDialogDirty || _evidenceBusy) return;
         _busy = true; _error = _message = null;
         try
         {
             await RentalService.UpdateAdditionalChargesAsync(Id, _pendingCharges, _detail.RowVersion);
             _detail = await RentalService.GetRentalAsync(Id);
-            ResetCharges(); _message = RentalAdminText.Get("AdditionalChargesSaved");
+            ResetCharges(); ResetDiscounts(); _message = RentalAdminText.Get("AdditionalChargesSaved");
         }
         catch (CatalogValidationException exception) { _error = exception.Message; }
         catch (Exception exception) { Logger.LogError("Rental charges could not change ({ExceptionType}).", exception.GetType().Name); _error = RentalAdminText.Get("AdditionalChargesSaveError"); }
         finally { _pendingCharges = null; _busy = false; _focusError = _error is not null; }
     }
+    private async Task SaveDiscountsAsync()
+    {
+        if (_busy || _detail is null || _pendingDiscounts is null || _chargesDirty || _chargeDialogDirty || _evidenceBusy) return;
+        _busy = true; _error = _message = null;
+        try
+        {
+            await RentalService.UpdateDiscountsAsync(Id, _pendingDiscounts, _detail.RowVersion);
+            _detail = await RentalService.GetRentalAsync(Id);
+            ResetCharges(); ResetDiscounts(); _message = RentalAdminText.Get("DiscountsSaved");
+        }
+        catch (CatalogValidationException exception) { _error = exception.Message; }
+        catch (Exception exception) { Logger.LogError("Rental discounts could not change ({ExceptionType}).", exception.GetType().Name); _error = RentalAdminText.Get("DiscountsSaveError"); }
+        finally { _pendingDiscounts = null; _busy = false; _focusError = _error is not null; }
+    }
     private async Task ChangeStatusAsync()
     {
-        if (_busy || _detail is null || _pendingStatus is null) return;
+        if (_busy || _detail is null || _pendingStatus is null || _chargesDirty || _discountsDirty || _chargeDialogDirty || _discountDialogDirty || _evidenceBusy || _evidencePending) return;
         _busy = true; _error = _message = null;
         try
         {
             await RentalService.ChangeStatusAsync(Id, _pendingStatus, _detail.RowVersion);
             _detail = await RentalService.GetRentalAsync(Id);
-            ResetCharges();
+            ResetCharges(); ResetDiscounts();
             _message = RentalAdminText.Get("StatusUpdated");
         }
         catch (CatalogValidationException ex) { _error = ex.Message; }

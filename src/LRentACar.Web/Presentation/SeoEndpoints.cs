@@ -19,6 +19,7 @@ public static class SeoEndpoints
             {
                 if (!seo.CanIndex || context.Response.StatusCode >= 400
                     || path.StartsWithSegments("/admin") || path.StartsWithSegments("/auth")
+                    || path.StartsWithSegments("/contratacion")
                     || path.StartsWithSegments("/_blazor") || path.StartsWithSegments("/health")
                     || path.StartsWithSegments("/error") || path.StartsWithSegments("/not-found")
                     || path.Value?.TrimEnd('/').EndsWith("/reservar", StringComparison.OrdinalIgnoreCase) == true)
@@ -32,7 +33,7 @@ public static class SeoEndpoints
     public static IEndpointRouteBuilder MapPublicSeo(this IEndpointRouteBuilder endpoints)
     {
         endpoints.MapGet("/robots.txt", (SeoSettings seo) => Results.Text(seo.CanIndex
-            ? $"User-agent: *\nAllow: /\nSitemap: {new Uri(seo.PublicBaseUri!, "sitemap.xml").AbsoluteUri}\n"
+            ? $"User-agent: *\nAllow: /\nDisallow: /contratacion\nSitemap: {new Uri(seo.PublicBaseUri!, "sitemap.xml").AbsoluteUri}\n"
             : "User-agent: *\nDisallow: /\n", "text/plain", Encoding.UTF8));
 
         endpoints.MapGet("/sitemap.xml", async (SeoSettings seo, ICatalogService catalog, IExploreService explore, CancellationToken ct) =>

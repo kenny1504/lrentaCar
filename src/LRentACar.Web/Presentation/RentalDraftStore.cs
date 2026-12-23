@@ -15,6 +15,7 @@ public sealed class RentalDraftStore(IMemoryCache cache)
 public sealed record RentalEditorDraft(ReservationSelection Selection, Guid CustomerId, long? ReservationId, string Notes, Guid SubmissionId,
     IReadOnlyList<RentalChargeDraft>? AdditionalCharges = null, Guid? VehicleUnitId = null,
     int? HandoverOdometerKm = null, int? HandoverFuelPercent = null,
-    Guid? RentalId = null, byte[]? RentalRowVersion = null, bool RefreshCustomerSnapshot = false);
+    Guid? RentalId = null, byte[]? RentalRowVersion = null, bool RefreshCustomerSnapshot = false,
+    IReadOnlyList<RentalChargeDraft>? Discounts = null);
 
 public sealed record RentalChargeDraft(string Description, string Amount);

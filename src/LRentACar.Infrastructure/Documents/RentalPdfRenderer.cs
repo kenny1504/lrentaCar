@@ -28,6 +28,7 @@ internal static class RentalPdfRenderer
         AddFields(section, Text(culture, "Trip"), model.TripFields);
         AddFields(section, Text(culture, "Handover"), model.HandoverFields);
         AddAmounts(section, model, culture);
+        AddDigitalAccess(section, model, culture);
 
         var renderer = new PdfDocumentRenderer { Document = document };
         renderer.RenderDocument();
@@ -187,6 +188,11 @@ internal static class RentalPdfRenderer
         AddSectionTitle(section, Text(culture, "AdditionalCharges"));
         if (model.Charges.Count == 0) AddMutedParagraph(section, Text(culture, "NoAdditionalCharges"));
         else AddKeyValues(section, model.Charges);
+        if (model.Discounts.Count > 0)
+        {
+            AddSectionTitle(section, Text(culture, "Discounts"));
+            AddKeyValues(section, model.Discounts);
+        }
         AddSectionTitle(section, Text(culture, "FinancialSummary"));
         var summary = AddKeyValues(section, model.SummaryFields);
         var row = summary.AddRow();
@@ -227,6 +233,48 @@ internal static class RentalPdfRenderer
             }
         }
         return table;
+    }
+
+    private static void AddDigitalAccess(Section section, RentalDocumentPresentation model, CultureInfo culture)
+    {
+        // One table row keeps the QR, instructions and developer credit together during pagination.
+        var table = NewTable(section, ContentWidthMm);
+        table.TopPadding = Unit.FromMillimeter(5);
+        table.BottomPadding = Unit.FromMillimeter(2);
+        var cell = table.AddRow().Cells[0];
+        cell.Borders.Top.Color = Line;
+        cell.Borders.Top.Width = Unit.FromPoint(.5);
+        if (model.DigitalAccess is { } digitalAccess)
+        {
+            var title = cell.AddParagraph(Text(culture, "DigitalAccess"));
+            title.Format.Alignment = ParagraphAlignment.Center;
+            title.Format.Font.Bold = true;
+            title.Format.SpaceAfter = Unit.FromMillimeter(2);
+            var code = cell.AddParagraph();
+            code.Format.Alignment = ParagraphAlignment.Center;
+            code.Format.SpaceAfter = Unit.FromMillimeter(2);
+            var image = code.AddImage("base64:" + Convert.ToBase64String(digitalAccess.QrPng));
+            image.Width = Unit.FromMillimeter(45);
+            image.Height = Unit.FromMillimeter(45);
+            image.LockAspectRatio = true;
+            var caption = cell.AddParagraph(Text(culture, "DigitalAccessInstructions"));
+            caption.Format.Alignment = ParagraphAlignment.Center;
+            caption.Format.Font.Color = Muted;
+            caption.Format.SpaceAfter = Unit.FromMillimeter(1);
+            var link = cell.AddParagraph();
+            link.Format.Alignment = ParagraphAlignment.Center;
+            link.Format.Font.Size = 9;
+            link.AddHyperlink(digitalAccess.Url, HyperlinkType.Web).AddText(Text(culture, "OpenDigitalAccess"));
+        }
+        var credit = cell.AddParagraph();
+        credit.Format.Alignment = ParagraphAlignment.Center;
+        credit.Format.SpaceBefore = Unit.FromMillimeter(3);
+        credit.Format.Font.Size = 8;
+        credit.Format.Font.Color = Muted;
+        credit.AddText(Text(culture, "DeveloperCreditLabel") + " ");
+        var developerLink = credit.AddHyperlink(RentalDocumentPresentation.DeveloperWebsiteUrl, HyperlinkType.Web);
+        developerLink.Font.Bold = true;
+        developerLink.AddText(RentalDocumentPresentation.DeveloperWebsiteName);
     }
 
     private static void AddMutedParagraph(Section section, string text)

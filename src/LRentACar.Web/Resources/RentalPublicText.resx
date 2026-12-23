@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Tu contratación digital</value></data>
+  <data name="Intro" xml:space="preserve"><value>Consulta la información de tu contratación registrada con L Rent A Car.</value></data>
+  <data name="Privacy" xml:space="preserve"><value>Este enlace contiene los datos de tu contratación. Mantenlo privado y compártelo únicamente con personas de confianza.</value></data>
+  <data name="Reference" xml:space="preserve"><value>Referencia</value></data>
+  <data name="Details" xml:space="preserve"><value>Datos de la contratación</value></data>
+  <data name="Gallery" xml:space="preserve"><value>Evidencias de entrega</value></data>
+  <data name="GalleryNote" xml:space="preserve"><value>Fotografías adjuntas a esta contratación. Se conservan durante dos meses desde su registro.</value></data>
+  <data name="NoImages" xml:space="preserve"><value>No hay fotografías de evidencia disponibles para esta contratación.</value></data>
+  <data name="EvidenceImage" xml:space="preserve"><value>Fotografía de evidencia {0}</value></data>
+  <data name="OpenImage" xml:space="preserve"><value>Abrir fotografía de evidencia {0} en una pestaña nueva</value></data>
+  <data name="ImageUnavailable" xml:space="preserve"><value>Imagen no disponible.</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Enlace no disponible</value></data>
+  <data name="UnavailableMessage" xml:space="preserve"><value>No pudimos encontrar una contratación con este enlace. Comprueba que escaneaste el QR completo o solicita el documento a L Rent A Car.</value></data>
+  <data name="LoadError" xml:space="preserve"><value>No pudimos cargar la contratación</value></data>
+  <data name="LoadErrorMessage" xml:space="preserve"><value>Intenta abrir este enlace de nuevo en unos momentos.</value></data>
+  <data name="TooManyRequests" xml:space="preserve"><value>Se han realizado demasiadas consultas. Espera un minuto y vuelve a abrir el enlace.</value></data>
+</root>
