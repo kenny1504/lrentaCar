@@ -1,6 +1,9 @@
 <article class="rental-document-paper" aria-label="@Document.Title">
     <header class="rental-document-heading">
-        <img class="rental-document-logo" src="@RentalDocumentPresentation.LogoPath" alt="@Document.BusinessName" width="144" height="72" />
+        @if (ShowLogo)
+        {
+            <img class="rental-document-logo" src="@RentalDocumentPresentation.LogoPath" alt="@Document.BusinessName" width="144" height="72" />
+        }
         <div>
             <h3>@Document.Title</h3>
             <p class="rental-document-number"><strong translate="no">@Document.Number</strong></p>
@@ -58,4 +61,5 @@
 @code {
     [Parameter, EditorRequired] public RentalDocumentPresentation Document { get; set; } = default!;
     [Parameter] public bool ShowDeveloperCredit { get; set; } = true;
+    [Parameter] public bool ShowLogo { get; set; } = true;
 }
