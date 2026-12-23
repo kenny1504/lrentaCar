@@ -493,7 +493,7 @@ namespace LRentACar.Infrastructure.Persistence.Migrations
 
                     b.ToTable("RentalEvidencePhotos", t =>
                         {
-                            t.HasCheckConstraint("CK_RentalEvidencePhotos_Length", "[Length] > 0 AND [Length] <= 5242880");
+                            t.HasCheckConstraint("CK_RentalEvidencePhotos_Length", "[Length] > 0 AND [Length] <= 20971520");
                         });
                 });
 

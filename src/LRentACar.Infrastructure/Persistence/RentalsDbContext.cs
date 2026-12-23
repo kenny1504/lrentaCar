@@ -71,7 +71,8 @@ public sealed class RentalsDbContext(DbContextOptions<RentalsDbContext> options)
             entity.HasIndex(photo => photo.StorageKey).IsUnique();
             entity.HasIndex(photo => new { photo.RentalId, photo.UploadedAtUtc });
             entity.HasIndex(photo => photo.ExpiresAtUtc);
-            entity.ToTable(table => table.HasCheckConstraint("CK_RentalEvidencePhotos_Length", "[Length] > 0 AND [Length] <= 5242880"));
+            entity.ToTable(table => table.HasCheckConstraint("CK_RentalEvidencePhotos_Length",
+                FormattableString.Invariant($"[Length] > 0 AND [Length] <= {RentalEvidenceLimits.MaximumFileSizeBytes}")));
         });
         ExploreMapping.Configure(modelBuilder);
     }

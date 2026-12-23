@@ -466,6 +466,7 @@
   <data name="EvidenceUploadError" xml:space="preserve"><value>A photograph could not be saved. Saved photos are kept; retry pending files or remove and select them again.</value></data>
   <data name="EvidenceDeleted" xml:space="preserve"><value>Photograph deleted.</value></data>
   <data name="EvidenceDeleteError" xml:space="preserve"><value>The photograph could not be deleted. Try again.</value></data>
+  <data name="RentalCreatedSuccessfully" xml:space="preserve"><value>Rental registered successfully.</value></data>
   <data name="RentalSavedPhotosPending" xml:space="preserve"><value>The rental has been registered. Some photographs are pending; retry the upload or open the rental.</value></data>
   <data name="RetryEvidence" xml:space="preserve"><value>Retry pending photographs</value></data>
   <data name="OpenSavedRental" xml:space="preserve"><value>Open saved rental</value></data>
@@ -483,9 +484,9 @@
   <data name="RefreshCustomerSnapshot" xml:space="preserve"><value>Update from customer file</value></data>
   <data name="StoredCustomerHelp" xml:space="preserve"><value>The customer details saved with this rental are preserved. If you corrected the customer file, choose Update from customer file to include those changes.</value></data>
   <data name="RetainLegacyPlateHelp" xml:space="preserve"><value>This rental had no recorded plate. You may keep it while correcting other details; changing the vehicle or dates requires selecting a plate.</value></data>
-  <data name="EditEvidenceHelp" xml:space="preserve"><value>Handover photos are preserved. You can view and manage them in View service.</value></data>
+  <data name="EditEvidenceHelp" xml:space="preserve"><value>You can add photos after registering the rental. They are saved when selected, independently of other form changes.</value></data>
   <data name="BackToService" xml:space="preserve"><value>Back to service</value></data>
-  <data name="EditReviewDoesNotSave" xml:space="preserve"><value>Review checks availability and calculates the total. Changes apply only after you confirm Save changes.</value></data>
+  <data name="EditReviewDoesNotSave" xml:space="preserve"><value>Review checks availability and calculates the total. Confirm Save changes to update the rental details.</value></data>
   <data name="EditReviewCompletedHelp" xml:space="preserve"><value>Total reviewed. Check the details and save the changes to this rental.</value></data>
   <data name="LoadCurrentRental" xml:space="preserve"><value>Load current version without the draft</value></data>
 </root>

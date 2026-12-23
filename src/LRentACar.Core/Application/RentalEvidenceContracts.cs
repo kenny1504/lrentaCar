@@ -1,5 +1,11 @@
 namespace LRentACar.Core;
 
+public static class RentalEvidenceLimits
+{
+    public const long MaximumFileSizeBytes = 20 * 1024 * 1024;
+    public const int MaximumPhotos = 4;
+}
+
 public sealed record RentalEvidenceInfo(Guid Id, Guid RentalId, string ContentType, long Length,
     DateTime UploadedAtUtc, DateTime ExpiresAtUtc);
 

@@ -15,6 +15,7 @@
             </button>
             <button type="button" class="availability-icon-button rental-document-close" aria-label="@RentalDocumentText.Get("Close")" @onclick="CloseAsync"><AdminIcon Name="remove" /></button>
         </header>
+        @if (!string.IsNullOrWhiteSpace(SuccessMessage)) { <p class="rental-document-feedback text-success" role="status">@SuccessMessage</p> }
         @if (_downloadError is not null) { <p class="rental-document-feedback text-error" role="alert">@_downloadError</p> }
         <p class="@(_downloadStatus is null ? "sr-only" : "rental-document-feedback text-success")" role="status">@_downloadStatus</p>
         <div class="rental-document-body" aria-busy="@(_loading ? "true" : "false")">
@@ -26,6 +27,8 @@
 </dialog>
 
 @code {
+    [Parameter] public string? SuccessMessage { get; set; }
+    [Parameter] public EventCallback OnClosed { get; set; }
     private ElementReference _dialog;
     private IJSObjectReference? _module, _controller, _downloadModule;
     private DotNetObjectReference<RentalDocumentDialog>? _reference;
@@ -33,7 +36,7 @@
     private RentalDocumentPresentation? _document;
     private Guid _rentalId;
     private string? _loadError, _downloadError, _downloadStatus;
-    private bool _open, _loading, _downloading, _disposed;
+    private bool _open, _loading, _downloading, _disposed, _notifyClosed;
 
     public async Task OpenAsync(Guid rentalId)
     {
@@ -54,6 +57,11 @@
             if (_disposed) { await _controller.InvokeVoidAsync("dispose"); await _controller.DisposeAsync(); return; }
         }
         if (_controller is not null) await _controller.InvokeVoidAsync("sync", _open);
+        if (!_open && _notifyClosed && !_disposed)
+        {
+            _notifyClosed = false;
+            await OnClosed.InvokeAsync();
+        }
     }
 
     private async Task LoadAsync()
@@ -114,7 +122,9 @@
     [JSInvokable] public Task RequestClose() => InvokeAsync(CloseAsync);
     private Task CloseAsync()
     {
+        if (!_open) return Task.CompletedTask;
         _open = false;
+        _notifyClosed = true;
         _request?.Cancel();
         StateHasChanged();
         return Task.CompletedTask;

@@ -21,7 +21,7 @@ internal sealed class RentalEvidenceService(IDbContextFactory<RentalsDbContext> 
     RentalEvidenceStorage storage, ILogger<RentalEvidenceService> logger) : IRentalEvidenceService
 {
     public long MaximumFileSizeBytes => RentalEvidenceStorage.MaximumBytes;
-    public int MaximumPhotos => 6;
+    public int MaximumPhotos => RentalEvidenceLimits.MaximumPhotos;
 
     public async Task<IReadOnlyList<RentalEvidenceInfo>> ListAsync(Guid rentalId, CancellationToken ct = default)
     {
@@ -57,7 +57,7 @@ internal sealed class RentalEvidenceService(IDbContextFactory<RentalsDbContext> 
             var existing = await db.RentalEvidencePhotos.AsNoTracking().SingleOrDefaultAsync(photo => photo.Id == photoId, ct);
             if (existing is not null) return ValidateRetry(existing, rentalId, contentType, length);
             if (await db.RentalEvidencePhotos.CountAsync(photo => photo.RentalId == rentalId, ct) >= MaximumPhotos)
-                throw Error("MaximumPhotos");
+                throw Error("MaximumPhotos", MaximumPhotos);
             var photo = new RentalEvidencePhoto
             {
                 Id = photoId, RentalId = rentalId, ContentType = contentType, Length = image.Length,
@@ -151,5 +151,5 @@ internal sealed class RentalEvidenceService(IDbContextFactory<RentalsDbContext> 
     private static RentalEvidenceInfo ToInfo(RentalEvidencePhoto photo) =>
         new(photo.Id, photo.RentalId, photo.ContentType, photo.Length,
             DateTime.SpecifyKind(photo.UploadedAtUtc, DateTimeKind.Utc), DateTime.SpecifyKind(photo.ExpiresAtUtc, DateTimeKind.Utc));
-    private static CatalogValidationException Error(string key) => new(RentalEvidenceText.Get(key));
+    private static CatalogValidationException Error(string key, params object[] args) => new(RentalEvidenceText.Get(key, args));
 }

@@ -466,6 +466,7 @@
   <data name="EvidenceUploadError" xml:space="preserve"><value>No se pudo guardar una fotografía. Las guardadas se conservan; reintenta las pendientes o quítalas y selecciónalas de nuevo.</value></data>
   <data name="EvidenceDeleted" xml:space="preserve"><value>Fotografía eliminada.</value></data>
   <data name="EvidenceDeleteError" xml:space="preserve"><value>No se pudo eliminar la fotografía. Intenta de nuevo.</value></data>
+  <data name="RentalCreatedSuccessfully" xml:space="preserve"><value>Contratación registrada correctamente.</value></data>
   <data name="RentalSavedPhotosPending" xml:space="preserve"><value>La contratación ya quedó registrada. Hay fotografías pendientes; puedes reintentar la carga o abrir la contratación.</value></data>
   <data name="RetryEvidence" xml:space="preserve"><value>Reintentar fotografías pendientes</value></data>
   <data name="OpenSavedRental" xml:space="preserve"><value>Abrir contratación guardada</value></data>
@@ -483,9 +484,9 @@
   <data name="RefreshCustomerSnapshot" xml:space="preserve"><value>Actualizar desde expediente</value></data>
   <data name="StoredCustomerHelp" xml:space="preserve"><value>Se conservan los datos del cliente guardados en esta contratación. Si corregiste su expediente, pulsa Actualizar desde expediente para incluir esos cambios.</value></data>
   <data name="RetainLegacyPlateHelp" xml:space="preserve"><value>Esta contratación no tenía una placa registrada. Puedes conservarla al corregir otros datos; cambiar vehículo o fechas requiere seleccionar una placa.</value></data>
-  <data name="EditEvidenceHelp" xml:space="preserve"><value>Las fotografías de entrega se conservan. Puedes consultarlas y administrarlas desde Ver servicio.</value></data>
+  <data name="EditEvidenceHelp" xml:space="preserve"><value>Puedes añadir las fotografías después de registrar la contratación. Se guardan al seleccionarlas, independientemente de los demás cambios del formulario.</value></data>
   <data name="BackToService" xml:space="preserve"><value>Volver al servicio</value></data>
-  <data name="EditReviewDoesNotSave" xml:space="preserve"><value>Revisar comprueba el cupo y calcula el total. Los cambios se aplican únicamente al confirmar Guardar cambios.</value></data>
+  <data name="EditReviewDoesNotSave" xml:space="preserve"><value>Revisar comprueba el cupo y calcula el total. Para actualizar los datos de la contratación, confirma Guardar cambios.</value></data>
   <data name="EditReviewCompletedHelp" xml:space="preserve"><value>Total revisado. Comprueba los datos y guarda los cambios de esta contratación.</value></data>
   <data name="LoadCurrentRental" xml:space="preserve"><value>Cargar versión actual sin el borrador</value></data>
 </root>

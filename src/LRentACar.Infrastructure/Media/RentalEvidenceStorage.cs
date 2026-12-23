@@ -8,7 +8,7 @@ namespace LRentACar.Infrastructure;
 
 internal sealed class RentalEvidenceStorage
 {
-    public const long MaximumBytes = 5 * 1024 * 1024;
+    public const long MaximumBytes = RentalEvidenceLimits.MaximumFileSizeBytes;
     private const string FilePrefix = "evidence-";
     private readonly string _directory;
     private readonly ILogger<RentalEvidenceStorage> _logger;
@@ -42,7 +42,7 @@ internal sealed class RentalEvidenceStorage
         CancellationToken ct)
     {
         if (Extension(contentType) is null) throw Error("InvalidFormat");
-        if (length is <= 0 or > MaximumBytes) throw Error("FileTooLarge");
+        if (length is <= 0 or > MaximumBytes) throw Error("FileTooLarge", MaximumBytes / (1024 * 1024));
         var image = new MemoryStream((int)length);
         try
         {
@@ -50,7 +50,7 @@ internal sealed class RentalEvidenceStorage
             int read;
             while ((read = await content.ReadAsync(buffer, ct)) != 0)
             {
-                if (image.Length + read > MaximumBytes) throw Error("FileTooLarge");
+                if (image.Length + read > MaximumBytes) throw Error("FileTooLarge", MaximumBytes / (1024 * 1024));
                 await image.WriteAsync(buffer.AsMemory(0, read), ct);
             }
             if (image.Length != length || !MatchesSignature(image.GetBuffer().AsSpan(0, (int)image.Length), contentType))
@@ -167,5 +167,5 @@ internal sealed class RentalEvidenceStorage
         return new CatalogValidationException(RentalEvidenceText.Get("StorageFailed"), exception);
     }
 
-    private static CatalogValidationException Error(string key) => new(RentalEvidenceText.Get(key));
+    private static CatalogValidationException Error(string key, params object[] args) => new(RentalEvidenceText.Get(key, args));
 }
