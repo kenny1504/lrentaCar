@@ -1,3 +1,5 @@
+import { showNavigationLoading } from "../LRentACar.Web.lib.module.js";
+
 // Browser navigation interop only. C# owns dirty state, confirmation and navigation.
 export function create(anchor, component) {
     const scope = anchor instanceof Element && anchor.isConnected ? anchor.closest(".admin-shell") : null;
@@ -29,6 +31,7 @@ export function create(anchor, component) {
     }, { capture: true, signal: events.signal });
 
     return {
+        showNavigationLoading,
         sync(nextBlocked) { if (!disposed) blocked = nextBlocked; },
         dispose() { disposed = true; blocked = false; events.abort(); }
     };

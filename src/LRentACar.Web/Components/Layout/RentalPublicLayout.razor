@@ -4,7 +4,9 @@
 <div class="rental-public-layout">
     <header class="on-dark bg-ink text-white">
         <div class="content-shell flex min-h-16 items-center justify-between gap-4">
-            <img src="@RentalDocumentPresentation.LogoPath" alt="L Rent A Car" width="144" height="72" class="h-16 w-32 object-contain" />
+            <a href="/" class="block shrink-0 rounded-md hover:opacity-85" aria-label="@PublicText.Get("{0}, inicio", "L Rent A Car")" data-enhance-nav="false">
+                <img src="@RentalDocumentPresentation.LogoPath" alt="" width="144" height="72" class="h-16 w-32 object-contain" />
+            </a>
             <nav class="rental-public-languages" aria-label="@PublicText.Get("Seleccionar idioma")" data-enhance-nav="false">
                 <a href="@LanguageUrl("es")" lang="es" hreflang="es" aria-current="@(PublicText.Language == "es" ? "page" : null)">ES</a>
                 <a href="@LanguageUrl("en")" lang="en" hreflang="en" aria-current="@(PublicText.Language == "en" ? "page" : null)">EN</a>

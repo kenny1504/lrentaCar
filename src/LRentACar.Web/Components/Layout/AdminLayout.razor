@@ -31,7 +31,10 @@
         </details>
     </header>
     <div class="admin-workspace">
-        <main id="contenido" class="admin-content">@Body</main>
+        <main id="contenido" class="admin-content">
+            <div class="admin-panel admin-page-loading"><LoadingSpinner Label="Cargando página…" /></div>
+            @Body
+        </main>
         <footer class="admin-site-footer">
             <DeveloperCredit />
         </footer>

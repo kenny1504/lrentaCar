@@ -21,7 +21,7 @@ public sealed class RentalPublicAccessService(
             .OrderBy(photo => photo.UploadedAtUtc).ThenBy(photo => photo.Id)
             .Select(photo => new PublicRentalImage(photo.Id, photo.UploadedAtUtc, photo.ExpiresAtUtc))
             .ToArray();
-        var presentation = RentalDocumentPresentation.Create(document, culture) with { DigitalAccess = null };
+        var presentation = RentalDocumentPresentation.Create(document, culture, showMissingValueText: false) with { DigitalAccess = null };
         return new PublicRentalData(presentation, document.Rental.Status, images);
     }
 

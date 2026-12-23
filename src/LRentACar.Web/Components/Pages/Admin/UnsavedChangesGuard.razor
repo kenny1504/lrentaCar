@@ -90,7 +90,7 @@
             context.PreventNavigation();
             if (_blocked) return Task.CompletedTask;
             var target = context.TargetLocation;
-            _pendingAction = () => { Navigation.NavigateTo(target, forceLoad: true); return Task.CompletedTask; };
+            _pendingAction = () => NavigateAsync(target);
             _blocked = true;
             StateHasChanged();
         }
@@ -98,16 +98,22 @@
     }
 
     [JSInvokable]
-    public Task RequestBrowserNavigation(string target) => InvokeAsync(() =>
+    public Task RequestBrowserNavigation(string target) => InvokeAsync(async () =>
     {
         if (_disposed || _blocked || !Uri.TryCreate(target, UriKind.Absolute, out var destination) ||
             (destination.Scheme != Uri.UriSchemeHttp && destination.Scheme != Uri.UriSchemeHttps)) return;
-        if (HasChanges && !AdditionalChanges && KeepsChanges?.Invoke(target) == true) { Reset(); Navigation.NavigateTo(destination.AbsoluteUri, forceLoad: true); return; }
-        if (!HasChanges) { Navigation.NavigateTo(destination.AbsoluteUri, forceLoad: true); return; }
-        _pendingAction = () => { Navigation.NavigateTo(destination.AbsoluteUri, forceLoad: true); return Task.CompletedTask; };
+        if (HasChanges && !AdditionalChanges && KeepsChanges?.Invoke(target) == true) { Reset(); await NavigateAsync(destination.AbsoluteUri); return; }
+        if (!HasChanges) { await NavigateAsync(destination.AbsoluteUri); return; }
+        _pendingAction = () => NavigateAsync(destination.AbsoluteUri);
         _blocked = true;
         StateHasChanged();
     });
+
+    private async Task NavigateAsync(string target)
+    {
+        if (_controller is not null) await _controller.InvokeVoidAsync("showNavigationLoading");
+        Navigation.NavigateTo(target, forceLoad: true);
+    }
 
     public void Reset() => ResetChanges(false);
 
