@@ -3,7 +3,7 @@
 @attribute [Authorize(Roles = "Administrator")]
 @attribute [StreamRendering]
 @layout AdminLayout
-@rendermode InteractiveServer
+@rendermode InteractiveRenderModes.ServerWithoutPrerender
 @inject ICustomerService CustomersService
 @inject IAdminReservationService ReservationsService
 @inject NavigationManager Navigation

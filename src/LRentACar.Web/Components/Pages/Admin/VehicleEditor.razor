@@ -3,7 +3,7 @@
 @attribute [Authorize]
 @attribute [StreamRendering]
 @layout AdminLayout
-@rendermode InteractiveServer
+@rendermode InteractiveRenderModes.ServerWithoutPrerender
 @implements IDisposable
 @inject IAdminCatalogService AdminCatalog
 @inject ICatalogService Catalog

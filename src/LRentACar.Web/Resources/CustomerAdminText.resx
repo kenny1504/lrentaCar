@@ -45,7 +45,9 @@
   <data name="Cancel" xml:space="preserve"><value>Cancelar</value></data>
   <data name="Unspecified" xml:space="preserve"><value>Sin especificar</value></data>
   <data name="IdentityContact" xml:space="preserve"><value>Identidad y contacto</value></data>
-  <data name="BasicHelp" xml:space="preserve"><value>Para guardar el cliente bastan nombre, apellidos y WhatsApp. Para contratar se requieren además identificación, dirección, ciudad, licencia vigente hasta la devolución y su fotografía frontal.</value></data>
+  <data name="BasicHelp" xml:space="preserve"><value>* Obligatorio para guardar el cliente: nombre, apellidos y WhatsApp. Los datos marcados «Obligatorio para contratar» también deben completarse antes de confirmar la contratación.</value></data>
+  <data name="RequiredForRental" xml:space="preserve"><value>Obligatorio para contratar</value></data>
+  <data name="OptionalField" xml:space="preserve"><value>Opcional</value></data>
   <data name="FirstName" xml:space="preserve"><value>Nombre *</value></data>
   <data name="LastName" xml:space="preserve"><value>Apellidos *</value></data>
   <data name="Email" xml:space="preserve"><value>Correo electrónico</value></data>
@@ -78,7 +80,7 @@
   <data name="RequirementPhoto" xml:space="preserve"><value>Fotografía del frente de licencia.</value></data>
   <data name="PrivateDocuments" xml:space="preserve"><value>Documentos privados</value></data>
   <data name="PrivateAccess" xml:space="preserve"><value>Acceso exclusivo de administración</value></data>
-  <data name="DocumentsHelp" xml:space="preserve"><value>JPEG o PNG, máximo 8 MiB por archivo. Las cargas se guardan de inmediato como nuevas versiones.</value></data>
+  <data name="DocumentsHelp" xml:space="preserve"><value>Solo la fotografía frontal de la licencia es obligatoria para contratar; las demás son opcionales. JPEG o PNG, máximo 8 MiB por archivo. Las cargas se guardan de inmediato como nuevas versiones.</value></data>
   <data name="SaveBeforeDocuments" xml:space="preserve"><value>Guarda primero el cliente para adjuntar sus documentos.</value></data>
   <data name="IdentityFront" xml:space="preserve"><value>Identidad: frente</value></data>
   <data name="IdentityBack" xml:space="preserve"><value>Identidad: reverso</value></data>
@@ -134,7 +136,7 @@
   <data name="SaveAndSelect" xml:space="preserve"><value>Guardar y seleccionar</value></data>
   <data name="CustomerSelected" xml:space="preserve"><value>Cliente guardado y seleccionado.</value></data>
   <data name="ModalSavedHelp" xml:space="preserve"><value>Los datos del cliente ya están guardados. Puedes reintentar los documentos pendientes sin duplicarlo.</value></data>
-  <data name="ModalDocumentsHelp" xml:space="preserve"><value>Los documentos seleccionados se cargarán al guardar. La fotografía frontal de la licencia es necesaria para confirmar la contratación.</value></data>
+  <data name="ModalDocumentsHelp" xml:space="preserve"><value>Solo la fotografía frontal de la licencia es obligatoria para contratar; las demás son opcionales. JPEG o PNG, máximo 8 MiB por archivo. Las fotografías seleccionadas se cargarán al guardar el cliente.</value></data>
   <data name="CloseCustomer" xml:space="preserve"><value>Cerrar registro de cliente</value></data>
   <data name="ModalSelectionHelp" xml:space="preserve"><value>Al guardar, el cliente quedará seleccionado en esta contratación.</value></data>
   <data name="ViewHistory" xml:space="preserve"><value>Ver historial</value></data>

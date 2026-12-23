@@ -3,7 +3,7 @@
 @attribute [Authorize(Roles = "Administrator")]
 @attribute [StreamRendering(false)]
 @layout AdminLayout
-@rendermode InteractiveServer
+@rendermode InteractiveRenderModes.ServerWithoutPrerender
 @implements IDisposable
 @inject IAdminRentalService RentalService
 @inject IAdminReservationService Reservations

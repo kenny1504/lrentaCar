@@ -45,7 +45,9 @@
   <data name="Cancel" xml:space="preserve"><value>Cancel</value></data>
   <data name="Unspecified" xml:space="preserve"><value>Not specified</value></data>
   <data name="IdentityContact" xml:space="preserve"><value>Identity and contact</value></data>
-  <data name="BasicHelp" xml:space="preserve"><value>First name, last name and WhatsApp are enough to save the customer. Contracting also requires identification, an address, a city, a driving licence valid through the return date and its front photo.</value></data>
+  <data name="BasicHelp" xml:space="preserve"><value>* Required to save the customer: first name, last name and WhatsApp. Fields marked “Required for rental” must also be completed before confirming the rental.</value></data>
+  <data name="RequiredForRental" xml:space="preserve"><value>Required for rental</value></data>
+  <data name="OptionalField" xml:space="preserve"><value>Optional</value></data>
   <data name="FirstName" xml:space="preserve"><value>First name *</value></data>
   <data name="LastName" xml:space="preserve"><value>Last name *</value></data>
   <data name="Email" xml:space="preserve"><value>Email address</value></data>
@@ -78,7 +80,7 @@
   <data name="RequirementPhoto" xml:space="preserve"><value>Photograph of the front of the driving licence.</value></data>
   <data name="PrivateDocuments" xml:space="preserve"><value>Private documents</value></data>
   <data name="PrivateAccess" xml:space="preserve"><value>Administration access only</value></data>
-  <data name="DocumentsHelp" xml:space="preserve"><value>JPEG or PNG, up to 8 MiB per file. Uploads are saved immediately as new versions.</value></data>
+  <data name="DocumentsHelp" xml:space="preserve"><value>Only the front photo of the driving licence is required for rental; the other photos are optional. JPEG or PNG, up to 8 MiB per file. Uploads are saved immediately as new versions.</value></data>
   <data name="SaveBeforeDocuments" xml:space="preserve"><value>Save the customer before attaching documents.</value></data>
   <data name="IdentityFront" xml:space="preserve"><value>Identity document: front</value></data>
   <data name="IdentityBack" xml:space="preserve"><value>Identity document: back</value></data>
@@ -134,7 +136,7 @@
   <data name="SaveAndSelect" xml:space="preserve"><value>Save and select</value></data>
   <data name="CustomerSelected" xml:space="preserve"><value>Customer saved and selected.</value></data>
   <data name="ModalSavedHelp" xml:space="preserve"><value>The customer details are already saved. You can retry pending documents without creating a duplicate.</value></data>
-  <data name="ModalDocumentsHelp" xml:space="preserve"><value>Selected documents will upload when you save. A front photo of the licence is required to confirm the rental.</value></data>
+  <data name="ModalDocumentsHelp" xml:space="preserve"><value>Only the front photo of the driving licence is required for rental; the other photos are optional. JPEG or PNG, up to 8 MiB per file. Selected photos will upload when you save the customer.</value></data>
   <data name="CloseCustomer" xml:space="preserve"><value>Close customer registration</value></data>
   <data name="ModalSelectionHelp" xml:space="preserve"><value>Saving will select this customer for the current rental.</value></data>
   <data name="ViewHistory" xml:space="preserve"><value>View history</value></data>

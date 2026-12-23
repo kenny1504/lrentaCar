@@ -2,7 +2,7 @@
 @attribute [Authorize]
 @attribute [StreamRendering]
 @layout AdminLayout
-@rendermode InteractiveServer
+@rendermode InteractiveRenderModes.ServerWithoutPrerender
 @inject IAdminExploreService AdminExplore
 
 <PageTitle>@ExploreText.Get("Lugares para explorar") · @ExploreText.Get("Administración")</PageTitle>

@@ -2,7 +2,7 @@
 @attribute [Authorize(Roles = "Administrator")]
 @attribute [StreamRendering(false)]
 @layout AdminLayout
-@rendermode InteractiveServer
+@rendermode InteractiveRenderModes.ServerWithoutPrerender
 @inject IAdminReservationService AdminReservations
 @inject NavigationManager Navigation
 @inject ILogger<ReservationDetails> Logger

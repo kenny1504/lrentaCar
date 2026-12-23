@@ -17,7 +17,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="@Assets["apple-touch-icon.png"]" />
     <link rel="stylesheet" href="@Assets["css/site.css"]" />
     <ImportMap />
-    <HeadOutlet />
+    <HeadOutlet @rendermode="HeadRenderMode" />
 </head>
 
 <body>
@@ -31,3 +31,18 @@
 </body>
 
 </html>
+
+@code {
+    private IComponentRenderMode? HeadRenderMode
+    {
+        get
+        {
+            var path = new Uri(Navigation.Uri).AbsolutePath;
+            if (path.TrimEnd('/').Equals("/admin/iniciar-sesion", StringComparison.OrdinalIgnoreCase)) return null;
+            return path.Equals("/admin", StringComparison.OrdinalIgnoreCase)
+                || path.StartsWith("/admin/", StringComparison.OrdinalIgnoreCase)
+                ? InteractiveRenderModes.ServerWithoutPrerender
+                : null;
+        }
+    }
+}
